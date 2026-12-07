@@ -24,9 +24,17 @@ func _on_size_changed() -> void:
 	# canvas_items stretch already fits 1280x720. In portrait that fit is
 	# width-bound and tiny, so zoom until the logical width is ~420px.
 	var target_scale := 1.0
+	var fit := maxf(minf(win_sz.x / 1280.0, win_sz.y / 720.0), 0.001)
 	if portrait_now:
-		var fit := minf(win_sz.x / 1280.0, win_sz.y / 720.0)
-		target_scale = clampf((win_sz.x / 420.0) / maxf(fit, 0.001), 1.0, 4.0)
+		target_scale = clampf((win_sz.x / 420.0) / fit, 1.0, 4.0)
+	else:
+		# A phone on its side is ~340-430 CSS px tall: fitting 720 logical px
+		# into that halves every font. Zoom so text keeps a readable size.
+		var dpr := maxf(1.0, DisplayServer.screen_get_scale())
+		var css_h := win_sz.y / dpr
+		if css_h < 560.0:
+			var want_h := clampf(css_h * 1.4, 440.0, 720.0)
+			target_scale = clampf((win_sz.y / fit) / want_h, 1.0, 2.0)
 	if absf(root.content_scale_factor - target_scale) > 0.05:
 		root.content_scale_factor = target_scale
 		call_deferred("_emit_layout")

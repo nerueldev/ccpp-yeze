@@ -711,3 +711,40 @@ func react_face(img: Control, expr: String) -> void:
 		animate_shake(target)
 	else:
 		animate_pop(target)
+
+
+## On a touch device in the browser, Godot's own text field cannot run the
+## Korean IME composition reliably (jamo arrive one by one, or not at all).
+## There, tapping the field opens the browser's native prompt instead, which
+## uses the phone keyboard with full IME support.
+func use_native_text_input(le: LineEdit, title: String) -> void:
+	if not OS.has_feature("web") or not DisplayServer.is_touchscreen_available():
+		return
+	le.virtual_keyboard_enabled = false
+	le.focus_entered.connect(func():
+		le.release_focus.call_deferred()
+		# The tap that closes the browser prompt can hand focus straight back.
+		if Time.get_ticks_msec() - int(le.get_meta("_native_prompt_ms", -100000)) < 800:
+			return
+		var js := "JSON.stringify(window.prompt(%s, %s))" % [JSON.stringify(title), JSON.stringify(le.text)]
+		var res = JSON.parse_string(str(JavaScriptBridge.eval(js, true)))
+		le.set_meta("_native_prompt_ms", Time.get_ticks_msec())
+		if typeof(res) != TYPE_STRING:
+			return
+		var t := str(res).strip_edges()
+		if le.max_length > 0:
+			t = t.left(le.max_length)
+		le.text = t
+		le.caret_column = t.length()
+		le.text_changed.emit(t)
+		le.set_meta("_native_prompt_ms", Time.get_ticks_msec())
+	)
+
+
+## True for a left-button release that lands on the control: a tap. Swipes are
+## cancelled by TouchScroll with a release far off-screen, which this rejects.
+func is_tap_release(ev: InputEvent, c: Control) -> bool:
+	if not (ev is InputEventMouseButton):
+		return false
+	var mb := ev as InputEventMouseButton
+	return mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed and Rect2(Vector2.ZERO, c.size).has_point(mb.position)

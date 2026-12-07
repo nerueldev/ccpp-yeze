@@ -149,7 +149,7 @@ func _add_btn(parent: Control, label: String, cb: Callable, accent: Color = Colo
 # ==================== 1. C STATIC + PRINT_BIN ====================
 func _build_c_static() -> void:
 	_state = {"calls": 0, "s": 0, "bin_step": 0}
-	var c1 := _make_card("◈ 시뮬레이터 1A: static 지역변수 vs auto 지역변수", "sub()를 여러 번 호출하며 데이터 영역(유지)과 스택 영역(매번 리셋)의 차이를 확인하세요.")
+	var c1 := _make_card("◈ static 지역변수 vs auto 지역변수", "sub()를 여러 번 호출하며 데이터 영역(유지)과 스택 영역(매번 리셋)의 차이를 확인하세요.")
 	var r1 := _btn_row(c1)
 	var mem1 := HFlowContainer.new()
 	mem1.add_theme_constant_override("h_separation", 10)
@@ -181,7 +181,7 @@ func _build_c_static() -> void:
 		log1.text = "▶ sub() 호출 버튼을 눌러보세요!"
 	)
 
-	var c2 := _make_card("◈ 시뮬레이터 1B: 재귀 함수 print_bin(9) 스택 추적", "재귀 호출 뒤에 printf가 있으면 끝까지 내려갔다가 올라오면서 역순(1001)으로 출력됩니다.")
+	var c2 := _make_card("◈ 재귀 함수 print_bin(9) 스택 추적", "재귀 호출 뒤에 printf가 있으면 끝까지 내려갔다가 올라오면서 역순(1001)으로 출력됩니다.")
 	var r2 := _btn_row(c2)
 	var log2 := _attach_log(c2, "초기: print_bin(9) 호출 대기 중...")
 	var steps := [
@@ -216,7 +216,7 @@ func _build_c_static() -> void:
 func _build_c_bsearch() -> void:
 	var arr := [2, 6, 11, 13, 18, 20, 22, 27, 29, 30, 34, 38, 41, 42, 45, 47]
 	_state = {"low": 0, "high": 15, "mid": -1, "done": false, "step": 0}
-	var c := _make_card("◈ 시뮬레이터 2: 이진탐색 (key = 34) 실시간 추적기", "low, mid, high 범위가 매 스텝마다 절반씩 좁혀지는 과정을 확인하세요.")
+	var c := _make_card("◈ 이진탐색 (key = 34) 실시간 추적기", "low, mid, high 범위가 매 스텝마다 절반씩 좁혀지는 과정을 확인하세요.")
 	var row := _btn_row(c)
 	var grid := HFlowContainer.new()
 	grid.add_theme_constant_override("h_separation", 6)
@@ -274,7 +274,7 @@ func _build_c_bsearch() -> void:
 # ==================== 3. C POINTER *p++ 4 OPS ====================
 func _build_c_ptr_ops() -> void:
 	_state = {"a": [10, 20, 30, 40, 50], "p": 0, "v": "-", "changed": -1}
-	var c := _make_card("◈ 시뮬레이터 3: ★ *p++ / (*p)++ / *++p / ++*p 라이브 메모리 ★", "화살표 p가 이동하는지 vs 상자 숫자가 +1 되는지 직접 눌러 확인하세요!")
+	var c := _make_card("◈ *p++ / (*p)++ / *++p / ++*p 메모리 관찰", "화살표 p가 이동하는지 vs 상자 숫자가 +1 되는지 직접 눌러 확인하세요!")
 	var row := _btn_row(c)
 	var mem := HFlowContainer.new()
 	mem.add_theme_constant_override("h_separation", 8)
@@ -353,7 +353,7 @@ func _build_c_ptr_ops() -> void:
 # ==================== 4. C SWAP & DOUBLE POINTER ====================
 func _build_c_swap_dptr() -> void:
 	_state = {"a": 100, "b": 200, "x": 10}
-	var c1 := _make_card("◈ 시뮬레이터 4A: swapV(a, b) vs swap(&a, &b)", "값 전달은 복사본만 바꾸고, 포인터(주소) 전달만 main()의 원본을 바꿉니다.")
+	var c1 := _make_card("◈ swapV(a, b) vs swap(&a, &b)", "값 전달은 복사본만 바꾸고, 포인터(주소) 전달만 main()의 원본을 바꿉니다.")
 	var r1 := _btn_row(c1)
 	var m1 := HFlowContainer.new()
 	m1.add_theme_constant_override("h_separation", 10)
@@ -382,7 +382,7 @@ func _build_c_swap_dptr() -> void:
 		npc_react.emit("happy", "완벽해!! 주소를 넘겨주니까 원본이 a=%d, b=%d로 짠! 바뀌었지? ♡" % [_state["a"], _state["b"]])
 	, Color("#059669"))
 
-	var c2 := _make_card("◈ 시뮬레이터 4B: 이중 포인터 (pp → p → x) 2단 점프", "23강 2차원 동적배열 int **img의 기본 원리!")
+	var c2 := _make_card("◈ 이중 포인터 (pp → p → x) 2단 점프", "2차원 동적 배열 int **img도 이 원리로 움직여요!")
 	var r2 := _btn_row(c2)
 	var m2 := HFlowContainer.new()
 	m2.add_theme_constant_override("h_separation", 8)
@@ -411,7 +411,7 @@ func _build_c_swap_dptr() -> void:
 
 # ==================== 5. C STRING NULL TERMINATOR ====================
 func _build_c_str_null() -> void:
-	var c := _make_card("◈ 시뮬레이터 5: 문자 '#' 제거 & '\\0' 누락 폭발 체험", "원본 \"##HELLO##\"에서 '#'을 빼고 dst에 복사할 때 끝 깃발('\\0') 유무를 비교하세요.")
+	var c := _make_card("◈ 문자 '#' 제거 & '\\0' 누락 폭발 체험", "원본 \"##HELLO##\"에서 '#'을 빼고 dst에 복사할 때 끝 깃발('\\0') 유무를 비교하세요.")
 	var r := _btn_row(c)
 	var mem := HFlowContainer.new()
 	mem.add_theme_constant_override("h_separation", 6)
@@ -448,7 +448,7 @@ func _build_c_str_null() -> void:
 # ==================== 6. C UNION & BLACKJACK ====================
 func _build_c_union_bj() -> void:
 	_state = {"bytes": ["00", "00", "00", "00"]}
-	var c1 := _make_card("◈ 시뮬레이터 6A: union (공용체) 4바이트 공유 덮어쓰기", "union U { int i; char c; } — 모든 멤버가 같은 시작 주소(byte 0)를 공유합니다.")
+	var c1 := _make_card("◈ union (공용체) 4바이트 공유 덮어쓰기", "union U { int i; char c; } — 모든 멤버가 같은 시작 주소(byte 0)를 공유합니다.")
 	var r1 := _btn_row(c1)
 	var m1 := HFlowContainer.new()
 	m1.add_theme_constant_override("h_separation", 8)
@@ -480,7 +480,7 @@ func _build_c_union_bj() -> void:
 		npc_react.emit("explain", "봤지?! union은 같은 4바이트 방을 나눠 써서 u.i를 넣는 순간 u.c의 'A'가 덮어씌워져!")
 	, Color("#9f1239"))
 
-	var c2 := _make_card("◈ 시뮬레이터 6B: 12주차 Prob5 블랙잭 2장 점수 계산기", "J/Q/K=10, A=11 (단 합이 21 초과이고 A가 있으면 -10 보정)")
+	var c2 := _make_card("◈ 블랙잭 2장 점수 계산기", "J/Q/K=10, A=11 (단 합이 21 초과이고 A가 있으면 -10 보정)")
 	var r2 := _btn_row(c2)
 	var log2 := _attach_log(c2, "카드 조합을 눌러 calc_score() 결과를 확인하세요!")
 	var bj := func(a: int, b: int):
@@ -495,7 +495,7 @@ func _build_c_union_bj() -> void:
 		else:
 			note += " → 최종 %d점!" % tot
 		log2.text = "calc_score(%d, %d): %s" % [a, b, note]
-		npc_react.emit("happy", "12주차 Prob5 블랙잭 공식! 결과는 %d점이야 ♡" % tot)
+		npc_react.emit("happy", "블랙잭 공식! 결과는 %d점이야 ♡" % tot)
 
 	_add_btn(r2, "A(1) + A(1)", func(): bj.call(1, 1), Color("#059669"))
 	_add_btn(r2, "A(1) + K(13)", func(): bj.call(1, 13), Color("#059669"))
@@ -505,7 +505,7 @@ func _build_c_union_bj() -> void:
 
 # ==================== 7. C FEOF BUG ====================
 func _build_c_feof() -> void:
-	var c := _make_card("◈ 시뮬레이터 7: while(!feof(fp)) 중복 출력 버그 vs 정석", "파일 끝 개행('\\n') 유무에 따라 while(!feof)가 어떻게 망가지는지 비교하세요.")
+	var c := _make_card("◈ while(!feof(fp)) 중복 출력 버그 vs 정석", "파일 끝 개행('\\n') 유무에 따라 while(!feof)가 어떻게 망가지는지 비교하세요.")
 	var r := _btn_row(c)
 	var log := _attach_log(c, "버튼을 눌러 루프 회차별 추적을 확인하세요!")
 	_add_btn(r, "[X] while(!feof) + \"10 30\\n\"", func():
@@ -529,7 +529,7 @@ func _build_c_feof() -> void:
 func _build_c_fseek() -> void:
 	var txt := "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 	_state = {"pos": 0, "feof": 0, "out": ""}
-	var c := _make_card("◈ 시뮬레이터 8: fseek / fgetc / ftell / rewind 커서 이동기", "파일 내용 A~Z (26바이트)! 커서 위치(ftell)와 읽히는 문자를 실시간 체험하세요.")
+	var c := _make_card("◈ fseek / fgetc / ftell / rewind 커서 이동기", "파일 내용 A~Z (26바이트)! 커서 위치(ftell)와 읽히는 문자를 실시간 체험하세요.")
 	var r := _btn_row(c)
 	var strip := HFlowContainer.new()
 	strip.add_theme_constant_override("h_separation", 4)
@@ -604,7 +604,7 @@ func _build_c_fseek() -> void:
 
 # ==================== 9. C LINKED LIST INSERT ====================
 func _build_c_linked_list() -> void:
-	var c := _make_card("◈ 시뮬레이터 9: 연결 리스트 중간 삽입 (정석 vs 무한루프!)", "초기 리스트 10(a) → 20 → NULL 에서 a 뒤에 15(n)를 삽입할 때 포인터 연결 순서의 차이를 확인하세요.")
+	var c := _make_card("◈ 연결 리스트 중간 삽입 (정석 vs 무한루프!)", "초기 리스트 10(a) → 20 → NULL 에서 a 뒤에 15(n)를 삽입할 때 포인터 연결 순서의 차이를 확인하세요.")
 	var r := _btn_row(c)
 	var nodes := HFlowContainer.new()
 	nodes.add_theme_constant_override("h_separation", 8)
@@ -645,7 +645,7 @@ func _build_c_linked_list() -> void:
 
 # ==================== 10. C++ OPERATOR CONVERTER ====================
 func _build_cpp_operator() -> void:
-	var c := _make_card("◈ 시뮬레이터 10: C++ 연산자 호출 변환기 (Chap9)", "멤버 함수 vs 프렌드(비멤버) 함수에 따라 컴파일러가 연산식을 어떻게 호출하는지 확인하세요.")
+	var c := _make_card("◈ C++ 연산자 호출 변환기", "멤버 함수 vs 프렌드(비멤버) 함수에 따라 컴파일러가 연산식을 어떻게 호출하는지 확인하세요.")
 	var ops := {
 		"a + b": ["+", ["b"], "Power"],
 		"a += b": ["+=", ["b"], "Power&"],
@@ -708,7 +708,7 @@ func _build_cpp_operator() -> void:
 
 # ==================== 11. C++ INHERITANCE ACCESS ====================
 func _build_cpp_inherit() -> void:
-	var c := _make_card("◈ 시뮬레이터 11: 상속 접근지정자 시뮬레이터 (Chap10)", "Base 멤버 접근 수준과 Derived 상속 방식 조합에 따른 내부/외부 접근 가능 여부를 확인하세요.")
+	var c := _make_card("◈ 상속 접근지정자 시뮬레이터", "Base 멤버 접근 수준과 Derived 상속 방식 조합에 따른 내부/외부 접근 가능 여부를 확인하세요.")
 	var access := ["public", "protected", "private"]
 	var ctrl := _btn_row(c)
 	var opt_mem := OptionButton.new()
@@ -751,7 +751,7 @@ func _build_cpp_inherit() -> void:
 # ==================== 12. C++ VIRTUAL DYNAMIC BINDING ====================
 func _build_cpp_virtual() -> void:
 	_state = {"called": false}
-	var c := _make_card("◈ 시뮬레이터 12: virtual 동적 바인딩 시뮬레이터 (Chap11)", "업캐스팅 포인터 Base* pBase = &derived; 에서 pBase->f()가 어느 함수를 부르는지 확인하세요!")
+	var c := _make_card("◈ virtual 동적 바인딩 시뮬레이터", "업캐스팅 포인터 Base* pBase = &derived; 에서 pBase->f()가 어느 함수를 부르는지 확인하세요!")
 	var ctrl := _btn_row(c)
 	var opt_v := OptionButton.new()
 	opt_v.custom_minimum_size = Vector2(150, 40)
@@ -788,7 +788,7 @@ func _build_cpp_virtual() -> void:
 # ==================== 13. C++ VECTOR + SORT + FOR_EACH ====================
 func _build_cpp_vector() -> void:
 	_state = {"vals": [17, 10, 13, 18, 15, 11], "cursor": -1}
-	var c := _make_card("◈ 시뮬레이터 13: vector + sort + for_each 시각화 (Chap12)", "정수를 추가하거나 오름/내림차순 정렬 후 for_each 람다 순회를 눈으로 확인하세요.")
+	var c := _make_card("◈ vector + sort + for_each 시각화", "정수를 추가하거나 오름/내림차순 정렬 후 for_each 람다 순회를 눈으로 확인하세요.")
 	var ctrl := _btn_row(c)
 	var inp := LineEdit.new()
 	inp.text = "12"
@@ -907,7 +907,7 @@ func _build_cpp_stream() -> void:
 		]
 	}
 	_state = {"step": 0}
-	var c := _make_card("◈ 시뮬레이터 14: 스트림·파일 I/O 단계별 트레이서 (Chap13)", "연산자 <<, >>와 get(), getline()이 버퍼를 어떻게 처리하는지 단계별로 추적하세요.")
+	var c := _make_card("◈ 스트림·파일 I/O 단계별 트레이서", "연산자 <<, >>와 get(), getline()이 버퍼를 어떻게 처리하는지 단계별로 추적하세요.")
 	var ctrl := _btn_row(c)
 	var opt := OptionButton.new()
 	opt.custom_minimum_size = Vector2(180, 40)
@@ -976,7 +976,7 @@ func _build_cpp_exception() -> void:
 		]
 	}
 	_state = {"step": 0}
-	var c := _make_card("◈ 시뮬레이터 15: try → throw → catch 예외 전파 트레이서 (Chap14)", "던진 예외의 자료형에 따라 정확히 어떤 catch 블록으로 점프하는지 단계별로 추적하세요!")
+	var c := _make_card("◈ try → throw → catch 예외 전파 트레이서", "던진 예외의 자료형에 따라 정확히 어떤 catch 블록으로 점프하는지 단계별로 추적하세요!")
 	var ctrl := _btn_row(c)
 	var opt := OptionButton.new()
 	opt.custom_minimum_size = Vector2(150, 40)

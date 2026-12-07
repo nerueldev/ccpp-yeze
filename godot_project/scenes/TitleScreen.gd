@@ -262,6 +262,7 @@ func _open_name_prompt(then_start: bool) -> void:
 	le.placeholder_text = "이름 (최대 10자)"
 	le.text = GameState.player_name
 	le.add_theme_font_size_override("font_size", 18)
+	UiKit.use_native_text_input(le, "예제쨩이 뭐라고 불러주면 좋을까? (최대 10자)")
 	le.add_theme_stylebox_override("normal", UiKit.raw_style(Color(1, 1, 1, 0.06), Color(UiKit.COL_PURPLE_SOFT, 0.35), 8, 1, 12, 10))
 	le.add_theme_stylebox_override("focus", UiKit.raw_style(Color(1, 1, 1, 0.09), UiKit.COL_PURPLE_SOFT, 8, 1, 12, 10))
 	v.add_child(le)

@@ -242,7 +242,7 @@ func _make_quiz_card(n: int, qid: String, q: Dictionary) -> PanelContainer:
 	if tag != "":
 		badges.add_child(UiKit.make_badge(tag, Color("#1e293b"), UiKit.COL_SKY))
 
-	v.add_child(UiKit.make_section_label(str(q.get("question", "")), 16, Color.WHITE))
+	v.add_child(UiKit.make_section_label(UiKit.strip_bbcode(str(q.get("question", ""))), 16, Color.WHITE))
 
 	var code: String = str(q.get("code", ""))
 	if code.strip_edges() != "":
@@ -300,7 +300,7 @@ func _make_quiz_card(n: int, qid: String, q: Dictionary) -> PanelContainer:
 
 func _on_answer(qid: String, q: Dictionary, chosen: int, answer: int, btns: Array[Button],
 		card: PanelContainer, feedback: PanelContainer, f_title: Label, f_body: Label, f_refresh: Button) -> void:
-	var expl: String = str(q.get("explanation", ""))
+	var expl: String = UiKit.strip_bbcode(str(q.get("explanation", "")))
 	if chosen == answer:
 		for i in range(btns.size()):
 			btns[i].disabled = true
@@ -310,7 +310,7 @@ func _on_answer(qid: String, q: Dictionary, chosen: int, answer: int, btns: Arra
 		# Removes from wrong_ids and grants EXP/affection.
 		GameState.record_quiz_answer(qid, chosen, true)
 		SoundManager.play_good()
-		var react: String = str(q.get("npc_correct", ""))
+		var react: String = UiKit.strip_bbcode(str(q.get("npc_correct", "")))
 		f_title.text = "★ 정답! 오답노트 졸업 축하해 ♡"
 		f_title.add_theme_color_override("font_color", UiKit.COL_MINT)
 		f_body.text = GameState.personalize(("예제쨩: \"%s\"\n\n" % react if react != "" else "예제쨩: \"역시 {name}! 이제 이 문제는 완전히 네 거야 ♡\"\n\n") + ("[TIP] " + expl if expl != "" else ""))
@@ -329,7 +329,7 @@ func _on_answer(qid: String, q: Dictionary, chosen: int, answer: int, btns: Arra
 		UiKit.style_choice_button(wb, "wrong")
 		GameState.record_quiz_answer(qid, chosen, false)
 		SoundManager.play_bad()
-		var react_w: String = str(q.get("npc_wrong", ""))
+		var react_w: String = UiKit.strip_bbcode(str(q.get("npc_wrong", "")))
 		f_title.text = "[X] 아직이야! 다른 보기를 골라 봐"
 		f_title.add_theme_color_override("font_color", UiKit.COL_DANGER)
 		f_body.text = GameState.personalize("예제쨩: \"%s\"" % (react_w if react_w != "" else "괜찮아, 틀려도 호감도는 안 깎여! 코드를 한 줄씩 다시 따라가 보자 ♡"))

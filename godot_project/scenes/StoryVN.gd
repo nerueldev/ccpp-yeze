@@ -13,6 +13,7 @@ signal go_date_sim(route_id: String, chapter_id: String)
 signal go_date_quiz(route_id: String, chapter_id: String)
 
 const PAGE_CHARS := 70
+const PAGE_CHARS_PORTRAIT := 52
 const FACE_ASPECT := 1.32
 
 var _route_id: String = ""
@@ -34,6 +35,9 @@ var _time: float = 0.0
 
 var _note_has_content: bool = false
 var _note_user_hidden: bool = false
+var _note_expanded: bool = false
+var _note_expand_btn: Button
+var _dlg_font: int = 21
 var _note_showing: bool = false
 var _choices_showing: bool = false
 var _current_mood: String = ""
@@ -155,6 +159,17 @@ func _build_ui() -> void:
 	var n_sp := Control.new()
 	n_sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	n_head.add_child(n_sp)
+	_note_expand_btn = Button.new()
+	_note_expand_btn.text = "크게 보기"
+	_note_expand_btn.focus_mode = Control.FOCUS_NONE
+	UiKit.style_text_button(_note_expand_btn, 13, UiKit.COL_PURPLE_SOFT)
+	_note_expand_btn.pressed.connect(func():
+		SoundManager.play_click()
+		_note_expanded = not _note_expanded
+		_note_expand_btn.text = "작게 보기" if _note_expanded else "크게 보기"
+		_layout()
+	)
+	n_head.add_child(_note_expand_btn)
 	var n_close := Button.new()
 	n_close.text = "접기  ›"
 	n_close.focus_mode = Control.FOCUS_NONE
@@ -274,7 +289,8 @@ func _build_ui() -> void:
 	_textbox.add_theme_stylebox_override("panel", tb_sb)
 	_tb_sb = tb_sb
 	_textbox.gui_input.connect(func(ev: InputEvent):
-		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+		# Release, not press: TouchScroll swallows the release of a swipe.
+		if UiKit.is_tap_release(ev, _textbox):
 			_on_dialogue_tap()
 	)
 	add_child(_textbox)
@@ -369,7 +385,7 @@ func _build_ui() -> void:
 	_face_frame.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_face_frame.tooltip_text = "예제쨩에게 응원받기"
 	_face_frame.gui_input.connect(func(ev: InputEvent):
-		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+		if UiKit.is_tap_release(ev, _face_frame):
 			_on_tap_yeje()
 	)
 	add_child(_face_frame)
@@ -464,10 +480,8 @@ func _layout() -> void:
 	var tb_top := tb_bottom - tb_h
 	_textbox.position = Vector2(m, tb_top)
 	_textbox.size = Vector2(w - m * 2, tb_h)
-	var big := 19 if portrait else 21
-	_dlg_rtl.add_theme_font_size_override("normal_font_size", big)
-	_dlg_rtl.add_theme_font_size_override("bold_font_size", big)
-	_dlg_rtl.add_theme_font_size_override("mono_font_size", big - 1)
+	_dlg_font = 19 if portrait else 21
+	_fit_dialogue_font.call_deferred()
 	_btn_sim.text = "실습" if portrait else "실습하러 가기"
 
 	# Face window
@@ -497,9 +511,22 @@ func _layout() -> void:
 	var col_x := (w - col_w) * 0.5
 
 	# Note
-	if portrait:
+	# Phones get a "크게 보기" toggle: the note then takes the stage (portrait)
+	# or the whole screen (short landscape) until the player shrinks it again.
+	var can_expand := portrait or ResponsiveManager.is_compact
+	var expanded := can_expand and _note_expanded and note_on and not quiz_on
+	var cover := expanded and not portrait
+	_note_expand_btn.visible = can_expand and not quiz_on
+	_face_frame.visible = not expanded
+	_textbox.visible = not cover
+	_nameplate.visible = not cover
+	if cover:
+		_note_panel.position = Vector2(col_x, stage_top - 8.0)
+		_note_max_h = h - stage_top - 4.0
+		_note_panel.size = Vector2(col_w, _fit_note_height())
+	elif portrait:
 		var n_top := 58.0
-		var n_bottom := stage_bottom
+		var n_bottom := (tb_top - 26.0) if expanded else stage_bottom
 		if quiz_on:
 			n_bottom = stage_bottom - _choice_wrap.get_combined_minimum_size().y - 20.0
 		_note_panel.position = Vector2(m, n_top)
@@ -533,6 +560,21 @@ func _layout() -> void:
 
 	_memory_lbl.position = Vector2(0, 64)
 	_memory_lbl.size = Vector2(w, 24)
+
+
+## Long lines on a narrow phone could spill past the text box, which does not
+## scroll. Step the font down until the whole page fits.
+func _fit_dialogue_font() -> void:
+	var avail := _dlg_rtl.size.y
+	var fs := _dlg_font
+	while true:
+		_dlg_rtl.add_theme_font_size_override("normal_font_size", fs)
+		_dlg_rtl.add_theme_font_size_override("bold_font_size", fs)
+		_dlg_rtl.add_theme_font_size_override("mono_font_size", fs - 1)
+		_dlg_rtl.add_theme_constant_override("line_separation", 9 if fs >= 18 else 6)
+		if avail < 10.0 or fs <= 14 or _dlg_rtl.get_content_height() <= avail:
+			break
+		fs -= 1
 
 
 func _fit_note_height() -> float:
@@ -574,7 +616,7 @@ func _expand_nodes(src: Array) -> Array:
 		if str(node.get("type", "dialogue")) != "dialogue":
 			out.append(node)
 			continue
-		var pages := UiKit.paginate_bbcode(str(node.get("text", "")), PAGE_CHARS)
+		var pages := UiKit.paginate_bbcode(str(node.get("text", "")), PAGE_CHARS_PORTRAIT if ResponsiveManager.is_portrait else PAGE_CHARS)
 		for pi in range(pages.size()):
 			var d := node.duplicate()
 			d["text"] = pages[pi]
@@ -805,6 +847,7 @@ func _set_yeje_mood(mood: String) -> void:
 func _start_typing(bbcode_text: String) -> void:
 	_dlg_rtl.text = UiKit.vn_format(bbcode_text)
 	_dlg_rtl.visible_characters = 0
+	_fit_dialogue_font()
 	_typing_active = true
 	_typing_elapsed = 0.0
 	_auto_timer = 0.0
@@ -856,6 +899,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_dialogue_tap() -> void:
 	if _backlog_overlay.visible:
+		return
+	if not _textbox.visible:
+		# The note covers the dialogue on a short landscape phone: a tap beside
+		# it shrinks the note back rather than skipping lines unseen.
+		_note_expanded = false
+		_note_expand_btn.text = "크게 보기"
+		_layout()
 		return
 	if _typing_active:
 		_dlg_rtl.visible_characters = -1

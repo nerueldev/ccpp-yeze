@@ -42,6 +42,8 @@ var _combo_lbl: Label
 var _progress_lbl: Label
 var _progress_bar: ProgressBar
 var _yeje_frame: Control
+var _support_title: Label
+var _support_row: BoxContainer
 var _yeje_img: TextureRect
 var _bubble_lbl: Label
 var _tag_row: HBoxContainer
@@ -183,16 +185,26 @@ func _build_side_column() -> void:
 	var yv := VBoxContainer.new()
 	yv.add_theme_constant_override("separation", 10)
 	yeje_card.add_child(yv)
-	yv.add_child(UiKit.make_section_label("C++ 예제쨩 ♡ 서포트 중", 15, UiKit.COL_PURPLE_SOFT))
+	_support_title = UiKit.make_section_label("C++ 예제쨩 ♡ 서포트 중", 15, UiKit.COL_PURPLE_SOFT)
+	yv.add_child(_support_title)
+
+	# Face and speech: stacked beside the question on wide screens, side by
+	# side on a phone so the question stays on the first screen.
+	_support_row = BoxContainer.new()
+	_support_row.vertical = true
+	_support_row.add_theme_constant_override("separation", 10)
+	yv.add_child(_support_row)
 
 	_yeje_img = TextureRect.new()
 	_yeje_img.texture = DataLoader.get_yeje_sprite("determined")
 	_yeje_frame = UiKit.make_face_frame(_yeje_img, Vector2(140, 182))
-	yv.add_child(_yeje_frame)
+	_support_row.add_child(_yeje_frame)
 
 	var bubble := PanelContainer.new()
 	bubble.add_theme_stylebox_override("panel", UiKit.make_style(UiKit.COL_CODE_BG, UiKit.COL_BORDER, 12, 1, 12, 10))
-	yv.add_child(bubble)
+	bubble.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bubble.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_support_row.add_child(bubble)
 	_bubble_lbl = Label.new()
 	_bubble_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_bubble_lbl.add_theme_font_size_override("font_size", 13)
@@ -292,7 +304,7 @@ func _show_question() -> void:
 	if tag_txt != "":
 		_tag_row.add_child(UiKit.make_badge(tag_txt, Color("#1e1b4b"), UiKit.COL_PURPLE_SOFT))
 
-	_question_lbl.text = str(q.get("question", ""))
+	_question_lbl.text = UiKit.strip_bbcode(str(q.get("question", "")))
 
 	for c in _code_holder.get_children():
 		c.queue_free()
@@ -385,7 +397,7 @@ func _on_choice(chosen: int) -> void:
 			"panel", UiKit.make_style(Color("#2a0a16"), UiKit.COL_DANGER, 14, 2, 16, 14)
 		)
 
-	_explain_lbl.text = expl if expl != "" else "해설이 없는 문제예요."
+	_explain_lbl.text = UiKit.strip_bbcode(expl) if expl != "" else "해설이 없는 문제예요."
 	_next_btn.text = "다음 문제 ▶" if _idx + 1 < _total() else "결과 보기 ★"
 	_explain_panel.visible = true
 	UiKit.animate_pop(_explain_panel)
@@ -427,7 +439,7 @@ func _update_status() -> void:
 
 func _set_yeje(mood: String, text: String) -> void:
 	_yeje_img.texture = DataLoader.get_yeje_sprite(mood)
-	_bubble_lbl.text = GameState.personalize(text)
+	_bubble_lbl.text = UiKit.strip_bbcode(GameState.personalize(text))
 
 
 # ------------------------------------------------------------------ Result
@@ -585,7 +597,9 @@ func _show_result() -> void:
 func _apply_layout(is_portrait: bool, _vp: Vector2) -> void:
 	_battle_root.vertical = is_portrait
 	_side_col.custom_minimum_size = Vector2(0 if is_portrait else 300, 0)
-	_yeje_frame.custom_minimum_size = Vector2(108, 140) if is_portrait else Vector2(140, 182)
+	_yeje_frame.custom_minimum_size = Vector2(64, 84) if is_portrait else Vector2(140, 182)
+	_support_row.vertical = not is_portrait
+	_support_title.visible = not is_portrait
 	_choices_grid.columns = 1 if (is_portrait or ResponsiveManager.is_compact) else 2
 	for c in _result_box.get_children():
 		if c.get_class() == "BoxContainer":

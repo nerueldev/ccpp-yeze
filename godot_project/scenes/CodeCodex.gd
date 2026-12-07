@@ -90,8 +90,8 @@ func _build_ui() -> void:
 
 	var group := ButtonGroup.new()
 	var tab_defs := [
-		[TAB_CPP, "C++ MSVC 51통코드"],
-		[TAB_C, "C 핵심 정리 32카드"],
+		[TAB_CPP, "C++ 통코드 %d" % DataLoader.get_cpp_examples().size()],
+		[TAB_C, "C 핵심 카드 %d" % DataLoader.get_c_cards().size()],
 		[TAB_BOOK, "오픈북 HTML"],
 	]
 	for td in tab_defs:
@@ -125,6 +125,7 @@ func _build_ui() -> void:
 	_search_edit.custom_minimum_size = Vector2(0, 44)
 	_search_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_search_edit.text_changed.connect(_on_search_changed)
+	UiKit.use_native_text_input(_search_edit, "도감 검색 (제목 · 키워드 · 코드)")
 	search_row.add_child(_search_edit)
 
 	_exam_btn = Button.new()

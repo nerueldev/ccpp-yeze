@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f1224">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>$GODOT_PROJECT_NAME — C++ 예제쨩과 함께하는 비주얼 노벨 코딩</title>
+<meta name="description" content="C/C++ 중간·기말 범위를 예제쨩과 함께 공부하는 비주얼 노벨">
+<style>
+html, body {
+	margin: 0; padding: 0; border: 0;
+	width: 100%; height: 100%;
+	background: #0f1224;
+	overflow: hidden;
+	overscroll-behavior: none;
+	touch-action: none;
+	-webkit-user-select: none; user-select: none;
+	-webkit-touch-callout: none;
+	-webkit-tap-highlight-color: transparent;
+}
+/* Fill exactly what the phone shows: 100dvh follows Safari's toolbars. */
+#canvas {
+	position: fixed; left: 0; top: 0;
+	display: block;
+	width: 100vw; height: 100vh; height: 100dvh;
+	outline: none;
+}
+
+/* ── Loading screen ───────────────────────────────────────── */
+#boot {
+	position: fixed; inset: 0; z-index: 10;
+	display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+	padding: 0 24px calc(48px + env(safe-area-inset-bottom));
+	color: #f1eefb;
+	font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+	background: #0f1224;
+	transition: opacity .5s ease;
+}
+#boot.done { opacity: 0; pointer-events: none; }
+#boot::before {
+	content: ""; position: absolute; inset: 0;
+	background: url("loading-bg.jpg") center 22% / cover no-repeat;
+	opacity: .55;
+	animation: drift 18s ease-in-out infinite alternate;
+}
+#boot::after {
+	content: ""; position: absolute; inset: 0;
+	background:
+		radial-gradient(120% 70% at 50% 100%, rgba(15,18,36,.98) 35%, rgba(15,18,36,.55) 70%, rgba(15,18,36,.15)),
+		linear-gradient(180deg, rgba(15,18,36,.6), rgba(15,18,36,0) 30%);
+}
+@keyframes drift { from { transform: scale(1.04); } to { transform: scale(1.12) translateY(-1.5%); } }
+#boot > * { position: relative; z-index: 1; }
+
+.kicker { font-size: 11px; letter-spacing: .22em; font-weight: 700; color: #b69cff; margin-bottom: 10px; }
+.logo { font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -.02em; margin: 0 0 6px; text-align: center; }
+.logo .heart { color: #f472b6; display: inline-block; animation: beat 1.4s ease-in-out infinite; }
+@keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } }
+.tagline { word-break: keep-all; font-size: 13px; color: #a9a3c4; margin: 0 0 28px; text-align: center; line-height: 1.5; }
+
+.card {
+	width: min(440px, 100%);
+	display: flex; gap: 14px; align-items: center;
+	background: rgba(12,10,26,.82);
+	border-top: 1px solid rgba(182,156,255,.22);
+	border-radius: 10px;
+	padding: 14px 16px;
+	box-shadow: 0 18px 40px rgba(0,0,0,.35);
+	backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.face {
+	flex: none; width: 60px; height: 76px; border-radius: 8px; overflow: hidden;
+	background: #1a1530; box-shadow: 0 0 0 1px rgba(182,156,255,.25);
+}
+.face img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .25s; }
+.talk { flex: 1; min-width: 0; }
+.name { font-size: 12px; font-weight: 700; color: #b69cff; margin-bottom: 4px; }
+.line { font-size: 14px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; min-height: 42px; transition: opacity .25s; }
+.line code { font-family: "D2Coding", ui-monospace, Menlo, monospace; color: #34d399; font-size: 13px; }
+
+.bar {
+	width: min(440px, 100%); height: 6px; margin-top: 18px;
+	background: rgba(255,255,255,.08); border-radius: 99px; overflow: hidden;
+}
+.fill {
+	height: 100%; width: 0%;
+	background: linear-gradient(90deg, #8b6cf6, #c084fc 60%, #f472b6);
+	border-radius: 99px; transition: width .25s ease;
+	position: relative; overflow: hidden;
+}
+.fill::after {
+	content: ""; position: absolute; inset: 0;
+	background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+	animation: shine 1.4s linear infinite; transform: translateX(-100%);
+}
+@keyframes shine { to { transform: translateX(100%); } }
+.bar.wait .fill { width: 100% !important; opacity: .7; }
+.meta {
+	width: min(440px, 100%); margin-top: 8px;
+	display: flex; justify-content: space-between;
+	font-size: 12px; color: #8f89aa; font-variant-numeric: tabular-nums;
+}
+#boot-error {
+	display: none; width: min(440px, 100%); margin-top: 16px;
+	background: rgba(251,113,133,.12); border-top: 1px solid rgba(251,113,133,.5);
+	border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #fecdd3;
+	white-space: pre-line;
+}
+@media (max-height: 460px) {
+	#boot { padding-bottom: 18px; }
+	.logo { font-size: 30px; }
+	.tagline { margin-bottom: 14px; }
+	.kicker { margin-bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	#boot::before, .logo .heart, .fill::after { animation: none; }
+}
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png">
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+<link rel="manifest" href="index.manifest.json">
+</head>
+<body>
+<canvas id="canvas">이 브라우저는 canvas를 지원하지 않아요.</canvas>
+<noscript>JavaScript를 켜야 플레이할 수 있어요.</noscript>
+
+<div id="boot">
+	<div class="kicker">VISUAL NOVEL × C / C++ STUDY</div>
+	<h1 class="logo">C/C++ Yeze <span class="heart">♡</span></h1>
+	<p class="tagline">컴파일은 실패해도, 우리의 사랑은 예외 처리되지 않아.</p>
+	<div class="card">
+		<div class="face"><img id="boot-face" src="face-excited.jpg" alt=""></div>
+		<div class="talk">
+			<div class="name">C++ 예제쨩</div>
+			<div class="line" id="boot-line">잠깐만! 교재랑 노트 챙기는 중이야…</div>
+		</div>
+	</div>
+	<div class="bar" id="boot-bar"><div class="fill" id="boot-fill"></div></div>
+	<div class="meta"><span id="boot-state">불러오는 중</span><span id="boot-pct">0%</span></div>
+	<div id="boot-error"></div>
+</div>
+
+<script src="$GODOT_URL"></script>
+<script>
+const GODOT_CONFIG = $GODOT_CONFIG;
+const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+const BUILD_ID = '__BUILD_ID__';
+// The pack name never changes between builds; the query keeps browsers and the
+// Pages CDN from serving an old copy of the game data after an update.
+const MAIN_PACK = GODOT_CONFIG.executable + '.pck' + (BUILD_ID.indexOf('BUILD') < 0 ? '?v=' + BUILD_ID : '');
+GODOT_CONFIG.fileSizes[MAIN_PACK] = GODOT_CONFIG.fileSizes[GODOT_CONFIG.executable + '.pck'];
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const boot = document.getElementById('boot');
+	const bar = document.getElementById('boot-bar');
+	const fill = document.getElementById('boot-fill');
+	const pct = document.getElementById('boot-pct');
+	const state = document.getElementById('boot-state');
+	const line = document.getElementById('boot-line');
+	const face = document.getElementById('boot-face');
+	const errBox = document.getElementById('boot-error');
+
+	// Yeje keeps talking while the 50 MB download runs.
+	const lines = [
+		['excited', '잠깐만! 교재랑 노트 챙기는 중이야…'],
+		['focus', '<code>*p++</code>는 <code>*(p++)</code>야. 값을 읽고 나서 포인터가 움직여!'],
+		['proud', '배열 이름 <code>a</code>는 <code>&amp;a[0]</code>이랑 같은 주소야.'],
+		['wink', '<code>fgetc</code> 결과는 꼭 <code>int</code>로 받기! EOF랑 구분해야 하니까.'],
+		['focus', '가상 소멸자가 없으면 <code>delete</code> 때 파생 소멸자가 안 불려.'],
+		['excited', '<code>sizeof</code>는 바이트, <code>strlen</code>은 널문자 빼고 글자 수!'],
+		['lovestruck', '조금만 기다려 줘. 오늘도 같이 컴파일하자 ♡'],
+	];
+	let li = 0;
+	const tipTimer = setInterval(() => {
+		li = (li + 1) % lines.length;
+		line.style.opacity = 0; face.style.opacity = 0;
+		setTimeout(() => {
+			face.src = 'face-' + lines[li][0] + '.jpg';
+			line.innerHTML = lines[li][1];
+			line.style.opacity = 1; face.style.opacity = 1;
+		}, 250);
+	}, 3600);
+
+	function finish() {
+		clearInterval(tipTimer);
+		boot.classList.add('done');
+		setTimeout(() => boot.remove(), 600);
+	}
+
+	function fail(err) {
+		console.error(err);
+		clearInterval(tipTimer);
+		bar.style.display = 'none';
+		state.textContent = '문제가 생겼어';
+		pct.textContent = '';
+		face.src = 'face-focus.jpg';
+		line.textContent = '앗, 실행 준비 중에 문제가 생겼어. 새로고침해 볼래?';
+		errBox.style.display = 'block';
+		errBox.textContent = (err && err.message) ? err.message : String(err || '알 수 없는 오류');
+	}
+
+	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
+	if (missing.length !== 0) {
+		fail('이 브라우저에서는 실행에 필요한 기능이 없어요:\n' + missing.join('\n') + '\n최신 Safari나 Chrome으로 열어 주세요.');
+		return;
+	}
+
+	const mb = (n) => (n / 1048576).toFixed(1);
+	engine.startGame({
+		'mainPack': MAIN_PACK,
+		'onProgress': function (current, total) {
+			if (current > 0 && total > 0) {
+				const p = Math.min(100, Math.floor(current / total * 100));
+				bar.classList.toggle('wait', current >= total);
+				fill.style.width = p + '%';
+				pct.textContent = p + '%';
+				state.textContent = mb(current) + ' / ' + mb(total) + ' MB';
+				if (current >= total) {
+					state.textContent = '거의 다 됐어! 준비하는 중…';
+				}
+			} else {
+				bar.classList.add('wait');
+			}
+		},
+	}).then(finish, fail);
+}());
+</script>
+</body>
+</html>
