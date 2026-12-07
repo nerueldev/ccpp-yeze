@@ -2,11 +2,12 @@
 
 > *"컴파일은 실패해도, 우리의 사랑은 예외 처리되지 않아. ♡"*
 
-**C++ 예제쨩**과 함께 C언어와 C++의 중간·기말고사 범위를 정복하는 **Godot 4.7.2 기반 비주얼 노벨형 학습 게임**입니다.  
+**C++ 예제쨩**과 함께 C언어와 C++의 중간·기말고사 범위를 정복하는 **비주얼 노벨형 학습 게임**입니다. 웹 버전은 HTML/CSS/JS로 만들었고, 처음 만든 Godot 4.7.2 버전도 함께 남겨 두었어요.  
 PC 가로 화면은 물론 모바일(iPhone Safari 등) **가로·세로 반응형 터치 UI**를 모두 지원합니다.
 
 ## 플레이 링크 (GitHub Pages)
 - **웹 플레이**: https://nerueldev.github.io/ccpp-yeze/
+- **이전 Godot 버전**: https://nerueldev.github.io/ccpp-yeze/legacy/
 
 ## 주요 기능
 - **시험 범위별 4개 루트 (총 25단원)**: 교재는 C익스프레스와 명품 C++이에요.
@@ -48,22 +49,30 @@ PC 가로 화면은 물론 모바일(iPhone Safari 등) **가로·세로 반응�
 - **한글 이름 입력**: 터치 기기에서는 브라우저 기본 입력창으로 받아 한글 조합이 깨지지 않아요.
 
 ## 웹 빌드
+
+HTML/CSS/JS 버전이 메인 사이트(`docs/`)입니다. 스크롤·글자 입력이 브라우저 기본 동작이라 iPhone Safari에서도 자연스럽고, 전체 용량은 약 4 MB예요.
+
 ```bash
-GODOT=/path/to/Godot_v4.7.2-stable tools/build_web.sh   # docs/에 출력
+pip install fonttools brotli
+python3 tools/build_webapp.py        # docs/에 출력 (docs/legacy, docs/openbook은 건드리지 않아요)
+```
+- 소스: `webapp/`
+  - `js/app.js` 타이틀·허브·앨범·라우터, `js/story.js` 스토리
+  - `js/screens.js` 실습·퀴즈, 보스전, 오답노트, 코드 도감
+  - `js/sims.js` 라이브 시뮬레이터, `css/app.css` 디자인
+- 데이터: `godot_project/data/*.json`을 그대로 씁니다. 한글 폰트는 쓰는 글자만 woff2로 잘라 넣어요.
+- 진행 기록은 브라우저 localStorage에 저장되고, 처음 열 때 Godot 버전의 저장이 있으면 가져와요.
+- `docs/index.service.worker.js`는 예전 Godot 버전이 남긴 오프라인 캐시를 지우고 스스로 해제돼요. 그래서 예전에 접속했던 브라우저도 새 버전으로 넘어가요.
+- `docs/v2/`는 예전 주소라서 메인으로 넘겨줘요.
+
+### 이전 Godot 버전 (`docs/legacy`)
+```bash
+GODOT=/path/to/Godot_v4.7.2-stable tools/build_web.sh   # docs/legacy/에 출력
 ```
 - 로딩 화면은 `godot_project/web/shell.html`(커스텀 HTML 셸)과 같은 폴더의 이미지로 만들어요.
-- 빌드마다 게임 데이터(`index.pck`) 주소에 버전 값을 붙여서, 업데이트 후에도 브라우저가 예전 데이터를 쓰지 않아요.
 
 ## 기술 스택
-- **Engine**: Godot 4.7.2-stable (GDScript, GL Compatibility, Single-Threaded Web Export)
+- **Web**: HTML/CSS/ES 모듈 (프레임워크·빌드 도구 없음)
+- **Legacy**: Godot 4.7.2-stable (GDScript, GL Compatibility, Single-Threaded Web Export)
 - **Fonts**: Pretendard (Regular/Bold) + D2Coding (Monospace)
-- **Deploy**: GitHub Pages (`docs/` 정적 호스팅, COOP/COEP 없이 즉시 실행)
-
-## 새 웹 버전 (베타, `docs/v2`)
-
-Godot 캔버스 대신 HTML/CSS/JS로 다시 만든 버전입니다. 스크롤·글자 입력이 브라우저 기본 동작이라 iPhone Safari에서도 자연스럽고, 전체 용량이 약 4 MB입니다. 지금은 타이틀·이름 입력·허브·스토리(노트, 선택지 퀴즈, 로그, 오토, 엔딩)·추억 앨범·세이브 슬롯까지 옮겼고, 실습·보스전·도감·오답노트는 기존 버전을 씁니다.
-
-- 소스: `webapp/` (`js/story.js`가 스토리 화면, `css/app.css`가 디자인)
-- 데이터: `godot_project/data/*.json`을 그대로 씁니다.
-- 빌드: `pip install fonttools brotli` 후 `python3 tools/build_webapp.py` → `docs/v2/` (한글 폰트는 쓰는 글자만 woff2로 잘라 넣습니다)
-- 진행 기록은 브라우저 localStorage에 저장되고, 처음 열 때 기존 Godot 버전의 저장이 있으면 가져옵니다.
+- **Deploy**: GitHub Pages (`docs/` 정적 호스팅)

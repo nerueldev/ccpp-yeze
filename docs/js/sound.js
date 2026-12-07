@@ -1,5 +1,5 @@
 // Tiny synthesized UI sounds (same notes as the Godot build).
-import { state } from './state.js?v=065fe427e8';
+import { state } from './state.js?v=dcecc0ecb7';
 
 let ctx = null;
 const SOUNDS = {

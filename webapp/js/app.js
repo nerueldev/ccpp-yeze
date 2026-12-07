@@ -1,20 +1,14 @@
 // App shell: screens (title, hub, story, album), modals, toasts, routing.
-import { data, loadData, route, chapter, face, asset, preloadFaces, resolveExpr } from './data.js';
+import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr } from './data.js';
 import { state, onChange, loadAuto, importGodotSave, setName, setFlag, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle } from './state.js';
 import { esc, strip, personalize, displayName } from './text.js';
 import { play } from './sound.js';
 import { openStory } from './story.js';
+import { openPractice, openBoss, openWrong, openCodex } from './screens.js';
 
 let app = document.getElementById('app');
-const GODOT_URL = '../';
+const BASE = '__BASE__'; // site root (openbook/, legacy/)
 let cleanup = null;
-
-const BOSSES = [
-  { kind: 'c_mid', name: 'C 중간고사', route: 'c_part1' },
-  { kind: 'c_boss', name: 'C 기말고사', route: 'c_part2' },
-  { kind: 'cpp_mid', name: 'C++ 중간고사', route: 'cpp_part1' },
-  { kind: 'cpp_boss', name: 'C++ 기말고사', route: 'cpp_part2' },
-];
 
 // ── Toasts ───────────────────────────────────────────────────
 const toastBox = document.createElement('div');
@@ -30,19 +24,13 @@ export function toast(msg, cls = '') {
 }
 onChange((ev) => { if (ev.affection) toast(`♡ +${ev.affection}`, 'heart'); });
 
-function notReady(what) {
-  play('click');
-  modal(`
-    <div class="caps">COMING SOON</div>
-    <h2>${esc(what)}은 아직 옮기는 중이야</h2>
-    <p class="muted">새 웹 버전은 스토리부터 먼저 옮겨 왔어요. ${esc(what)}은 기존 버전에서 계속 이용할 수 있어요.<br>(진행 기록은 두 버전이 따로 저장돼요.)</p>
-    <div class="mrow"><a class="btn ghost" href="${GODOT_URL}">기존 버전 열기</a><button class="btn primary" data-close>알겠어</button></div>`);
-}
-
 const nav = {
   hub: () => go('#/hub'),
+  go: (h) => go(h),
+  // Change the address without rebuilding the screen (tabs, chapter chips).
+  replace: (h) => history.replaceState(null, '', h),
+  base: BASE,
   toast,
-  notReady,
   onState: (fn) => onChange(fn),
 };
 
@@ -124,8 +112,7 @@ function titleScreen() {
       <p class="tagline">컴파일은 실패해도,<br>우리의 사랑은 예외 처리되지 않아.</p>
       <nav class="menu">${items.map(([k, l, h, p]) => `<button data-k="${k}" class="${p ? 'primary' : ''}"><i></i><span class="ml">${esc(l)}</span><span class="mh">${esc(h)}</span></button>`).join('')}</nav>
       <div class="stats">♡ ${state.affection}  ·  단원 ${state.cleared_chapters.length} / ${total}  ·  오답노트 ${state.wrong_ids.length}</div>
-    </div>
-    <a class="v-badge" href="${GODOT_URL}">새 웹 버전 (베타) · 기존 버전 열기</a>`;
+    </div>`;
   app.querySelector('.menu').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -161,7 +148,7 @@ function routeCard(r, i) {
       <span class="mk ${done ? 'done' : ''}">${done ? '✓' : '·'}</span>
       <span class="ch-t"><b>${esc(c.short || '')}</b><small>${esc(c.subtitle || '')}</small></span>
       <button class="tbtn" data-story="${r.id}/${c.id}">스토리</button>
-      <button class="tbtn dim" data-sim>실습</button></div>`;
+      <button class="tbtn" data-sim="${r.id}/${c.id}/sim">실습</button></div>`;
   }).join('');
   return `<article class="rcard ${open ? 'open' : ''}" data-r="${r.id}" style="--accent:${esc(r.accent || '#9d85f2')}">
     <button class="rhead" data-sel="${r.id}">
@@ -176,7 +163,7 @@ function routeCard(r, i) {
     <div class="rbody">${chs}
       <div class="ractions">
         <button class="btn primary" data-story="${r.id}/${full.chapters?.[0]?.id || ''}/opening">▶ 처음부터 스토리</button>
-        <button class="btn ghost" data-sim>실습 · 퀴즈</button>
+        <button class="btn ghost" data-sim="${r.id}/${full.chapters?.[0]?.id || ''}/quiz">실습 · 퀴즈</button>
       </div>
     </div>
   </article>`;
@@ -210,16 +197,16 @@ function hubScreen() {
         <div class="rank">${esc(rankTitle())}  ·  ${state.exp} EXP</div>
         <div class="routes">${data.routes.map(routeCard).join('')}</div>
         <div class="caps sec">EXAM BOSS</div>
-        <div class="bosses">${BOSSES.map((b) => `<button class="boss" data-boss>
-          <b>${esc(b.name)}</b><small>최고 ${state.boss_best[b.kind] || 0}점</small></button>`).join('')}</div>
+        <div class="bosses">${Object.entries(BOSSES).map(([kind, b]) => `<button class="boss" data-boss="${kind}">
+          <b>${esc(b.name)}</b><small>최고 ${state.boss_best[kind] || 0}점</small></button>`).join('')}</div>
         <div class="caps sec">STUDY TOOLS</div>
         <div class="tools">
           <button class="tool" data-wrong><b>오답노트</b><small>${state.wrong_ids.length}문제</small></button>
           <button class="tool" data-codex><b>코드 도감</b><small>예제 · 카드</small></button>
           <button class="tool" data-album><b>추억 앨범</b><small>CG ${state.unlocked_cgs.length} / 4</small></button>
-          ${books.map((b) => `<a class="tool" href="../${esc(b.url)}" target="_blank" rel="noopener"><b>오픈북</b><small>${esc(b.title)}</small></a>`).join('')}
+          ${books.map((b) => `<a class="tool" href="${BASE}${esc(b.url)}" target="_blank" rel="noopener"><b>오픈북</b><small>${esc(b.title)}</small></a>`).join('')}
         </div>
-        <p class="foot muted small"><a href="${GODOT_URL}">기존 버전으로 열기</a></p>
+        <p class="foot muted small"><a href="${BASE}legacy/">이전(Godot) 버전 열기</a></p>
       </section>
     </div>`;
 
@@ -240,10 +227,10 @@ function hubScreen() {
     } else if (t.dataset.story) {
       play('next');
       go('#/story/' + t.dataset.story);
-    } else if (t.dataset.sim !== undefined) notReady('실습·퀴즈');
-    else if (t.dataset.boss !== undefined) notReady('보스전');
-    else if (t.dataset.wrong !== undefined) notReady('오답노트');
-    else if (t.dataset.codex !== undefined) notReady('코드 도감');
+    } else if (t.dataset.sim) { play('click'); go('#/practice/' + t.dataset.sim); }
+    else if (t.dataset.boss) { play('next'); go('#/boss/' + t.dataset.boss); }
+    else if (t.dataset.wrong !== undefined) { play('click'); go('#/wrong'); }
+    else if (t.dataset.codex !== undefined) { play('click'); go('#/codex'); }
     else if (t.dataset.album !== undefined) { play('click'); go('#/album'); }
     else if (t === bubble) {
       const lines = data.meta.pet_lines || [];
@@ -304,10 +291,26 @@ function route_() {
   else if (parts[0] === 'album') albumScreen();
   else if (parts[0] === 'story' && route(parts[1])) {
     cleanup = openStory(app, { routeId: parts[1], chapterId: parts[2], opening: parts[3] === 'opening', endingOnly: parts[3] === 'ending' }, nav);
-  } else titleScreen();
+  } else if (parts[0] === 'practice' && route(parts[1])) {
+    cleanup = openPractice(app, { routeId: parts[1], chapterId: parts[2], tab: parts[3] === 'quiz' ? 'quiz' : 'sim' }, nav);
+  } else if (parts[0] === 'boss' && BOSSES[parts[1]]) asyncScreen(openBoss, { kind: parts[1] });
+  else if (parts[0] === 'wrong') asyncScreen(openWrong, {});
+  else if (parts[0] === 'codex') asyncScreen(openCodex, { tab: parts[1] }); 
+  else titleScreen();
+}
+
+// Screens that fetch data first; drop the result if the user already left.
+function asyncScreen(open, opts) {
+  const host = app;
+  open(host, opts, nav).then((fn) => {
+    if (app === host) cleanup = fn || null;
+    else fn?.();
+  }).catch((e) => { console.error(e); toast('앗, 불러오지 못했어. 다시 시도해 줘'); });
 }
 
 async function boot() {
+  // Drop the old Godot build's offline worker if this browser still has it.
+  navigator.serviceWorker?.getRegistrations?.().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
   const boot = document.getElementById('boot');
   try {
     if (!loadAuto()) {

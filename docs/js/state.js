@@ -217,3 +217,17 @@ export function rankTitle() {
   if (e >= 50) return 'Lv.2 배열 개척자';
   return 'Lv.1 코딩 스튜디오 새내기';
 }
+
+export function recordBossScore(kind, score, total, routeId) {
+  if (score > (state.boss_best[kind] || 0)) state.boss_best[kind] = score;
+  let fresh_ = false;
+  if (total > 0 && score / total >= 0.7 && routeId) fresh_ = markRouteCleared(routeId);
+  addReward(score * 8, Math.min(10, Math.floor(score / 2)));
+  return fresh_;
+}
+
+export function dropWrong(qid) {
+  state.wrong_ids = state.wrong_ids.filter((x) => x !== qid);
+  saveAuto();
+  emit();
+}

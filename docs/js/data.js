@@ -1,7 +1,7 @@
 // Game data: the same JSON files the Godot build uses.
-import { setRouteLookup } from './state.js?v=065fe427e8';
+import { setRouteLookup } from './state.js?v=dcecc0ecb7';
 
-const V = '?v=065fe427e8';
+const V = '?v=dcecc0ecb7';
 export const data = { meta: null, routes: [], byId: {} };
 
 export const EXPRESSIONS = ['neutral', 'soft_smile', 'smug', 'tease', 'laugh', 'excited', 'wink', 'lovestruck', 'shy',
@@ -24,6 +24,53 @@ export async function loadData() {
   const full = await Promise.all(data.routes.map((r) => getJSON('data/' + asset(r.file).split('/').pop())));
   data.routes.forEach((r, i) => { data.byId[r.id] = { ...full[i], meta: r }; });
   setRouteLookup((id) => data.byId[id]);
+}
+
+export const BOSSES = {
+  c_mid: { name: 'C 중간고사 보스전', short: 'C 중간', route: 'c_part1' },
+  c_boss: { name: 'C 기말고사 보스전', short: 'C 기말', route: 'c_part2' },
+  cpp_mid: { name: 'C++ 중간고사 보스전', short: 'C++ 중간', route: 'cpp_part1' },
+  cpp_boss: { name: 'C++ 기말고사 보스전', short: 'C++ 기말', route: 'cpp_part2' },
+};
+
+let bossData = null;
+let codexData = null;
+let quizIndex = null;
+
+export async function loadBoss() {
+  bossData = bossData || await getJSON('data/boss_battles.json');
+  return bossData;
+}
+
+export async function loadCodex() {
+  codexData = codexData || await getJSON('data/codex.json');
+  return codexData;
+}
+
+/** Every quiz by id (route openings, chapter quizzes, story quizzes, bosses). */
+export async function quizzes() {
+  if (quizIndex) return quizIndex;
+  const boss = await loadBoss();
+  const idx = {};
+  const fromNode = (n, label) => ({
+    id: n.quiz_id, source_label: label, question: n.prompt, code: n.code || '', choices: n.choices || [],
+    answer_index: n.answer_index || 0, explanation: n.explanation || '', npc_correct: n.react_correct || '', npc_wrong: n.react_wrong || '',
+  });
+  for (const r of data.routes) {
+    const full = data.byId[r.id];
+    const code = full.code || r.code || r.id;
+    for (const n of full.opening || []) if (n.type === 'choice_quiz' && n.quiz_id) idx[n.quiz_id] = fromNode(n, code + ' 오프닝');
+    for (const ch of full.chapters || []) {
+      const label = `${code} · ${ch.short || ch.title || ''}`;
+      for (const q of ch.quizzes || []) idx[q.id] = { ...q, source_label: label };
+      for (const n of ch.vn_nodes || []) if (n.type === 'choice_quiz' && n.quiz_id && !idx[n.quiz_id]) idx[n.quiz_id] = fromNode(n, label + ' 스토리');
+    }
+  }
+  for (const [kind, list] of Object.entries(boss)) {
+    for (const q of list) idx[q.id] = { ...q, source_label: BOSSES[kind]?.name || '보스전' };
+  }
+  quizIndex = idx;
+  return idx;
 }
 
 export const route = (id) => data.byId[id];
