@@ -25,6 +25,14 @@ const EXPRESSIONS := [
 	["relieved", "안도"], ["blank", "멍함"], ["mischief", "장난스러움"], ["triumph", "의기양양"],
 ]
 
+# Exam bosses: kind → display name, the route it clears at 70%+.
+const BOSSES := {
+	"c_mid": {"name": "C 중간고사 보스전", "short": "C 중간", "route": "c_part1"},
+	"c_boss": {"name": "C 기말고사 보스전", "short": "C 기말", "route": "c_part2"},
+	"cpp_mid": {"name": "C++ 중간고사 보스전", "short": "C++ 중간", "route": "cpp_part1"},
+	"cpp_boss": {"name": "C++ 기말고사 보스전", "short": "C++ 기말", "route": "cpp_part2"},
+}
+
 # Legacy 4-mood data → default expression
 const LEGACY_MOOD := {"default": "neutral", "happy": "laugh", "explain": "thinking", "error": "panic"}
 
@@ -60,11 +68,11 @@ func _load_all_data() -> void:
 		routes_by_id[rid] = r_full
 		_index_route_quizzes(rid, r_full)
 
-	for kind in ["c_boss", "cpp_boss"]:
+	for kind in BOSSES.keys():
 		var list: Array = boss_data.get(kind, [])
 		for q in list:
 			var qd: Dictionary = q.duplicate(true)
-			qd["source_label"] = "C 최종 보스전" if kind == "c_boss" else "C++ 최종 보스전"
+			qd["source_label"] = boss_name(kind)
 			all_quizzes_by_id[str(qd.get("id", ""))] = qd
 
 
@@ -112,6 +120,14 @@ func get_chapter(route_id: String, chapter_id: String) -> Dictionary:
 
 func get_boss_questions(kind: String) -> Array:
 	return boss_data.get(kind, [])
+
+
+func boss_name(kind: String) -> String:
+	return str(BOSSES.get(kind, {}).get("name", "보스전"))
+
+
+func boss_route(kind: String) -> String:
+	return str(BOSSES.get(kind, {}).get("route", ""))
 
 
 func get_quiz_by_id(quiz_id: String) -> Dictionary:

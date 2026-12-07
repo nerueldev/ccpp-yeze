@@ -65,9 +65,9 @@ func _ready() -> void:
 
 
 func setup(kind: String) -> void:
-	_kind = kind if kind in ["c_boss", "cpp_boss"] else "cpp_boss"
+	_kind = kind if DataLoader.BOSSES.has(kind) else "cpp_boss"
 	_questions = DataLoader.get_boss_questions(_kind)
-	_boss_title_lbl.text = "★ C 최종 보스" if _kind == "c_boss" else "★ C++ 최종 보스"
+	_boss_title_lbl.text = "★ " + DataLoader.boss_name(_kind)
 	_start_run()
 
 
@@ -484,7 +484,7 @@ func _show_result() -> void:
 	info.add_theme_constant_override("separation", 8)
 	top.add_child(info)
 
-	var boss_name := "C 최종 보스전" if _kind == "c_boss" else "C++ 최종 보스전"
+	var boss_name := DataLoader.boss_name(_kind)
 	info.add_child(UiKit.make_section_label("%s 결과" % boss_name, 20, Color.WHITE))
 
 	var rank_lbl := Label.new()
@@ -512,7 +512,7 @@ func _show_result() -> void:
 	comment.add_theme_font_size_override("font_size", 14)
 	match rank:
 		"S":
-			comment.text = "완벽 그 자체! 이 실력이면 기말고사도 예외 없이 A+이야 ♡"
+			comment.text = "완벽 그 자체! 이 실력이면 시험도 예외 없이 A+이야 ♡"
 		"A":
 			comment.text = "대단해! 조금만 더 다듬으면 S랭크도 금방이야. 틀린 문제만 오답노트로 확인하자!"
 		"B":
@@ -526,7 +526,7 @@ func _show_result() -> void:
 		unlock_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		unlock_lbl.add_theme_font_size_override("font_size", 13)
 		unlock_lbl.add_theme_color_override("font_color", UiKit.COL_MINT)
-		var unlock_route := "C Part.2" if _kind == "c_boss" else "C++ Part.2"
+		var unlock_route := str(DataLoader.get_route(DataLoader.boss_route(_kind)).get("code", ""))
 		unlock_lbl.text = "★ 70%% 이상 달성! %s 루트 클리어 & 추억 CG 해금 조건 충족!" % unlock_route
 		info.add_child(unlock_lbl)
 

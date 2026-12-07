@@ -13,9 +13,9 @@ var cleared_routes: Array[String] = []
 var unlocked_cgs: Array[String] = []
 var answered_quizzes: Dictionary = {}
 var wrong_ids: Array[String] = []
-var boss_best: Dictionary = {"c_boss": 0, "cpp_boss": 0}
+var boss_best: Dictionary = {"c_mid": 0, "c_boss": 0, "cpp_mid": 0, "cpp_boss": 0}
 var last_route_id: String = "c_part1"
-var last_chapter_id: String = "c_ch1"
+var last_chapter_id: String = "c_m1"
 var sfx_enabled: bool = true
 var auto_advance: bool = false
 var player_name: String = ""
@@ -57,12 +57,12 @@ func from_dict(d: Dictionary) -> void:
 	answered_quizzes = aq.duplicate(true) if aq is Dictionary else {}
 	wrong_ids = _to_str_array(d.get("wrong_ids", []))
 	var bb: Variant = d.get("boss_best", {})
-	boss_best = {"c_boss": 0, "cpp_boss": 0}
+	boss_best = {"c_mid": 0, "c_boss": 0, "cpp_mid": 0, "cpp_boss": 0}
 	if bb is Dictionary:
-		boss_best["c_boss"] = int(bb.get("c_boss", 0))
-		boss_best["cpp_boss"] = int(bb.get("cpp_boss", 0))
+		for k in boss_best.keys():
+			boss_best[k] = int(bb.get(k, 0))
 	last_route_id = str(d.get("last_route_id", "c_part1"))
-	last_chapter_id = str(d.get("last_chapter_id", "c_ch1"))
+	last_chapter_id = str(d.get("last_chapter_id", "c_m1"))
 	sfx_enabled = bool(d.get("sfx_enabled", true))
 	player_name = str(d.get("player_name", player_name))
 	SoundManager.set_enabled(sfx_enabled)
@@ -150,8 +150,9 @@ func record_boss_score(kind: String, score: int, total: int) -> void:
 	if score > prev:
 		boss_best[kind] = score
 	if total > 0 and float(score) / float(total) >= 0.7:
-		var unlock_route := "c_part2" if kind == "c_boss" else "cpp_part2"
-		mark_route_cleared(unlock_route)
+		var unlock_route := DataLoader.boss_route(kind)
+		if unlock_route != "":
+			mark_route_cleared(unlock_route)
 	add_reward(score * 8, mini(10, int(score / 2)))
 
 
@@ -233,9 +234,9 @@ func reset_progress() -> void:
 	unlocked_cgs.clear()
 	answered_quizzes.clear()
 	wrong_ids.clear()
-	boss_best = {"c_boss": 0, "cpp_boss": 0}
+	boss_best = {"c_mid": 0, "c_boss": 0, "cpp_mid": 0, "cpp_boss": 0}
 	last_route_id = "c_part1"
-	last_chapter_id = "c_ch1"
+	last_chapter_id = "c_m1"
 	save_auto()
 	state_changed.emit()
 

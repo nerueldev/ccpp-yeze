@@ -224,7 +224,7 @@ func _render_content() -> void:
 		_sim_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_sim_panel.npc_react.connect(_set_yeje)
 		_content_box.add_child(_sim_panel)
-		_sim_panel.load_simulator(str(sims[0].get("id", "")))
+		_sim_panel.load_simulator(str(sims[0].get("id", "")), sims[0])
 		_set_yeje("excited", "데이트 실습 모드! %s 버튼을 마음껏 눌러보며 움직임을 관찰해 봐 ♡" % str(sims[0].get("title", "")))
 	else:
 		_render_quiz_list(ch)
@@ -352,10 +352,8 @@ func _apply_layout(is_portrait: bool, _vp: Vector2) -> void:
 	if is_portrait:
 		_yeje_panel.custom_minimum_size = Vector2(0, 92)
 		_yeje_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		_yeje_img.custom_minimum_size = Vector2(72, 72)
-		_yeje_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		(_yeje_img.get_parent() as Control).custom_minimum_size = Vector2(66, 86)
 	else:
 		_yeje_panel.custom_minimum_size = Vector2(236, 0)
 		_yeje_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		_yeje_img.custom_minimum_size = Vector2(236, 236)
-		_yeje_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		(_yeje_img.get_parent() as Control).custom_minimum_size = Vector2(132, 172)

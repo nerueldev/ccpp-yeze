@@ -1,829 +1,1891 @@
 {
-  "id": "cpp_part1",
-  "code": "C++ Part.1",
-  "title": "클래스메이트",
-  "tagline": "프렌드 · 연산자 중복 · 상속 · 가상 함수 · 추상 클래스",
-  "lang": "C++",
-  "accent": "#a78bfa",
-  "bg": "res://assets/bg/bg_campus_sunset.jpg",
-  "cg": "res://assets/cg/cg_cpp_part1.jpg",
-  "cg_title": "Memory #03 — 같은 스코프, 나란히 쓴 이어폰",
-  "opening": [
+ "id": "cpp_part1",
+ "code": "C++ Part.1",
+ "title": "클래스메이트",
+ "tagline": "1~7주차 · 기본 입출력 · 클래스 · 객체 포인터 · 참조 · 복사 생성자 · static · 연산자 중복",
+ "lang": "C++",
+ "accent": "#a78bfa",
+ "bg": "res://assets/bg/bg_campus_sunset.jpg",
+ "cg": "res://assets/cg/cg_cpp_part1.jpg",
+ "cg_title": "Memory #03 — 같은 스코프, 나란히 쓴 이어폰",
+ "opening": [
+  {
+   "type": "dialogue",
+   "speaker": "C++ 예제쨩",
+   "mood": "happy",
+   "expr": "triumph",
+   "text": "{name}, C 루트 수고했어! 이제 진짜 내 무대야. [b][color=#f8fafc]C++ Part.1[/color][/b]은 중간고사 범위, 클래스의 세계로 들어가 볼까?",
+   "card_title": "C++ Part.1 — 클래스메이트",
+   "card_body": "C++ [b][color=#f8fafc]중간고사 범위[/color][/b](1~7주차)를 다져요.\n• 교재: 명품 C++ 1~7장\n• 시험: 손코딩",
+   "code": ""
+  },
+  {
+   "type": "dialogue",
+   "speaker": "C++ 예제쨩",
+   "mood": "explain",
+   "expr": "smug",
+   "text": "C랑 비슷해 보여도 생각하는 방식이 달라. 이제부터는 '함수'보다 '[b][color=#f8fafc]객체[/color][/b]'가 주인공이야!",
+   "card_title": "학습 목표",
+   "card_body": "• Ch.1 C++ 시작 · 기본\n• Ch.2 클래스와 객체\n• Ch.3 객체 포인터 · 동적 생성\n• Ch.4 참조 · 복사 생성자\n• Ch.5 함수 중복 · static\n• Ch.6 프렌드 · 연산자 중복",
+   "code": ""
+  }
+ ],
+ "ending": [
+  {
+   "type": "dialogue",
+   "speaker": "C++ 예제쨩",
+   "mood": "happy",
+   "expr": "lovestruck",
+   "text": "C++ Part.1 클리어! 클래스부터 연산자 중복까지, 이제 우리 진짜 [b][color=#f8fafc]클래스메이트[/color][/b]네 ♡",
+   "card_title": "ENDING UNLOCKED — 클래스메이트 클리어!",
+   "card_body": "추억 앨범에 [b][color=#f8fafc]Memory #03 — 같은 스코프, 나란히 쓴 이어폰[/color][/b] CG가 해금되었어요!",
+   "code": "// Route 3 Clear! Next: C++ Part.2 — 예외적인 사랑"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "cpp_m1",
+   "lang": "C++",
+   "short": "Ch.1 C++ 시작·기본",
+   "title": "Ch.1 C++ 시작 · 기본 입출력 · namespace · string (명품 C++ 1~2장 · 1~2주차)",
+   "subtitle": "cout/cin, 이름 공간, 문자열 입력처럼 C++의 첫걸음을 C와 비교하며 정리해요.",
+   "tip": "cin >>은 공백 전까지! 한 줄은 getline(cin, s)!",
+   "simulators": [
     {
-      "type": "dialogue",
-      "speaker": "C++ 예제쨩",
-      "mood": "explain",
-      "text": "드디어 내 본무대, [b][color=#c4b5fd]C++ 객체지향[/color][/b]에 온 걸 환영해! 미리 말해두지만 난 그냥 C의 확장판이 아니야.",
-      "card_title": "C++ Part.1 — 클래스메이트",
-      "card_body": "• Chap9 프렌드와 연산자 중복\n• Chap10 상속과 접근지정자\n• Chap11 가상 함수(virtual)와 추상 클래스",
-      "code": "class Yeze {\n    int affection = 100;\npublic:\n    friend class Neruel; // private 마음까지 허락♡\n};"
+     "id": "cpp_trace_io",
+     "title": "cout 연쇄 · string 추적",
+     "kind": "trace",
+     "desc": "`<<`가 왼쪽부터 차례로 출력을 쌓는 모습을 봐요.",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n    string name = \"Yeze\";\n    int age = 20;\n    name = name + \"짱\";\n    cout << name << \" \";\n    cout << age + 1 << endl;\n    cout << (name == \"Yeze짱\") << endl;\n}",
+     "steps": [
+      {
+       "line": 5,
+       "vars": {
+        "name": "\"Yeze\""
+       },
+       "out": "",
+       "note": "string 객체 생성"
+      },
+      {
+       "line": 6,
+       "vars": {
+        "name": "\"Yeze\"",
+        "age": "20"
+       },
+       "out": "",
+       "note": ""
+      },
+      {
+       "line": 7,
+       "vars": {
+        "name": "\"Yeze짱\"",
+        "age": "20"
+       },
+       "out": "",
+       "note": "+ 로 문자열 연결"
+      },
+      {
+       "line": 8,
+       "vars": {
+        "name": "\"Yeze짱\"",
+        "age": "20"
+       },
+       "out": "Yeze짱 ",
+       "note": "name, 그다음 공백이 스트림에 들어가요."
+      },
+      {
+       "line": 9,
+       "vars": {
+        "name": "\"Yeze짱\"",
+        "age": "20"
+       },
+       "out": "21\n",
+       "note": "age + 1을 계산해서 출력하고 endl로 줄바꿈"
+      },
+      {
+       "line": 10,
+       "vars": {
+        "name": "\"Yeze짱\"",
+        "age": "20"
+       },
+       "out": "1\n",
+       "note": "string은 == 로 비교! 참이라 1이 출력돼요."
+      }
+     ]
     }
-  ],
-  "ending": [
+   ],
+   "cards": [
     {
-      "type": "dialogue",
-      "speaker": "C++ 예제쨩",
-      "mood": "happy",
-      "text": "연산자 중복부터 virtual 동적 바인딩까지 완벽해! 이제 우린 진짜 최고의 클래스메이트야. 마지막 Part.2도 같이 끝내보자 ♡",
-      "card_title": "ENDING UNLOCKED — 클래스메이트 클리어!",
-      "card_body": "추억 앨범에 [Memory #03 — 같은 스코프, 나란히 쓴 이어폰] CG가 해금되었어요!",
-      "code": "// virtual void love() override { cout << \"Always!\"; }"
-    }
-  ],
-  "chapters": [
-    {
-      "id": "chap9",
-      "lang": "C++",
-      "short": "9주차 CHAP9",
-      "title": "Chap9. 프렌드와 연산자 중복",
-      "subtitle": "9주차 · 교재 7장 · 예제 12개 / 퀴즈 6개",
-      "tip": "프렌드: 다른 클래스의 특정 함수만 허용하려면 클래스 이름과 ::를 써요.",
-      "simulators": [
-        {
-          "id": "cpp_operator",
-          "title": "연산자 호출 변환기 (멤버 vs 프렌드)"
-        }
-      ],
-      "cards": [
-        {
-          "index": 0,
-          "title": "30초 직관 개념 & 핵심 비유",
-          "badge": "9주차",
-          "warn": false,
-          "body_bbcode": "[b][color=#c4b5fd]직관 비유[/color][/b]\n두 잔을 섞은 결과를 새 잔에 담으면 +와 비슷해요. 첫 잔에 직접 부으면 +=처럼 첫 잔의 내용이 바뀌어요. 프렌드는 주인이 허락해서 재료 보관함까지 열 수 있는 손님이에요.\n\n• [b][color=#34d399]프렌드[/color][/b]: 클래스가 private와 protected 멤버 접근을 허용한 외부 함수 또는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 다른 클래스의 특정 함수만 허용하려면 클래스 이름과 ::를 써요.\n\n• [b][color=#34d399]연산자 중복[/color][/b]: 기존 연산자가 사용자 정의 타입에 적용될 때 호출할 함수를 정하는 문법이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 우선순위와 피연산자 수는 그대로예요.\n\n• [b][color=#34d399]참조 반환[/color][/b]: 이미 존재하는 객체를 다른 이름으로 계속 사용할 수 있게 돌려줘요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 지역 변수에 대한 참조는 함수가 끝나면 사용할 수 없어요.",
-          "code": ""
-        },
-        {
-          "index": 1,
-          "title": "호출식에서 함수 모양 읽기",
-          "badge": "교재 7장",
-          "warn": false,
-          "body_bbcode": "[b]호출식  |  멤버 함수 호출  |  이 예제의 반환값[/b]\n• a + b  →  a.operator+(b)  →  합을 담은 새 객체\n• a += b  →  a.operator+=(b)  →  바뀐 a의 참조\n• ++a  →  a.operator++()  →  증가한 a의 참조\n• a++  →  a.operator++(0)  →  증가하기 전 값",
-          "code": ""
-        },
-        {
-          "index": 2,
-          "title": "필수 예제 7-2 · 사각형의 가로와 세로 비교",
-          "badge": "시험 지정",
-          "warn": false,
-          "body_bbcode": "Rect가 RectManager의 equals에 두 사각형의 치수를 읽을 권한을 줘요.\n\n[b][color=#34d399]예상 출력:[/color][/b]\nequal\n\n[b][color=#fb7185]실수 주의:[/color][/b] 넓이만 비교하면 가로와 세로가 뒤바뀐 사각형까지 같다고 판단해요.",
-          "code": "#include <iostream>\nusing namespace std;\nclass Rect;\nclass RectManager {\npublic:\n    bool equals(Rect r, Rect s);\n};\nclass Rect {\n    int width, height;\npublic:\n    Rect(int w, int h) : width(w), height(h) {}\n    friend bool RectManager::equals(Rect r, Rect s);\n};\nbool RectManager::equals(Rect r, Rect s) {\n    return r.width == s.width && r.height == s.height;\n}\nint main() {\n    Rect a(3, 4), b(3, 4);\n    RectManager man;\n    cout << (man.equals(a, b) ? \"equal\" : \"not equal\") << endl;\n}"
-        },
-        {
-          "index": 3,
-          "title": "필수 예제 7-4 · 두 Power의 합",
-          "badge": "시험 지정",
-          "warn": false,
-          "body_bbcode": "각 힘을 같은 종류끼리 더해 새 객체를 만들어요.\n\n[b][color=#34d399]예상 출력:[/color][/b]\nkick=3,punch=5\nkick=4,punch=6\nkick=7,punch=11\n\n[b][color=#fb7185]실수 주의:[/color][/b] +에서 왼쪽 객체까지 수정하면 다음 계산의 시작값이 달라져요.",
-          "code": "#include <iostream>\nusing namespace std;\nclass Power {\n    int kick, punch;\npublic:\n    Power(int k = 0, int p = 0) : kick(k), punch(p) {}\n    void show() const {\n        cout << \"kick=\" << kick << \",punch=\" << punch << endl;\n    }\n    Power operator+(const Power& rhs) const {\n        return Power(kick + rhs.kick, punch + rhs.punch);\n    }\n};\nint main() {\n    Power a(3, 5), b(4, 6), c;\n    c = a + b;\n    a.show();\n    b.show();\n    c.show();\n}"
-        },
-        {
-          "index": 4,
-          "title": "필수 예제 7-6 · 누적한 객체의 참조 반환",
-          "badge": "시험 지정",
-          "warn": false,
-          "body_bbcode": "갱신한 a 자체를 참조로 돌려주므로 c에 그 값이 복사돼요.\n\n[b][color=#34d399]예상 출력:[/color][/b]\nkick=3,punch=5\nkick=4,punch=6\nkick=7,punch=11\nkick=7,punch=11\n\n[b][color=#fb7185]실수 주의:[/color][/b] 반환형에서 &를 빼면 연쇄 연산의 두 번째 변경이 복사본에 적용돼요.",
-          "code": "#include <iostream>\nusing namespace std;\nclass Power {\n    int kick, punch;\npublic:\n    Power(int k = 0, int p = 0) : kick(k), punch(p) {}\n    void show() const {\n        cout << \"kick=\" << kick << \",punch=\" << punch << endl;\n    }\n    Power& operator+=(const Power& rhs) {\n        kick += rhs.kick;\n        punch += rhs.punch;\n        return *this;\n    }\n};\nint main() {\n    Power a(3, 5), b(4, 6), c;\n    a.show();\n    b.show();\n    c = a += b;\n    a.show();\n    c.show();\n}"
-        }
-      ],
-      "quizzes": [
-        {
-          "id": "chap9_q1",
-          "type": "fill_blank",
-          "question": "equals만 Rect의 비공개 멤버에 접근하도록 빈칸을 채우세요.",
-          "code": "friend bool ____::equals(Rect r, Rect s);",
-          "choices": [
-            "Rect",
-            "RectManager",
-            "Power",
-            "friend"
-          ],
-          "answer_index": 1,
-          "answer_text": "RectManager",
-          "explanation": "함수가 원래 소속된 클래스 이름을 범위 지정 연산자 앞에 써요.",
-          "npc_correct": "맞았어! equals를 선언한 클래스를 찾아봐.",
-          "npc_wrong": "다시 한번 볼까? equals를 선언한 클래스를 찾아봐."
-        },
-        {
-          "id": "chap9_q2",
-          "type": "short_answer",
-          "question": "a가 왼쪽 피연산자인 멤버 함수 호출은 무엇인가요?",
-          "code": "a + b",
-          "choices": [
-            "a.operator+(b)",
-            "b.operator+(a)",
-            "operator+(a, b)",
-            "a.operator+()"
-          ],
-          "answer_index": 0,
-          "answer_text": "a.operator+(b)",
-          "explanation": "멤버 방식에서는 왼쪽 객체가 호출 대상이 되고 오른쪽 객체가 인수로 들어가요.",
-          "npc_correct": "맞았어! 점 앞에 놓일 객체를 먼저 골라 봐.",
-          "npc_wrong": "다시 한번 볼까? 점 앞에 놓일 객체를 먼저 골라 봐."
-        },
-        {
-          "id": "chap9_q3",
-          "type": "fill_blank",
-          "question": "같은 a에 연속으로 더하려면 어떤 반환형을 넣어야 하나요?",
-          "code": "____ operator+=(const Power& rhs);",
-          "choices": [
-            "Power",
-            "int",
-            "Power&",
-            "void"
-          ],
-          "answer_index": 2,
-          "answer_text": "Power&",
-          "explanation": "변경한 객체를 계속 가리키도록 참조를 반환해요.",
-          "npc_correct": "맞았어! 괄호 안의 결과가 a의 다른 이름이어야 해.",
-          "npc_wrong": "다시 한번 볼까? 괄호 안의 결과가 a의 다른 이름이어야 해."
-        },
-        {
-          "id": "chap9_q4",
-          "type": "ox",
-          "question": "후위 ++의 int 매개변수는 증가량을 지정한다.",
-          "code": "Power operator++(int x);",
-          "choices": [
-            "O",
-            "X"
-          ],
-          "answer_index": 1,
-          "answer_text": "X",
-          "explanation": "여기서 int는 전위 형식과 후위 형식을 구분해요.",
-          "npc_correct": "맞았어! 증가량은 함수 본문에서 정해.",
-          "npc_wrong": "다시 한번 볼까? 증가량은 함수 본문에서 정해."
-        },
-        {
-          "id": "chap9_q5",
-          "type": "short_answer",
-          "question": "실행 후 b의 kick 값은 얼마인가요?",
-          "code": "Power a(3,5), b;\nb = a++;",
-          "choices": [
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "answer_index": 1,
-          "answer_text": "3",
-          "explanation": "a가 증가하기 전에 저장한 값이 b에 들어가요.",
-          "npc_correct": "맞았어! 복사 시점에 a의 kick을 읽어 봐.",
-          "npc_wrong": "다시 한번 볼까? 복사 시점에 a의 kick을 읽어 봐."
-        },
-        {
-          "id": "chap9_q6",
-          "type": "fill_blank",
-          "question": "프렌드 함수가 원래 잔에 샷을 추가하려면 어떤 매개변수가 필요한가요?",
-          "code": "friend Coffee& operator+=(____ a, int shots);",
-          "choices": [
-            "Coffee",
-            "const Coffee&",
-            "Coffee*",
-            "Coffee&"
-          ],
-          "answer_index": 3,
-          "answer_text": "Coffee&",
-          "explanation": "수정 가능한 참조를 받아야 호출자가 넘긴 잔을 바꿀 수 있어요.",
-          "npc_correct": "맞았어! 복사 여부와 수정 권한을 같이 확인해.",
-          "npc_wrong": "다시 한번 볼까? 복사 여부와 수정 권한을 같이 확인해."
-        }
-      ],
-      "vn_nodes": [
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "default",
-          "text": "예제쨩이랑 커피 두 잔을 더해 볼까? 어느 잔의 재료가 바뀌는지 먼저 짚어 보자.",
-          "card_title": "Chap9. 프렌드와 연산자 중복 (9주차)",
-          "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n두 잔을 섞은 결과를 새 잔에 담으면 +와 비슷해요. 첫 잔에 직접 부으면 +=처럼 첫 잔의 내용이 바뀌어요. 프렌드는 주인이 허락해서 재료 보관함까지 열 수 있는 손님이에요.\n\n• [b][color=#34d399]프렌드[/color][/b]: 클래스가 private와 protected 멤버 접근을 허용한 외부 함수 또는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 다른 클래스의 특정 함수만 허용하려면 클래스 이름과 ::를 써요.\n\n• [b][color=#34d399]연산자 중복[/color][/b]: 기존 연산자가 사용자 정의 타입에 적용될 때 호출할 함수를 정하는 문법이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 우선순위와 피연산자 수는 그대로예요.\n\n• [b][color=#34d399]참조 반환[/color][/b]: 이미 존재하는 객체를 다른 이름으로 계속 사용할 수 있게 돌려줘요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 지역 변수에 대한 참조는 함수가 끝나면 사용할 수 없어요.",
-          "code": ""
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "text": "a + b, a += b, a++ 옆에 원본과 반환값을 따로 적어 봐.",
-          "card_title": "Chap9. 프렌드와 연산자 중복 (9주차)",
-          "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n두 잔을 섞은 결과를 새 잔에 담으면 +와 비슷해요. 첫 잔에 직접 부으면 +=처럼 첫 잔의 내용이 바뀌어요. 프렌드는 주인이 허락해서 재료 보관함까지 열 수 있는 손님이에요.\n\n• [b][color=#34d399]프렌드[/color][/b]: 클래스가 private와 protected 멤버 접근을 허용한 외부 함수 또는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 다른 클래스의 특정 함수만 허용하려면 클래스 이름과 ::를 써요.\n\n• [b][color=#34d399]연산자 중복[/color][/b]: 기존 연산자가 사용자 정의 타입에 적용될 때 호출할 함수를 정하는 문법이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 우선순위와 피연산자 수는 그대로예요.\n\n• [b][color=#34d399]참조 반환[/color][/b]: 이미 존재하는 객체를 다른 이름으로 계속 사용할 수 있게 돌려줘요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 지역 변수에 대한 참조는 함수가 끝나면 사용할 수 없어요.",
-          "code": ""
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "text": "먼저 30초 직관부터 잡자! 두 잔을 섞은 결과를 새 잔에 담으면 +와 비슷해요. 첫 잔에 직접 부으면 +=처럼 첫 잔의 내용이 바뀌어요. 프렌드는 주인이 허락해서 재료 보관함까지 열 수 있는 손님이에요.",
-          "card_title": "30초 직관 개념 & 핵심 비유",
-          "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n두 잔을 섞은 결과를 새 잔에 담으면 +와 비슷해요. 첫 잔에 직접 부으면 +=처럼 첫 잔의 내용이 바뀌어요. 프렌드는 주인이 허락해서 재료 보관함까지 열 수 있는 손님이에요.\n\n• [b][color=#34d399]프렌드[/color][/b]: 클래스가 private와 protected 멤버 접근을 허용한 외부 함수 또는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 다른 클래스의 특정 함수만 허용하려면 클래스 이름과 ::를 써요.\n\n• [b][color=#34d399]연산자 중복[/color][/b]: 기존 연산자가 사용자 정의 타입에 적용될 때 호출할 함수를 정하는 문법이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 우선순위와 피연산자 수는 그대로예요.\n\n• [b][color=#34d399]참조 반환[/color][/b]: 이미 존재하는 객체를 다른 이름으로 계속 사용할 수 있게 돌려줘요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 지역 변수에 대한 참조는 함수가 끝나면 사용할 수 없어요.",
-          "code": ""
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "text": "시험 지정 예제 [b][color=#34d399]7-2 (사각형의 가로와 세로 비교)[/color][/b]를 같이 보자. Rect가 RectManager의 equals에 두 사각형의 치수를 읽을 권한을 줘요. 핵심 포인트: 본문에서 치수를 읽는 일은 Rect 정의 뒤로 미뤄.",
-          "card_title": "예제 7-2 · 사각형의 가로와 세로 비교",
-          "card_body": "예상 출력:\nequal",
-          "code": "#include <iostream>\nusing namespace std;\nclass Rect;\nclass RectManager {\npublic:\n    bool equals(Rect r, Rect s);\n};\nclass Rect {\n    int width, height;\npublic:\n    Rect(int w, int h) : width(w), height(h) {}\n    friend bool RectManager::equals(Rect r, Rect s);\n};\nbool RectManager::equals(Rect r, Rect s) {\n    return r.width == s.width && r.height == s.height;\n}\nint main() {\n    Rect a(3, 4), b(3, 4);\n    RectManager man;\n    cout << (man.equals(a, b) ? \"equal\" : \"not equal\") << endl;\n}"
-        },
-        {
-          "type": "choice_quiz",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "prompt": "자, 이쯤에서 실전 감각 테스트! equals만 Rect의 비공개 멤버에 접근하도록 빈칸을 채우세요.",
-          "quiz_id": "chap9_q1",
-          "code": "friend bool ____::equals(Rect r, Rect s);",
-          "choices": [
-            "Rect",
-            "RectManager",
-            "Power",
-            "friend"
-          ],
-          "answer_index": 1,
-          "explanation": "함수가 원래 소속된 클래스 이름을 범위 지정 연산자 앞에 써요.",
-          "react_correct": "맞았어! equals를 선언한 클래스를 찾아봐.",
-          "react_wrong": "다시 한번 볼까? equals를 선언한 클래스를 찾아봐."
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "default",
-          "text": "다음은 [b][color=#c4b5fd]7-4 (두 Power의 합)[/color][/b]야. 각 힘을 같은 종류끼리 더해 새 객체를 만들어요. 특히 +에서 왼쪽 객체까지 수정하면 다음 계산의 시작값이 달라져요.",
-          "card_title": "예제 7-4 · 두 Power의 합",
-          "card_body": "예상 출력:\nkick=3,punch=5\nkick=4,punch=6\nkick=7,punch=11",
-          "code": "#include <iostream>\nusing namespace std;\nclass Power {\n    int kick, punch;\npublic:\n    Power(int k = 0, int p = 0) : kick(k), punch(p) {}\n    void show() const {\n        cout << \"kick=\" << kick << \",punch=\" << punch << endl;\n    }\n    Power operator+(const Power& rhs) const {\n        return Power(kick + rhs.kick, punch + rhs.punch);\n    }\n};\nint main() {\n    Power a(3, 5), b(4, 6), c;\n    c = a + b;\n    a.show();\n    b.show();\n    c.show();\n}"
-        },
-        {
-          "type": "choice_quiz",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "prompt": "이번 챕터 마무리 퀴즈! 맞히면 호감도 보너스 줄게 ♡ a가 왼쪽 피연산자인 멤버 함수 호출은 무엇인가요?",
-          "quiz_id": "chap9_q2",
-          "code": "a + b",
-          "choices": [
-            "a.operator+(b)",
-            "b.operator+(a)",
-            "operator+(a, b)",
-            "a.operator+()"
-          ],
-          "answer_index": 0,
-          "explanation": "멤버 방식에서는 왼쪽 객체가 호출 대상이 되고 오른쪽 객체가 인수로 들어가요.",
-          "react_correct": "맞았어! 점 앞에 놓일 객체를 먼저 골라 봐.",
-          "react_wrong": "다시 한번 볼까? 점 앞에 놓일 객체를 먼저 골라 봐."
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "happy",
-          "text": "Chap9. 프렌드와 연산자 중복 스토리 수업 완료! 데이트 모드에서 시뮬레이터랑 나머지 퀴즈(6문항)도 꼭 풀어보고, 코드 도감에서 전체 예제 12개도 체크해 둬 ♡",
-          "card_title": "호출식에서 함수 모양 읽기",
-          "card_body": "[b]호출식  |  멤버 함수 호출  |  이 예제의 반환값[/b]\n• a + b  →  a.operator+(b)  →  합을 담은 새 객체\n• a += b  →  a.operator+=(b)  →  바뀐 a의 참조\n• ++a  →  a.operator++()  →  증가한 a의 참조\n• a++  →  a.operator++(0)  →  증가하기 전 값",
-          "code": ""
-        }
-      ],
-      "example_ids": [
-        "7-2",
-        "7-4",
-        "7-6",
-        "7-7",
-        "7-8",
-        "7-10",
-        "prac7-2",
-        "prac7-12",
-        "prac7-22",
-        "prac7-1",
-        "practice7-6",
-        "과제2-1 (교재 7-12)"
-      ]
+     "title": "1. C++ 프로그램의 기본 요소",
+     "badge": "1~2주차",
+     "warn": false,
+     "body_bbcode": "• [color=#34d399]#include <iostream>[/color] : cout, cin, endl이 선언된 헤더\n• [color=#34d399]cout << \"Hi\" << endl;[/color] — [color=#34d399]<<[/color]는 [b][color=#f8fafc]스트림 삽입 연산자[/color][/b] (오른쪽 값을 왼쪽 스트림에 넣기)\n• [color=#34d399]cin >> n;[/color] — [color=#34d399]>>[/color]는 [b][color=#f8fafc]스트림 추출 연산자[/color][/b], scanf와 달리 [color=#34d399]&[/color]가 필요 없어요.\n• [color=#34d399]<<[/color]는 원래 시프트 연산자인데 iostream에서 [b][color=#f8fafc]재정의[/color][/b]된 거예요.\n• [color=#34d399]endl[/color]은 줄바꿈 + 버퍼 비우기, [color=#34d399]'\\n'[/color]은 줄바꿈만",
+     "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cout << \"정수 입력: \";\n    cin >> n;\n    cout << n << \"의 제곱은 \" << n * n << endl;\n    return 0;\n}",
+     "index": 0
     },
     {
-      "id": "chap10",
-      "lang": "C++",
-      "short": "10주차 CHAP10",
-      "title": "Chap10. 상속",
-      "subtitle": "10주차 · 교재 8장 · 예제 5개 / 퀴즈 6개",
-      "tip": "기본 클래스: 파생 객체 안의 기본 클래스 부분이 먼저 생성돼요.",
-      "simulators": [
-        {
-          "id": "cpp_inherit",
-          "title": "상속 접근지정자 시뮬레이터"
-        }
-      ],
-      "cards": [
-        {
-          "index": 0,
-          "title": "30초 직관 개념 & 핵심 비유",
-          "badge": "10주차",
-          "warn": false,
-          "body_bbcode": "[b][color=#c4b5fd]직관 비유[/color][/b]\n색연필로 찍은 점도 좌표를 가진 점이에요. 좌표를 관리하는 일을 Point에 맡기고 ColorPoint에는 색을 기억하는 기능을 더해요.\n\n• [b][color=#34d399]기본 클래스[/color][/b]: 다른 클래스에 공통 데이터와 동작을 제공하는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 파생 객체 안의 기본 클래스 부분이 먼저 생성돼요.\n\n• [b][color=#34d399]파생 클래스[/color][/b]: 기본 클래스를 상속하고 필요한 데이터나 기능을 추가하는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 기본 클래스의 private 데이터는 기본 클래스의 함수를 통해 다뤄요.\n\n• [b][color=#34d399]protected[/color][/b]: 클래스 내부와 파생 클래스의 멤버 함수 등에서 접근할 수 있는 접근 지정이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] main에서는 객체의 protected 함수를 직접 부를 수 없어요.\n\n• [b][color=#34d399]업캐스팅[/color][/b]: 파생 객체를 기본 클래스의 포인터나 참조로 다루는 변환이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] public 상속에서는 외부에서도 접근 가능한 모호하지 않은 기본 클래스로 자동 변환돼요.",
-          "code": ""
-        },
-        {
-          "index": 1,
-          "title": "상속 방식에 따른 파생 클래스에서의 접근 등급",
-          "badge": "교재 8장",
-          "warn": false,
-          "body_bbcode": "[b]상속 방식  |  기본의 public  |  기본의 protected  |  기본의 private[/b]\n• public  →  public  →  protected  →  직접 접근 불가\n• protected  →  protected  →  protected  →  직접 접근 불가\n• private  →  private  →  private  →  직접 접근 불가",
-          "code": ""
-        },
-        {
-          "index": 2,
-          "title": "필수 예제 8-1 · Point의 좌표에 색 추가하기",
-          "badge": "시험 지정",
-          "warn": false,
-          "body_bbcode": "ColorPoint가 Point의 좌표 설정과 출력을 그대로 사용해요.\n\n[b][color=#34d399]예상 출력:[/color][/b]\nRed:(3,4)\n\n[b][color=#fb7185]실수 주의:[/color][/b] ColorPoint에서 x와 y를 이름으로 읽으려 하면 Point의 private 접근 제한에 걸려요.",
-          "code": "#include <iostream>\n#include <string>\nusing namespace std;\nclass Point {\n    int x = 0, y = 0;\npublic:\n    void set(int a, int b) { x = a; y = b; }\n    void showPoint() const { cout << \"(\" << x << \",\" << y << \")\" << endl; }\n};\nclass ColorPoint : public Point {\n    string color;\npublic:\n    void setColor(string c) { color = c; }\n    void showColorPoint() const {\n        cout << color << \":\";\n        showPoint();\n    }\n};\nint main() {\n    ColorPoint cp;\n    cp.set(3, 4);\n    cp.setColor(\"Red\");\n    cp.showColorPoint();\n}"
-        },
-        {
-          "index": 3,
-          "title": "필수 예제 8-4 · private 상속에서 가능한 호출",
-          "badge": "시험 지정",
-          "warn": false,
-          "body_bbcode": "Derived 안에서는 Base의 공개·보호 함수를 쓸 수 있지만 main에서는 Derived가 공개한 함수를 호출해야 해요.\n\n[b][color=#34d399]예상 출력:[/color][/b]\n10\n\n[b][color=#fb7185]실수 주의:[/color][/b] private 상속이어도 Derived 내부에서는 Base의 protected 멤버에 접근할 수 있어요.",
-          "code": "#include <iostream>\nusing namespace std;\nclass Base {\n    int a = 0;\nprotected:\n    void setA(int value) { a = value; }\npublic:\n    void showA() const { cout << a << endl; }\n};\nclass Derived : private Base {\n    int b = 0;\nprotected:\n    void setB(int value) { b = value; }\npublic:\n    Derived() { setA(5); setB(10); }\n    void showB() const { cout << b << endl; }\n};\nint main() {\n    Derived x;\n    // x.a = 5;\n    // x.setA(10);\n    // x.showA();\n    // x.b = 10;\n    // x.setB(10);\n    x.showB();\n}"
-        },
-        {
-          "index": 4,
-          "title": "필수 예제 Prac8-3 · 보호된 move로 색점 옮기기",
-          "badge": "시험 지정",
-          "warn": false,
-          "body_bbcode": "공개 함수 setPoint가 보호된 move를 불러 좌표를 옮겨요.\n\n[b][color=#34d399]예상 출력:[/color][/b]\nBLUE:(30,40)\n\n[b][color=#fb7185]실수 주의:[/color][/b] 파생 생성자 본문에서 Point(x, y);를 쓰면 이미 생성된 기본 클래스 부분을 초기화할 수 없어요.",
-          "code": "#include <iostream>\n#include <string>\nusing namespace std;\nclass Point {\n    int x, y;\npublic:\n    Point(int x, int y) : x(x), y(y) {}\n    int getX() const { return x; }\n    int getY() const { return y; }\nprotected:\n    void move(int x, int y) { this->x = x; this->y = y; }\n};\nclass ColorPoint : public Point {\n    string color;\npublic:\n    ColorPoint(int x, int y, string c) : Point(x, y), color(c) {}\n    void setPoint(int x, int y) { move(x, y); }\n    void setColor(string c) { color = c; }\n    void show() const {\n        cout << color << \":(\" << getX() << \",\" << getY() << \")\" << endl;\n    }\n};\nint main() {\n    ColorPoint cp(5, 5, \"RED\");\n    cp.setPoint(30, 40);\n    cp.setColor(\"BLUE\");\n    cp.show();\n}"
-        }
-      ],
-      "quizzes": [
-        {
-          "id": "chap10_q1",
-          "type": "short_answer",
-          "question": "외부에서 cp.set(3,4)를 호출할 수 있는 이유는 무엇인가요?",
-          "code": "class ColorPoint : public Point {};",
-          "choices": [
-            "set이 Point의 public 함수라서",
-            "x가 private라서",
-            "생성자가 두 개라서",
-            "색이 문자열이라서"
-          ],
-          "answer_index": 0,
-          "answer_text": "set이 Point의 public 함수라서",
-          "explanation": "public 상속은 기본 클래스의 공개 함수를 파생 객체에서도 공개해요.",
-          "npc_correct": "맞았어! 상속 방식과 원래 함수의 접근 등급을 같이 봐.",
-          "npc_wrong": "다시 한번 볼까? 상속 방식과 원래 함수의 접근 등급을 같이 봐."
-        },
-        {
-          "id": "chap10_q2",
-          "type": "ox",
-          "question": "private 상속이면 Derived의 멤버 함수에서도 Base의 protected 함수를 부를 수 없다.",
-          "code": "class Derived : private Base {};",
-          "choices": [
-            "O",
-            "X"
-          ],
-          "answer_index": 1,
-          "answer_text": "X",
-          "explanation": "Derived 내부에서는 Base의 보호 함수를 사용할 수 있어요.",
-          "npc_correct": "맞았어! 호출 위치가 main인지 Derived 내부인지 표시해.",
-          "npc_wrong": "다시 한번 볼까? 호출 위치가 main인지 Derived 내부인지 표시해."
-        },
-        {
-          "id": "chap10_q3",
-          "type": "fill_blank",
-          "question": "기본 클래스의 좌표를 초기화할 부분을 채우세요.",
-          "code": "ColorPoint(int x, int y, string c) : ____, color(c) {}",
-          "choices": [
-            "move(x, y)",
-            "Point(x, y)",
-            "ColorPoint(x, y)",
-            "getX()"
-          ],
-          "answer_index": 1,
-          "answer_text": "Point(x, y)",
-          "explanation": "기본 클래스 생성자를 초기화 목록에서 지정해요.",
-          "npc_correct": "맞았어! 좌표를 소유한 클래스 이름을 떠올려.",
-          "npc_wrong": "다시 한번 볼까? 좌표를 소유한 클래스 이름을 떠올려."
-        },
-        {
-          "id": "chap10_q4",
-          "type": "short_answer",
-          "question": "다음 코드가 출력하는 값은 무엇인가요?",
-          "code": "MyQueue q;\nq.enqueue(4); q.enqueue(7);\ncout << q.dequeue();",
-          "choices": [
-            "4",
-            "7",
-            "2",
-            "100"
-          ],
-          "answer_index": 0,
-          "answer_text": "4",
-          "explanation": "큐는 먼저 들어온 4를 먼저 꺼내요.",
-          "npc_correct": "맞았어! 줄 맨 앞에 선 숫자를 골라 봐.",
-          "npc_wrong": "다시 한번 볼까? 줄 맨 앞에 선 숫자를 골라 봐."
-        },
-        {
-          "id": "chap10_q5",
-          "type": "fill_blank",
-          "question": "들어 있는 원소 수를 확인할 함수를 채우세요.",
-          "code": "while (q.____() != 0) q.dequeue();",
-          "choices": [
-            "capacity",
-            "getCapacity",
-            "length",
-            "get"
-          ],
-          "answer_index": 2,
-          "answer_text": "length",
-          "explanation": "원소를 제거하면 length가 줄고 capacity는 유지돼요.",
-          "npc_correct": "맞았어! 다 꺼냈을 때 0이 되는 값을 찾아.",
-          "npc_wrong": "다시 한번 볼까? 다 꺼냈을 때 0이 되는 값을 찾아."
-        },
-        {
-          "id": "chap10_q6",
-          "type": "ox",
-          "question": "과제 코드에서 용지와 토너가 충분할 때 레이저로 세 장을 한 번에 인쇄하면 토너가 1 감소한다.",
-          "code": "laser->printLaser(3);",
-          "choices": [
-            "O",
-            "X"
-          ],
-          "answer_index": 0,
-          "answer_text": "O",
-          "explanation": "성공한 호출 한 번에 availableToner--가 한 번 실행돼요.",
-          "npc_correct": "맞았어! 토너를 줄이는 줄이 반복되는지 확인해.",
-          "npc_wrong": "다시 한번 볼까? 토너를 줄이는 줄이 반복되는지 확인해."
-        }
-      ],
-      "vn_nodes": [
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "default",
-          "text": "예제쨩이랑 색깔 있는 점을 만들어 보자. 좌표를 다루는 코드는 Point에 이미 있어!",
-          "card_title": "Chap10. 상속 (10주차)",
-          "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n색연필로 찍은 점도 좌표를 가진 점이에요. 좌표를 관리하는 일을 Point에 맡기고 ColorPoint에는 색을 기억하는 기능을 더해요.\n\n• [b][color=#34d399]기본 클래스[/color][/b]: 다른 클래스에 공통 데이터와 동작을 제공하는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 파생 객체 안의 기본 클래스 부분이 먼저 생성돼요.\n\n• [b][color=#34d399]파생 클래스[/color][/b]: 기본 클래스를 상속하고 필요한 데이터나 기능을 추가하는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 기본 클래스의 private 데이터는 기본 클래스의 함수를 통해 다뤄요.\n\n• [b][color=#34d399]protected[/color][/b]: 클래스 내부와 파생 클래스의 멤버 함수 등에서 접근할 수 있는 접근 지정이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] main에서는 객체의 protected 함수를 직접 부를 수 없어요.\n\n• [b][color=#34d399]업캐스팅[/color][/b]: 파생 객체를 기본 클래스의 포인터나 참조로 다루는 변환이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] public 상속에서는 외부에서도 접근 가능한 모호하지 않은 기본 클래스로 자동 변환돼요.",
-          "code": ""
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "text": "호출하는 위치를 먼저 표시해 봐. main에서 부를 때와 파생 클래스 안에서 부를 때 접근 권한이 달라.",
-          "card_title": "Chap10. 상속 (10주차)",
-          "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n색연필로 찍은 점도 좌표를 가진 점이에요. 좌표를 관리하는 일을 Point에 맡기고 ColorPoint에는 색을 기억하는 기능을 더해요.\n\n• [b][color=#34d399]기본 클래스[/color][/b]: 다른 클래스에 공통 데이터와 동작을 제공하는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 파생 객체 안의 기본 클래스 부분이 먼저 생성돼요.\n\n• [b][color=#34d399]파생 클래스[/color][/b]: 기본 클래스를 상속하고 필요한 데이터나 기능을 추가하는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 기본 클래스의 private 데이터는 기본 클래스의 함수를 통해 다뤄요.\n\n• [b][color=#34d399]protected[/color][/b]: 클래스 내부와 파생 클래스의 멤버 함수 등에서 접근할 수 있는 접근 지정이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] main에서는 객체의 protected 함수를 직접 부를 수 없어요.\n\n• [b][color=#34d399]업캐스팅[/color][/b]: 파생 객체를 기본 클래스의 포인터나 참조로 다루는 변환이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] public 상속에서는 외부에서도 접근 가능한 모호하지 않은 기본 클래스로 자동 변환돼요.",
-          "code": ""
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "text": "먼저 30초 직관부터 잡자! 색연필로 찍은 점도 좌표를 가진 점이에요. 좌표를 관리하는 일을 Point에 맡기고 ColorPoint에는 색을 기억하는 기능을 더해요.",
-          "card_title": "30초 직관 개념 & 핵심 비유",
-          "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n색연필로 찍은 점도 좌표를 가진 점이에요. 좌표를 관리하는 일을 Point에 맡기고 ColorPoint에는 색을 기억하는 기능을 더해요.\n\n• [b][color=#34d399]기본 클래스[/color][/b]: 다른 클래스에 공통 데이터와 동작을 제공하는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 파생 객체 안의 기본 클래스 부분이 먼저 생성돼요.\n\n• [b][color=#34d399]파생 클래스[/color][/b]: 기본 클래스를 상속하고 필요한 데이터나 기능을 추가하는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 기본 클래스의 private 데이터는 기본 클래스의 함수를 통해 다뤄요.\n\n• [b][color=#34d399]protected[/color][/b]: 클래스 내부와 파생 클래스의 멤버 함수 등에서 접근할 수 있는 접근 지정이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] main에서는 객체의 protected 함수를 직접 부를 수 없어요.\n\n• [b][color=#34d399]업캐스팅[/color][/b]: 파생 객체를 기본 클래스의 포인터나 참조로 다루는 변환이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] public 상속에서는 외부에서도 접근 가능한 모호하지 않은 기본 클래스로 자동 변환돼요.",
-          "code": ""
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "text": "시험 지정 예제 [b][color=#34d399]8-1 (Point의 좌표에 색 추가하기)[/color][/b]를 같이 보자. ColorPoint가 Point의 좌표 설정과 출력을 그대로 사용해요. 핵심 포인트: set을 다시 작성할 필요가 없어.",
-          "card_title": "예제 8-1 · Point의 좌표에 색 추가하기",
-          "card_body": "예상 출력:\nRed:(3,4)",
-          "code": "#include <iostream>\n#include <string>\nusing namespace std;\nclass Point {\n    int x = 0, y = 0;\npublic:\n    void set(int a, int b) { x = a; y = b; }\n    void showPoint() const { cout << \"(\" << x << \",\" << y << \")\" << endl; }\n};\nclass ColorPoint : public Point {\n    string color;\npublic:\n    void setColor(string c) { color = c; }\n    void showColorPoint() const {\n        cout << color << \":\";\n        showPoint();\n    }\n};\nint main() {\n    ColorPoint cp;\n    cp.set(3, 4);\n    cp.setColor(\"Red\");\n    cp.showColorPoint();\n}"
-        },
-        {
-          "type": "choice_quiz",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "prompt": "자, 이쯤에서 실전 감각 테스트! 외부에서 cp.set(3,4)를 호출할 수 있는 이유는 무엇인가요?",
-          "quiz_id": "chap10_q1",
-          "code": "class ColorPoint : public Point {};",
-          "choices": [
-            "set이 Point의 public 함수라서",
-            "x가 private라서",
-            "생성자가 두 개라서",
-            "색이 문자열이라서"
-          ],
-          "answer_index": 0,
-          "explanation": "public 상속은 기본 클래스의 공개 함수를 파생 객체에서도 공개해요.",
-          "react_correct": "맞았어! 상속 방식과 원래 함수의 접근 등급을 같이 봐.",
-          "react_wrong": "다시 한번 볼까? 상속 방식과 원래 함수의 접근 등급을 같이 봐."
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "default",
-          "text": "다음은 [b][color=#c4b5fd]8-4 (private 상속에서 가능한 호출)[/color][/b]야. Derived 안에서는 Base의 공개·보호 함수를 쓸 수 있지만 main에서는 Derived가 공개한 함수를 호출해야 해요. 특히 private 상속이어도 Derived 내부에서는 Base의 protected 멤버에 접근할 수 있어요.",
-          "card_title": "예제 8-4 · private 상속에서 가능한 호출",
-          "card_body": "예상 출력:\n10",
-          "code": "#include <iostream>\nusing namespace std;\nclass Base {\n    int a = 0;\nprotected:\n    void setA(int value) { a = value; }\npublic:\n    void showA() const { cout << a << endl; }\n};\nclass Derived : private Base {\n    int b = 0;\nprotected:\n    void setB(int value) { b = value; }\npublic:\n    Derived() { setA(5); setB(10); }\n    void showB() const { cout << b << endl; }\n};\nint main() {\n    Derived x;\n    // x.a = 5;\n    // x.setA(10);\n    // x.showA();\n    // x.b = 10;\n    // x.setB(10);\n    x.showB();\n}"
-        },
-        {
-          "type": "choice_quiz",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "prompt": "이번 챕터 마무리 퀴즈! 맞히면 호감도 보너스 줄게 ♡ private 상속이면 Derived의 멤버 함수에서도 Base의 protected 함수를 부를 수 없다.",
-          "quiz_id": "chap10_q2",
-          "code": "class Derived : private Base {};",
-          "choices": [
-            "O",
-            "X"
-          ],
-          "answer_index": 1,
-          "explanation": "Derived 내부에서는 Base의 보호 함수를 사용할 수 있어요.",
-          "react_correct": "맞았어! 호출 위치가 main인지 Derived 내부인지 표시해.",
-          "react_wrong": "다시 한번 볼까? 호출 위치가 main인지 Derived 내부인지 표시해."
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "happy",
-          "text": "Chap10. 상속 스토리 수업 완료! 데이트 모드에서 시뮬레이터랑 나머지 퀴즈(6문항)도 꼭 풀어보고, 코드 도감에서 전체 예제 5개도 체크해 둬 ♡",
-          "card_title": "상속 방식에 따른 파생 클래스에서의 접근 등급",
-          "card_body": "[b]상속 방식  |  기본의 public  |  기본의 protected  |  기본의 private[/b]\n• public  →  public  →  protected  →  직접 접근 불가\n• protected  →  protected  →  protected  →  직접 접근 불가\n• private  →  private  →  private  →  직접 접근 불가",
-          "code": ""
-        }
-      ],
-      "example_ids": [
-        "8-1",
-        "8-4",
-        "Prac8-3",
-        "Prac8-7",
-        "과제2-2"
-      ]
+     "title": "2. 이름 공간 (namespace)",
+     "badge": "2장",
+     "warn": false,
+     "body_bbcode": "• 서로 다른 개발자가 같은 이름을 써도 [b][color=#f8fafc]충돌하지 않게[/color][/b] 구역을 나누는 것\n• 표준 라이브러리의 이름(cout, cin, endl, string)은 모두 [color=#34d399]std[/color] 안에 있어요.\n• 쓰는 법: [color=#34d399]std::cout[/color] 처럼 매번 붙이거나, [color=#34d399]using namespace std;[/color]로 생략\n• 범위 지정 연산자 [color=#34d399]::[/color] — \"어느 이름 공간의 것인지\"를 가리켜요.",
+     "code": "",
+     "index": 1
     },
     {
-      "id": "chap11",
-      "lang": "C++",
-      "short": "11주차 CHAP11",
-      "title": "Chap11. 가상 함수와 추상 클래스",
-      "subtitle": "11주차 · 교재 9장 · 예제 8개 / 퀴즈 7개",
-      "tip": "가상 함수: 기본 클래스 포인터나 참조로 호출하는 문제에서 해당 함수가 가상인지 먼저 확인합니다.",
-      "simulators": [
-        {
-          "id": "cpp_virtual",
-          "title": "virtual 동적 바인딩 시뮬레이터"
-        }
-      ],
-      "cards": [
-        {
-          "index": 0,
-          "title": "30초 직관 개념 & 핵심 비유",
-          "badge": "11주차",
-          "warn": false,
-          "body_bbcode": "[b][color=#c4b5fd]직관 비유[/color][/b]\n리모컨에 ‘재생’ 버튼 하나만 있어도 연결된 기기가 TV인지 스피커인지에 따라 그 기기가 재생을 담당합니다. 가상 함수도 공통 호출 방법을 두고 실제 객체가 동작을 결정합니다.\n\n• [b][color=#34d399]가상 함수[/color][/b]: 기본 클래스에서 virtual로 선언해 실제 객체에 맞는 구현을 호출할 수 있는 멤버 함수입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 기본 클래스 포인터나 참조로 호출하는 문제에서 해당 함수가 가상인지 먼저 확인합니다.\n\n• [b][color=#34d399]오버라이딩[/color][/b]: 파생 클래스가 상속받은 가상 함수에 자신의 구현을 제공하는 것입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 함수 이름, 매개변수, 멤버 함수의 const 등을 맞추고 override로 확인합니다.\n\n• [b][color=#34d399]동적 바인딩[/color][/b]: 가상 함수의 호출 대상을 실행 중 실제 객체의 타입에 따라 결정하는 것입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] Base*가 Derived를 가리키면 일반적인 가상 호출은 Derived의 오버라이딩을 실행합니다.\n\n• [b][color=#34d399]순수 가상 함수[/color][/b]: `virtual void f() = 0;`처럼 선언해 파생 클래스에 구현할 인터페이스를 제시하는 가상 함수입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 끝의 `= 0`을 기억하고 파생 클래스에서 정확한 선언으로 구현합니다.\n\n• [b][color=#34d399]추상 클래스[/color][/b]: 객체를 직접 생성할 수 없으며 구현되지 않은 순수 가상 함수가 남아 있는 클래스입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 추상 클래스 타입의 포인터와 참조는 사용할 수 있습니다.\n\n• [b][color=#34d399]가상 소멸자[/color][/b]: 기본 클래스 포인터로 파생 객체를 삭제할 때 실제 객체의 소멸자부터 실행되게 하는 소멸자입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `delete basePtr`에서 파생 소멸자, 기본 소멸자 순서를 묻는 경우를 대비합니다.",
-          "code": ""
-        },
-        {
-          "index": 1,
-          "title": "Base 포인터로 Derived 객체의 함수를 호출할 때",
-          "badge": "교재 9장",
-          "warn": false,
-          "body_bbcode": "[b]호출 형태  |  함수 선택 기준  |  결과[/b]\n• p->f() (비가상 함수)  →  포인터 선언 타입  →  Base::f()\n• p->f() (가상 함수)  →  실제 객체 타입  →  Derived::f()\n• p->Base::f()  →  :: 앞에 명시된 클래스  →  Base::f()\n• delete p (가상 소멸자)  →  실제 객체부터 상속 체인을 따라 소멸  →  ~Derived() 후 ~Base()",
-          "code": ""
-        },
-        {
-          "index": 2,
-          "title": "필수 예제 Prac9-1 · Converter를 상속한 WonToDollar",
-          "badge": "시험 지정",
-          "warn": false,
-          "body_bbcode": "달러당 1,400원일 때 입력한 원화를 1,400으로 나누어 달러로 환산합니다.\n\n[b][color=#34d399]예상 출력:[/color][/b]\n원을(를) 달러(으)로 바꿉니다. 원 값을 입력하세요>> 20000\n변환 결과: 14.2857달러\n\n[b][color=#fb7185]실수 주의:[/color][/b] w2d를 선언하고 wd.run()으로 호출합니다. / 원/달러를 저장한 환율을 원화 금액에 곱합니다. / 파생 클래스에서 순수 가상 함수 세 개 중 일부만 구현합니다.",
-          "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Converter {\nprotected:\n    const string sourceUnit;\n    const string destUnit;\n    const double ratio;\n\n    virtual double convert(double src) = 0;\n    virtual string getSourceString() = 0;\n    virtual string getDestString() = 0;\n\npublic:\n    Converter(const string& source, const string& dest, double rate)\n        : sourceUnit(source), destUnit(dest), ratio(rate) {}\n    virtual ~Converter() = default;\n\n    void run() {\n        cout << getSourceString() << \"을(를) \" << getDestString() << \"(으)로 바꿉니다. \";\n        cout << getSourceString() << \" 값을 입력하세요>> \";\n        double src;\n        if (!(cin >> src)) {\n            return;\n        }\n        cout << \"변환 결과: \" << convert(src) << getDestString() << '\\n';\n    }\n};\n\nclass WonToDollar : public Converter {\npublic:\n    WonToDollar(const string& source, const string& dest, double rate)\n        : Converter(source, dest, rate) {}\n\nprotected:\n    double convert(double src) override { return src / ratio; }\n    string getSourceString() override { return sourceUnit; }\n    string getDestString() override { return destUnit; }\n};\n\nint main() {\n    WonToDollar w2d(\"원\", \"달러\", 1400);\n    w2d.run();\n    return 0;\n}\n"
-        },
-        {
-          "index": 3,
-          "title": "필수 예제 Prac9-2 · Converter를 상속한 Inch2Centimeter",
-          "badge": "시험 지정",
-          "warn": false,
-          "body_bbcode": "같은 Converter의 실행 흐름을 써서 1인치당 2.54센티미터로 변환합니다.\n\n[b][color=#34d399]예상 출력:[/color][/b]\ninch을(를) cm(으)로 바꿉니다. inch 값을 입력하세요>> 10\n변환 결과: 25.4cm\n\n[b][color=#fb7185]실수 주의:[/color][/b] 실습 9-1의 나눗셈을 그대로 복사합니다. / 비율을 int로 저장해 2.54의 소수 부분이 사라집니다. / 기본 클래스 생성자가 받는 인자의 개수와 호출하는 인자의 개수가 다릅니다.",
-          "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Converter {\nprotected:\n    const string sourceUnit;\n    const string destUnit;\n    const double ratio;\n\n    virtual double convert(double src) = 0;\n    virtual string getSourceString() = 0;\n    virtual string getDestString() = 0;\n\npublic:\n    Converter(const string& source, const string& dest, double rate)\n        : sourceUnit(source), destUnit(dest), ratio(rate) {}\n    virtual ~Converter() = default;\n\n    void run() {\n        cout << getSourceString() << \"을(를) \" << getDestString() << \"(으)로 바꿉니다. \";\n        cout << getSourceString() << \" 값을 입력하세요>> \";\n        double src;\n        if (!(cin >> src)) {\n            return;\n        }\n        cout << \"변환 결과: \" << convert(src) << getDestString() << '\\n';\n    }\n};\n\nclass Inch2Centimeter : public Converter {\npublic:\n    Inch2Centimeter(const string& source, const string& dest, double rate)\n        : Converter(source, dest, rate) {}\n\nprotected:\n    double convert(double src) override { return src * ratio; }\n    string getSourceString() override { return sourceUnit; }\n    string getDestString() override { return destUnit; }\n};\n\nint main() {\n    Inch2Centimeter i2m(\"inch\", \"cm\", 2.54);\n    i2m.run();\n    return 0;\n}\n"
-        },
-        {
-          "index": 4,
-          "title": "필수 예제 Prac9-5 · AbstractStack을 구현한 IntStack",
-          "badge": "시험 지정",
-          "warn": false,
-          "body_bbcode": "고정 용량 정수 스택에서 push, pop, size를 구현하고 가득 찬 상태와 빈 상태를 처리합니다.\n\n[b][color=#34d399]예상 출력:[/color][/b]\npush 성공\npush 성공\npush 성공\npush 성공\npush 성공\n스택full\n스택full\n스택full\n스택full\n스택full\npop 성공4\npop 성공3\npop 성공2\npop 성공1\npop 성공0\n스택empty\n스택empty\n스택empty\n스택empty\n스택empty\n\n[b][color=#fb7185]실수 주의:[/color][/b] tos를 원소 개수로 사용하면서 -1로 초기화합니다. / 빈 스택에서 먼저 --tos를 수행해 음수 인덱스를 만듭니다. / new[]로 할당한 배열을 delete로 해제합니다.",
-          "code": "#include <iostream>\nusing namespace std;\n\nclass AbstractStack {\npublic:\n    virtual bool push(int n) = 0;\n    virtual bool pop(int& n) = 0;\n    virtual int size() = 0;\n    virtual ~AbstractStack() = default;\n};\n\nclass IntStack : public AbstractStack {\n    int capacity;\n    int tos;\n    int* p;\n\npublic:\n    explicit IntStack(int size)\n        : capacity(size > 0 ? size : 0), tos(0), p(new int[capacity]) {}\n    ~IntStack() override { delete[] p; }\n\n    IntStack(const IntStack&) = delete;\n    IntStack& operator=(const IntStack&) = delete;\n\n    bool push(int n) override {\n        if (tos == capacity) {\n            return false;\n        }\n        p[tos++] = n;\n        return true;\n    }\n\n    bool pop(int& n) override {\n        if (tos == 0) {\n            return false;\n        }\n        n = p[--tos];\n        return true;\n    }\n\n    int size() override { return tos; }\n};\n\nint main() {\n    IntStack a(5);\n    for (int i = 0; i < 10; ++i) {\n        cout << (a.push(i) ? \"push 성공\" : \"스택full\") << '\\n';\n    }\n\n    int n;\n    for (int i = 0; i < 10; ++i) {\n        if (a.pop(n)) {\n            cout << \"pop 성공\" << n << '\\n';\n        } else {\n            cout << \"스택empty\\n\";\n        }\n    }\n    return 0;\n}\n"
-        }
-      ],
-      "quizzes": [
-        {
-          "id": "chap11_q1",
-          "type": "short_answer",
-          "question": "9-1에서 base->f()와 base->g()는 순서대로 어느 구현을 호출합니까?",
-          "code": "Derived d;\nBase* base = &d;\nbase->f(); // Base::f는 비가상\nbase->g(); // Base::g는 가상",
-          "choices": [
-            "Base::f, Derived::g",
-            "Derived::f, Base::g",
-            "Base::f, Base::g",
-            "Derived::f, Derived::g"
-          ],
-          "answer_index": 0,
-          "answer_text": "Base::f, Derived::g",
-          "explanation": "비가상 f는 포인터의 선언 타입 Base를 따릅니다. 가상 g는 실제 객체 Derived의 구현을 실행합니다.",
-          "npc_correct": "맞아! f와 g의 호출 기준을 잘 나눴어.",
-          "npc_wrong": "Base 선언에서 virtual이 어느 함수에 붙었는지 봐 봐."
-        },
-        {
-          "id": "chap11_q2",
-          "type": "fill_blank",
-          "question": "Converter의 convert를 순수 가상 함수로 선언하려면 빈칸에 무엇을 넣습니까?",
-          "code": "virtual double convert(double src) ____;",
-          "choices": [
-            "= 0",
-            "override",
-            "= default",
-            "const"
-          ],
-          "answer_index": 0,
-          "answer_text": "= 0",
-          "explanation": "가상 함수 선언 끝에 `= 0`을 붙이면 순수 가상 함수가 됩니다.",
-          "npc_correct": "정확해! = 0까지 있어야 순수 가상 선언이야.",
-          "npc_wrong": "파생 클래스에 변환 구현을 맡길 때 선언 끝에 붙는 표시를 떠올려 봐."
-        },
-        {
-          "id": "chap11_q3",
-          "type": "ox",
-          "question": "추상 클래스 Calculator 타입의 포인터로 GoodCalc 객체를 가리킬 수 있습니다.",
-          "code": "Calculator* p = new GoodCalc();",
-          "choices": [
-            "O",
-            "X"
-          ],
-          "answer_index": 0,
-          "answer_text": "O",
-          "explanation": "추상 클래스의 객체는 직접 생성할 수 없지만 해당 타입의 포인터로 파생 객체를 가리킬 수 있습니다.",
-          "npc_correct": "맞아! 만들어지는 객체는 GoodCalc야.",
-          "npc_wrong": "new 바로 뒤에 적힌 클래스 이름부터 확인해 봐."
-        },
-        {
-          "id": "chap11_q4",
-          "type": "short_answer",
-          "question": "달러당 1,400원일 때 WonToDollar가 반환하는 2만 원의 환산값은 무엇입니까?",
-          "code": "WonToDollar w2d(\"원\", \"달러\", 1400);",
-          "choices": [
-            "약 14.2857달러",
-            "28,000,000달러",
-            "1,400달러",
-            "약 0.07달러"
-          ],
-          "answer_index": 0,
-          "answer_text": "약 14.2857달러",
-          "explanation": "원화 금액 20000을 달러당 원화 금액 1400으로 나누면 약 14.2857달러입니다.",
-          "npc_correct": "잘했어! 한 달러 가격으로 전체 원화를 나눴네.",
-          "npc_wrong": "1달러를 사는 데 1,400원이 든다고 생각해 봐."
-        },
-        {
-          "id": "chap11_q5",
-          "type": "fill_blank",
-          "question": "가상 호출 대신 Shape의 draw를 명시적으로 부르려면 빈칸에 무엇을 넣습니까?",
-          "code": "Circle circle;\nShape* pShape = &circle;\npShape->____draw();",
-          "choices": [
-            "Shape::",
-            "Circle::",
-            "virtual ",
-            "override "
-          ],
-          "answer_index": 0,
-          "answer_text": "Shape::",
-          "explanation": "`pShape->Shape::draw()`는 Shape 클래스의 구현을 명시하므로 Shape::draw를 호출합니다.",
-          "npc_correct": "딱 맞아! 범위 지정으로 호출 대상을 정했어.",
-          "npc_wrong": "실행할 클래스 이름 뒤에 콜론 두 개를 붙여 봐."
-        },
-        {
-          "id": "chap11_q6",
-          "type": "short_answer",
-          "question": "가상 소멸자가 있는 Calculator*로 GoodCalc 객체를 삭제할 때 소멸자 실행 순서는 무엇입니까?",
-          "code": "Calculator* p = new GoodCalc();\ndelete p;",
-          "choices": [
-            "~GoodCalc() → ~Calculator()",
-            "~Calculator() → ~GoodCalc()",
-            "~Calculator()만",
-            "~GoodCalc()만"
-          ],
-          "answer_index": 0,
-          "answer_text": "~GoodCalc() → ~Calculator()",
-          "explanation": "먼저 실제 객체의 GoodCalc 소멸자가 실행되고 이어서 Calculator 소멸자가 실행됩니다.",
-          "npc_correct": "맞아! 파생 클래스부터 정리한 뒤 기본 클래스로 올라가.",
-          "npc_wrong": "가상 호출이 정하는 첫 소멸자가 어느 것인지 생각해 봐."
-        },
-        {
-          "id": "chap11_q7",
-          "type": "short_answer",
-          "question": "다음 코드에서 성공한 pop 뒤 n과 s.size()는 각각 얼마입니까?",
-          "code": "IntStack s(2);\ns.push(4);\ns.push(8);\ns.push(9);\nint n;\ns.pop(n);",
-          "choices": [
-            "n = 8, size = 1",
-            "n = 9, size = 2",
-            "n = 4, size = 1",
-            "n = 8, size = 2"
-          ],
-          "answer_index": 0,
-          "answer_text": "n = 8, size = 1",
-          "explanation": "용량이 2이므로 9의 삽입은 실패합니다. 마지막으로 들어간 8을 꺼낸 뒤 남은 원소는 4 하나입니다.",
-          "npc_correct": "맞아! 가득 찬 상태랑 후입선출을 둘 다 적용했어.",
-          "npc_wrong": "먼저 세 번째 push가 성공하는지 확인해 봐."
-        }
-      ],
-      "vn_nodes": [
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "default",
-          "text": "안녕, 예제쨩이야! Base* 하나로 다른 종류의 객체를 다루는 방법부터 같이 볼까?",
-          "card_title": "Chap11. 가상 함수와 추상 클래스 (11주차)",
-          "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n리모컨에 ‘재생’ 버튼 하나만 있어도 연결된 기기가 TV인지 스피커인지에 따라 그 기기가 재생을 담당합니다. 가상 함수도 공통 호출 방법을 두고 실제 객체가 동작을 결정합니다.\n\n• [b][color=#34d399]가상 함수[/color][/b]: 기본 클래스에서 virtual로 선언해 실제 객체에 맞는 구현을 호출할 수 있는 멤버 함수입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 기본 클래스 포인터나 참조로 호출하는 문제에서 해당 함수가 가상인지 먼저 확인합니다.\n\n• [b][color=#34d399]오버라이딩[/color][/b]: 파생 클래스가 상속받은 가상 함수에 자신의 구현을 제공하는 것입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 함수 이름, 매개변수, 멤버 함수의 const 등을 맞추고 override로 확인합니다.\n\n• [b][color=#34d399]동적 바인딩[/color][/b]: 가상 함수의 호출 대상을 실행 중 실제 객체의 타입에 따라 결정하는 것입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] Base*가 Derived를 가리키면 일반적인 가상 호출은 Derived의 오버라이딩을 실행합니다.\n\n• [b][color=#34d399]순수 가상 함수[/color][/b]: `virtual void f() = 0;`처럼 선언해 파생 클래스에 구현할 인터페이스를 제시하는 가상 함수입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 끝의 `= 0`을 기억하고 파생 클래스에서 정확한 선언으로 구현합니다.\n\n• [b][color=#34d399]추상 클래스[/color][/b]: 객체를 직접 생성할 수 없으며 구현되지 않은 순수 가상 함수가 남아 있는 클래스입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 추상 클래스 타입의 포인터와 참조는 사용할 수 있습니다.\n\n• [b][color=#34d399]가상 소멸자[/color][/b]: 기본 클래스 포인터로 파생 객체를 삭제할 때 실제 객체의 소멸자부터 실행되게 하는 소멸자입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `delete basePtr`에서 파생 소멸자, 기본 소멸자 순서를 묻는 경우를 대비합니다.",
-          "code": ""
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "text": "호출 코드를 보면 기본 클래스에서 virtual을 먼저 찾아 봐. 순수 가상 함수랑 소멸자까지 확인하면 변환기와 스택 문제도 풀 수 있어.",
-          "card_title": "Chap11. 가상 함수와 추상 클래스 (11주차)",
-          "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n리모컨에 ‘재생’ 버튼 하나만 있어도 연결된 기기가 TV인지 스피커인지에 따라 그 기기가 재생을 담당합니다. 가상 함수도 공통 호출 방법을 두고 실제 객체가 동작을 결정합니다.\n\n• [b][color=#34d399]가상 함수[/color][/b]: 기본 클래스에서 virtual로 선언해 실제 객체에 맞는 구현을 호출할 수 있는 멤버 함수입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 기본 클래스 포인터나 참조로 호출하는 문제에서 해당 함수가 가상인지 먼저 확인합니다.\n\n• [b][color=#34d399]오버라이딩[/color][/b]: 파생 클래스가 상속받은 가상 함수에 자신의 구현을 제공하는 것입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 함수 이름, 매개변수, 멤버 함수의 const 등을 맞추고 override로 확인합니다.\n\n• [b][color=#34d399]동적 바인딩[/color][/b]: 가상 함수의 호출 대상을 실행 중 실제 객체의 타입에 따라 결정하는 것입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] Base*가 Derived를 가리키면 일반적인 가상 호출은 Derived의 오버라이딩을 실행합니다.\n\n• [b][color=#34d399]순수 가상 함수[/color][/b]: `virtual void f() = 0;`처럼 선언해 파생 클래스에 구현할 인터페이스를 제시하는 가상 함수입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 끝의 `= 0`을 기억하고 파생 클래스에서 정확한 선언으로 구현합니다.\n\n• [b][color=#34d399]추상 클래스[/color][/b]: 객체를 직접 생성할 수 없으며 구현되지 않은 순수 가상 함수가 남아 있는 클래스입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 추상 클래스 타입의 포인터와 참조는 사용할 수 있습니다.\n\n• [b][color=#34d399]가상 소멸자[/color][/b]: 기본 클래스 포인터로 파생 객체를 삭제할 때 실제 객체의 소멸자부터 실행되게 하는 소멸자입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `delete basePtr`에서 파생 소멸자, 기본 소멸자 순서를 묻는 경우를 대비합니다.",
-          "code": ""
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "text": "먼저 30초 직관부터 잡자! 리모컨에 ‘재생’ 버튼 하나만 있어도 연결된 기기가 TV인지 스피커인지에 따라 그 기기가 재생을 담당합니다. 가상 함수도 공통 호출 방법을 두고 실제 객체가 동작을 결정합니다.",
-          "card_title": "30초 직관 개념 & 핵심 비유",
-          "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n리모컨에 ‘재생’ 버튼 하나만 있어도 연결된 기기가 TV인지 스피커인지에 따라 그 기기가 재생을 담당합니다. 가상 함수도 공통 호출 방법을 두고 실제 객체가 동작을 결정합니다.\n\n• [b][color=#34d399]가상 함수[/color][/b]: 기본 클래스에서 virtual로 선언해 실제 객체에 맞는 구현을 호출할 수 있는 멤버 함수입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 기본 클래스 포인터나 참조로 호출하는 문제에서 해당 함수가 가상인지 먼저 확인합니다.\n\n• [b][color=#34d399]오버라이딩[/color][/b]: 파생 클래스가 상속받은 가상 함수에 자신의 구현을 제공하는 것입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 함수 이름, 매개변수, 멤버 함수의 const 등을 맞추고 override로 확인합니다.\n\n• [b][color=#34d399]동적 바인딩[/color][/b]: 가상 함수의 호출 대상을 실행 중 실제 객체의 타입에 따라 결정하는 것입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] Base*가 Derived를 가리키면 일반적인 가상 호출은 Derived의 오버라이딩을 실행합니다.\n\n• [b][color=#34d399]순수 가상 함수[/color][/b]: `virtual void f() = 0;`처럼 선언해 파생 클래스에 구현할 인터페이스를 제시하는 가상 함수입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 끝의 `= 0`을 기억하고 파생 클래스에서 정확한 선언으로 구현합니다.\n\n• [b][color=#34d399]추상 클래스[/color][/b]: 객체를 직접 생성할 수 없으며 구현되지 않은 순수 가상 함수가 남아 있는 클래스입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 추상 클래스 타입의 포인터와 참조는 사용할 수 있습니다.\n\n• [b][color=#34d399]가상 소멸자[/color][/b]: 기본 클래스 포인터로 파생 객체를 삭제할 때 실제 객체의 소멸자부터 실행되게 하는 소멸자입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `delete basePtr`에서 파생 소멸자, 기본 소멸자 순서를 묻는 경우를 대비합니다.",
-          "code": ""
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "text": "시험 지정 예제 [b][color=#34d399]Prac9-1 (Converter를 상속한 WonToDollar)[/color][/b]를 같이 보자. 달러당 1,400원일 때 입력한 원화를 1,400으로 나누어 달러로 환산합니다. 핵심 포인트: 여기서 = 0 세 개를 찾으면 채울 함수가 바로 보여.",
-          "card_title": "예제 Prac9-1 · Converter를 상속한 WonToDollar",
-          "card_body": "예상 출력:\n원을(를) 달러(으)로 바꿉니다. 원 값을 입력하세요>> 20000\n변환 결과: 14.2857달러",
-          "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Converter {\nprotected:\n    const string sourceUnit;\n    const string destUnit;\n    const double ratio;\n\n    virtual double convert(double src) = 0;\n    virtual string getSourceString() = 0;\n    virtual string getDestString() = 0;\n\npublic:\n    Converter(const string& source, const string& dest, double rate)\n        : sourceUnit(source), destUnit(dest), ratio(rate) {}\n    virtual ~Converter() = default;\n\n    void run() {\n        cout << getSourceString() << \"을(를) \" << getDestString() << \"(으)로 바꿉니다. \";\n        cout << getSourceString() << \" 값을 입력하세요>> \";\n        double src;\n        if (!(cin >> src)) {\n            return;\n        }\n        cout << \"변환 결과: \" << convert(src) << getDestString() << '\\n';\n    }\n};\n\nclass WonToDollar : public Converter {\npublic:\n    WonToDollar(const string& source, const string& dest, double rate)\n        : Converter(source, dest, rate) {}\n\nprotected:\n    double convert(double src) override { return src / ratio; }\n    string getSourceString() override { return sourceUnit; }\n    string getDestString() override { return destUnit; }\n};\n\nint main() {\n    WonToDollar w2d(\"원\", \"달러\", 1400);\n    w2d.run();\n    return 0;\n}\n"
-        },
-        {
-          "type": "choice_quiz",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "prompt": "자, 이쯤에서 실전 감각 테스트! 9-1에서 base->f()와 base->g()는 순서대로 어느 구현을 호출합니까?",
-          "quiz_id": "chap11_q1",
-          "code": "Derived d;\nBase* base = &d;\nbase->f(); // Base::f는 비가상\nbase->g(); // Base::g는 가상",
-          "choices": [
-            "Base::f, Derived::g",
-            "Derived::f, Base::g",
-            "Base::f, Base::g",
-            "Derived::f, Derived::g"
-          ],
-          "answer_index": 0,
-          "explanation": "비가상 f는 포인터의 선언 타입 Base를 따릅니다. 가상 g는 실제 객체 Derived의 구현을 실행합니다.",
-          "react_correct": "맞아! f와 g의 호출 기준을 잘 나눴어.",
-          "react_wrong": "Base 선언에서 virtual이 어느 함수에 붙었는지 봐 봐."
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "default",
-          "text": "다음은 [b][color=#c4b5fd]Prac9-2 (Converter를 상속한 Inch2Centimeter)[/color][/b]야. 같은 Converter의 실행 흐름을 써서 1인치당 2.54센티미터로 변환합니다. 특히 실습 9-1의 나눗셈을 그대로 복사합니다.",
-          "card_title": "예제 Prac9-2 · Converter를 상속한 Inch2Centimeter",
-          "card_body": "예상 출력:\ninch을(를) cm(으)로 바꿉니다. inch 값을 입력하세요>> 10\n변환 결과: 25.4cm",
-          "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Converter {\nprotected:\n    const string sourceUnit;\n    const string destUnit;\n    const double ratio;\n\n    virtual double convert(double src) = 0;\n    virtual string getSourceString() = 0;\n    virtual string getDestString() = 0;\n\npublic:\n    Converter(const string& source, const string& dest, double rate)\n        : sourceUnit(source), destUnit(dest), ratio(rate) {}\n    virtual ~Converter() = default;\n\n    void run() {\n        cout << getSourceString() << \"을(를) \" << getDestString() << \"(으)로 바꿉니다. \";\n        cout << getSourceString() << \" 값을 입력하세요>> \";\n        double src;\n        if (!(cin >> src)) {\n            return;\n        }\n        cout << \"변환 결과: \" << convert(src) << getDestString() << '\\n';\n    }\n};\n\nclass Inch2Centimeter : public Converter {\npublic:\n    Inch2Centimeter(const string& source, const string& dest, double rate)\n        : Converter(source, dest, rate) {}\n\nprotected:\n    double convert(double src) override { return src * ratio; }\n    string getSourceString() override { return sourceUnit; }\n    string getDestString() override { return destUnit; }\n};\n\nint main() {\n    Inch2Centimeter i2m(\"inch\", \"cm\", 2.54);\n    i2m.run();\n    return 0;\n}\n"
-        },
-        {
-          "type": "choice_quiz",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "prompt": "이번 챕터 마무리 퀴즈! 맞히면 호감도 보너스 줄게 ♡ Converter의 convert를 순수 가상 함수로 선언하려면 빈칸에 무엇을 넣습니까?",
-          "quiz_id": "chap11_q2",
-          "code": "virtual double convert(double src) ____;",
-          "choices": [
-            "= 0",
-            "override",
-            "= default",
-            "const"
-          ],
-          "answer_index": 0,
-          "explanation": "가상 함수 선언 끝에 `= 0`을 붙이면 순수 가상 함수가 됩니다.",
-          "react_correct": "정확해! = 0까지 있어야 순수 가상 선언이야.",
-          "react_wrong": "파생 클래스에 변환 구현을 맡길 때 선언 끝에 붙는 표시를 떠올려 봐."
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "happy",
-          "text": "Chap11. 가상 함수와 추상 클래스 스토리 수업 완료! 데이트 모드에서 시뮬레이터랑 나머지 퀴즈(7문항)도 꼭 풀어보고, 코드 도감에서 전체 예제 8개도 체크해 둬 ♡",
-          "card_title": "Base 포인터로 Derived 객체의 함수를 호출할 때",
-          "card_body": "[b]호출 형태  |  함수 선택 기준  |  결과[/b]\n• p->f() (비가상 함수)  →  포인터 선언 타입  →  Base::f()\n• p->f() (가상 함수)  →  실제 객체 타입  →  Derived::f()\n• p->Base::f()  →  :: 앞에 명시된 클래스  →  Base::f()\n• delete p (가상 소멸자)  →  실제 객체부터 상속 체인을 따라 소멸  →  ~Derived() 후 ~Base()",
-          "code": ""
-        }
-      ],
-      "example_ids": [
-        "Prac9-1",
-        "Prac9-2",
-        "Prac9-5",
-        "9-1",
-        "9-4",
-        "9-6",
-        "과제2-3",
-        "과제2-4"
-      ]
+     "title": "3. 문자열 입력: char 배열 vs string",
+     "badge": "단골 함정",
+     "warn": true,
+     "body_bbcode": "| 방법 | 코드 | 특징\n| [color=#34d399]cin >>[/color] | [color=#34d399]cin >> name;[/color] | [b][color=#f8fafc]공백 전까지만[/color][/b] 읽음\n| [color=#34d399]cin.getline[/color] | [color=#34d399]cin.getline(addr, 100);[/color] | char 배열, 공백 포함 한 줄\n| [color=#34d399]getline[/color] | [color=#34d399]getline(cin, s);[/color] | string, 공백 포함 한 줄\n• [color=#34d399]string[/color]은 크기 제한 없이 [color=#34d399]+[/color]로 연결, [color=#34d399]==[/color]로 비교, [color=#34d399]s.length()[/color]로 길이\n• C 문자열 비교는 [color=#34d399]strcmp[/color], string은 그냥 [color=#34d399]==[/color]",
+     "code": "",
+     "index": 2
+    },
+    {
+     "title": "4. C++의 bool과 기타 기본기",
+     "badge": "2장",
+     "warn": false,
+     "body_bbcode": "• [color=#34d399]bool[/color] 타입: [color=#34d399]true[/color](1) / [color=#34d399]false[/color](0). cout으로 찍으면 1, 0\n• [color=#34d399]cout << boolalpha;[/color]를 쓰면 true / false 글자로 출력\n• 변수는 블록 어디서나 선언 가능, [color=#34d399]for (int i = 0; ...)[/color]\n• C++에서도 printf/scanf를 쓸 수는 있지만, 시험 손코딩은 cout/cin으로!",
+     "code": "",
+     "index": 3
     }
-  ]
+   ],
+   "quizzes": [
+    {
+     "id": "cpm1_1",
+     "type": "multiple_choice",
+     "question": "키보드로 [color=#34d399]Kim Yeze[/color]를 입력했을 때 출력은?",
+     "code": "string name;\ncin >> name;          // 입력: Kim Yeze\ncout << name << \"!\";",
+     "choices": [
+      "Kim Yeze!",
+      "Kim!",
+      "Yeze!",
+      "Kim Yeze"
+     ],
+     "answer_index": 1,
+     "answer_text": "Kim!",
+     "explanation": "[color=#34d399]cin >>[/color]은 [b][color=#f8fafc]공백 전까지만[/color][/b] 읽어요. 그래서 name에는 Kim만 들어가요. 한 줄 전체는 [color=#34d399]getline(cin, name)[/color]!",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm1_2",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "bool a = (3 > 2), b = (2 > 3);\ncout << a << \" \" << b;",
+     "choices": [
+      "1 0",
+      "true false",
+      "1 1",
+      "0 1"
+     ],
+     "answer_index": 0,
+     "answer_text": "1 0",
+     "explanation": "bool을 그냥 cout으로 출력하면 true는 1, false는 0으로 나와요. 글자로 보려면 [color=#34d399]boolalpha[/color]!",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm1_3",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "string a = \"C\", b = \"C++\";\ncout << a + b;",
+     "choices": [
+      "CC++",
+      "C++C",
+      "C + C++",
+      "C++"
+     ],
+     "answer_index": 0,
+     "answer_text": "CC++",
+     "explanation": "string은 [color=#34d399]+[/color]로 이어 붙일 수 있어요. \"C\" + \"C++\" = \"CC++\".",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm1_4",
+     "type": "multiple_choice",
+     "question": "[color=#34d399]using namespace std;[/color]가 없을 때 올바른 문장은?",
+     "code": "",
+     "choices": [
+      "cout << \"Hi\";",
+      "std::cout << \"Hi\";",
+      "std.cout << \"Hi\";",
+      "std->cout << \"Hi\";"
+     ],
+     "answer_index": 1,
+     "answer_text": "std::cout << \"Hi\";",
+     "explanation": "이름 공간을 지정할 때는 범위 지정 연산자 [color=#34d399]::[/color]를 써요. [color=#34d399]std::cout[/color], [color=#34d399]std::endl[/color].",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm1_5",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "int x = 5;\ncout << x << \" \" << x * 2;",
+     "choices": [
+      "5 10",
+      "10 5",
+      "5",
+      "15"
+     ],
+     "answer_index": 0,
+     "answer_text": "5 10",
+     "explanation": "[color=#34d399]<<[/color]는 왼쪽부터 차례로 스트림에 넣어요. 연쇄해서 여러 값을 한 번에 출력할 수 있어요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "triumph",
+     "text": "드디어 내 차례야, {name}! C++ Part.1은 [b][color=#f8fafc]중간고사 범위[/color][/b], 명품 C++ 1장부터 7장까지야.",
+     "card_title": "1. C++ 프로그램의 기본 요소 [1~2주차]",
+     "card_body": "• [color=#34d399]#include <iostream>[/color] : cout, cin, endl이 선언된 헤더\n• [color=#34d399]cout << \"Hi\" << endl;[/color] — [color=#34d399]<<[/color]는 [b][color=#f8fafc]스트림 삽입 연산자[/color][/b] (오른쪽 값을 왼쪽 스트림에 넣기)\n• [color=#34d399]cin >> n;[/color] — [color=#34d399]>>[/color]는 [b][color=#f8fafc]스트림 추출 연산자[/color][/b], scanf와 달리 [color=#34d399]&[/color]가 필요 없어요.\n• [color=#34d399]<<[/color]는 원래 시프트 연산자인데 iostream에서 [b][color=#f8fafc]재정의[/color][/b]된 거예요.\n• [color=#34d399]endl[/color]은 줄바꿈 + 버퍼 비우기, [color=#34d399]'\\n'[/color]은 줄바꿈만",
+     "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cout << \"정수 입력: \";\n    cin >> n;\n    cout << n << \"의 제곱은 \" << n * n << endl;\n    return 0;\n}"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "focus",
+     "text": "printf 대신 [color=#34d399]cout <<[/color], scanf 대신 [color=#34d399]cin >>[/color]. 특히 cin에는 [color=#34d399]&[/color]가 필요 없다는 거, C랑 제일 다른 점이야.",
+     "card_title": "1. C++ 프로그램의 기본 요소 [1~2주차]",
+     "card_body": "• [color=#34d399]#include <iostream>[/color] : cout, cin, endl이 선언된 헤더\n• [color=#34d399]cout << \"Hi\" << endl;[/color] — [color=#34d399]<<[/color]는 [b][color=#f8fafc]스트림 삽입 연산자[/color][/b] (오른쪽 값을 왼쪽 스트림에 넣기)\n• [color=#34d399]cin >> n;[/color] — [color=#34d399]>>[/color]는 [b][color=#f8fafc]스트림 추출 연산자[/color][/b], scanf와 달리 [color=#34d399]&[/color]가 필요 없어요.\n• [color=#34d399]<<[/color]는 원래 시프트 연산자인데 iostream에서 [b][color=#f8fafc]재정의[/color][/b]된 거예요.\n• [color=#34d399]endl[/color]은 줄바꿈 + 버퍼 비우기, [color=#34d399]'\\n'[/color]은 줄바꿈만",
+     "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cout << \"정수 입력: \";\n    cin >> n;\n    cout << n << \"의 제곱은 \" << n * n << endl;\n    return 0;\n}"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "soft_smile",
+     "text": "[color=#34d399]std[/color]는 표준 라이브러리 이름들이 사는 동네야. [color=#34d399]std::cout[/color]처럼 주소를 붙이거나 [color=#34d399]using namespace std;[/color]로 생략해.",
+     "card_title": "2. 이름 공간 (namespace) [2장]",
+     "card_body": "• 서로 다른 개발자가 같은 이름을 써도 [b][color=#f8fafc]충돌하지 않게[/color][/b] 구역을 나누는 것\n• 표준 라이브러리의 이름(cout, cin, endl, string)은 모두 [color=#34d399]std[/color] 안에 있어요.\n• 쓰는 법: [color=#34d399]std::cout[/color] 처럼 매번 붙이거나, [color=#34d399]using namespace std;[/color]로 생략\n• 범위 지정 연산자 [color=#34d399]::[/color] — \"어느 이름 공간의 것인지\"를 가리켜요.",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "확인! [color=#34d399]using namespace std;[/color]가 없을 때 올바른 문장은?",
+     "quiz_id": "cpm1_4",
+     "code": "",
+     "choices": [
+      "cout << \"Hi\";",
+      "std::cout << \"Hi\";",
+      "std.cout << \"Hi\";",
+      "std->cout << \"Hi\";"
+     ],
+     "answer_index": 1,
+     "explanation": "이름 공간을 지정할 때는 범위 지정 연산자 [color=#34d399]::[/color]를 써요. [color=#34d399]std::cout[/color], [color=#34d399]std::endl[/color].",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "error",
+     "expr": "shocked",
+     "text": "[b][color=#fb7185]함정[/color][/b] [color=#34d399]cin >> name[/color]은 공백을 만나면 멈춰. 이름이나 주소처럼 띄어쓰기가 있으면 [color=#34d399]getline[/color]을 써야 해.",
+     "card_title": "3. 문자열 입력: char 배열 vs string [단골 함정]",
+     "card_body": "| 방법 | 코드 | 특징\n| [color=#34d399]cin >>[/color] | [color=#34d399]cin >> name;[/color] | [b][color=#f8fafc]공백 전까지만[/color][/b] 읽음\n| [color=#34d399]cin.getline[/color] | [color=#34d399]cin.getline(addr, 100);[/color] | char 배열, 공백 포함 한 줄\n| [color=#34d399]getline[/color] | [color=#34d399]getline(cin, s);[/color] | string, 공백 포함 한 줄\n• [color=#34d399]string[/color]은 크기 제한 없이 [color=#34d399]+[/color]로 연결, [color=#34d399]==[/color]로 비교, [color=#34d399]s.length()[/color]로 길이\n• C 문자열 비교는 [color=#34d399]strcmp[/color], string은 그냥 [color=#34d399]==[/color]",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "그럼 이건? 키보드로 [color=#34d399]Kim Yeze[/color]를 입력했을 때 출력은?",
+     "quiz_id": "cpm1_1",
+     "code": "string name;\ncin >> name;          // 입력: Kim Yeze\ncout << name << \"!\";",
+     "choices": [
+      "Kim Yeze!",
+      "Kim!",
+      "Yeze!",
+      "Kim Yeze"
+     ],
+     "answer_index": 1,
+     "explanation": "[color=#34d399]cin >>[/color]은 [b][color=#f8fafc]공백 전까지만[/color][/b] 읽어요. 그래서 name에는 Kim만 들어가요. 한 줄 전체는 [color=#34d399]getline(cin, name)[/color]!",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "laugh",
+     "text": "string은 C 문자열보다 훨씬 편해. [color=#34d399]+[/color]로 붙이고 [color=#34d399]==[/color]로 비교하고, 크기 걱정도 없어.",
+     "card_title": "3. 문자열 입력: char 배열 vs string [단골 함정]",
+     "card_body": "| 방법 | 코드 | 특징\n| [color=#34d399]cin >>[/color] | [color=#34d399]cin >> name;[/color] | [b][color=#f8fafc]공백 전까지만[/color][/b] 읽음\n| [color=#34d399]cin.getline[/color] | [color=#34d399]cin.getline(addr, 100);[/color] | char 배열, 공백 포함 한 줄\n| [color=#34d399]getline[/color] | [color=#34d399]getline(cin, s);[/color] | string, 공백 포함 한 줄\n• [color=#34d399]string[/color]은 크기 제한 없이 [color=#34d399]+[/color]로 연결, [color=#34d399]==[/color]로 비교, [color=#34d399]s.length()[/color]로 길이\n• C 문자열 비교는 [color=#34d399]strcmp[/color], string은 그냥 [color=#34d399]==[/color]",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "wink",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "몸풀기! 다음 코드의 출력은?",
+     "quiz_id": "cpm1_3",
+     "code": "string a = \"C\", b = \"C++\";\ncout << a + b;",
+     "choices": [
+      "CC++",
+      "C++C",
+      "C + C++",
+      "C++"
+     ],
+     "answer_index": 0,
+     "explanation": "string은 [color=#34d399]+[/color]로 이어 붙일 수 있어요. \"C\" + \"C++\" = \"CC++\".",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "soft_smile",
+     "text": "실습 탭에서 cout 연쇄 출력이 어떻게 쌓이는지 한 줄씩 봐 봐 ♡",
+     "card_title": "4. C++의 bool과 기타 기본기 [2장]",
+     "card_body": "• [color=#34d399]bool[/color] 타입: [color=#34d399]true[/color](1) / [color=#34d399]false[/color](0). cout으로 찍으면 1, 0\n• [color=#34d399]cout << boolalpha;[/color]를 쓰면 true / false 글자로 출력\n• 변수는 블록 어디서나 선언 가능, [color=#34d399]for (int i = 0; ...)[/color]\n• C++에서도 printf/scanf를 쓸 수는 있지만, 시험 손코딩은 cout/cin으로!",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "id": "cpp_m2",
+   "lang": "C++",
+   "short": "Ch.2 클래스와 객체",
+   "title": "Ch.2 클래스와 객체 · 생성자 · 소멸자 · 접근 지정 (명품 C++ 3장 · 3주차)",
+   "subtitle": "클래스 작성, 생성자/소멸자 규칙, 생성·소멸 순서, 인라인과 struct까지 객체지향의 첫 단원을 끝내요.",
+   "tip": "생성자는 리턴 타입 없음! 생성자를 하나라도 만들면 기본 생성자는 사라짐!",
+   "simulators": [
+    {
+     "id": "cpp_trace_ctor",
+     "title": "생성자 · 소멸자 호출 순서 추적",
+     "kind": "trace",
+     "desc": "객체가 언제 태어나고 언제 사라지는지 한 줄씩 따라가요.",
+     "code": "class T {\n    char n;\npublic:\n    T(char c) { n = c; cout << \"생성\" << n << \" \"; }\n    ~T() { cout << \"소멸\" << n << \" \"; }\n};\nvoid f() {\n    T c('C');\n}\nint main() {\n    T a('A');\n    f();\n    T b('B');\n}",
+     "steps": [
+      {
+       "line": 11,
+       "vars": {
+        "살아있는 객체": "-"
+       },
+       "out": "",
+       "note": "main 시작"
+      },
+      {
+       "line": 4,
+       "vars": {
+        "살아있는 객체": "a"
+       },
+       "out": "생성A ",
+       "note": "a 생성 → 생성자 호출"
+      },
+      {
+       "line": 12,
+       "vars": {
+        "살아있는 객체": "a"
+       },
+       "out": "",
+       "note": "f() 호출"
+      },
+      {
+       "line": 4,
+       "vars": {
+        "살아있는 객체": "a, c"
+       },
+       "out": "생성C ",
+       "note": "f 안의 지역 객체 c 생성"
+      },
+      {
+       "line": 9,
+       "vars": {
+        "살아있는 객체": "a"
+       },
+       "out": "소멸C ",
+       "note": "f가 끝나면서 지역 객체 c 소멸!"
+      },
+      {
+       "line": 13,
+       "vars": {
+        "살아있는 객체": "a, b"
+       },
+       "out": "생성B ",
+       "note": "b 생성"
+      },
+      {
+       "line": 14,
+       "vars": {
+        "살아있는 객체": "a"
+       },
+       "out": "소멸B ",
+       "note": "main 종료: 생성의 반대 순서로 b부터 소멸"
+      },
+      {
+       "line": 14,
+       "vars": {
+        "살아있는 객체": "-"
+       },
+       "out": "소멸A ",
+       "note": "마지막으로 a 소멸"
+      }
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "title": "1. 클래스 = 설계도, 객체 = 실체",
+     "badge": "3주차",
+     "warn": false,
+     "body_bbcode": "• 클래스는 [b][color=#f8fafc]멤버 변수(상태)[/color][/b] + [b][color=#f8fafc]멤버 함수(행동)[/color][/b] 를 묶은 틀\n• [b][color=#f8fafc]캡슐화[/color][/b]: 데이터를 숨기고 필요한 함수만 공개해서 외부로부터 보호\n• 접근 지정자: [color=#34d399]private[/color](기본값, 클래스 안에서만), [color=#34d399]public[/color](어디서나), [color=#34d399]protected[/color](상속에서)\n• 클래스 선언 끝의 [color=#34d399]};[/color] 세미콜론 필수!\n• 선언부(.h)와 구현부(.cpp)를 나누고, 구현부는 [color=#34d399]Circle::getArea()[/color]처럼 [color=#34d399]::[/color]로 소속 표시",
+     "code": "class Circle {\npublic:\n    int radius;\n    double getArea();\n};\ndouble Circle::getArea() {\n    return 3.14 * radius * radius;\n}",
+     "index": 0
+    },
+    {
+     "title": "2. 생성자",
+     "badge": "단골 함정",
+     "warn": true,
+     "body_bbcode": "• 객체가 생성될 때 [b][color=#f8fafc]딱 한 번[/color][/b] 자동 호출, 이름 = 클래스 이름\n• [b][color=#f8fafc]리턴 타입이 없어요[/color][/b] (void도 안 됨!)\n• 여러 개 중복 가능 → 인자에 맞는 하나만 실행\n• 생성자가 [b][color=#f8fafc]하나도 없으면[/color][/b] 컴파일러가 기본 생성자를 자동으로 만들어 줘요.\n• 하나라도 만들면 기본 생성자는 자동 생성 안 됨 → [color=#34d399]Circle c;[/color] 오류!\n• 위임 생성자: [color=#34d399]Circle() : Circle(1) { }[/color] / 멤버 초기화 리스트: [color=#34d399]Circle(int r) : radius(r) { }[/color]",
+     "code": "",
+     "index": 1
+    },
+    {
+     "title": "3. 소멸자와 생성·소멸 순서",
+     "badge": "3장",
+     "warn": false,
+     "body_bbcode": "• 소멸자 [color=#34d399]~Circle()[/color] — 객체가 사라질 때 자동 호출, 매개변수·리턴 없음, [b][color=#f8fafc]딱 하나[/color][/b]\n• 지역 객체는 함수가 끝날 때, 전역 객체는 프로그램이 끝날 때 소멸\n• 소멸 순서는 생성의 [b][color=#f8fafc]반대[/color][/b] (나중에 만든 것부터)\n• 전역 객체가 main보다 먼저 생성되고, main이 끝난 뒤 소멸",
+     "code": "",
+     "index": 2
+    },
+    {
+     "title": "4. 인라인 함수 · struct",
+     "badge": "3장",
+     "warn": false,
+     "body_bbcode": "• [color=#34d399]inline int square(int x) { return x * x; }[/color] — 호출 대신 코드를 그 자리에 펼쳐 오버헤드 제거\n• 짧은 함수에만! 클래스 선언부 안에 구현한 멤버 함수는 [b][color=#f8fafc]자동 인라인[/color][/b]\n• C++ [color=#34d399]struct[/color]도 멤버 함수·생성자를 가질 수 있어요.\n• class와 struct의 유일한 차이: [b][color=#f8fafc]기본 접근 지정[/color][/b] (class는 private, struct는 public)",
+     "code": "",
+     "index": 3
+    }
+   ],
+   "quizzes": [
+    {
+     "id": "cpm2_1",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "class T {\n    char n;\npublic:\n    T(char c) { n = c; cout << n; }\n    ~T() { cout << \"~\" << n; }\n};\nint main() {\n    T a('A'), b('B');\n}",
+     "choices": [
+      "AB~B~A",
+      "AB~A~B",
+      "BA~A~B",
+      "AB"
+     ],
+     "answer_index": 0,
+     "answer_text": "AB~B~A",
+     "explanation": "a, b 순서로 생성되고 main이 끝날 때 [b][color=#f8fafc]반대 순서[/color][/b](b → a)로 소멸돼요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm2_2",
+     "type": "multiple_choice",
+     "question": "다음 코드에서 컴파일 오류가 나는 줄은?",
+     "code": "class Circle {\npublic:\n    int radius;\n    Circle(int r) { radius = r; }\n};\nCircle a(3);\nCircle b;\na.radius = 5;",
+     "choices": [
+      "Circle a(3);",
+      "Circle b;",
+      "a.radius = 5;",
+      "오류 없음"
+     ],
+     "answer_index": 1,
+     "answer_text": "Circle b;",
+     "explanation": "생성자 [color=#34d399]Circle(int r)[/color]을 하나라도 만들면 컴파일러가 [b][color=#f8fafc]기본 생성자를 만들어 주지 않아요[/color][/b]. 그래서 [color=#34d399]Circle b;[/color]가 오류!",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm2_3",
+     "type": "multiple_choice",
+     "question": "생성자에 대한 설명으로 [b][color=#f8fafc]틀린[/color][/b] 것은?",
+     "code": "",
+     "choices": [
+      "생성자 이름은 클래스 이름과 같다",
+      "생성자는 void를 리턴 타입으로 써야 한다",
+      "생성자는 여러 개 중복할 수 있다",
+      "객체 생성 시 한 번만 호출된다"
+     ],
+     "answer_index": 1,
+     "answer_text": "생성자는 void를 리턴 타입으로 써야 한다",
+     "explanation": "생성자는 [b][color=#f8fafc]리턴 타입 자체가 없어요[/color][/b]. void도 쓰면 안 돼요!",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm2_4",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "class Box {\npublic:\n    int w;\n    Box() : Box(10) { }\n    Box(int x) : w(x) { }\n};\nBox b;\ncout << b.w;",
+     "choices": [
+      "0",
+      "1",
+      "10",
+      "컴파일 오류"
+     ],
+     "answer_index": 2,
+     "answer_text": "10",
+     "explanation": "위임 생성자예요. [color=#34d399]Box()[/color]가 [color=#34d399]Box(10)[/color]에게 초기화를 맡겨서 w가 10이 돼요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm2_5",
+     "type": "multiple_choice",
+     "question": "class와 struct의 차이로 옳은 것은?",
+     "code": "",
+     "choices": [
+      "struct는 멤버 함수를 가질 수 없다",
+      "struct의 기본 접근 지정은 public, class는 private이다",
+      "struct는 생성자를 가질 수 없다",
+      "차이가 전혀 없다"
+     ],
+     "answer_index": 1,
+     "answer_text": "struct의 기본 접근 지정은 public, class는 private이다",
+     "explanation": "C++ struct는 멤버 함수와 생성자를 모두 가질 수 있어요. 차이는 [b][color=#f8fafc]기본 접근 지정[/color][/b]뿐!",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "excited",
+     "text": "이제 진짜 객체지향이야! [b][color=#f8fafc]클래스[/color][/b]는 설계도, [b][color=#f8fafc]객체[/color][/b]는 그 설계도로 찍어 낸 실체야.",
+     "card_title": "1. 클래스 = 설계도, 객체 = 실체 [3주차]",
+     "card_body": "• 클래스는 [b][color=#f8fafc]멤버 변수(상태)[/color][/b] + [b][color=#f8fafc]멤버 함수(행동)[/color][/b] 를 묶은 틀\n• [b][color=#f8fafc]캡슐화[/color][/b]: 데이터를 숨기고 필요한 함수만 공개해서 외부로부터 보호\n• 접근 지정자: [color=#34d399]private[/color](기본값, 클래스 안에서만), [color=#34d399]public[/color](어디서나), [color=#34d399]protected[/color](상속에서)\n• 클래스 선언 끝의 [color=#34d399]};[/color] 세미콜론 필수!\n• 선언부(.h)와 구현부(.cpp)를 나누고, 구현부는 [color=#34d399]Circle::getArea()[/color]처럼 [color=#34d399]::[/color]로 소속 표시",
+     "code": "class Circle {\npublic:\n    int radius;\n    double getArea();\n};\ndouble Circle::getArea() {\n    return 3.14 * radius * radius;\n}"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "focus",
+     "text": "멤버는 기본이 [color=#34d399]private[/color]이라 밖에서 못 건드려. 이렇게 데이터를 감싸서 보호하는 게 [b][color=#f8fafc]캡슐화[/color][/b]야.",
+     "card_title": "1. 클래스 = 설계도, 객체 = 실체 [3주차]",
+     "card_body": "• 클래스는 [b][color=#f8fafc]멤버 변수(상태)[/color][/b] + [b][color=#f8fafc]멤버 함수(행동)[/color][/b] 를 묶은 틀\n• [b][color=#f8fafc]캡슐화[/color][/b]: 데이터를 숨기고 필요한 함수만 공개해서 외부로부터 보호\n• 접근 지정자: [color=#34d399]private[/color](기본값, 클래스 안에서만), [color=#34d399]public[/color](어디서나), [color=#34d399]protected[/color](상속에서)\n• 클래스 선언 끝의 [color=#34d399]};[/color] 세미콜론 필수!\n• 선언부(.h)와 구현부(.cpp)를 나누고, 구현부는 [color=#34d399]Circle::getArea()[/color]처럼 [color=#34d399]::[/color]로 소속 표시",
+     "code": "class Circle {\npublic:\n    int radius;\n    double getArea();\n};\ndouble Circle::getArea() {\n    return 3.14 * radius * radius;\n}"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "determined",
+     "text": "생성자는 객체가 태어날 때 딱 한 번 불려. 리턴 타입이 [b][color=#f8fafc]아예 없다[/color][/b]는 거, 꼭 기억해!",
+     "card_title": "2. 생성자 [단골 함정]",
+     "card_body": "• 객체가 생성될 때 [b][color=#f8fafc]딱 한 번[/color][/b] 자동 호출, 이름 = 클래스 이름\n• [b][color=#f8fafc]리턴 타입이 없어요[/color][/b] (void도 안 됨!)\n• 여러 개 중복 가능 → 인자에 맞는 하나만 실행\n• 생성자가 [b][color=#f8fafc]하나도 없으면[/color][/b] 컴파일러가 기본 생성자를 자동으로 만들어 줘요.\n• 하나라도 만들면 기본 생성자는 자동 생성 안 됨 → [color=#34d399]Circle c;[/color] 오류!\n• 위임 생성자: [color=#34d399]Circle() : Circle(1) { }[/color] / 멤버 초기화 리스트: [color=#34d399]Circle(int r) : radius(r) { }[/color]",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "확인! 생성자에 대한 설명으로 [b][color=#f8fafc]틀린[/color][/b] 것은?",
+     "quiz_id": "cpm2_3",
+     "code": "",
+     "choices": [
+      "생성자 이름은 클래스 이름과 같다",
+      "생성자는 void를 리턴 타입으로 써야 한다",
+      "생성자는 여러 개 중복할 수 있다",
+      "객체 생성 시 한 번만 호출된다"
+     ],
+     "answer_index": 1,
+     "explanation": "생성자는 [b][color=#f8fafc]리턴 타입 자체가 없어요[/color][/b]. void도 쓰면 안 돼요!",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "error",
+     "expr": "panic",
+     "text": "[b][color=#fb7185]시험 단골[/color][/b] 생성자를 하나라도 직접 만들면 기본 생성자는 자동으로 안 생겨. 그래서 [color=#34d399]Circle b;[/color]가 오류가 나.",
+     "card_title": "2. 생성자 [단골 함정]",
+     "card_body": "• 객체가 생성될 때 [b][color=#f8fafc]딱 한 번[/color][/b] 자동 호출, 이름 = 클래스 이름\n• [b][color=#f8fafc]리턴 타입이 없어요[/color][/b] (void도 안 됨!)\n• 여러 개 중복 가능 → 인자에 맞는 하나만 실행\n• 생성자가 [b][color=#f8fafc]하나도 없으면[/color][/b] 컴파일러가 기본 생성자를 자동으로 만들어 줘요.\n• 하나라도 만들면 기본 생성자는 자동 생성 안 됨 → [color=#34d399]Circle c;[/color] 오류!\n• 위임 생성자: [color=#34d399]Circle() : Circle(1) { }[/color] / 멤버 초기화 리스트: [color=#34d399]Circle(int r) : radius(r) { }[/color]",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "어느 줄일까? 다음 코드에서 컴파일 오류가 나는 줄은?",
+     "quiz_id": "cpm2_2",
+     "code": "class Circle {\npublic:\n    int radius;\n    Circle(int r) { radius = r; }\n};\nCircle a(3);\nCircle b;\na.radius = 5;",
+     "choices": [
+      "Circle a(3);",
+      "Circle b;",
+      "a.radius = 5;",
+      "오류 없음"
+     ],
+     "answer_index": 1,
+     "explanation": "생성자 [color=#34d399]Circle(int r)[/color]을 하나라도 만들면 컴파일러가 [b][color=#f8fafc]기본 생성자를 만들어 주지 않아요[/color][/b]. 그래서 [color=#34d399]Circle b;[/color]가 오류!",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "thinking",
+     "text": "소멸자는 객체가 사라질 때 불리고, 순서는 생성의 [b][color=#f8fafc]정반대[/color][/b]야. 나중에 태어난 객체가 먼저 사라져.",
+     "card_title": "3. 소멸자와 생성·소멸 순서 [3장]",
+     "card_body": "• 소멸자 [color=#34d399]~Circle()[/color] — 객체가 사라질 때 자동 호출, 매개변수·리턴 없음, [b][color=#f8fafc]딱 하나[/color][/b]\n• 지역 객체는 함수가 끝날 때, 전역 객체는 프로그램이 끝날 때 소멸\n• 소멸 순서는 생성의 [b][color=#f8fafc]반대[/color][/b] (나중에 만든 것부터)\n• 전역 객체가 main보다 먼저 생성되고, main이 끝난 뒤 소멸",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "smug",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "출력 순서 문제! 다음 코드의 출력은?",
+     "quiz_id": "cpm2_1",
+     "code": "class T {\n    char n;\npublic:\n    T(char c) { n = c; cout << n; }\n    ~T() { cout << \"~\" << n; }\n};\nint main() {\n    T a('A'), b('B');\n}",
+     "choices": [
+      "AB~B~A",
+      "AB~A~B",
+      "BA~A~B",
+      "AB"
+     ],
+     "answer_index": 0,
+     "explanation": "a, b 순서로 생성되고 main이 끝날 때 [b][color=#f8fafc]반대 순서[/color][/b](b → a)로 소멸돼요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "wink",
+     "text": "실습 탭에서 생성자·소멸자가 언제 불리는지 직접 추적해 봐. 순서 문제는 눈으로 한 번 보면 안 틀려 ♡",
+     "card_title": "4. 인라인 함수 · struct [3장]",
+     "card_body": "• [color=#34d399]inline int square(int x) { return x * x; }[/color] — 호출 대신 코드를 그 자리에 펼쳐 오버헤드 제거\n• 짧은 함수에만! 클래스 선언부 안에 구현한 멤버 함수는 [b][color=#f8fafc]자동 인라인[/color][/b]\n• C++ [color=#34d399]struct[/color]도 멤버 함수·생성자를 가질 수 있어요.\n• class와 struct의 유일한 차이: [b][color=#f8fafc]기본 접근 지정[/color][/b] (class는 private, struct는 public)",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "id": "cpp_m3",
+   "lang": "C++",
+   "short": "Ch.3 객체 포인터·동적 생성",
+   "title": "Ch.3 객체 포인터 · 객체 배열 · 동적 생성 · this · string (명품 C++ 4장 · 4주차)",
+   "subtitle": "객체 포인터와 배열, new/delete, this 포인터, string 함수까지 메모리 감각을 키워요.",
+   "tip": "배열은 delete []! 소멸은 생성의 역순!",
+   "simulators": [
+    {
+     "id": "cpp_trace_new",
+     "title": "new · delete · this 추적",
+     "kind": "trace",
+     "desc": "힙에 객체가 생겼다 사라지는 과정을 따라가요.",
+     "code": "class Circle {\n    int radius;\npublic:\n    Circle(int r) { radius = r; cout << \"생성\" << r << \" \"; }\n    ~Circle() { cout << \"소멸\" << radius << \" \"; }\n    void setRadius(int radius) { this->radius = radius; }\n};\nint main() {\n    Circle *p = new Circle(3);\n    p->setRadius(7);\n    delete p;\n    Circle *arr = new Circle[2]{ Circle(1), Circle(2) };\n    delete [] arr;\n}",
+     "steps": [
+      {
+       "line": 10,
+       "vars": {
+        "p": "→ Circle(3)",
+        "heap": "radius=3"
+       },
+       "out": "생성3 ",
+       "note": "new가 힙에 객체를 만들고 생성자를 호출해요."
+      },
+      {
+       "line": 7,
+       "vars": {
+        "p": "→ Circle",
+        "heap": "radius=7"
+       },
+       "out": "",
+       "note": "this->radius는 멤버, radius는 매개변수 7"
+      },
+      {
+       "line": 12,
+       "vars": {
+        "p": "(반환됨)",
+        "heap": "-"
+       },
+       "out": "소멸7 ",
+       "note": "delete가 소멸자를 부르고 메모리를 돌려줘요."
+      },
+      {
+       "line": 13,
+       "vars": {
+        "arr": "→ [1, 2]",
+        "heap": "radius=1, radius=2"
+       },
+       "out": "생성1 생성2 ",
+       "note": "객체 배열을 동적으로 생성"
+      },
+      {
+       "line": 14,
+       "vars": {
+        "arr": "(반환됨)",
+        "heap": "-"
+       },
+       "out": "소멸2 소멸1 ",
+       "note": "delete []는 모든 원소의 소멸자를 역순으로 불러요."
+      }
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "title": "1. 객체 포인터와 객체 배열",
+     "badge": "4주차",
+     "warn": false,
+     "body_bbcode": "• [color=#34d399]Circle *p = &donut;[/color] → 멤버 접근은 [color=#34d399]p->getArea()[/color] 또는 [color=#34d399](*p).getArea()[/color]\n• 초기화 안 한 포인터로 접근하면 실행 오류!\n• [color=#34d399]Circle c[3];[/color] → 원소마다 [b][color=#f8fafc]기본 생성자[/color][/b] 호출 (없으면 컴파일 오류)\n• 초기화: [color=#34d399]Circle c[3] = { Circle(10), Circle(20), Circle() };[/color]\n• 배열 소멸은 [b][color=#f8fafc]역순[/color][/b]: c[2] → c[1] → c[0]",
+     "code": "",
+     "index": 0
+    },
+    {
+     "title": "2. new / delete 동적 생성",
+     "badge": "단골 함정",
+     "warn": true,
+     "body_bbcode": "| 대상 | 생성 | 반환\n| 기본 타입 | [color=#34d399]int *p = new int(5);[/color] | [color=#34d399]delete p;[/color]\n| 배열 | [color=#34d399]int *a = new int[n];[/color] | [color=#34d399]delete [] a;[/color]\n| 객체 | [color=#34d399]Circle *c = new Circle(3);[/color] | [color=#34d399]delete c;[/color]\n| 객체 배열 | [color=#34d399]Circle *ca = new Circle[3];[/color] | [color=#34d399]delete [] ca;[/color]\n• new는 생성자를, delete는 소멸자를 자동 호출 (malloc/free는 안 함!)\n• 배열은 반드시 [color=#34d399]delete [][/color] — 빠뜨리면 첫 원소만 소멸돼요.\n• 같은 메모리를 두 번 delete하거나 new로 받지 않은 주소를 delete하면 오류",
+     "code": "",
+     "index": 1
+    },
+    {
+     "title": "3. this 포인터",
+     "badge": "4장",
+     "warn": false,
+     "body_bbcode": "• 멤버 함수 안에서 [b][color=#f8fafc]자기 자신(객체)의 주소[/color][/b]를 가리키는 포인터\n• 매개변수 이름이 멤버와 같을 때: [color=#34d399]this->radius = radius;[/color]\n• 자기 자신을 반환할 때: [color=#34d399]return *this;[/color] (연산자 중복에서 다시 등장!)\n• 멤버 함수에서만 사용 가능 — static 멤버 함수, 전역 함수에서는 사용 불가",
+     "code": "",
+     "index": 2
+    },
+    {
+     "title": "4. string 클래스 핵심 함수",
+     "badge": "4장",
+     "warn": false,
+     "body_bbcode": "| 함수 | 예 (s = \"hello\") | 결과\n| [color=#34d399]length()[/color] / [color=#34d399]size()[/color] | [color=#34d399]s.length()[/color] | 5\n| [color=#34d399]substr(pos, n)[/color] | [color=#34d399]s.substr(1, 3)[/color] | \"ell\"\n| [color=#34d399]find(str)[/color] | [color=#34d399]s.find(\"l\")[/color] | 2 (처음 위치)\n| [color=#34d399]append[/color] / [color=#34d399]+=[/color] | [color=#34d399]s += \"!\"[/color] | \"hello!\"\n| [color=#34d399]insert(pos, str)[/color] | [color=#34d399]s.insert(0, \"oh \")[/color] | \"oh hello\"\n| [color=#34d399]at(i)[/color] / [color=#34d399][i][/color] | [color=#34d399]s.at(1)[/color] | 'e'\n• [color=#34d399]to_string(123)[/color] → \"123\", [color=#34d399]stoi(\"45\")[/color] → 45",
+     "code": "",
+     "index": 3
+    }
+   ],
+   "quizzes": [
+    {
+     "id": "cpm3_1",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "class T {\npublic:\n    int id;\n    ~T() { cout << id; }\n};\nint main() {\n    T c[3];\n    for (int i = 0; i < 3; i++) c[i].id = i + 1;\n}",
+     "choices": [
+      "123",
+      "321",
+      "1 2 3",
+      "3"
+     ],
+     "answer_index": 1,
+     "answer_text": "321",
+     "explanation": "객체 배열은 c[0] → c[1] → c[2] 순서로 생성되고, 소멸은 [b][color=#f8fafc]역순[/color][/b] c[2] → c[1] → c[0]이에요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm3_2",
+     "type": "multiple_choice",
+     "question": "[color=#34d399]int *a = new int[10];[/color]으로 할당한 메모리를 반환하는 올바른 문장은?",
+     "code": "",
+     "choices": [
+      "delete a;",
+      "delete [] a;",
+      "free(a);",
+      "delete a[];"
+     ],
+     "answer_index": 1,
+     "answer_text": "delete [] a;",
+     "explanation": "new로 할당한 [b][color=#f8fafc]배열[/color][/b]은 반드시 [color=#34d399]delete [] a;[/color]로 반환해요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm3_3",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "class C {\npublic:\n    int r;\n    void set(int r) { this->r = r; }\n};\nC c;\nc.set(5);\ncout << c.r;",
+     "choices": [
+      "0",
+      "5",
+      "쓰레기값",
+      "컴파일 오류"
+     ],
+     "answer_index": 1,
+     "answer_text": "5",
+     "explanation": "[color=#34d399]this->r[/color]은 멤버 변수, 그냥 [color=#34d399]r[/color]은 매개변수예요. this로 둘을 구분해서 멤버에 5가 들어가요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm3_4",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "string s = \"hello\";\ncout << s.substr(1, 3) << \" \" << s.find(\"l\");",
+     "choices": [
+      "ell 2",
+      "hel 2",
+      "ell 3",
+      "llo 2"
+     ],
+     "answer_index": 0,
+     "answer_text": "ell 2",
+     "explanation": "[color=#34d399]substr(1, 3)[/color]은 인덱스 1부터 3글자라 \"ell\", [color=#34d399]find(\"l\")[/color]은 처음 나오는 l의 위치 2예요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm3_5",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "class T {\npublic:\n    T() { cout << \"N\"; }\n    ~T() { cout << \"~\"; }\n};\nT *p = new T;\ndelete p;\ncout << \"C\";",
+     "choices": [
+      "NC",
+      "N~C",
+      "N~",
+      "NC~"
+     ],
+     "answer_index": 1,
+     "answer_text": "N~C",
+     "explanation": "new는 생성자(N)를, delete는 소멸자(~)를 자동으로 호출해요. 그 뒤에 C가 출력돼요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "focus",
+     "text": "{name}, 이번 단원은 객체를 [b][color=#f8fafc]주소로 다루는 법[/color][/b]이야. 포인터로 멤버를 부를 땐 점 대신 화살표 [color=#34d399]->[/color]!",
+     "card_title": "1. 객체 포인터와 객체 배열 [4주차]",
+     "card_body": "• [color=#34d399]Circle *p = &donut;[/color] → 멤버 접근은 [color=#34d399]p->getArea()[/color] 또는 [color=#34d399](*p).getArea()[/color]\n• 초기화 안 한 포인터로 접근하면 실행 오류!\n• [color=#34d399]Circle c[3];[/color] → 원소마다 [b][color=#f8fafc]기본 생성자[/color][/b] 호출 (없으면 컴파일 오류)\n• 초기화: [color=#34d399]Circle c[3] = { Circle(10), Circle(20), Circle() };[/color]\n• 배열 소멸은 [b][color=#f8fafc]역순[/color][/b]: c[2] → c[1] → c[0]",
+     "code": ""
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "thinking",
+     "text": "객체 배열을 만들면 원소마다 기본 생성자가 불려. 소멸은 역시 [b][color=#f8fafc]역순[/color][/b]이야.",
+     "card_title": "1. 객체 포인터와 객체 배열 [4주차]",
+     "card_body": "• [color=#34d399]Circle *p = &donut;[/color] → 멤버 접근은 [color=#34d399]p->getArea()[/color] 또는 [color=#34d399](*p).getArea()[/color]\n• 초기화 안 한 포인터로 접근하면 실행 오류!\n• [color=#34d399]Circle c[3];[/color] → 원소마다 [b][color=#f8fafc]기본 생성자[/color][/b] 호출 (없으면 컴파일 오류)\n• 초기화: [color=#34d399]Circle c[3] = { Circle(10), Circle(20), Circle() };[/color]\n• 배열 소멸은 [b][color=#f8fafc]역순[/color][/b]: c[2] → c[1] → c[0]",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "smug",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "소멸 순서 문제! 다음 코드의 출력은?",
+     "quiz_id": "cpm3_1",
+     "code": "class T {\npublic:\n    int id;\n    ~T() { cout << id; }\n};\nint main() {\n    T c[3];\n    for (int i = 0; i < 3; i++) c[i].id = i + 1;\n}",
+     "choices": [
+      "123",
+      "321",
+      "1 2 3",
+      "3"
+     ],
+     "answer_index": 1,
+     "explanation": "객체 배열은 c[0] → c[1] → c[2] 순서로 생성되고, 소멸은 [b][color=#f8fafc]역순[/color][/b] c[2] → c[1] → c[0]이에요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "proud",
+     "text": "C의 malloc/free 대신 C++은 [color=#34d399]new[/color]/[color=#34d399]delete[/color]! 생성자랑 소멸자까지 알아서 불러 줘서 훨씬 똑똑해.",
+     "card_title": "2. new / delete 동적 생성 [단골 함정]",
+     "card_body": "| 대상 | 생성 | 반환\n| 기본 타입 | [color=#34d399]int *p = new int(5);[/color] | [color=#34d399]delete p;[/color]\n| 배열 | [color=#34d399]int *a = new int[n];[/color] | [color=#34d399]delete [] a;[/color]\n| 객체 | [color=#34d399]Circle *c = new Circle(3);[/color] | [color=#34d399]delete c;[/color]\n| 객체 배열 | [color=#34d399]Circle *ca = new Circle[3];[/color] | [color=#34d399]delete [] ca;[/color]\n• new는 생성자를, delete는 소멸자를 자동 호출 (malloc/free는 안 함!)\n• 배열은 반드시 [color=#34d399]delete [][/color] — 빠뜨리면 첫 원소만 소멸돼요.\n• 같은 메모리를 두 번 delete하거나 new로 받지 않은 주소를 delete하면 오류",
+     "code": ""
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "error",
+     "expr": "angry",
+     "text": "[b][color=#fb7185]감점 주의[/color][/b] 배열로 할당했으면 반드시 [color=#34d399]delete [][/color]. 대괄호 빼먹는 거 손코딩에서 진짜 많이 틀려.",
+     "card_title": "2. new / delete 동적 생성 [단골 함정]",
+     "card_body": "| 대상 | 생성 | 반환\n| 기본 타입 | [color=#34d399]int *p = new int(5);[/color] | [color=#34d399]delete p;[/color]\n| 배열 | [color=#34d399]int *a = new int[n];[/color] | [color=#34d399]delete [] a;[/color]\n| 객체 | [color=#34d399]Circle *c = new Circle(3);[/color] | [color=#34d399]delete c;[/color]\n| 객체 배열 | [color=#34d399]Circle *ca = new Circle[3];[/color] | [color=#34d399]delete [] ca;[/color]\n• new는 생성자를, delete는 소멸자를 자동 호출 (malloc/free는 안 함!)\n• 배열은 반드시 [color=#34d399]delete [][/color] — 빠뜨리면 첫 원소만 소멸돼요.\n• 같은 메모리를 두 번 delete하거나 new로 받지 않은 주소를 delete하면 오류",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "determined",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "확인! [color=#34d399]int *a = new int[10];[/color]으로 할당한 메모리를 반환하는 올바른 문장은?",
+     "quiz_id": "cpm3_2",
+     "code": "",
+     "choices": [
+      "delete a;",
+      "delete [] a;",
+      "free(a);",
+      "delete a[];"
+     ],
+     "answer_index": 1,
+     "explanation": "new로 할당한 [b][color=#f8fafc]배열[/color][/b]은 반드시 [color=#34d399]delete [] a;[/color]로 반환해요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "soft_smile",
+     "text": "[color=#34d399]this[/color]는 '나 자신'을 가리키는 포인터야. 매개변수 이름이 멤버랑 같을 때 구분하는 용도로 제일 많이 써.",
+     "card_title": "3. this 포인터 [4장]",
+     "card_body": "• 멤버 함수 안에서 [b][color=#f8fafc]자기 자신(객체)의 주소[/color][/b]를 가리키는 포인터\n• 매개변수 이름이 멤버와 같을 때: [color=#34d399]this->radius = radius;[/color]\n• 자기 자신을 반환할 때: [color=#34d399]return *this;[/color] (연산자 중복에서 다시 등장!)\n• 멤버 함수에서만 사용 가능 — static 멤버 함수, 전역 함수에서는 사용 불가",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "tease",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "this 문제! 다음 코드의 출력은?",
+     "quiz_id": "cpm3_3",
+     "code": "class C {\npublic:\n    int r;\n    void set(int r) { this->r = r; }\n};\nC c;\nc.set(5);\ncout << c.r;",
+     "choices": [
+      "0",
+      "5",
+      "쓰레기값",
+      "컴파일 오류"
+     ],
+     "answer_index": 1,
+     "explanation": "[color=#34d399]this->r[/color]은 멤버 변수, 그냥 [color=#34d399]r[/color]은 매개변수예요. this로 둘을 구분해서 멤버에 5가 들어가요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "wink",
+     "text": "string 함수는 카드에 표로 모아 뒀어. [color=#34d399]substr[/color], [color=#34d399]find[/color]는 출력 예측 문제로 자주 나와. 실습 탭에서 new/delete 흐름도 봐 봐 ♡",
+     "card_title": "4. string 클래스 핵심 함수 [4장]",
+     "card_body": "| 함수 | 예 (s = \"hello\") | 결과\n| [color=#34d399]length()[/color] / [color=#34d399]size()[/color] | [color=#34d399]s.length()[/color] | 5\n| [color=#34d399]substr(pos, n)[/color] | [color=#34d399]s.substr(1, 3)[/color] | \"ell\"\n| [color=#34d399]find(str)[/color] | [color=#34d399]s.find(\"l\")[/color] | 2 (처음 위치)\n| [color=#34d399]append[/color] / [color=#34d399]+=[/color] | [color=#34d399]s += \"!\"[/color] | \"hello!\"\n| [color=#34d399]insert(pos, str)[/color] | [color=#34d399]s.insert(0, \"oh \")[/color] | \"oh hello\"\n| [color=#34d399]at(i)[/color] / [color=#34d399][i][/color] | [color=#34d399]s.at(1)[/color] | 'e'\n• [color=#34d399]to_string(123)[/color] → \"123\", [color=#34d399]stoi(\"45\")[/color] → 45",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "id": "cpp_m4",
+   "lang": "C++",
+   "short": "Ch.4 참조·복사 생성자",
+   "title": "Ch.4 함수와 참조 · 참조 리턴 · 복사 생성자 (명품 C++ 5장 · 5주차)",
+   "subtitle": "값·주소·참조 전달의 차이와 복사 생성자의 호출 시점, 얕은/깊은 복사를 정리해요.",
+   "tip": "참조는 별명! 값으로 넘기면 복사 생성자가 불린다!",
+   "simulators": [
+    {
+     "id": "cpp_trace_copy",
+     "title": "복사 생성자 호출 시점 추적",
+     "kind": "trace",
+     "desc": "값 전달과 참조 전달에서 복사가 일어나는지 비교해요.",
+     "code": "class T {\npublic:\n    T() { cout << \"생성 \"; }\n    T(const T &t) { cout << \"복사 \"; }\n    ~T() { cout << \"소멸 \"; }\n};\nvoid byValue(T t) { }\nvoid byRef(T &t) { }\nint main() {\n    T a;\n    byValue(a);\n    byRef(a);\n}",
+     "steps": [
+      {
+       "line": 11,
+       "vars": {
+        "객체": "a"
+       },
+       "out": "생성 ",
+       "note": "a 생성 → 일반 생성자"
+      },
+      {
+       "line": 12,
+       "vars": {
+        "객체": "a, t(복사본)"
+       },
+       "out": "복사 ",
+       "note": "값으로 넘기면 매개변수 t가 복사 생성자로 만들어져요."
+      },
+      {
+       "line": 8,
+       "vars": {
+        "객체": "a"
+       },
+       "out": "소멸 ",
+       "note": "byValue가 끝나면 복사본 t가 소멸돼요."
+      },
+      {
+       "line": 13,
+       "vars": {
+        "객체": "a (t는 a의 별명)"
+       },
+       "out": "",
+       "note": "참조로 넘기면 복사도 소멸도 없어요!"
+      },
+      {
+       "line": 14,
+       "vars": {
+        "객체": "-"
+       },
+       "out": "소멸 ",
+       "note": "main 종료, a 소멸"
+      }
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "title": "1. 인자 전달 3가지",
+     "badge": "5주차",
+     "warn": false,
+     "body_bbcode": "| 방식 | 선언 | 호출 | 원본 변경\n| 값에 의한 호출 | [color=#34d399]void f(int x)[/color] | [color=#34d399]f(a)[/color] | ✗ (복사본)\n| 주소에 의한 호출 | [color=#34d399]void f(int *x)[/color] | [color=#34d399]f(&a)[/color] | ○ ([color=#34d399]*x = ...[/color])\n| [b][color=#f8fafc]참조에 의한 호출[/color][/b] | [color=#34d399]void f(int &x)[/color] | [color=#34d399]f(a)[/color] | ○ ([color=#34d399]x = ...[/color])\n• 객체를 값으로 넘기면 복사본이 생기고, 함수가 끝나면 [b][color=#f8fafc]복사본의 소멸자[/color][/b]가 불려요.",
+     "code": "",
+     "index": 0
+    },
+    {
+     "title": "2. 참조 변수와 참조 리턴",
+     "badge": "5장",
+     "warn": false,
+     "body_bbcode": "• [color=#34d399]int &r = n;[/color] — n의 [b][color=#f8fafc]별명[/color][/b]. 선언과 동시에 반드시 초기화!\n• r을 바꾸면 n이 바뀌어요. 한 번 정하면 다른 변수로 못 바꿔요.\n• 참조 리턴: [color=#34d399]char &find(char s[], int i) { return s[i]; }[/color]\n  → [color=#34d399]find(s, 0) = 'S';[/color]처럼 [b][color=#f8fafc]대입문의 왼쪽[/color][/b]에 올 수 있어요.\n• 지역 변수의 참조를 리턴하면 안 돼요 (함수가 끝나면 사라지니까!)",
+     "code": "",
+     "index": 1
+    },
+    {
+     "title": "3. 복사 생성자 · 얕은/깊은 복사",
+     "badge": "최빈출",
+     "warn": true,
+     "body_bbcode": "• 형식: [color=#34d399]Circle(const Circle &c);[/color] — 매개변수는 [b][color=#f8fafc]자기 클래스의 참조[/color][/b]\n• 호출 시점: ① [color=#34d399]Circle b(a);[/color] / [color=#34d399]Circle b = a;[/color] ② 객체를 [b][color=#f8fafc]값으로[/color][/b] 함수에 전달 ③ 객체를 [b][color=#f8fafc]값으로[/color][/b] 리턴\n• 직접 안 만들면 컴파일러가 [b][color=#f8fafc]디폴트 복사 생성자[/color][/b](멤버 단순 복사 = 얕은 복사)를 만들어요.\n• 포인터 멤버가 있으면 얕은 복사 → 두 객체가 같은 메모리를 가리키다 [b][color=#f8fafc]이중 delete[/color][/b]로 오류!\n• 해결: 깊은 복사 — 새로 [color=#34d399]new[/color] 하고 내용을 복사",
+     "code": "class Person {\n    char *name;\npublic:\n    Person(const Person &p) {          // 깊은 복사\n        name = new char[strlen(p.name) + 1];\n        strcpy(name, p.name);\n    }\n    ~Person() { delete [] name; }\n};",
+     "index": 2
+    },
+    {
+     "title": "4. 참조 매개변수로 객체 넘기기",
+     "badge": "5장",
+     "warn": false,
+     "body_bbcode": "• 값 전달: 복사 생성자 + 소멸자 호출 → 느리고, 원본은 안 바뀜\n• 참조 전달 [color=#34d399]void f(Circle &c)[/color]: 복사 없음, 원본을 직접 수정\n• 바꾸면 안 될 때는 [color=#34d399]const Circle &c[/color] → 복사 없이 안전하게 읽기만",
+     "code": "",
+     "index": 3
+    }
+   ],
+   "quizzes": [
+    {
+     "id": "cpm4_1",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "void swap(int &a, int &b) {\n    int t = a; a = b; b = t;\n}\nint x = 1, y = 2;\nswap(x, y);\ncout << x << \" \" << y;",
+     "choices": [
+      "1 2",
+      "2 1",
+      "1 1",
+      "2 2"
+     ],
+     "answer_index": 1,
+     "answer_text": "2 1",
+     "explanation": "참조 매개변수 [color=#34d399]int &a, int &b[/color]는 원본의 별명이라, 함수 안의 교환이 원본에 그대로 반영돼요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm4_2",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "char &find(char s[], int i) { return s[i]; }\n\nchar s[] = \"hello\";\nfind(s, 0) = 'H';\ncout << s;",
+     "choices": [
+      "hello",
+      "Hello",
+      "hEllo",
+      "컴파일 오류"
+     ],
+     "answer_index": 1,
+     "answer_text": "Hello",
+     "explanation": "[color=#34d399]find[/color]가 s[0]의 [b][color=#f8fafc]참조[/color][/b]를 리턴해서, 대입문 왼쪽에서 원본 배열의 첫 글자를 바꿔요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm4_3",
+     "type": "multiple_choice",
+     "question": "다음 코드에서 복사 생성자가 호출되는 횟수는?",
+     "code": "class T {\npublic:\n    T() { }\n    T(const T &t) { cout << \"C\"; }\n};\nvoid f(T t) { }\nint main() {\n    T a;\n    T b(a);\n    f(b);\n}",
+     "choices": [
+      "1번",
+      "2번",
+      "3번",
+      "0번"
+     ],
+     "answer_index": 1,
+     "answer_text": "2번",
+     "explanation": "[color=#34d399]T b(a);[/color]에서 1번, 객체를 [b][color=#f8fafc]값으로[/color][/b] 넘기는 [color=#34d399]f(b)[/color]에서 1번, 총 2번이에요. 참조로 넘겼다면 1번!",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm4_4",
+     "type": "multiple_choice",
+     "question": "포인터 멤버를 가진 클래스에서 디폴트 복사 생성자만 사용하면 생기는 문제는?",
+     "code": "",
+     "choices": [
+      "컴파일 오류가 난다",
+      "두 객체가 같은 메모리를 공유하다가 소멸 시 이중 delete가 일어난다",
+      "복사가 전혀 되지 않는다",
+      "생성자가 호출되지 않는다"
+     ],
+     "answer_index": 1,
+     "answer_text": "두 객체가 같은 메모리를 공유하다가 소멸 시 이중 delete가 일어난다",
+     "explanation": "디폴트 복사 생성자는 포인터 [b][color=#f8fafc]값(주소)[/color][/b] 만 복사하는 얕은 복사예요. 두 객체가 같은 메모리를 가리키다 각각 delete하면 오류!",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm4_5",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "int n = 10;\nint &r = n;\nr = 20;\ncout << n;",
+     "choices": [
+      "10",
+      "20",
+      "30",
+      "컴파일 오류"
+     ],
+     "answer_index": 1,
+     "answer_text": "20",
+     "explanation": "r은 n의 별명이라 [color=#34d399]r = 20[/color]은 곧 [color=#34d399]n = 20[/color]이에요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "focus",
+     "text": "함수에 값을 넘기는 방법이 C++엔 세 가지야. 값, 주소, 그리고 새로 등장한 [b][color=#f8fafc]참조[/color][/b]!",
+     "card_title": "1. 인자 전달 3가지 [5주차]",
+     "card_body": "| 방식 | 선언 | 호출 | 원본 변경\n| 값에 의한 호출 | [color=#34d399]void f(int x)[/color] | [color=#34d399]f(a)[/color] | ✗ (복사본)\n| 주소에 의한 호출 | [color=#34d399]void f(int *x)[/color] | [color=#34d399]f(&a)[/color] | ○ ([color=#34d399]*x = ...[/color])\n| [b][color=#f8fafc]참조에 의한 호출[/color][/b] | [color=#34d399]void f(int &x)[/color] | [color=#34d399]f(a)[/color] | ○ ([color=#34d399]x = ...[/color])\n• 객체를 값으로 넘기면 복사본이 생기고, 함수가 끝나면 [b][color=#f8fafc]복사본의 소멸자[/color][/b]가 불려요.",
+     "code": ""
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "soft_smile",
+     "text": "참조 [color=#34d399]int &r = n;[/color]은 n의 [b][color=#f8fafc]별명[/color][/b]이야. 포인터처럼 [color=#34d399]*[/color]나 [color=#34d399]&[/color]를 붙일 필요 없이 원본을 바로 바꿀 수 있어.",
+     "card_title": "2. 참조 변수와 참조 리턴 [5장]",
+     "card_body": "• [color=#34d399]int &r = n;[/color] — n의 [b][color=#f8fafc]별명[/color][/b]. 선언과 동시에 반드시 초기화!\n• r을 바꾸면 n이 바뀌어요. 한 번 정하면 다른 변수로 못 바꿔요.\n• 참조 리턴: [color=#34d399]char &find(char s[], int i) { return s[i]; }[/color]\n  → [color=#34d399]find(s, 0) = 'S';[/color]처럼 [b][color=#f8fafc]대입문의 왼쪽[/color][/b]에 올 수 있어요.\n• 지역 변수의 참조를 리턴하면 안 돼요 (함수가 끝나면 사라지니까!)",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "swap 문제! 다음 코드의 출력은?",
+     "quiz_id": "cpm4_1",
+     "code": "void swap(int &a, int &b) {\n    int t = a; a = b; b = t;\n}\nint x = 1, y = 2;\nswap(x, y);\ncout << x << \" \" << y;",
+     "choices": [
+      "1 2",
+      "2 1",
+      "1 1",
+      "2 2"
+     ],
+     "answer_index": 1,
+     "explanation": "참조 매개변수 [color=#34d399]int &a, int &b[/color]는 원본의 별명이라, 함수 안의 교환이 원본에 그대로 반영돼요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "surprised",
+     "text": "참조를 [b][color=#f8fafc]리턴[/color][/b]하면 함수 호출이 대입문 왼쪽에 올 수 있어. 처음 보면 신기하지?",
+     "card_title": "2. 참조 변수와 참조 리턴 [5장]",
+     "card_body": "• [color=#34d399]int &r = n;[/color] — n의 [b][color=#f8fafc]별명[/color][/b]. 선언과 동시에 반드시 초기화!\n• r을 바꾸면 n이 바뀌어요. 한 번 정하면 다른 변수로 못 바꿔요.\n• 참조 리턴: [color=#34d399]char &find(char s[], int i) { return s[i]; }[/color]\n  → [color=#34d399]find(s, 0) = 'S';[/color]처럼 [b][color=#f8fafc]대입문의 왼쪽[/color][/b]에 올 수 있어요.\n• 지역 변수의 참조를 리턴하면 안 돼요 (함수가 끝나면 사라지니까!)",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "이건 어때? 다음 코드의 출력은?",
+     "quiz_id": "cpm4_2",
+     "code": "char &find(char s[], int i) { return s[i]; }\n\nchar s[] = \"hello\";\nfind(s, 0) = 'H';\ncout << s;",
+     "choices": [
+      "hello",
+      "Hello",
+      "hEllo",
+      "컴파일 오류"
+     ],
+     "answer_index": 1,
+     "explanation": "[color=#34d399]find[/color]가 s[0]의 [b][color=#f8fafc]참조[/color][/b]를 리턴해서, 대입문 왼쪽에서 원본 배열의 첫 글자를 바꿔요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "determined",
+     "text": "이번 단원 최빈출, [b][color=#f8fafc]복사 생성자[/color][/b]! 객체를 복사해서 만들 때, 값으로 넘길 때, 값으로 리턴할 때 불려.",
+     "card_title": "3. 복사 생성자 · 얕은/깊은 복사 [최빈출]",
+     "card_body": "• 형식: [color=#34d399]Circle(const Circle &c);[/color] — 매개변수는 [b][color=#f8fafc]자기 클래스의 참조[/color][/b]\n• 호출 시점: ① [color=#34d399]Circle b(a);[/color] / [color=#34d399]Circle b = a;[/color] ② 객체를 [b][color=#f8fafc]값으로[/color][/b] 함수에 전달 ③ 객체를 [b][color=#f8fafc]값으로[/color][/b] 리턴\n• 직접 안 만들면 컴파일러가 [b][color=#f8fafc]디폴트 복사 생성자[/color][/b](멤버 단순 복사 = 얕은 복사)를 만들어요.\n• 포인터 멤버가 있으면 얕은 복사 → 두 객체가 같은 메모리를 가리키다 [b][color=#f8fafc]이중 delete[/color][/b]로 오류!\n• 해결: 깊은 복사 — 새로 [color=#34d399]new[/color] 하고 내용을 복사",
+     "code": "class Person {\n    char *name;\npublic:\n    Person(const Person &p) {          // 깊은 복사\n        name = new char[strlen(p.name) + 1];\n        strcpy(name, p.name);\n    }\n    ~Person() { delete [] name; }\n};"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "smug",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "몇 번일까? 다음 코드에서 복사 생성자가 호출되는 횟수는?",
+     "quiz_id": "cpm4_3",
+     "code": "class T {\npublic:\n    T() { }\n    T(const T &t) { cout << \"C\"; }\n};\nvoid f(T t) { }\nint main() {\n    T a;\n    T b(a);\n    f(b);\n}",
+     "choices": [
+      "1번",
+      "2번",
+      "3번",
+      "0번"
+     ],
+     "answer_index": 1,
+     "explanation": "[color=#34d399]T b(a);[/color]에서 1번, 객체를 [b][color=#f8fafc]값으로[/color][/b] 넘기는 [color=#34d399]f(b)[/color]에서 1번, 총 2번이에요. 참조로 넘겼다면 1번!",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "error",
+     "expr": "panic",
+     "text": "포인터 멤버가 있는데 디폴트 복사 생성자를 쓰면 [b][color=#f8fafc]얕은 복사[/color][/b]가 돼서 같은 메모리를 두 번 delete해. 그래서 깊은 복사를 직접 만들어야 해!",
+     "card_title": "3. 복사 생성자 · 얕은/깊은 복사 [최빈출]",
+     "card_body": "• 형식: [color=#34d399]Circle(const Circle &c);[/color] — 매개변수는 [b][color=#f8fafc]자기 클래스의 참조[/color][/b]\n• 호출 시점: ① [color=#34d399]Circle b(a);[/color] / [color=#34d399]Circle b = a;[/color] ② 객체를 [b][color=#f8fafc]값으로[/color][/b] 함수에 전달 ③ 객체를 [b][color=#f8fafc]값으로[/color][/b] 리턴\n• 직접 안 만들면 컴파일러가 [b][color=#f8fafc]디폴트 복사 생성자[/color][/b](멤버 단순 복사 = 얕은 복사)를 만들어요.\n• 포인터 멤버가 있으면 얕은 복사 → 두 객체가 같은 메모리를 가리키다 [b][color=#f8fafc]이중 delete[/color][/b]로 오류!\n• 해결: 깊은 복사 — 새로 [color=#34d399]new[/color] 하고 내용을 복사",
+     "code": "class Person {\n    char *name;\npublic:\n    Person(const Person &p) {          // 깊은 복사\n        name = new char[strlen(p.name) + 1];\n        strcpy(name, p.name);\n    }\n    ~Person() { delete [] name; }\n};"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "wink",
+     "text": "실습 탭에서 복사 생성자가 언제 불리는지 추적해 봐 ♡",
+     "card_title": "4. 참조 매개변수로 객체 넘기기 [5장]",
+     "card_body": "• 값 전달: 복사 생성자 + 소멸자 호출 → 느리고, 원본은 안 바뀜\n• 참조 전달 [color=#34d399]void f(Circle &c)[/color]: 복사 없음, 원본을 직접 수정\n• 바꾸면 안 될 때는 [color=#34d399]const Circle &c[/color] → 복사 없이 안전하게 읽기만",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "id": "cpp_m5",
+   "lang": "C++",
+   "short": "Ch.5 함수 중복·static",
+   "title": "Ch.5 함수 중복 · 디폴트 매개변수 · static 멤버 (명품 C++ 6장 · 6주차)",
+   "subtitle": "함수 중복의 조건과 모호성, 디폴트 매개변수 규칙, 모든 객체가 공유하는 static 멤버를 정리해요.",
+   "tip": "리턴 타입만 다르면 중복 아님! static 멤버는 클래스 밖에서 꼭 선언!",
+   "simulators": [
+    {
+     "id": "cpp_trace_static",
+     "title": "static 멤버 공유 카운터 추적",
+     "kind": "trace",
+     "desc": "객체가 생기고 사라질 때 공유 변수 count가 어떻게 변하는지 봐요.",
+     "code": "class P {\npublic:\n    static int count;\n    P() { count++; }\n    ~P() { count--; }\n};\nint P::count = 0;\nint main() {\n    P a, b;\n    {\n        P c;\n        cout << P::count << \" \";\n    }\n    cout << P::count << endl;\n}",
+     "steps": [
+      {
+       "line": 7,
+       "vars": {
+        "P::count": "0"
+       },
+       "out": "",
+       "note": "static 멤버는 프로그램 시작 시 클래스 밖에서 초기화돼요."
+      },
+      {
+       "line": 9,
+       "vars": {
+        "P::count": "2",
+        "객체": "a, b"
+       },
+       "out": "",
+       "note": "a, b 생성 → 생성자가 count를 두 번 증가"
+      },
+      {
+       "line": 11,
+       "vars": {
+        "P::count": "3",
+        "객체": "a, b, c"
+       },
+       "out": "",
+       "note": "블록 안에서 c 생성"
+      },
+      {
+       "line": 12,
+       "vars": {
+        "P::count": "3",
+        "객체": "a, b, c"
+       },
+       "out": "3 ",
+       "note": "세 객체가 같은 count 하나를 공유해요."
+      },
+      {
+       "line": 13,
+       "vars": {
+        "P::count": "2",
+        "객체": "a, b"
+       },
+       "out": "",
+       "note": "블록 끝 → c 소멸, count--"
+      },
+      {
+       "line": 14,
+       "vars": {
+        "P::count": "2",
+        "객체": "a, b"
+       },
+       "out": "2\n",
+       "note": "클래스 이름으로 접근: P::count"
+      }
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "title": "1. 함수 중복 (overloading)",
+     "badge": "6주차",
+     "warn": false,
+     "body_bbcode": "• 같은 이름의 함수를 [b][color=#f8fafc]매개변수 타입이나 개수[/color][/b]를 다르게 해서 여러 개 만드는 것\n• [b][color=#fb7185]리턴 타입만 다른 건 중복이 아니에요[/color][/b] → 컴파일 오류\n• 생성자도 중복 가능 (가장 흔한 사례), 소멸자는 불가 (하나뿐)\n• 컴파일러가 호출할 함수를 결정 (정적 바인딩)",
+     "code": "int sum(int a, int b) { return a + b; }\ndouble sum(double a, double b) { return a + b; }\nint sum(int a, int b, int c) { return a + b + c; }",
+     "index": 0
+    },
+    {
+     "title": "2. 디폴트 매개변수",
+     "badge": "6장",
+     "warn": false,
+     "body_bbcode": "• [color=#34d399]void star(int n = 5);[/color] → [color=#34d399]star()[/color]는 [color=#34d399]star(5)[/color]와 같아요.\n• 디폴트 값은 [b][color=#f8fafc]오른쪽 끝부터[/color][/b] 연속으로만: [color=#34d399]f(int a, int b = 0, int c = 0)[/color] ○ / [color=#34d399]f(int a = 0, int b)[/color] ✗\n• 원형과 정의가 나뉘면 디폴트 값은 [b][color=#f8fafc]원형에만[/color][/b] 써요.\n• 디폴트 매개변수로 함수 중복을 간소화할 수 있어요.",
+     "code": "",
+     "index": 1
+    },
+    {
+     "title": "3. 함수 중복의 모호성",
+     "badge": "단골 함정",
+     "warn": true,
+     "body_bbcode": "• 형변환 모호성: [color=#34d399]f(float)[/color], [color=#34d399]f(double)[/color]이 있을 때 [color=#34d399]f(3)[/color] → 어느 쪽으로 변환할지 모호\n• 참조 모호성: [color=#34d399]f(int a)[/color], [color=#34d399]f(int &a)[/color] → [color=#34d399]f(n)[/color] 호출이 모호\n• 디폴트 모호성: [color=#34d399]f(char *s, int n = 0)[/color], [color=#34d399]f(char *s)[/color] → [color=#34d399]f(\"hi\")[/color]가 모호\n• 모호한 호출은 [b][color=#f8fafc]컴파일 오류[/color][/b]",
+     "code": "",
+     "index": 2
+    },
+    {
+     "title": "4. static 멤버",
+     "badge": "최빈출",
+     "warn": true,
+     "body_bbcode": "• [color=#34d399]static int count;[/color] — 클래스의 [b][color=#f8fafc]모든 객체가 공유[/color][/b]하는 멤버 (객체마다 따로 없음)\n• 반드시 클래스 밖에서 [b][color=#f8fafc]전역 공간에 선언[/color][/b]: [color=#34d399]int Person::count = 0;[/color]\n• 접근: [color=#34d399]Person::count[/color] (클래스 이름으로) 또는 [color=#34d399]객체.count[/color]\n• static 멤버 함수는 [b][color=#f8fafc]static 멤버만[/color][/b] 사용 가능, [color=#34d399]this[/color] 사용 불가\n• 객체 개수 세기, 공유 카운터, 유틸리티 함수([color=#34d399]Math::abs[/color])에 활용",
+     "code": "class Person {\npublic:\n    static int count;\n    Person() { count++; }\n    ~Person() { count--; }\n};\nint Person::count = 0;     // 클래스 밖 선언 필수!",
+     "index": 3
+    }
+   ],
+   "quizzes": [
+    {
+     "id": "cpm5_1",
+     "type": "multiple_choice",
+     "question": "다음 중 함수 중복이 [b][color=#f8fafc]성립하지 않는[/color][/b] 것은?",
+     "code": "",
+     "choices": [
+      "int f(int); / int f(int, int);",
+      "int f(int); / double f(double);",
+      "int f(int); / double f(int);",
+      "void f(char*); / void f(int);"
+     ],
+     "answer_index": 2,
+     "answer_text": "int f(int); / double f(int);",
+     "explanation": "매개변수가 똑같고 [b][color=#f8fafc]리턴 타입만[/color][/b] 다르면 컴파일러가 구분할 수 없어서 중복이 아니에요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm5_2",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "int f(int a = 0, int b = 0) { return a + b; }\ncout << f(2) << \" \" << f(2, 3) << \" \" << f();",
+     "choices": [
+      "2 5 0",
+      "2 5 5",
+      "0 5 0",
+      "2 0 5"
+     ],
+     "answer_index": 0,
+     "answer_text": "2 5 0",
+     "explanation": "[color=#34d399]f(2)[/color]는 b에 디폴트 값 0이 들어가서 2, [color=#34d399]f(2, 3)[/color]은 5, [color=#34d399]f()[/color]는 둘 다 디폴트라 0이에요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm5_3",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "class P {\npublic:\n    static int count;\n    P() { count++; }\n    ~P() { count--; }\n};\nint P::count = 0;\nint main() {\n    P a, b;\n    { P c; }\n    cout << P::count;\n}",
+     "choices": [
+      "1",
+      "2",
+      "3",
+      "0"
+     ],
+     "answer_index": 1,
+     "answer_text": "2",
+     "explanation": "static 멤버 count는 [b][color=#f8fafc]모든 객체가 공유[/color][/b]해요. 3개 생성되어 3이 됐다가, 블록이 끝나면서 c가 소멸해 2가 돼요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm5_4",
+     "type": "multiple_choice",
+     "question": "디폴트 매개변수 선언으로 [b][color=#f8fafc]옳은[/color][/b] 것은?",
+     "code": "",
+     "choices": [
+      "void f(int a = 1, int b);",
+      "void f(int a, int b = 2, int c);",
+      "void f(int a, int b = 2, int c = 3);",
+      "void f(int a = 1, int b, int c = 3);"
+     ],
+     "answer_index": 2,
+     "answer_text": "void f(int a, int b = 2, int c = 3);",
+     "explanation": "디폴트 값은 [b][color=#f8fafc]오른쪽 끝부터 연속으로[/color][/b]만 지정할 수 있어요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cpm5_5",
+     "type": "multiple_choice",
+     "question": "static 멤버 함수에 대한 설명으로 [b][color=#f8fafc]틀린[/color][/b] 것은?",
+     "code": "",
+     "choices": [
+      "클래스 이름으로 호출할 수 있다",
+      "this 포인터를 사용할 수 있다",
+      "static 멤버 변수에 접근할 수 있다",
+      "객체 없이도 호출할 수 있다"
+     ],
+     "answer_index": 1,
+     "answer_text": "this 포인터를 사용할 수 있다",
+     "explanation": "static 멤버 함수는 특정 객체에 속하지 않아서 [color=#34d399]this[/color]가 없어요. non-static 멤버도 사용할 수 없어요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "laugh",
+     "text": "같은 이름, 다른 매개변수! [b][color=#f8fafc]함수 중복[/color][/b]이면 sum 하나로 int도 double도 다 더할 수 있어.",
+     "card_title": "1. 함수 중복 (overloading) [6주차]",
+     "card_body": "• 같은 이름의 함수를 [b][color=#f8fafc]매개변수 타입이나 개수[/color][/b]를 다르게 해서 여러 개 만드는 것\n• [b][color=#fb7185]리턴 타입만 다른 건 중복이 아니에요[/color][/b] → 컴파일 오류\n• 생성자도 중복 가능 (가장 흔한 사례), 소멸자는 불가 (하나뿐)\n• 컴파일러가 호출할 함수를 결정 (정적 바인딩)",
+     "code": "int sum(int a, int b) { return a + b; }\ndouble sum(double a, double b) { return a + b; }\nint sum(int a, int b, int c) { return a + b + c; }"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "error",
+     "expr": "frustrated",
+     "text": "[b][color=#fb7185]함정[/color][/b] 리턴 타입만 다르면 중복이 아니야. 컴파일러는 매개변수만 보고 함수를 고르거든.",
+     "card_title": "1. 함수 중복 (overloading) [6주차]",
+     "card_body": "• 같은 이름의 함수를 [b][color=#f8fafc]매개변수 타입이나 개수[/color][/b]를 다르게 해서 여러 개 만드는 것\n• [b][color=#fb7185]리턴 타입만 다른 건 중복이 아니에요[/color][/b] → 컴파일 오류\n• 생성자도 중복 가능 (가장 흔한 사례), 소멸자는 불가 (하나뿐)\n• 컴파일러가 호출할 함수를 결정 (정적 바인딩)",
+     "code": "int sum(int a, int b) { return a + b; }\ndouble sum(double a, double b) { return a + b; }\nint sum(int a, int b, int c) { return a + b + c; }"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "확인! 다음 중 함수 중복이 [b][color=#f8fafc]성립하지 않는[/color][/b] 것은?",
+     "quiz_id": "cpm5_1",
+     "code": "",
+     "choices": [
+      "int f(int); / int f(int, int);",
+      "int f(int); / double f(double);",
+      "int f(int); / double f(int);",
+      "void f(char*); / void f(int);"
+     ],
+     "answer_index": 2,
+     "explanation": "매개변수가 똑같고 [b][color=#f8fafc]리턴 타입만[/color][/b] 다르면 컴파일러가 구분할 수 없어서 중복이 아니에요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "focus",
+     "text": "디폴트 매개변수는 인자를 생략하면 대신 들어가는 값이야. 단, [b][color=#f8fafc]오른쪽 끝부터[/color][/b] 연속으로만!",
+     "card_title": "2. 디폴트 매개변수 [6장]",
+     "card_body": "• [color=#34d399]void star(int n = 5);[/color] → [color=#34d399]star()[/color]는 [color=#34d399]star(5)[/color]와 같아요.\n• 디폴트 값은 [b][color=#f8fafc]오른쪽 끝부터[/color][/b] 연속으로만: [color=#34d399]f(int a, int b = 0, int c = 0)[/color] ○ / [color=#34d399]f(int a = 0, int b)[/color] ✗\n• 원형과 정의가 나뉘면 디폴트 값은 [b][color=#f8fafc]원형에만[/color][/b] 써요.\n• 디폴트 매개변수로 함수 중복을 간소화할 수 있어요.",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "tease",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "출력 문제! 다음 코드의 출력은?",
+     "quiz_id": "cpm5_2",
+     "code": "int f(int a = 0, int b = 0) { return a + b; }\ncout << f(2) << \" \" << f(2, 3) << \" \" << f();",
+     "choices": [
+      "2 5 0",
+      "2 5 5",
+      "0 5 0",
+      "2 0 5"
+     ],
+     "answer_index": 0,
+     "explanation": "[color=#34d399]f(2)[/color]는 b에 디폴트 값 0이 들어가서 2, [color=#34d399]f(2, 3)[/color]은 5, [color=#34d399]f()[/color]는 둘 다 디폴트라 0이에요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "confused",
+     "text": "함수 중복이랑 디폴트 매개변수를 같이 쓰면 [b][color=#f8fafc]모호성[/color][/b] 오류가 날 수 있어. 카드에 세 가지 유형 정리해 뒀어.",
+     "card_title": "3. 함수 중복의 모호성 [단골 함정]",
+     "card_body": "• 형변환 모호성: [color=#34d399]f(float)[/color], [color=#34d399]f(double)[/color]이 있을 때 [color=#34d399]f(3)[/color] → 어느 쪽으로 변환할지 모호\n• 참조 모호성: [color=#34d399]f(int a)[/color], [color=#34d399]f(int &a)[/color] → [color=#34d399]f(n)[/color] 호출이 모호\n• 디폴트 모호성: [color=#34d399]f(char *s, int n = 0)[/color], [color=#34d399]f(char *s)[/color] → [color=#34d399]f(\"hi\")[/color]가 모호\n• 모호한 호출은 [b][color=#f8fafc]컴파일 오류[/color][/b]",
+     "code": ""
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "determined",
+     "text": "이번 단원 하이라이트, [b][color=#f8fafc]static 멤버[/color][/b]! 모든 객체가 하나를 같이 써. 그리고 클래스 밖에서 [color=#34d399]int P::count = 0;[/color] 선언 필수!",
+     "card_title": "4. static 멤버 [최빈출]",
+     "card_body": "• [color=#34d399]static int count;[/color] — 클래스의 [b][color=#f8fafc]모든 객체가 공유[/color][/b]하는 멤버 (객체마다 따로 없음)\n• 반드시 클래스 밖에서 [b][color=#f8fafc]전역 공간에 선언[/color][/b]: [color=#34d399]int Person::count = 0;[/color]\n• 접근: [color=#34d399]Person::count[/color] (클래스 이름으로) 또는 [color=#34d399]객체.count[/color]\n• static 멤버 함수는 [b][color=#f8fafc]static 멤버만[/color][/b] 사용 가능, [color=#34d399]this[/color] 사용 불가\n• 객체 개수 세기, 공유 카운터, 유틸리티 함수([color=#34d399]Math::abs[/color])에 활용",
+     "code": "class Person {\npublic:\n    static int count;\n    Person() { count++; }\n    ~Person() { count--; }\n};\nint Person::count = 0;     // 클래스 밖 선언 필수!"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "smug",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "count는 몇일까? 다음 코드의 출력은?",
+     "quiz_id": "cpm5_3",
+     "code": "class P {\npublic:\n    static int count;\n    P() { count++; }\n    ~P() { count--; }\n};\nint P::count = 0;\nint main() {\n    P a, b;\n    { P c; }\n    cout << P::count;\n}",
+     "choices": [
+      "1",
+      "2",
+      "3",
+      "0"
+     ],
+     "answer_index": 1,
+     "explanation": "static 멤버 count는 [b][color=#f8fafc]모든 객체가 공유[/color][/b]해요. 3개 생성되어 3이 됐다가, 블록이 끝나면서 c가 소멸해 2가 돼요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "wink",
+     "text": "실습 탭에서 static 카운터가 객체 생성·소멸에 따라 어떻게 변하는지 추적해 봐. 다음은 프렌드와 연산자 중복이야 ♡",
+     "card_title": "4. static 멤버 [최빈출]",
+     "card_body": "• [color=#34d399]static int count;[/color] — 클래스의 [b][color=#f8fafc]모든 객체가 공유[/color][/b]하는 멤버 (객체마다 따로 없음)\n• 반드시 클래스 밖에서 [b][color=#f8fafc]전역 공간에 선언[/color][/b]: [color=#34d399]int Person::count = 0;[/color]\n• 접근: [color=#34d399]Person::count[/color] (클래스 이름으로) 또는 [color=#34d399]객체.count[/color]\n• static 멤버 함수는 [b][color=#f8fafc]static 멤버만[/color][/b] 사용 가능, [color=#34d399]this[/color] 사용 불가\n• 객체 개수 세기, 공유 카운터, 유틸리티 함수([color=#34d399]Math::abs[/color])에 활용",
+     "code": "class Person {\npublic:\n    static int count;\n    Person() { count++; }\n    ~Person() { count--; }\n};\nint Person::count = 0;     // 클래스 밖 선언 필수!"
+    }
+   ]
+  },
+  {
+   "id": "chap9",
+   "lang": "C++",
+   "short": "Ch.6 프렌드·연산자 중복",
+   "title": "Ch.6 프렌드와 연산자 중복 (명품 C++ 7장 · 7주차)",
+   "subtitle": "명품 C++ 7장 · 예제 12개 / 퀴즈 6개",
+   "tip": "프렌드: 다른 클래스의 특정 함수만 허용하려면 클래스 이름과 ::를 써요.",
+   "simulators": [
+    {
+     "id": "cpp_operator",
+     "title": "연산자 호출 변환기 (멤버 vs 프렌드)"
+    }
+   ],
+   "cards": [
+    {
+     "index": 0,
+     "title": "1. 30초 직관 개념 & 핵심 비유",
+     "badge": "7주차",
+     "warn": false,
+     "body_bbcode": "[b][color=#c4b5fd]직관 비유[/color][/b]\n두 잔을 섞은 결과를 새 잔에 담으면 +와 비슷해요. 첫 잔에 직접 부으면 +=처럼 첫 잔의 내용이 바뀌어요. 프렌드는 주인이 허락해서 재료 보관함까지 열 수 있는 손님이에요.\n\n• [b][color=#34d399]프렌드[/color][/b]: 클래스가 private와 protected 멤버 접근을 허용한 외부 함수 또는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 다른 클래스의 특정 함수만 허용하려면 클래스 이름과 ::를 써요.\n\n• [b][color=#34d399]연산자 중복[/color][/b]: 기존 연산자가 사용자 정의 타입에 적용될 때 호출할 함수를 정하는 문법이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 우선순위와 피연산자 수는 그대로예요.\n\n• [b][color=#34d399]참조 반환[/color][/b]: 이미 존재하는 객체를 다른 이름으로 계속 사용할 수 있게 돌려줘요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 지역 변수에 대한 참조는 함수가 끝나면 사용할 수 없어요.",
+     "code": ""
+    },
+    {
+     "index": 1,
+     "title": "2. 호출식에서 함수 모양 읽기",
+     "badge": "교재 7장",
+     "warn": false,
+     "body_bbcode": "[b]호출식  |  멤버 함수 호출  |  이 예제의 반환값[/b]\n• a + b  →  a.operator+(b)  →  합을 담은 새 객체\n• a += b  →  a.operator+=(b)  →  바뀐 a의 참조\n• ++a  →  a.operator++()  →  증가한 a의 참조\n• a++  →  a.operator++(0)  →  증가하기 전 값",
+     "code": ""
+    },
+    {
+     "index": 2,
+     "title": "3. 필수 예제 7-2 · 사각형의 가로와 세로 비교",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "Rect가 RectManager의 equals에 두 사각형의 치수를 읽을 권한을 줘요.\n\n[b][color=#34d399]예상 출력:[/color][/b]\nequal\n\n[b][color=#fb7185]실수 주의:[/color][/b] 넓이만 비교하면 가로와 세로가 뒤바뀐 사각형까지 같다고 판단해요.",
+     "code": "#include <iostream>\nusing namespace std;\nclass Rect;\nclass RectManager {\npublic:\n    bool equals(Rect r, Rect s);\n};\nclass Rect {\n    int width, height;\npublic:\n    Rect(int w, int h) : width(w), height(h) {}\n    friend bool RectManager::equals(Rect r, Rect s);\n};\nbool RectManager::equals(Rect r, Rect s) {\n    return r.width == s.width && r.height == s.height;\n}\nint main() {\n    Rect a(3, 4), b(3, 4);\n    RectManager man;\n    cout << (man.equals(a, b) ? \"equal\" : \"not equal\") << endl;\n}"
+    },
+    {
+     "index": 3,
+     "title": "4. 필수 예제 7-4 · 두 Power의 합",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "각 힘을 같은 종류끼리 더해 새 객체를 만들어요.\n\n[b][color=#34d399]예상 출력:[/color][/b]\nkick=3,punch=5\nkick=4,punch=6\nkick=7,punch=11\n\n[b][color=#fb7185]실수 주의:[/color][/b] +에서 왼쪽 객체까지 수정하면 다음 계산의 시작값이 달라져요.",
+     "code": "#include <iostream>\nusing namespace std;\nclass Power {\n    int kick, punch;\npublic:\n    Power(int k = 0, int p = 0) : kick(k), punch(p) {}\n    void show() const {\n        cout << \"kick=\" << kick << \",punch=\" << punch << endl;\n    }\n    Power operator+(const Power& rhs) const {\n        return Power(kick + rhs.kick, punch + rhs.punch);\n    }\n};\nint main() {\n    Power a(3, 5), b(4, 6), c;\n    c = a + b;\n    a.show();\n    b.show();\n    c.show();\n}"
+    },
+    {
+     "index": 4,
+     "title": "5. 필수 예제 7-6 · 누적한 객체의 참조 반환",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "갱신한 a 자체를 참조로 돌려주므로 c에 그 값이 복사돼요.\n\n[b][color=#34d399]예상 출력:[/color][/b]\nkick=3,punch=5\nkick=4,punch=6\nkick=7,punch=11\nkick=7,punch=11\n\n[b][color=#fb7185]실수 주의:[/color][/b] 반환형에서 &를 빼면 연쇄 연산의 두 번째 변경이 복사본에 적용돼요.",
+     "code": "#include <iostream>\nusing namespace std;\nclass Power {\n    int kick, punch;\npublic:\n    Power(int k = 0, int p = 0) : kick(k), punch(p) {}\n    void show() const {\n        cout << \"kick=\" << kick << \",punch=\" << punch << endl;\n    }\n    Power& operator+=(const Power& rhs) {\n        kick += rhs.kick;\n        punch += rhs.punch;\n        return *this;\n    }\n};\nint main() {\n    Power a(3, 5), b(4, 6), c;\n    a.show();\n    b.show();\n    c = a += b;\n    a.show();\n    c.show();\n}"
+    }
+   ],
+   "quizzes": [
+    {
+     "id": "chap9_q1",
+     "type": "fill_blank",
+     "question": "equals만 Rect의 비공개 멤버에 접근하도록 빈칸을 채우세요.",
+     "code": "friend bool ____::equals(Rect r, Rect s);",
+     "choices": [
+      "Rect",
+      "RectManager",
+      "Power",
+      "friend"
+     ],
+     "answer_index": 1,
+     "answer_text": "RectManager",
+     "explanation": "함수가 원래 소속된 클래스 이름을 범위 지정 연산자 앞에 써요.",
+     "npc_correct": "맞았어! equals를 선언한 클래스를 찾아봐.",
+     "npc_wrong": "다시 한번 볼까? equals를 선언한 클래스를 찾아봐."
+    },
+    {
+     "id": "chap9_q2",
+     "type": "short_answer",
+     "question": "a가 왼쪽 피연산자인 멤버 함수 호출은 무엇인가요?",
+     "code": "a + b",
+     "choices": [
+      "a.operator+(b)",
+      "b.operator+(a)",
+      "operator+(a, b)",
+      "a.operator+()"
+     ],
+     "answer_index": 0,
+     "answer_text": "a.operator+(b)",
+     "explanation": "멤버 방식에서는 왼쪽 객체가 호출 대상이 되고 오른쪽 객체가 인수로 들어가요.",
+     "npc_correct": "맞았어! 점 앞에 놓일 객체를 먼저 골라 봐.",
+     "npc_wrong": "다시 한번 볼까? 점 앞에 놓일 객체를 먼저 골라 봐."
+    },
+    {
+     "id": "chap9_q3",
+     "type": "fill_blank",
+     "question": "같은 a에 연속으로 더하려면 어떤 반환형을 넣어야 하나요?",
+     "code": "____ operator+=(const Power& rhs);",
+     "choices": [
+      "Power",
+      "int",
+      "Power&",
+      "void"
+     ],
+     "answer_index": 2,
+     "answer_text": "Power&",
+     "explanation": "변경한 객체를 계속 가리키도록 참조를 반환해요.",
+     "npc_correct": "맞았어! 괄호 안의 결과가 a의 다른 이름이어야 해.",
+     "npc_wrong": "다시 한번 볼까? 괄호 안의 결과가 a의 다른 이름이어야 해."
+    },
+    {
+     "id": "chap9_q4",
+     "type": "ox",
+     "question": "후위 ++의 int 매개변수는 증가량을 지정한다.",
+     "code": "Power operator++(int x);",
+     "choices": [
+      "O",
+      "X"
+     ],
+     "answer_index": 1,
+     "answer_text": "X",
+     "explanation": "여기서 int는 전위 형식과 후위 형식을 구분해요.",
+     "npc_correct": "맞았어! 증가량은 함수 본문에서 정해.",
+     "npc_wrong": "다시 한번 볼까? 증가량은 함수 본문에서 정해."
+    },
+    {
+     "id": "chap9_q5",
+     "type": "short_answer",
+     "question": "실행 후 b의 kick 값은 얼마인가요?",
+     "code": "Power a(3,5), b;\nb = a++;",
+     "choices": [
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "answer_index": 1,
+     "answer_text": "3",
+     "explanation": "a가 증가하기 전에 저장한 값이 b에 들어가요.",
+     "npc_correct": "맞았어! 복사 시점에 a의 kick을 읽어 봐.",
+     "npc_wrong": "다시 한번 볼까? 복사 시점에 a의 kick을 읽어 봐."
+    },
+    {
+     "id": "chap9_q6",
+     "type": "fill_blank",
+     "question": "프렌드 함수가 원래 잔에 샷을 추가하려면 어떤 매개변수가 필요한가요?",
+     "code": "friend Coffee& operator+=(____ a, int shots);",
+     "choices": [
+      "Coffee",
+      "const Coffee&",
+      "Coffee*",
+      "Coffee&"
+     ],
+     "answer_index": 3,
+     "answer_text": "Coffee&",
+     "explanation": "수정 가능한 참조를 받아야 호출자가 넘긴 잔을 바꿀 수 있어요.",
+     "npc_correct": "맞았어! 복사 여부와 수정 권한을 같이 확인해.",
+     "npc_wrong": "다시 한번 볼까? 복사 여부와 수정 권한을 같이 확인해."
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "default",
+     "text": "예제쨩이랑 커피 두 잔을 더해 볼까? 어느 잔의 재료가 바뀌는지 먼저 짚어 보자.",
+     "card_title": "Ch.6 프렌드와 연산자 중복 (7주차)",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n두 잔을 섞은 결과를 새 잔에 담으면 +와 비슷해요. 첫 잔에 직접 부으면 +=처럼 첫 잔의 내용이 바뀌어요. 프렌드는 주인이 허락해서 재료 보관함까지 열 수 있는 손님이에요.\n\n• [b][color=#34d399]프렌드[/color][/b]: 클래스가 private와 protected 멤버 접근을 허용한 외부 함수 또는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 다른 클래스의 특정 함수만 허용하려면 클래스 이름과 ::를 써요.\n\n• [b][color=#34d399]연산자 중복[/color][/b]: 기존 연산자가 사용자 정의 타입에 적용될 때 호출할 함수를 정하는 문법이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 우선순위와 피연산자 수는 그대로예요.\n\n• [b][color=#34d399]참조 반환[/color][/b]: 이미 존재하는 객체를 다른 이름으로 계속 사용할 수 있게 돌려줘요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 지역 변수에 대한 참조는 함수가 끝나면 사용할 수 없어요.",
+     "code": ""
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "a + b, a += b, a++ 옆에 원본과 반환값을 따로 적어 봐.",
+     "card_title": "Ch.6 프렌드와 연산자 중복 (7주차)",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n두 잔을 섞은 결과를 새 잔에 담으면 +와 비슷해요. 첫 잔에 직접 부으면 +=처럼 첫 잔의 내용이 바뀌어요. 프렌드는 주인이 허락해서 재료 보관함까지 열 수 있는 손님이에요.\n\n• [b][color=#34d399]프렌드[/color][/b]: 클래스가 private와 protected 멤버 접근을 허용한 외부 함수 또는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 다른 클래스의 특정 함수만 허용하려면 클래스 이름과 ::를 써요.\n\n• [b][color=#34d399]연산자 중복[/color][/b]: 기존 연산자가 사용자 정의 타입에 적용될 때 호출할 함수를 정하는 문법이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 우선순위와 피연산자 수는 그대로예요.\n\n• [b][color=#34d399]참조 반환[/color][/b]: 이미 존재하는 객체를 다른 이름으로 계속 사용할 수 있게 돌려줘요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 지역 변수에 대한 참조는 함수가 끝나면 사용할 수 없어요.",
+     "code": ""
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "먼저 30초 직관부터 잡자! 두 잔을 섞은 결과를 새 잔에 담으면 +와 비슷해요. 첫 잔에 직접 부으면 +=처럼 첫 잔의 내용이 바뀌어요. 프렌드는 주인이 허락해서 재료 보관함까지 열 수 있는 손님이에요.",
+     "card_title": "1. 30초 직관 개념 & 핵심 비유",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n두 잔을 섞은 결과를 새 잔에 담으면 +와 비슷해요. 첫 잔에 직접 부으면 +=처럼 첫 잔의 내용이 바뀌어요. 프렌드는 주인이 허락해서 재료 보관함까지 열 수 있는 손님이에요.\n\n• [b][color=#34d399]프렌드[/color][/b]: 클래스가 private와 protected 멤버 접근을 허용한 외부 함수 또는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 다른 클래스의 특정 함수만 허용하려면 클래스 이름과 ::를 써요.\n\n• [b][color=#34d399]연산자 중복[/color][/b]: 기존 연산자가 사용자 정의 타입에 적용될 때 호출할 함수를 정하는 문법이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 우선순위와 피연산자 수는 그대로예요.\n\n• [b][color=#34d399]참조 반환[/color][/b]: 이미 존재하는 객체를 다른 이름으로 계속 사용할 수 있게 돌려줘요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 지역 변수에 대한 참조는 함수가 끝나면 사용할 수 없어요.",
+     "code": ""
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "시험 지정 예제 [b][color=#34d399]7-2 (사각형의 가로와 세로 비교)[/color][/b]를 같이 보자. Rect가 RectManager의 equals에 두 사각형의 치수를 읽을 권한을 줘요. 핵심 포인트: 본문에서 치수를 읽는 일은 Rect 정의 뒤로 미뤄.",
+     "card_title": "3. 필수 예제 7-2 · 사각형의 가로와 세로 비교",
+     "card_body": "예상 출력:\nequal",
+     "code": "#include <iostream>\nusing namespace std;\nclass Rect;\nclass RectManager {\npublic:\n    bool equals(Rect r, Rect s);\n};\nclass Rect {\n    int width, height;\npublic:\n    Rect(int w, int h) : width(w), height(h) {}\n    friend bool RectManager::equals(Rect r, Rect s);\n};\nbool RectManager::equals(Rect r, Rect s) {\n    return r.width == s.width && r.height == s.height;\n}\nint main() {\n    Rect a(3, 4), b(3, 4);\n    RectManager man;\n    cout << (man.equals(a, b) ? \"equal\" : \"not equal\") << endl;\n}"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "prompt": "자, 이쯤에서 실전 감각 테스트! equals만 Rect의 비공개 멤버에 접근하도록 빈칸을 채우세요.",
+     "quiz_id": "chap9_q1",
+     "code": "friend bool ____::equals(Rect r, Rect s);",
+     "choices": [
+      "Rect",
+      "RectManager",
+      "Power",
+      "friend"
+     ],
+     "answer_index": 1,
+     "explanation": "함수가 원래 소속된 클래스 이름을 범위 지정 연산자 앞에 써요.",
+     "react_correct": "맞았어! equals를 선언한 클래스를 찾아봐.",
+     "react_wrong": "다시 한번 볼까? equals를 선언한 클래스를 찾아봐."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "default",
+     "text": "다음은 [b][color=#c4b5fd]7-4 (두 Power의 합)[/color][/b]야. 각 힘을 같은 종류끼리 더해 새 객체를 만들어요. 특히 +에서 왼쪽 객체까지 수정하면 다음 계산의 시작값이 달라져요.",
+     "card_title": "4. 필수 예제 7-4 · 두 Power의 합",
+     "card_body": "예상 출력:\nkick=3,punch=5\nkick=4,punch=6\nkick=7,punch=11",
+     "code": "#include <iostream>\nusing namespace std;\nclass Power {\n    int kick, punch;\npublic:\n    Power(int k = 0, int p = 0) : kick(k), punch(p) {}\n    void show() const {\n        cout << \"kick=\" << kick << \",punch=\" << punch << endl;\n    }\n    Power operator+(const Power& rhs) const {\n        return Power(kick + rhs.kick, punch + rhs.punch);\n    }\n};\nint main() {\n    Power a(3, 5), b(4, 6), c;\n    c = a + b;\n    a.show();\n    b.show();\n    c.show();\n}"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "prompt": "이번 챕터 마무리 퀴즈! 맞히면 호감도 보너스 줄게 ♡ a가 왼쪽 피연산자인 멤버 함수 호출은 무엇인가요?",
+     "quiz_id": "chap9_q2",
+     "code": "a + b",
+     "choices": [
+      "a.operator+(b)",
+      "b.operator+(a)",
+      "operator+(a, b)",
+      "a.operator+()"
+     ],
+     "answer_index": 0,
+     "explanation": "멤버 방식에서는 왼쪽 객체가 호출 대상이 되고 오른쪽 객체가 인수로 들어가요.",
+     "react_correct": "맞았어! 점 앞에 놓일 객체를 먼저 골라 봐.",
+     "react_wrong": "다시 한번 볼까? 점 앞에 놓일 객체를 먼저 골라 봐."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "text": "Ch.6 프렌드와 연산자 중복 스토리 수업 완료! 데이트 모드에서 시뮬레이터랑 나머지 퀴즈(6문항)도 꼭 풀어보고, 코드 도감에서 전체 예제 12개도 체크해 둬 ♡",
+     "card_title": "2. 호출식에서 함수 모양 읽기",
+     "card_body": "[b]호출식  |  멤버 함수 호출  |  이 예제의 반환값[/b]\n• a + b  →  a.operator+(b)  →  합을 담은 새 객체\n• a += b  →  a.operator+=(b)  →  바뀐 a의 참조\n• ++a  →  a.operator++()  →  증가한 a의 참조\n• a++  →  a.operator++(0)  →  증가하기 전 값",
+     "code": ""
+    }
+   ],
+   "example_ids": [
+    "7-2",
+    "7-4",
+    "7-6",
+    "7-7",
+    "7-8",
+    "7-10",
+    "prac7-2",
+    "prac7-12",
+    "prac7-22",
+    "prac7-1",
+    "practice7-6",
+    "과제2-1 (교재 7-12)"
+   ]
+  }
+ ]
 }

@@ -1,133 +1,137 @@
 {
-  "game_title": "C/C++ Yeze",
-  "catchphrase": "컴파일은 실패해도, 우리의 사랑은 예외 처리되지 않아. ♡",
-  "heroine": "C++ 예제쨩",
-  "pet_lines": [
-    {
-      "mood": "happy",
-      "expr": "laugh",
-      "text": "헤헤, {name} 파이팅! 오늘 나랑 같이 정리하면 시험은 무조건 A+ 각이야! ♡"
-    },
-    {
-      "mood": "explain",
-      "expr": "tease",
-      "text": "후훗, 혹시 scanf에 & 빼먹거나 virtual 빼먹고 나 누른 건 아니지? 다 지켜보고 있다구~!"
-    },
-    {
-      "mood": "default",
-      "expr": "soft_smile",
-      "text": "너무 긴장하지 마! 원리만 잡으면 오픈북 찾기도, 손코딩도 술술 풀릴 거야 ♡"
-    },
-    {
-      "mood": "error",
-      "expr": "shocked",
-      "text": "으앗! 갑자기 쓰다듬으면 segmentation fault 나버린다구…!! 얼른 다음 문제 풀자!"
-    },
-    {
-      "mood": "happy",
-      "expr": "shy",
-      "text": "그, 그렇게 계속 쳐다보면… 내 포인터가 어딜 가리켜야 할지 모르겠잖아 ///"
-    },
-    {
-      "mood": "explain",
-      "expr": "sleepy",
-      "text": "후아암… 밤샘 코딩은 금지야. 잠도 디버깅의 일부라구, {name}."
-    },
-    {
-      "mood": "happy",
-      "expr": "proud",
-      "text": "끝까지 포기하지 않고 공부하는 모습 정말 멋져! 내가 옆에서 계속 응원해줄게 ♡"
-    },
-    {
-      "mood": "error",
-      "expr": "pout",
-      "text": "흥, 오답노트 쌓아두고 안 보면 삐질 거야. 틀린 문제가 제일 좋은 선생님이라구!"
-    },
-    {
-      "mood": "happy",
-      "expr": "wink",
-      "text": "세미콜론 하나 빠져도 나는 {name}을 컴파일해줄게. 대신 시험지엔 꼭 붙이기다? ♡"
-    },
-    {
-      "mood": "explain",
-      "expr": "determined",
-      "text": "좋아, 오늘 목표 하나만 정하자! 한 단원 끝내기, 콜?"
-    }
-  ],
-  "openbooks": [
-    {
-      "title": "C언어 기말 10페이지 요약본",
-      "url": "openbook/c_summary_10p.html"
-    },
-    {
-      "title": "C언어 초보자맞춤 실전공략집",
-      "url": "openbook/c_beginner_guide.html"
-    },
-    {
-      "title": "C++ 기말고사 오픈북 교재 (51예제)",
-      "url": "openbook/cpp_openbook.html"
-    }
-  ],
-  "routes": [
-    {
-      "id": "c_part1",
-      "code": "C Part.1",
-      "title": "첫 만남",
-      "tagline": "기초 문법 · static · 재귀 · 배열 · 정렬 · 이진탐색",
-      "lang": "C",
-      "accent": "#34d399",
-      "bg": "res://assets/bg/bg_campus_sunset.jpg",
-      "cg": "res://assets/cg/cg_c_part1.jpg",
-      "cg_title": "Memory #01 — 노을 진 실습실의 첫 컴파일",
-      "file": "res://data/route_c_part1.json",
-      "chapter_count": 2,
-      "quiz_count": 6,
-      "sim_count": 2
-    },
-    {
-      "id": "c_part2",
-      "code": "C Part.2",
-      "title": "너의 주소를 알고 싶어",
-      "tagline": "포인터 *p++ · 이중포인터 · 문자열 · 구조체 · 파일 I/O · 연결리스트",
-      "lang": "C",
-      "accent": "#38bdf8",
-      "bg": "res://assets/bg/bg_studio_night.jpg",
-      "cg": "res://assets/cg/cg_c_part2.jpg",
-      "cg_title": "Memory #02 — 내 마음을 가리키는 단 하나의 포인터",
-      "file": "res://data/route_c_part2.json",
-      "chapter_count": 7,
-      "quiz_count": 21,
-      "sim_count": 7
-    },
-    {
-      "id": "cpp_part1",
-      "code": "C++ Part.1",
-      "title": "클래스메이트",
-      "tagline": "프렌드 · 연산자 중복 · 상속 · 가상 함수 · 추상 클래스",
-      "lang": "C++",
-      "accent": "#a78bfa",
-      "bg": "res://assets/bg/bg_campus_sunset.jpg",
-      "cg": "res://assets/cg/cg_cpp_part1.jpg",
-      "cg_title": "Memory #03 — 같은 스코프, 나란히 쓴 이어폰",
-      "file": "res://data/route_cpp_part1.json",
-      "chapter_count": 3,
-      "quiz_count": 19,
-      "sim_count": 3
-    },
-    {
-      "id": "cpp_part2",
-      "code": "C++ Part.2",
-      "title": "예외적인 사랑",
-      "tagline": "템플릿 · STL · 스트림/파일 I/O · try-catch 예외처리 · 스레드",
-      "lang": "C++",
-      "accent": "#f472b6",
-      "bg": "res://assets/bg/bg_studio_night.jpg",
-      "cg": "res://assets/cg/cg_cpp_part2.jpg",
-      "cg_title": "Memory #04 — 예외 처리되지 않는 우리의 엔딩",
-      "file": "res://data/route_cpp_part2.json",
-      "chapter_count": 3,
-      "quiz_count": 21,
-      "sim_count": 3
-    }
-  ]
+ "game_title": "C/C++ Yeze",
+ "catchphrase": "컴파일은 실패해도, 우리의 사랑은 예외 처리되지 않아. ♡",
+ "heroine": "C++ 예제쨩",
+ "pet_lines": [
+  {
+   "mood": "happy",
+   "expr": "laugh",
+   "text": "헤헤, {name} 파이팅! 오늘 나랑 같이 정리하면 시험은 무조건 A+ 각이야! ♡"
+  },
+  {
+   "mood": "explain",
+   "expr": "tease",
+   "text": "후훗, 혹시 scanf에 & 빼먹거나 virtual 빼먹고 나 누른 건 아니지? 다 지켜보고 있다구~!"
+  },
+  {
+   "mood": "default",
+   "expr": "soft_smile",
+   "text": "너무 긴장하지 마! 원리만 잡으면 오픈북 찾기도, 손코딩도 술술 풀릴 거야 ♡"
+  },
+  {
+   "mood": "error",
+   "expr": "shocked",
+   "text": "으앗! 갑자기 쓰다듬으면 segmentation fault 나버린다구…!! 얼른 다음 문제 풀자!"
+  },
+  {
+   "mood": "happy",
+   "expr": "shy",
+   "text": "그, 그렇게 계속 쳐다보면… 내 포인터가 어딜 가리켜야 할지 모르겠잖아 ///"
+  },
+  {
+   "mood": "explain",
+   "expr": "sleepy",
+   "text": "후아암… 밤샘 코딩은 금지야. 잠도 디버깅의 일부라구, {name}."
+  },
+  {
+   "mood": "happy",
+   "expr": "proud",
+   "text": "끝까지 포기하지 않고 공부하는 모습 정말 멋져! 내가 옆에서 계속 응원해줄게 ♡"
+  },
+  {
+   "mood": "error",
+   "expr": "pout",
+   "text": "흥, 오답노트 쌓아두고 안 보면 삐질 거야. 틀린 문제가 제일 좋은 선생님이라구!"
+  },
+  {
+   "mood": "happy",
+   "expr": "wink",
+   "text": "세미콜론 하나 빠져도 나는 {name}을 컴파일해줄게. 대신 시험지엔 꼭 붙이기다? ♡"
+  },
+  {
+   "mood": "explain",
+   "expr": "determined",
+   "text": "좋아, 오늘 목표 하나만 정하자! 한 단원 끝내기, 콜?"
+  }
+ ],
+ "openbooks": [
+  {
+   "title": "C언어 기말 10페이지 요약본",
+   "url": "openbook/c_summary_10p.html"
+  },
+  {
+   "title": "C언어 초보자맞춤 실전공략집",
+   "url": "openbook/c_beginner_guide.html"
+  },
+  {
+   "title": "C++ 기말고사 오픈북 교재 (51예제)",
+   "url": "openbook/cpp_openbook.html"
+  }
+ ],
+ "routes": [
+  {
+   "id": "c_part1",
+   "code": "C Part.1",
+   "title": "첫 만남",
+   "tagline": "1~7주차 · 자료형 · 연산자 · 조건문 · 반복문 · 함수 · static · 재귀",
+   "lang": "C",
+   "accent": "#34d399",
+   "bg": "res://assets/bg/bg_campus_sunset.jpg",
+   "cg": "res://assets/cg/cg_c_part1.jpg",
+   "cg_title": "Memory #01 — 노을 진 실습실의 첫 컴파일",
+   "file": "res://data/route_c_part1.json",
+   "chapter_count": 6,
+   "quiz_count": 29,
+   "sim_count": 6,
+   "exam": "중간고사"
+  },
+  {
+   "id": "c_part2",
+   "code": "C Part.2",
+   "title": "너의 주소를 알고 싶어",
+   "tagline": "9~14주차 · 배열 · 포인터 · 문자열 · 구조체 · 파일 · 동적 할당",
+   "lang": "C",
+   "accent": "#38bdf8",
+   "bg": "res://assets/bg/bg_studio_night.jpg",
+   "cg": "res://assets/cg/cg_c_part2.jpg",
+   "cg_title": "Memory #02 — 내 마음을 가리키는 단 하나의 포인터",
+   "file": "res://data/route_c_part2.json",
+   "chapter_count": 8,
+   "quiz_count": 24,
+   "sim_count": 8,
+   "exam": "기말고사"
+  },
+  {
+   "id": "cpp_part1",
+   "code": "C++ Part.1",
+   "title": "클래스메이트",
+   "tagline": "1~7주차 · 기본 입출력 · 클래스 · 객체 포인터 · 참조 · 복사 생성자 · static · 연산자 중복",
+   "lang": "C++",
+   "accent": "#a78bfa",
+   "bg": "res://assets/bg/bg_campus_sunset.jpg",
+   "cg": "res://assets/cg/cg_cpp_part1.jpg",
+   "cg_title": "Memory #03 — 같은 스코프, 나란히 쓴 이어폰",
+   "file": "res://data/route_cpp_part1.json",
+   "chapter_count": 6,
+   "quiz_count": 31,
+   "sim_count": 6,
+   "exam": "중간고사"
+  },
+  {
+   "id": "cpp_part2",
+   "code": "C++ Part.2",
+   "title": "예외적인 사랑",
+   "tagline": "9~14주차 · 상속 · 가상 함수 · 템플릿/STL · 입출력 · 예외 처리",
+   "lang": "C++",
+   "accent": "#f472b6",
+   "bg": "res://assets/bg/bg_studio_night.jpg",
+   "cg": "res://assets/cg/cg_cpp_part2.jpg",
+   "cg_title": "Memory #04 — 예외 처리되지 않는 우리의 엔딩",
+   "file": "res://data/route_cpp_part2.json",
+   "chapter_count": 5,
+   "quiz_count": 34,
+   "sim_count": 5,
+   "exam": "기말고사"
+  }
+ ]
 }

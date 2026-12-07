@@ -184,13 +184,15 @@ func _build_ui() -> void:
 	_list.add_child(_routes_box)
 
 	_list.add_child(_gap(26))
-	_list.add_child(UiKit.make_caps_label("FINAL EXAM", 12, UiKit.COL_PURPLE))
+	_list.add_child(UiKit.make_caps_label("EXAM BOSS", 12, UiKit.COL_PURPLE))
 	_list.add_child(_gap(10))
-	var exams := HBoxContainer.new()
-	exams.add_theme_constant_override("separation", 8)
+	var exams := GridContainer.new()
+	exams.columns = 2
+	exams.add_theme_constant_override("h_separation", 8)
+	exams.add_theme_constant_override("v_separation", 8)
 	_list.add_child(exams)
-	exams.add_child(_exam_button("c_boss", "C 기말 보스전"))
-	exams.add_child(_exam_button("cpp_boss", "C++ 기말 보스전"))
+	for kind in ["c_mid", "cpp_mid", "c_boss", "cpp_boss"]:
+		exams.add_child(_exam_button(kind, DataLoader.boss_name(kind)))
 
 	_list.add_child(_gap(20))
 	var line := HSeparator.new()
@@ -274,7 +276,8 @@ func _refresh_exam_labels(node: Node) -> void:
 	for c in node.get_children():
 		if c is Button and c.has_meta("kind"):
 			var kind: String = c.get_meta("kind")
-			c.text = "%s\n15제  ·  최고 %d / 15" % [str(c.get_meta("label")), int(GameState.boss_best.get(kind, 0))]
+			var n := DataLoader.get_boss_questions(kind).size()
+			c.text = "%s\n%d제  ·  최고 %d / %d" % [str(c.get_meta("label")), n, int(GameState.boss_best.get(kind, 0)), n]
 		else:
 			_refresh_exam_labels(c)
 
@@ -334,7 +337,13 @@ func _route_row(r: Dictionary, idx: int) -> PanelContainer:
 	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	head.add_child(tv)
-	tv.add_child(UiKit.make_caps_label(str(r.get("code", "")).to_upper(), 10, UiKit.COL_DIM))
+	var exam := str(r.get("exam", ""))
+	var exam_hex := "#cbbcff" if exam == "중간고사" else "#ff9ac1"
+	var tag := UiKit.make_caps_label(str(r.get("code", "")).to_upper(), 10, UiKit.COL_DIM)
+	tag.text = tag.text + ("   ·   " + exam if exam != "" else "")
+	if exam != "":
+		tag.add_theme_color_override("font_color", Color(exam_hex))
+	tv.add_child(tag)
 	var t := UiKit.make_section_label(str(r.get("title", "")), 19, Color.WHITE if selected else Color("#dcd7ee"))
 	tv.add_child(t)
 	if selected:
@@ -486,8 +495,8 @@ func _make_fade(horizontal: bool) -> GradientTexture2D:
 		g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
 		g.colors = PackedColorArray([Color(ink, 0.0), Color(ink, 0.25), Color(ink, 1.0)])
 	else:
-		g.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
-		g.colors = PackedColorArray([Color(ink, 0.15), Color(ink, 0.35), Color(ink, 1.0)])
+		g.offsets = PackedFloat32Array([0.0, 0.16, 0.5, 1.0])
+		g.colors = PackedColorArray([Color(ink, 0.7), Color(ink, 0.15), Color(ink, 0.35), Color(ink, 1.0)])
 	var gt := GradientTexture2D.new()
 	gt.gradient = g
 	gt.width = 256 if horizontal else 8

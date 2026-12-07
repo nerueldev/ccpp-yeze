@@ -455,7 +455,7 @@ func show_date(route_id: String, chapter_id: String = "", initial_tab: String = 
 func show_boss(kind: String) -> void:
 	set_background("res://assets/bg/bg_studio_night.jpg")
 	var scr: Control = BossBattleScript.new()
-	var label := "C 최종 보스전 (15제)" if kind == "c_boss" else "C++ 최종 보스전 (15제)"
+	var label := "%s (%d제)" % [DataLoader.boss_name(kind), DataLoader.get_boss_questions(kind).size()]
 	_swap_screen(scr, true, label)
 	_restore_home_to_hub()
 	scr.back_to_hub.connect(show_hub)
@@ -466,7 +466,7 @@ func show_boss(kind: String) -> void:
 func show_codex(initial_lang: String = "cpp") -> void:
 	set_background("res://assets/bg/bg_studio_night.jpg")
 	var scr: Control = CodeCodexScript.new()
-	_swap_screen(scr, true, "코드 도감 & 오픈북 (83항목)")
+	_swap_screen(scr, true, "코드 도감 & 오픈북 (%d항목)" % (DataLoader.get_c_cards().size() + DataLoader.get_cpp_examples().size()))
 	_restore_home_to_hub()
 	scr.back_to_hub.connect(show_hub)
 	scr.setup(initial_lang)

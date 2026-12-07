@@ -173,7 +173,7 @@ func _make_empty_card() -> PanelContainer:
 	v.add_child(t)
 
 	var msg := Label.new()
-	msg.text = "틀린 문제가 하나도 없어! 이대로면 기말고사도 예외 없이 A+이야.\n새로운 단원이나 보스전에 도전해서 실력을 더 뽐내 볼까? ♡"
+	msg.text = "틀린 문제가 하나도 없어! 이대로면 시험도 예외 없이 A+이야.\n새로운 단원이나 보스전에 도전해서 실력을 더 뽐내 볼까? ♡"
 	msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	msg.add_theme_font_size_override("font_size", 15)
