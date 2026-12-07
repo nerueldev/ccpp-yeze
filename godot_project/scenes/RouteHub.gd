@@ -13,6 +13,8 @@ signal back_to_title
 
 var _sprite: TextureRect
 var _sprite_btn: Button
+var _hero_fade: TextureRect
+var _face: TextureRect
 var _bubble: PanelContainer
 var _bubble_holder: VBoxContainer
 var _bubble_lbl: Label
@@ -53,11 +55,16 @@ func _default_route() -> String:
 func _build_ui() -> void:
 	# Stage: Yeje
 	_sprite = TextureRect.new()
-	_sprite.texture = DataLoader.get_yeje_sprite("happy")
+	_sprite.texture = DataLoader.get_yeje_texture("default")
 	_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_sprite)
+	_hero_fade = TextureRect.new()
+	_hero_fade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_hero_fade.stretch_mode = TextureRect.STRETCH_SCALE
+	_hero_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_hero_fade)
 
 	_sprite_btn = Button.new()
 	_sprite_btn.flat = true
@@ -81,9 +88,27 @@ func _build_ui() -> void:
 	add_child(_bubble_holder)
 	_bubble_holder.add_child(_bubble)
 	_bubble.minimum_size_changed.connect(func(): _layout.call_deferred())
+	var bh := HBoxContainer.new()
+	bh.add_theme_constant_override("separation", 14)
+	_bubble.add_child(bh)
+	var face_frame := Panel.new()
+	face_frame.custom_minimum_size = Vector2(60, 78)
+	face_frame.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	face_frame.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+	face_frame.add_theme_stylebox_override("panel", UiKit.raw_style(Color("#e9e2fb"), Color(0, 0, 0, 0), 8, 0, 0, 0))
+	face_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bh.add_child(face_frame)
+	_face = TextureRect.new()
+	_face.texture = DataLoader.get_yeje_sprite("soft_smile")
+	_face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_face.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	face_frame.add_child(_face)
 	var bv := VBoxContainer.new()
 	bv.add_theme_constant_override("separation", 6)
-	_bubble.add_child(bv)
+	bv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bh.add_child(bv)
 	var name_row := HBoxContainer.new()
 	bv.add_child(name_row)
 	var nm := UiKit.make_section_label("C++ 예제쨩", 13, UiKit.COL_PURPLE_SOFT)
@@ -93,7 +118,7 @@ func _build_ui() -> void:
 	var hint := UiKit.make_label("탭해서 응원받기", 11, UiKit.COL_DIM)
 	hint.autowrap_mode = TextServer.AUTOWRAP_OFF
 	name_row.add_child(hint)
-	_bubble_lbl = UiKit.make_label("네루엘! 오늘은 어디부터 공부할까? C부터 차근차근 가도 좋고, C++ 기말부터 달려도 좋아 ♡", 16, Color("#f1eefb"))
+	_bubble_lbl = UiKit.make_label(GameState.personalize("{name}! 오늘은 어디부터 공부할까? 시험 범위대로 차근차근 가도 좋고, 약한 단원부터 골라도 좋아 ♡"), 16, Color("#f1eefb"))
 	bv.add_child(_bubble_lbl)
 
 	# Top bar
@@ -424,37 +449,52 @@ func _layout() -> void:
 	_bubble_lbl.add_theme_font_size_override("font_size", 14 if portrait else 16)
 
 	if portrait:
-		var sp_h := h * 0.34
-		var sp_w := sp_h * 768.0 / 732.0
-		_sprite.size = Vector2(sp_w, sp_h)
-		_sprite.position = Vector2(w - sp_w * 0.78, 40)
-		_bubble_lbl.custom_minimum_size = Vector2(w * 0.6 - 40.0, 0)
-		_bubble_holder.alignment = BoxContainer.ALIGNMENT_BEGIN
-		_bubble_holder.position = Vector2(m, 60)
-		_bubble_holder.size = Vector2(w * 0.6, 0)
-		_panel_scroll.position = Vector2(m, 40 + sp_h - 20)
-		_panel_scroll.size = Vector2(w - m * 2, h - (40 + sp_h - 20) - 8)
+		var sp_h := h * 0.36
+		_sprite.position = Vector2(0, 0)
+		_sprite.size = Vector2(w, sp_h)
+		_hero_fade.texture = _make_fade(false)
+		_hero_fade.position = Vector2(0, 0)
+		_hero_fade.size = Vector2(w, sp_h + 2)
+		_bubble_lbl.custom_minimum_size = Vector2(w - m * 2 - 40.0 - 74.0, 0)
+		_bubble_holder.alignment = BoxContainer.ALIGNMENT_END
+		_bubble_holder.position = Vector2(m, 56)
+		_bubble_holder.size = Vector2(w - m * 2, sp_h - 56 + 30)
+		_panel_scroll.position = Vector2(m, sp_h + 38)
+		_panel_scroll.size = Vector2(w - m * 2, h - (sp_h + 38) - 8)
 	else:
-		var sp_h2 := h * 0.9
-		var sp_w2 := sp_h2 * 768.0 / 732.0
-		_sprite.size = Vector2(sp_w2, sp_h2)
-		_sprite.position = Vector2(w * 0.22 - sp_w2 * 0.5, h - sp_h2 + 10)
-		_bubble_lbl.custom_minimum_size = Vector2(w * 0.36 - 40.0, 0)
+		var hw := w * 0.46
+		_sprite.position = Vector2(0, 0)
+		_sprite.size = Vector2(hw, h)
+		_hero_fade.texture = _make_fade(true)
+		_hero_fade.position = Vector2(0, 0)
+		_hero_fade.size = Vector2(hw + 2, h)
+		_bubble_lbl.custom_minimum_size = Vector2(w * 0.36 - 40.0 - 74.0, 0)
 		_bubble_holder.alignment = BoxContainer.ALIGNMENT_END
 		_bubble_holder.position = Vector2(m, 64)
-		_bubble_holder.size = Vector2(w * 0.36, 0)
 		_bubble_holder.size = Vector2(w * 0.36, h - 64 - 24)
-		var px := w * 0.44
+		var px := w * 0.46
 		_panel_scroll.position = Vector2(px, 64)
 		_panel_scroll.size = Vector2(w - px - m, h - 64 - 16)
-	_sprite_btn.position = _sprite.position + Vector2(_sprite.size.x * 0.2, 0)
-	_sprite_btn.size = Vector2(_sprite.size.x * 0.6, _sprite.size.y * 0.7)
-	_sprite.pivot_offset = Vector2(_sprite.size.x * 0.5, _sprite.size.y)
+	_sprite_btn.position = _sprite.position
+	_sprite_btn.size = _sprite.size
 
 
-func _process(delta: float) -> void:
-	_time += delta
-	_sprite.scale = Vector2(1.0, 1.0 + 0.006 * sin(_time * 1.7))
+func _make_fade(horizontal: bool) -> GradientTexture2D:
+	var g := Gradient.new()
+	var ink := UiKit.COL_INK
+	if horizontal:
+		g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+		g.colors = PackedColorArray([Color(ink, 0.0), Color(ink, 0.25), Color(ink, 1.0)])
+	else:
+		g.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+		g.colors = PackedColorArray([Color(ink, 0.15), Color(ink, 0.35), Color(ink, 1.0)])
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 256 if horizontal else 8
+	gt.height = 8 if horizontal else 256
+	gt.fill_from = Vector2(0, 0)
+	gt.fill_to = Vector2(1, 0) if horizontal else Vector2(0, 1)
+	return gt
 
 
 func _on_pet_yeje() -> void:
@@ -463,17 +503,16 @@ func _on_pet_yeje() -> void:
 		return
 	var line: Dictionary = lines[_pet_idx % lines.size()]
 	_pet_idx += 1
-	var mood: String = str(line.get("mood", "happy"))
-	_sprite.texture = DataLoader.get_yeje_sprite(mood)
+	var ex := DataLoader.resolve_expr(line)
+	_face.texture = DataLoader.get_yeje_sprite(ex)
 	_bubble_lbl.text = UiKit.strip_bbcode(str(line.get("text", "")))
 	SoundManager.play_pet()
-	if mood == "error":
-		UiKit.animate_shake(_sprite)
+	var fr := _face.get_parent() as Control
+	fr.pivot_offset = fr.size * 0.5
+	if ex in ["panic", "shocked", "angry", "frustrated"]:
+		UiKit.animate_shake(fr)
 	else:
-		var by := _sprite.position.y
-		var hop := create_tween().set_trans(Tween.TRANS_SINE)
-		hop.tween_property(_sprite, "position:y", by - 10.0, 0.11)
-		hop.tween_property(_sprite, "position:y", by, 0.16)
+		UiKit.animate_pop(fr)
 	if GameState.affection < 100 and (_pet_idx % 2 == 1):
 		GameState.add_reward(2, 1)
 	call_deferred("_layout")

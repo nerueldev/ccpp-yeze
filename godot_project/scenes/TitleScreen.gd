@@ -84,18 +84,29 @@ func _build_ui() -> void:
 			SoundManager.play_next()
 			start_game.emit(true)
 		, true))
-	_menu.add_child(_menu_item("시작하기" if not has_progress else "루트 선택", "4개 루트 · 15단원", func():
+	_menu.add_child(_menu_item("시작하기" if not has_progress else "루트 선택", "C · C++ 중간/기말 4루트", func():
 		SoundManager.play_good()
-		start_game.emit(false)
+		if GameState.player_name.strip_edges() == "":
+			_open_name_prompt(true)
+		else:
+			start_game.emit(false)
 	, not has_progress))
 	_menu.add_child(_menu_item("추억 앨범", "CG %d / 4" % GameState.unlocked_cgs.size(), func():
 		SoundManager.play_click()
 		open_gallery.emit()
 	, false))
+	if GameState.player_name.strip_edges() != "":
+		_menu.add_child(_menu_item("이름 바꾸기", GameState.player_name, func():
+			SoundManager.play_click()
+			_open_name_prompt(false)
+		, false))
 
 	_stats = Label.new()
-	_stats.text = "♡ %d    ·    단원 %d / 15    ·    오답노트 %d" % [
-		GameState.affection, GameState.cleared_chapters.size(), GameState.wrong_ids.size()
+	var total_ch := 0
+	for r in DataLoader.get_routes():
+		total_ch += int(r.get("chapter_count", 0))
+	_stats.text = "♡ %d    ·    단원 %d / %d    ·    오답노트 %d" % [
+		GameState.affection, GameState.cleared_chapters.size(), total_ch, GameState.wrong_ids.size()
 	]
 	_stats.add_theme_font_size_override("font_size", 12)
 	_stats.add_theme_color_override("font_color", UiKit.COL_DIM)
@@ -210,3 +221,88 @@ func _intro() -> void:
 		t2.tween_interval(0.35 + i * 0.08)
 		t2.tween_property(c, "modulate:a", 1.0, 0.35)
 		i += 1
+
+
+# ---------------------------------------------------------------- Name prompt
+func _open_name_prompt(then_start: bool) -> void:
+	var dim := ColorRect.new()
+	dim.color = Color(0.02, 0.02, 0.05, 0.72)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(dim)
+
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.add_child(center)
+
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UiKit.make_glass(0.96, 10, 26, 24))
+	card.custom_minimum_size = Vector2(minf(440.0, size.x - 32.0), 0)
+	center.add_child(card)
+
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 18)
+	card.add_child(hb)
+	var face := TextureRect.new()
+	face.texture = DataLoader.get_yeje_sprite("shy" if then_start else "soft_smile")
+	var frame := UiKit.make_face_frame(face, Vector2(92, 120))
+	frame.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	hb.add_child(frame)
+
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hb.add_child(v)
+	v.add_child(UiKit.make_section_label("C++ 예제쨩", 13, UiKit.COL_PURPLE_SOFT))
+	var q := UiKit.make_label("저기… 같이 공부하기 전에, 너를 뭐라고 부르면 될까?" if then_start else "이름 바꾸고 싶어? 새로 불러줄 이름을 알려줘!", 16, Color("#f1eefb"))
+	v.add_child(q)
+
+	var le := LineEdit.new()
+	le.max_length = 10
+	le.placeholder_text = "이름 (최대 10자)"
+	le.text = GameState.player_name
+	le.add_theme_font_size_override("font_size", 18)
+	le.add_theme_stylebox_override("normal", UiKit.raw_style(Color(1, 1, 1, 0.06), Color(UiKit.COL_PURPLE_SOFT, 0.35), 8, 1, 12, 10))
+	le.add_theme_stylebox_override("focus", UiKit.raw_style(Color(1, 1, 1, 0.09), UiKit.COL_PURPLE_SOFT, 8, 1, 12, 10))
+	v.add_child(le)
+
+	var preview := UiKit.make_label("", 13, UiKit.COL_DIM)
+	v.add_child(preview)
+	var upd := func(t: String):
+		var nm := t.strip_edges()
+		if nm == "":
+			nm = GameState.DEFAULT_NAME
+		var josa := "아" if GameState.has_final_consonant(nm) else "야"
+		preview.text = "“%s%s, 오늘도 같이 컴파일하자 ♡”" % [nm, josa]
+	upd.call(le.text)
+	le.text_changed.connect(upd)
+
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_END
+	row.add_theme_constant_override("separation", 6)
+	v.add_child(row)
+	if not then_start:
+		var cancel := Button.new()
+		cancel.text = "취소"
+		UiKit.style_text_button(cancel, 15, UiKit.COL_MUTED)
+		cancel.pressed.connect(func(): dim.queue_free())
+		row.add_child(cancel)
+	var ok := Button.new()
+	ok.text = "이렇게 불러줘"
+	UiKit.style_accent_button(ok)
+	row.add_child(ok)
+	var commit := func(_t: String = ""):
+		GameState.set_player_name(le.text)
+		SoundManager.play_good()
+		dim.queue_free()
+		if then_start:
+			start_game.emit(false)
+		else:
+			for c in get_children():
+				c.queue_free()
+			_build_ui.call_deferred()
+			_layout.call_deferred()
+	ok.pressed.connect(commit)
+	le.text_submitted.connect(commit)
+	le.grab_focus.call_deferred()
+	UiKit.fade_in(card)

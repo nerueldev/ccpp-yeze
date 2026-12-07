@@ -13,7 +13,7 @@ signal go_date_sim(route_id: String, chapter_id: String)
 signal go_date_quiz(route_id: String, chapter_id: String)
 
 const PAGE_CHARS := 70
-const SPRITE_ASPECT := 768.0 / 748.0
+const FACE_ASPECT := 1.32
 
 var _route_id: String = ""
 var _route_data: Dictionary = {}
@@ -42,6 +42,8 @@ var _current_mood: String = ""
 var _cg_rect: TextureRect
 var _cg_shade: ColorRect
 var _sprite: TextureRect
+var _face_frame: Panel
+var _tb_sb: StyleBoxFlat
 var _click_layer: Button
 var _note_panel: PanelContainer
 var _note_title: Label
@@ -69,7 +71,6 @@ var _memory_lbl: Label
 var _backlog_overlay: ColorRect
 var _backlog_rtl: RichTextLabel
 
-var _sprite_tween: Tween
 var _note_max_h: float = 400.0
 
 
@@ -123,13 +124,6 @@ func _build_ui() -> void:
 	_cg_shade.visible = false
 	add_child(_cg_shade)
 
-	# 1 · Sprite
-	_sprite = TextureRect.new()
-	_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_sprite.texture = DataLoader.get_yeje_sprite("default")
-	add_child(_sprite)
 
 	# 2 · Tap anywhere to advance
 	_click_layer = Button.new()
@@ -278,6 +272,7 @@ func _build_ui() -> void:
 	tb_sb.shadow_color = Color(0, 0, 0, 0.3)
 	tb_sb.shadow_size = 24
 	_textbox.add_theme_stylebox_override("panel", tb_sb)
+	_tb_sb = tb_sb
 	_textbox.gui_input.connect(func(ev: InputEvent):
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			_on_dialogue_tap()
@@ -362,6 +357,29 @@ func _build_ui() -> void:
 	_speaker_lbl.add_theme_font_size_override("font_size", 16)
 	_speaker_lbl.add_theme_color_override("font_color", Color.WHITE)
 	_nameplate.add_child(_speaker_lbl)
+
+	# 5d · Face window (expression sheet portrait, overlaps the box edge)
+	_face_frame = Panel.new()
+	var fsb := UiKit.raw_style(Color("#efe9fb"), Color(UiKit.COL_PURPLE_SOFT, 0.55), 10, 2, 0, 0)
+	fsb.shadow_color = Color(0, 0, 0, 0.35)
+	fsb.shadow_size = 14
+	_face_frame.add_theme_stylebox_override("panel", fsb)
+	_face_frame.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+	_face_frame.mouse_filter = Control.MOUSE_FILTER_STOP
+	_face_frame.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_face_frame.tooltip_text = "예제쨩에게 응원받기"
+	_face_frame.gui_input.connect(func(ev: InputEvent):
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+			_on_tap_yeje()
+	)
+	add_child(_face_frame)
+	_sprite = TextureRect.new()
+	_sprite.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sprite.texture = DataLoader.get_yeje_sprite("neutral")
+	_face_frame.add_child(_sprite)
 
 	_memory_lbl = UiKit.make_caps_label("", 12, Color.WHITE)
 	_memory_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -452,42 +470,35 @@ func _layout() -> void:
 	_dlg_rtl.add_theme_font_size_override("mono_font_size", big - 1)
 	_btn_sim.text = "실습" if portrait else "실습하러 가기"
 
-	_nameplate.position = Vector2(m + 22, tb_top - 16)
+	# Face window
+	var face_w := 104.0 if portrait else 170.0
+	var face_h := face_w * FACE_ASPECT
+	var face_x := m + (10.0 if portrait else 16.0)
+	var face_y := (tb_top - face_h + 22.0) if portrait else (tb_bottom - face_h - 16.0)
+	_face_frame.position = Vector2(face_x, face_y)
+	_face_frame.size = Vector2(face_w, face_h)
+	_face_frame.pivot_offset = Vector2(face_w * 0.5, face_h)
+	if portrait:
+		_tb_sb.content_margin_left = 22
+		_tb_sb.content_margin_top = 30
+		_nameplate.position = Vector2(face_x + face_w + 12.0, tb_top - 16)
+	else:
+		_tb_sb.content_margin_left = face_w + 16.0 + 30.0
+		_tb_sb.content_margin_top = 22
+		_nameplate.position = Vector2(m + face_w + 16.0 + 26.0, tb_top - 16)
 	_nameplate.reset_size()
 
 	# Stage area above the text box
 	var stage_top := 60.0
-	var stage_bottom := tb_top - 20.0
+	var stage_bottom := (face_y - 14.0) if portrait else (tb_top - 20.0)
 	var note_on := _note_showing
 	var quiz_on := _choices_showing
-
-	# Sprite
-	var sp_h: float
-	var sp_cx: float
-	var sp_top: float
-	if portrait:
-		sp_h = h * 0.56
-		sp_cx = w * 0.5
-		sp_top = 54.0
-	else:
-		sp_h = h * 0.86
-		sp_cx = (w * 0.25) if (note_on or quiz_on) else (w * 0.5)
-		sp_top = h * 0.11
-	var sp_w := sp_h * SPRITE_ASPECT
-	_sprite.size = Vector2(sp_w, sp_h)
-	_sprite.pivot_offset = Vector2(sp_w * 0.5, sp_h)
-	var target_pos := Vector2(sp_cx - sp_w * 0.5, sp_top)
-	if _sprite_tween != null and _sprite_tween.is_valid():
-		_sprite_tween.kill()
-	if _sprite.position.distance_to(target_pos) > 2.0 and is_visible_in_tree() and _sprite.position != Vector2.ZERO:
-		_sprite_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		_sprite_tween.tween_property(_sprite, "position", target_pos, 0.35)
-	else:
-		_sprite.position = target_pos
+	var col_w := minf(880.0, w - 2.0 * (m + face_w + 24.0))
+	var col_x := (w - col_w) * 0.5
 
 	# Note
 	if portrait:
-		var n_top := 58.0 if quiz_on else h * 0.30
+		var n_top := 58.0
 		var n_bottom := stage_bottom
 		if quiz_on:
 			n_bottom = stage_bottom - _choice_wrap.get_combined_minimum_size().y - 20.0
@@ -495,12 +506,11 @@ func _layout() -> void:
 		_note_max_h = maxf(120.0, n_bottom - n_top)
 		_note_panel.size = Vector2(w - m * 2, _fit_note_height())
 	else:
-		var nx := w * 0.49
-		_note_panel.position = Vector2(nx, stage_top)
+		_note_panel.position = Vector2(col_x, stage_top)
 		_note_max_h = stage_bottom - stage_top
 		if quiz_on:
 			_note_max_h = maxf(140.0, _note_max_h - _choice_wrap.get_combined_minimum_size().y - 16.0)
-		_note_panel.size = Vector2(w - m - nx, _fit_note_height())
+		_note_panel.size = Vector2(col_w, _fit_note_height())
 
 	# Choices
 	var c_left: float
@@ -510,11 +520,11 @@ func _layout() -> void:
 	if portrait:
 		c_left = m
 		c_right = w - m
-		c_top = (_note_panel.position.y + _note_panel.size.y + 20.0) if note_on else h * 0.30
+		c_top = (_note_panel.position.y + _note_panel.size.y + 20.0) if note_on else stage_top
 		c_bottom = stage_bottom
 	else:
-		c_left = w * 0.49
-		c_right = w - m
+		c_left = col_x
+		c_right = col_x + col_w
 		c_top = (_note_panel.position.y + _note_panel.size.y + 16.0) if note_on else stage_top
 		c_bottom = stage_bottom
 	_choice_wrap.alignment = BoxContainer.ALIGNMENT_BEGIN if note_on else BoxContainer.ALIGNMENT_CENTER
@@ -609,12 +619,12 @@ func _set_cg_mode(on: bool) -> void:
 		UiKit.fade_in(_cg_rect, 0.8)
 		_cg_shade.visible = true
 		_memory_lbl.visible = true
-		_sprite.visible = false
+		_face_frame.visible = true
 	else:
 		_cg_rect.visible = false
 		_cg_shade.visible = false
 		_memory_lbl.visible = false
-		_sprite.visible = true
+		_face_frame.visible = true
 
 
 func _clear_note() -> void:
@@ -640,7 +650,7 @@ func _render_current_node() -> void:
 	_quiz_locked = false
 	_quiz_answered = false
 
-	_set_yeje_mood(str(node.get("mood", "default")))
+	_set_yeje_mood(DataLoader.resolve_expr(node))
 	_speaker_lbl.text = str(node.get("speaker", "C++ 예제쨩"))
 	_nameplate.reset_size()
 	_progress.max_value = maxi(1, _nodes.size())
@@ -755,12 +765,12 @@ func _answer_inline_quiz(node: Dictionary, qid: String, chosen: int, ans_idx: in
 	_clear_note()
 	if ok:
 		SoundManager.play_good()
-		_set_yeje_mood("happy")
+		_set_yeje_mood(str(node.get("expr_correct", "excited")))
 		_start_typing(str(node.get("react_correct", "정답이야!! ♡")))
 		_note_title.text = "정답!  해설 한 줄 정리"
 	else:
 		SoundManager.play_bad()
-		_set_yeje_mood("error")
+		_set_yeje_mood(str(node.get("expr_wrong", "teary")))
 		_start_typing(str(node.get("react_wrong", "괜찮아, 오답노트에 저장해 뒀어!")))
 		_note_title.text = "아깝다!  오답노트에 저장했어"
 	var code_str: String = str(node.get("code", "")).strip_edges()
@@ -783,16 +793,13 @@ func _set_yeje_mood(mood: String) -> void:
 		return
 	_current_mood = mood
 	_sprite.texture = DataLoader.get_yeje_sprite(mood)
-	var tw := create_tween().set_parallel(true)
-	_sprite.modulate.a = 0.55
-	tw.tween_property(_sprite, "modulate:a", 1.0, 0.18)
-	if mood == "error":
-		UiKit.animate_shake(_sprite)
+	_sprite.modulate.a = 0.4
+	create_tween().tween_property(_sprite, "modulate:a", 1.0, 0.16)
+	if mood in ["panic", "shocked", "angry", "frustrated"]:
+		UiKit.animate_shake(_face_frame)
 	else:
-		var base_y := _sprite.position.y
-		var hop := create_tween().set_trans(Tween.TRANS_SINE)
-		hop.tween_property(_sprite, "position:y", base_y - 10.0, 0.11)
-		hop.tween_property(_sprite, "position:y", base_y, 0.16)
+		_face_frame.scale = Vector2(0.96, 0.96)
+		create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(_face_frame, "scale", Vector2.ONE, 0.22)
 
 
 func _start_typing(bbcode_text: String) -> void:
@@ -811,10 +818,6 @@ func _start_typing(bbcode_text: String) -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	# idle breathing
-	if _sprite.visible:
-		var s := 1.0 + 0.006 * sin(_time * 1.7)
-		_sprite.scale = Vector2(1.0, s)
 	if _typing_active:
 		_typing_elapsed += delta
 		var total := _dlg_rtl.get_total_character_count()
@@ -899,7 +902,7 @@ func _on_tap_yeje() -> void:
 		return
 	var pick: Dictionary = lines[randi() % lines.size()]
 	SoundManager.play_pet()
-	_set_yeje_mood(str(pick.get("mood", "happy")))
+	_set_yeje_mood(DataLoader.resolve_expr(pick))
 	_start_typing(str(pick.get("text", "파이팅! ♡")))
 
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dw7hhq2bt6lkj"
-path="res://.godot/imported/yeje_happy.jpg-880aefefb9332ff6dc005885c857b48d.ctex"
+uid="uid://wabtv1qs8js"
+path="res://.godot/imported/surprised.png-aaa86fd8168bd7bc745b89d565dc3e41.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/yeje/yeje_happy.jpg"
-dest_files=["res://.godot/imported/yeje_happy.jpg-880aefefb9332ff6dc005885c857b48d.ctex"]
+source_file="res://assets/characters/yeje/expr/surprised.png"
+dest_files=["res://.godot/imported/surprised.png-aaa86fd8168bd7bc745b89d565dc3e41.ctex"]
 
 [params]
 

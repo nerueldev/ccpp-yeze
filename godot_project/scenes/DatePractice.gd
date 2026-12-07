@@ -138,11 +138,8 @@ func _build_ui() -> void:
 	_yeje_panel.add_child(yv)
 
 	_yeje_img = TextureRect.new()
-	_yeje_img.texture = DataLoader.get_yeje_sprite("explain")
-	_yeje_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_yeje_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_yeje_img.custom_minimum_size = Vector2(236, 236)
-	yv.add_child(_yeje_img)
+	_yeje_img.texture = DataLoader.get_yeje_sprite("soft_smile")
+	yv.add_child(UiKit.make_face_frame(_yeje_img, Vector2(132, 172)))
 
 	var bpanel := PanelContainer.new()
 	var bsb := UiKit.raw_style(Color(0.045, 0.04, 0.085, 0.9), Color(0, 0, 0, 0), 10, 0, 16, 14)
@@ -179,12 +176,10 @@ func _build_ui() -> void:
 
 
 func _set_yeje(mood: String, msg: String) -> void:
-	_yeje_img.texture = DataLoader.get_yeje_sprite(mood)
-	_yeje_bubble.text = msg
-	if mood == "error":
-		UiKit.animate_shake(_yeje_img)
-	else:
-		UiKit.animate_pop(_yeje_img)
+	var ex := DataLoader.resolve_expr({"mood": mood, "text": msg}) if not DataLoader.has_expression(mood) else mood
+	_yeje_img.texture = DataLoader.get_yeje_sprite(ex)
+	_yeje_bubble.text = GameState.personalize(msg)
+	UiKit.react_face(_yeje_img, ex)
 
 
 func _rebuild_chapter_strip() -> void:
@@ -230,7 +225,7 @@ func _render_content() -> void:
 		_sim_panel.npc_react.connect(_set_yeje)
 		_content_box.add_child(_sim_panel)
 		_sim_panel.load_simulator(str(sims[0].get("id", "")))
-		_set_yeje("explain", "데이트 실습 모드! %s 버튼을 마음껏 눌러보며 움직임을 관찰해 봐 ♡" % str(sims[0].get("title", "")))
+		_set_yeje("excited", "데이트 실습 모드! %s 버튼을 마음껏 눌러보며 움직임을 관찰해 봐 ♡" % str(sims[0].get("title", "")))
 	else:
 		_render_quiz_list(ch)
 
@@ -261,7 +256,7 @@ func _render_quiz_list(ch: Dictionary) -> void:
 	)
 	top.add_child(btn_filter)
 
-	_set_yeje("default", "단원 퀴즈 %d문항이야! 틀려도 호감도는 안 깎이고 오답노트에 자동 저장되니 편하게 풀어 봐 ♡" % quizzes.size())
+	_set_yeje("determined", "단원 퀴즈 %d문항이야! 틀려도 호감도는 안 깎이고 오답노트에 자동 저장되니 편하게 풀어 봐 ♡" % quizzes.size())
 
 	var shown := 0
 	for i in range(quizzes.size()):
@@ -331,11 +326,11 @@ func _render_quiz_list(ch: Dictionary) -> void:
 				if ok:
 					SoundManager.play_good()
 					fb.text = "[b][color=#34d399][O] 정답![/color][/b] " + str(q.get("explanation", ""))
-					_set_yeje("happy", str(q.get("npc_correct", "정답이야!! ♡")))
+					_set_yeje(["excited", "proud", "laugh", "wink"][randi() % 4], str(q.get("npc_correct", "정답이야!! ♡")))
 				else:
 					SoundManager.play_bad()
 					fb.text = "[b][color=#fb7185][TIP] 오답 (오답노트에 저장됨):[/color][/b] " + str(q.get("explanation", ""))
-					_set_yeje("error", str(q.get("npc_wrong", "괜찮아, 해설 보고 한 번 더 잡자!")))
+					_set_yeje(["teary", "welling", "surprised", "pout"][randi() % 4], str(q.get("npc_wrong", "괜찮아, 해설 보고 한 번 더 잡자!")))
 				fb.visible = true
 			)
 

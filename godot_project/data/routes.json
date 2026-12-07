@@ -5,23 +5,53 @@
   "pet_lines": [
     {
       "mood": "happy",
-      "text": "헤헤, 네루엘 파이팅! 오늘 나랑 같이 정리하면 기말고사 무조건 A+ 각이야! ♡"
+      "expr": "laugh",
+      "text": "헤헤, {name} 파이팅! 오늘 나랑 같이 정리하면 시험은 무조건 A+ 각이야! ♡"
     },
     {
       "mood": "explain",
-      "text": "후훗, 혹시 scanf에 & 빼먹거나 virtual 빼먹고 나 클릭한 건 아니지? 다 지켜보고 있다구~!"
+      "expr": "tease",
+      "text": "후훗, 혹시 scanf에 & 빼먹거나 virtual 빼먹고 나 누른 건 아니지? 다 지켜보고 있다구~!"
     },
     {
       "mood": "default",
+      "expr": "soft_smile",
       "text": "너무 긴장하지 마! 원리만 잡으면 오픈북 찾기도, 손코딩도 술술 풀릴 거야 ♡"
     },
     {
       "mood": "error",
-      "text": "으앗! 갑자기 쓰다듬으면 segmentation fault 나버린다구…!! /// 얼른 다음 문제 풀자!"
+      "expr": "shocked",
+      "text": "으앗! 갑자기 쓰다듬으면 segmentation fault 나버린다구…!! 얼른 다음 문제 풀자!"
     },
     {
       "mood": "happy",
-      "text": "끝까지 포기하지 않고 공부하는 모습 정말 멋져! 내가 옆에서 계속 치어리딩 해줄게 ♡"
+      "expr": "shy",
+      "text": "그, 그렇게 계속 쳐다보면… 내 포인터가 어딜 가리켜야 할지 모르겠잖아 ///"
+    },
+    {
+      "mood": "explain",
+      "expr": "sleepy",
+      "text": "후아암… 밤샘 코딩은 금지야. 잠도 디버깅의 일부라구, {name}."
+    },
+    {
+      "mood": "happy",
+      "expr": "proud",
+      "text": "끝까지 포기하지 않고 공부하는 모습 정말 멋져! 내가 옆에서 계속 응원해줄게 ♡"
+    },
+    {
+      "mood": "error",
+      "expr": "pout",
+      "text": "흥, 오답노트 쌓아두고 안 보면 삐질 거야. 틀린 문제가 제일 좋은 선생님이라구!"
+    },
+    {
+      "mood": "happy",
+      "expr": "wink",
+      "text": "세미콜론 하나 빠져도 나는 {name}을 컴파일해줄게. 대신 시험지엔 꼭 붙이기다? ♡"
+    },
+    {
+      "mood": "explain",
+      "expr": "determined",
+      "text": "좋아, 오늘 목표 하나만 정하자! 한 단원 끝내기, 콜?"
     }
   ],
   "openbooks": [

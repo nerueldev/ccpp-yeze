@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctg8gus71fnlo"
-path="res://.godot/imported/yeje_error.jpg-541c2543394dc1b89cf7ca34bf177a6c.ctex"
+uid="uid://b3dq7mar8s4au"
+path="res://.godot/imported/dozing.png-cd740c6bfbf5ba25d70e4a5296f4375b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/yeje/yeje_error.jpg"
-dest_files=["res://.godot/imported/yeje_error.jpg-541c2543394dc1b89cf7ca34bf177a6c.ctex"]
+source_file="res://assets/characters/yeje/expr/dozing.png"
+dest_files=["res://.godot/imported/dozing.png-cd740c6bfbf5ba25d70e4a5296f4375b.ctex"]
 
 [params]
 

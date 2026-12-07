@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2ykcdxue6qcl"
-path="res://.godot/imported/sprite_explain.png-3356c8cb615db025f1e3dbe49578b539.ctex"
+uid="uid://ijfut0tmrejc"
+path="res://.godot/imported/lovestruck.png-16b130f32250bc7d8f88af9bfc7fcca9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/yeje/sprite_explain.png"
-dest_files=["res://.godot/imported/sprite_explain.png-3356c8cb615db025f1e3dbe49578b539.ctex"]
+source_file="res://assets/characters/yeje/expr/lovestruck.png"
+dest_files=["res://.godot/imported/lovestruck.png-16b130f32250bc7d8f88af9bfc7fcca9.ctex"]
 
 [params]
 

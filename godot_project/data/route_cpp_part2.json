@@ -24,7 +24,7 @@
       "type": "dialogue",
       "speaker": "C++ 예제쨩",
       "mood": "happy",
-      "text": "수고했어, 네루엘…! C부터 C++ 마지막 단원까지 나랑 끝까지 달려줘서 정말 고마워. 컴파일은 가끔 실패해도, 우리의 사랑과 네 A+는 절대 예외 처리되지 않을 거야! ♡",
+      "text": "수고했어, {name}…! C부터 C++ 마지막 단원까지 나랑 끝까지 달려줘서 정말 고마워. 컴파일은 가끔 실패해도, 우리의 사랑과 네 A+는 절대 예외 처리되지 않을 거야! ♡",
       "card_title": "TRUE ENDING UNLOCKED — 예외적인 사랑 클리어!",
       "card_body": "추억 앨범에 [Memory #04 — 예외 처리되지 않는 우리의 엔딩] CG가 해금되었어요!",
       "code": "return 0; // All tests passed with A+ ♡"

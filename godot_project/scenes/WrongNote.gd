@@ -58,12 +58,8 @@ func _build_ui() -> void:
 	head.add_child(hh)
 
 	_header_img = TextureRect.new()
-	_header_img.custom_minimum_size = Vector2(84, 96)
-	_header_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_header_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_header_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_header_img.texture = DataLoader.get_yeje_sprite("explain")
-	hh.add_child(_header_img)
+	_header_img.texture = DataLoader.get_yeje_sprite("focus")
+	hh.add_child(UiKit.make_face_frame(_header_img, Vector2(74, 96)))
 
 	var hv := VBoxContainer.new()
 	hv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -147,13 +143,13 @@ func _update_header() -> void:
 	var cnt := GameState.wrong_ids.size()
 	_count_lbl.text = "남은 오답 %d개" % cnt
 	if cnt == 0:
-		_header_img.texture = DataLoader.get_yeje_sprite("happy")
-		_header_bubble.text = "오답노트가 텅 비었어! 네루엘, 진짜 대단해 ♡"
+		_header_img.texture = DataLoader.get_yeje_sprite("triumph")
+		_header_bubble.text = GameState.personalize("오답노트가 텅 비었어! {name}, 진짜 대단해 ♡")
 	elif _solved_this_visit > 0:
-		_header_img.texture = DataLoader.get_yeje_sprite("happy")
+		_header_img.texture = DataLoader.get_yeje_sprite("proud")
 		_header_bubble.text = "벌써 %d문제나 졸업시켰어! 남은 %d문제도 같이 정복하자 ♡" % [_solved_this_visit, cnt]
 	else:
-		_header_img.texture = DataLoader.get_yeje_sprite("explain")
+		_header_img.texture = DataLoader.get_yeje_sprite("determined")
 		_header_bubble.text = "틀렸던 문제를 바로 여기서 다시 풀 수 있어. 맞히면 오답노트에서 졸업하고 EXP와 호감도도 올라가! (틀려도 호감도는 안 깎여 ♡)"
 
 
@@ -169,12 +165,8 @@ func _make_empty_card() -> PanelContainer:
 	card.add_child(v)
 
 	var img := TextureRect.new()
-	img.custom_minimum_size = Vector2(0, 260)
-	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	img.texture = DataLoader.get_yeje_sprite("happy")
-	v.add_child(img)
+	img.texture = DataLoader.get_yeje_sprite("excited")
+	v.add_child(UiKit.make_face_frame(img, Vector2(140, 182)))
 
 	var t := UiKit.make_section_label("★ 오답 0개! 완벽 클리어!", 22, UiKit.COL_MINT)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -321,7 +313,7 @@ func _on_answer(qid: String, q: Dictionary, chosen: int, answer: int, btns: Arra
 		var react: String = str(q.get("npc_correct", ""))
 		f_title.text = "★ 정답! 오답노트 졸업 축하해 ♡"
 		f_title.add_theme_color_override("font_color", UiKit.COL_MINT)
-		f_body.text = ("예제쨩: \"%s\"\n\n" % react if react != "" else "예제쨩: \"역시 네루엘! 이제 이 문제는 완전히 네 거야 ♡\"\n\n") + ("[TIP] " + expl if expl != "" else "")
+		f_body.text = GameState.personalize(("예제쨩: \"%s\"\n\n" % react if react != "" else "예제쨩: \"역시 {name}! 이제 이 문제는 완전히 네 거야 ♡\"\n\n") + ("[TIP] " + expl if expl != "" else ""))
 		feedback.add_theme_stylebox_override("panel", UiKit.make_style(Color("#052e2b"), UiKit.COL_MINT, 12, 2, 14, 12))
 		f_refresh.visible = true
 		card.add_theme_stylebox_override(
@@ -340,7 +332,7 @@ func _on_answer(qid: String, q: Dictionary, chosen: int, answer: int, btns: Arra
 		var react_w: String = str(q.get("npc_wrong", ""))
 		f_title.text = "[X] 아직이야! 다른 보기를 골라 봐"
 		f_title.add_theme_color_override("font_color", UiKit.COL_DANGER)
-		f_body.text = "예제쨩: \"%s\"" % (react_w if react_w != "" else "괜찮아, 틀려도 호감도는 안 깎여! 코드를 한 줄씩 다시 따라가 보자 ♡")
+		f_body.text = GameState.personalize("예제쨩: \"%s\"" % (react_w if react_w != "" else "괜찮아, 틀려도 호감도는 안 깎여! 코드를 한 줄씩 다시 따라가 보자 ♡"))
 		feedback.add_theme_stylebox_override("panel", UiKit.make_style(Color("#2a0a16"), UiKit.COL_DANGER, 12, 2, 14, 12))
 		feedback.visible = true
 		UiKit.animate_shake(_header_img)

@@ -379,6 +379,7 @@ func make_code_view(code_text: String, font_size: int = 14) -> PanelContainer:
 #   mint  → inline code (mono)       white-bold → lilac emphasis
 #   rose  → warning                  gold → exam-point gold
 func vn_format(src: String) -> String:
+	src = GameState.personalize(src)
 	var s := _re_code.sub(src, "[color=" + HEX_CODE + "][code]$1[/code][/color]", true)
 	s = s.replace("[color=#f8fafc]", "[color=" + HEX_EMPH + "]")
 	s = s.replace("[color=#c4b5fd]", "[color=" + HEX_EMPH + "]")
@@ -390,6 +391,7 @@ func vn_format(src: String) -> String:
 
 
 func strip_bbcode(src: String) -> String:
+	src = GameState.personalize(src)
 	var re := RegEx.new()
 	re.compile("\\[[^\\]]*\\]")
 	return re.sub(src, "", true)
@@ -669,3 +671,32 @@ func fade_in(node: CanvasItem, dur: float = 0.25) -> void:
 	node.modulate.a = 0.0
 	node.visible = true
 	node.create_tween().tween_property(node, "modulate:a", 1.0, dur)
+
+
+## Wrap a face TextureRect in a rounded lavender window (faces are small crops,
+## so they are shown near native size inside a frame instead of as standees).
+func make_face_frame(img: TextureRect, frame_size: Vector2) -> Panel:
+	var fr := Panel.new()
+	fr.custom_minimum_size = frame_size
+	fr.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	fr.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	fr.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+	fr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fr.add_theme_stylebox_override("panel", raw_style(Color("#e9e2fb"), Color(0, 0, 0, 0), 8, 0, 0, 0))
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	img.custom_minimum_size = Vector2.ZERO
+	img.set_anchors_preset(Control.PRESET_FULL_RECT)
+	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fr.add_child(img)
+	return fr
+
+
+## Pop or shake a face (its frame if framed) depending on the expression.
+func react_face(img: Control, expr: String) -> void:
+	var target: Control = img.get_parent() as Control if img.get_parent() is Panel else img
+	target.pivot_offset = target.size * 0.5
+	if expr in ["panic", "shocked", "angry", "frustrated", "error"]:
+		animate_shake(target)
+	else:
+		animate_pop(target)

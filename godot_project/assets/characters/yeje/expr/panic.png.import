@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://co0f3crwy03mb"
-path="res://.godot/imported/sprite_happy.png-6ecd3545bab7837450446299338b0fab.ctex"
+uid="uid://bdn867b75g575"
+path="res://.godot/imported/panic.png-e348e182964fbb0f0ee3824e1100d302.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/yeje/sprite_happy.png"
-dest_files=["res://.godot/imported/sprite_happy.png-6ecd3545bab7837450446299338b0fab.ctex"]
+source_file="res://assets/characters/yeje/expr/panic.png"
+dest_files=["res://.godot/imported/panic.png-e348e182964fbb0f0ee3824e1100d302.ctex"]
 
 [params]
 

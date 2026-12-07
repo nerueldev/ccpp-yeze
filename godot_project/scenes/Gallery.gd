@@ -4,13 +4,49 @@ signal back_to_hub
 signal replay_ending(route_id: String)
 
 var _cg_grid: GridContainer
-var _expr_grid: GridContainer
+var _expr_grid: HFlowContainer
 var _lightbox: ColorRect
 var _lb_img: TextureRect
 var _lb_title: Label
 var _lb_sub: Label
 var _preview_img: TextureRect
 var _preview_quote: Label
+var _preview_name: Label
+
+const EXPR_QUOTES := {
+	"neutral": "{name}, 오늘도 같이 코딩할 준비 됐지?",
+	"soft_smile": "천천히 해도 괜찮아. 한 줄씩 같이 읽어보자.",
+	"smug": "후훗, 이 정도 문제는 나한테 맡기라구.",
+	"tease": "어라~ 방금 세미콜론 빼먹은 거 봤다?",
+	"laugh": "아하하! 그 오타 너무 귀엽잖아!",
+	"excited": "정답!! 역시 {name}은 최고야!",
+	"wink": "이건 우리 둘만 아는 시험 꿀팁이야 ♡",
+	"lovestruck": "{name}의 코드는… 왠지 두근거려 ♡",
+	"shy": "그, 그렇게 빤히 보면 컴파일이 안 되잖아…",
+	"bashful": "칭찬은… 조금만 더 해줘도 돼.",
+	"thinking": "음… 이 포인터는 지금 어딜 가리키고 있을까?",
+	"focus": "잠깐, 지금 디버깅 중이야. 집중!",
+	"determined": "좋아, 이번 단원은 오늘 끝낸다!",
+	"proud": "봐봐, 끝까지 해냈잖아. 뿌듯하지?",
+	"surprised": "어? 그게 그렇게 동작한다고?",
+	"shocked": "배열 인덱스가 10이라고?! 범위 초과야!!",
+	"confused": "어라라… 출력이 왜 이렇게 나와…?",
+	"puzzled": "이 문법, 어디서 본 것 같은데…?",
+	"pout": "흥, 오답노트 안 보면 삐질 거야.",
+	"sulk": "…virtual 또 빼먹었지. 몰라.",
+	"frustrated": "으으, 같은 실수 세 번째라구!",
+	"angry": "free 안 하고 끝내면 진짜 화낸다!",
+	"panic": "컴파일 에러 238개?! 으아아악!!",
+	"teary": "아깝다… 거의 다 맞았는데…",
+	"crying": "흐엉… segmentation fault…",
+	"welling": "{name}이 끝까지 해줘서… 나 감동했어.",
+	"sleepy": "후아암… 밤샘은 디버깅의 적이야…",
+	"dozing": "쿨… 쿨… return 0;…",
+	"relieved": "휴, 드디어 빌드 성공이다…!",
+	"blank": "…… (메모리 해제됨)",
+	"mischief": "히힛, 이 코드에 함정 하나 숨겨놨지롱.",
+	"triumph": "보스 격파! 이게 바로 우리 실력이야!",
+}
 
 
 func _ready() -> void:
@@ -69,53 +105,71 @@ func _build_ui() -> void:
 	showcase.add_child(sv)
 
 	var preview_row := HBoxContainer.new()
-	preview_row.add_theme_constant_override("separation", 14)
+	preview_row.add_theme_constant_override("separation", 18)
 	sv.add_child(preview_row)
 
+	var pf := Panel.new()
+	pf.custom_minimum_size = Vector2(118, 153)
+	pf.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+	pf.add_theme_stylebox_override("panel", UiKit.raw_style(Color("#e9e2fb"), Color(0, 0, 0, 0), 8, 0, 0, 0))
+	preview_row.add_child(pf)
 	_preview_img = TextureRect.new()
-	_preview_img.texture = DataLoader.get_yeje_texture("default")
-	_preview_img.custom_minimum_size = Vector2(150, 150)
+	_preview_img.texture = DataLoader.get_yeje_sprite("soft_smile")
 	_preview_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_preview_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	preview_row.add_child(_preview_img)
+	_preview_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_preview_img.set_anchors_preset(Control.PRESET_FULL_RECT)
+	pf.add_child(_preview_img)
 
+	var qv := VBoxContainer.new()
+	qv.add_theme_constant_override("separation", 6)
+	qv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	qv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	preview_row.add_child(qv)
+	_preview_name = UiKit.make_caps_label("%d EXPRESSIONS" % DataLoader.EXPRESSIONS.size(), 12, UiKit.COL_PURPLE_SOFT)
+	qv.add_child(_preview_name)
 	_preview_quote = Label.new()
-	_preview_quote.text = "표정 버튼을 누르면 C++ 예제쨩의 시그니처 표정과 대사를 감상할 수 있어요 ♡"
+	_preview_quote.text = "얼굴을 누르면 예제쨩의 표정과 대사를 볼 수 있어요."
 	_preview_quote.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_preview_quote.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_preview_quote.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_preview_quote.add_theme_font_size_override("font_size", 15)
-	preview_row.add_child(_preview_quote)
+	qv.add_child(_preview_quote)
 
-	_expr_grid = GridContainer.new()
-	_expr_grid.columns = 4
+	_expr_grid = HFlowContainer.new()
 	_expr_grid.add_theme_constant_override("h_separation", 8)
 	_expr_grid.add_theme_constant_override("v_separation", 8)
 	sv.add_child(_expr_grid)
 
-	var moods := [
-		["default", "● 기본 미소", "네루엘, 오늘도 나랑 밤샘 코딩 데이트 할 준비 됐지? ♡"],
-		["explain", "◈ 원리 설명", "포인터도, 가상 함수도 결국 메모리 그림 한 장이면 끝이야!"],
-		["happy", "★ 대성공 칭찬", "완벽해!! 이 기세면 기말고사 무조건 A+ 확정이야! ♡"],
-		["error", "[!] 컴파일 에러", "으앗!! 세미콜론이나 & 빼먹으면 컴파일 에러 난다구…!!"]
-	]
-	for m in moods:
-		var mb := Button.new()
-		mb.text = m[1]
-		mb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		mb.custom_minimum_size = Vector2(0, 42)
-		var mood_id: String = m[0]
-		var quote: String = m[2]
-		mb.pressed.connect(func():
+	for e in DataLoader.EXPRESSIONS:
+		var eid: String = e[0]
+		var elabel: String = e[1]
+		var tile := Button.new()
+		tile.custom_minimum_size = Vector2(66, 86)
+		tile.tooltip_text = elabel
+		tile.focus_mode = Control.FOCUS_NONE
+		tile.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		for st in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
+			var sb := UiKit.raw_style(Color("#e9e2fb") if st == "normal" else Color.WHITE, Color(0, 0, 0, 0), 6, 0, 0, 0)
+			tile.add_theme_stylebox_override(st, sb)
+		tile.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+		var ti := TextureRect.new()
+		ti.texture = DataLoader.get_yeje_sprite(eid)
+		ti.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ti.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		ti.set_anchors_preset(Control.PRESET_FULL_RECT)
+		ti.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tile.add_child(ti)
+		tile.pressed.connect(func():
 			SoundManager.play_pet()
-			_preview_img.texture = DataLoader.get_yeje_texture(mood_id)
-			_preview_quote.text = quote
-			if mood_id == "error":
-				UiKit.animate_shake(_preview_img)
+			_preview_img.texture = DataLoader.get_yeje_sprite(eid)
+			_preview_name.text = elabel
+			_preview_quote.text = GameState.personalize(str(EXPR_QUOTES.get(eid, "")))
+			var holder := _preview_img.get_parent() as Control
+			holder.pivot_offset = holder.size * 0.5
+			if eid in ["panic", "shocked", "angry", "frustrated"]:
+				UiKit.animate_shake(holder)
 			else:
-				UiKit.animate_pop(_preview_img)
+				UiKit.animate_pop(holder)
 		)
-		_expr_grid.add_child(mb)
+		_expr_grid.add_child(tile)
 
 	# Fullscreen CG Lightbox Modal
 	_lightbox = ColorRect.new()

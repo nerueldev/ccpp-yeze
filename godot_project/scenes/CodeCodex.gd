@@ -447,12 +447,8 @@ func _build_cpp_detail(item: Dictionary) -> void:
 		nh.add_theme_constant_override("separation", 12)
 		_note_panel.add_child(nh)
 		_note_img = TextureRect.new()
-		_note_img.custom_minimum_size = Vector2(96, 110)
-		_note_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_note_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		_note_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		_note_img.texture = DataLoader.get_yeje_sprite("explain")
-		nh.add_child(_note_img)
+		_note_img.texture = DataLoader.get_yeje_sprite("thinking")
+		nh.add_child(UiKit.make_face_frame(_note_img, Vector2(76, 99)))
 		var nv := VBoxContainer.new()
 		nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nv.add_theme_constant_override("separation", 6)
@@ -521,12 +517,8 @@ func _build_c_detail(item: Dictionary) -> void:
 		th.add_theme_constant_override("separation", 12)
 		tp.add_child(th)
 		var img := TextureRect.new()
-		img.custom_minimum_size = Vector2(80, 92)
-		img.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		img.texture = DataLoader.get_yeje_sprite("happy")
-		th.add_child(img)
+		img.texture = DataLoader.get_yeje_sprite("wink")
+		th.add_child(UiKit.make_face_frame(img, Vector2(70, 91)))
 		var tv := VBoxContainer.new()
 		tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		th.add_child(tv)
@@ -605,7 +597,7 @@ func _on_note_pressed(idx: int, nd: Dictionary) -> void:
 		_note_body.text = str(nd.get("explanation", ""))
 		var cmt: String = str(nd.get("npc_comment", ""))
 		_note_comment.text = "예제쨩: \"%s\"" % cmt if cmt != "" else "예제쨩: \"이 줄, 시험에 나올 수도 있어! 꼭 기억해 ♡\""
-		_note_img.texture = DataLoader.get_yeje_sprite("explain" if idx % 2 == 0 else "happy")
+		_note_img.texture = DataLoader.get_yeje_sprite("determined" if bool(nd.get("is_exam_point", false)) else ["focus", "thinking", "soft_smile", "smug"][idx % 4])
 		UiKit.animate_pop(_note_panel)
 
 
