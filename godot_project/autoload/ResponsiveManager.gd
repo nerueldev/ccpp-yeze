@@ -14,6 +14,22 @@ func _ready() -> void:
 
 
 func _on_size_changed() -> void:
+	var root := get_tree().root
+	if root == null:
+		return
+	var win_sz := Vector2(DisplayServer.window_get_size())
+	if win_sz.x <= 1.0 or win_sz.y <= 1.0:
+		win_sz = root.get_visible_rect().size
+	var portrait_now := win_sz.y > win_sz.x * 1.03
+	var target_scale := 2.25 if portrait_now else 1.0
+	if absf(root.content_scale_factor - target_scale) > 0.05:
+		root.content_scale_factor = target_scale
+		call_deferred("_emit_layout")
+		return
+	_emit_layout()
+
+
+func _emit_layout() -> void:
 	var vp := get_viewport()
 	if vp == null:
 		return
@@ -24,9 +40,9 @@ func _on_size_changed() -> void:
 	is_portrait = sz.y > sz.x * 1.03
 	is_compact = sz.x < 780.0 or sz.y < 520.0
 	if is_portrait:
-		font_scale = clampf(sz.x / 460.0, 0.88, 1.15)
+		font_scale = clampf(sz.x / 520.0, 0.95, 1.15)
 	else:
-		font_scale = clampf(minf(sz.x / 1180.0, sz.y / 680.0), 0.85, 1.15)
+		font_scale = clampf(minf(sz.x / 1180.0, sz.y / 680.0), 0.88, 1.15)
 	layout_changed.emit(is_portrait, viewport_size)
 
 

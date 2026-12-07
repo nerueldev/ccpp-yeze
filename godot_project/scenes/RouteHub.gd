@@ -43,7 +43,7 @@ func _build_ui() -> void:
 	margin.add_theme_constant_override("margin_bottom", 22)
 	scroll.add_child(margin)
 
-	_main_split = HBoxContainer.new()
+	_main_split = BoxContainer.new()
 	_main_split.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_main_split.add_theme_constant_override("separation", 16)
 	margin.add_child(_main_split)
@@ -111,7 +111,7 @@ func _build_ui() -> void:
 	dv.add_child(UiKit.make_section_label("특별 모드 & 유틸리티", 15, UiKit.COL_GOLD))
 
 	var b_cboss := Button.new()
-	b_cboss.text = "👑 C 기말 보스전 (15제 · 최고 %d/15)" % int(GameState.boss_best.get("c_boss", 0))
+	b_cboss.text = "★ C 기말 보스전 (15제 · 최고 %d/15)" % int(GameState.boss_best.get("c_boss", 0))
 	b_cboss.custom_minimum_size = Vector2(0, 42)
 	UiKit.style_accent_button(b_cboss, Color("#0f766e"))
 	b_cboss.pressed.connect(func():
@@ -121,7 +121,7 @@ func _build_ui() -> void:
 	dv.add_child(b_cboss)
 
 	var b_cppboss := Button.new()
-	b_cppboss.text = "👑 C++ 기말 보스전 (15제 · 최고 %d/15)" % int(GameState.boss_best.get("cpp_boss", 0))
+	b_cppboss.text = "★ C++ 기말 보스전 (15제 · 최고 %d/15)" % int(GameState.boss_best.get("cpp_boss", 0))
 	b_cppboss.custom_minimum_size = Vector2(0, 42)
 	UiKit.style_accent_button(b_cppboss, Color("#be185d"))
 	b_cppboss.pressed.connect(func():
@@ -137,7 +137,7 @@ func _build_ui() -> void:
 	dv.add_child(util_grid)
 
 	var b_codex := Button.new()
-	b_codex.text = "📚 코드 도감"
+	b_codex.text = "■ 코드 도감"
 	b_codex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b_codex.custom_minimum_size = Vector2(0, 40)
 	b_codex.pressed.connect(func():
@@ -147,7 +147,7 @@ func _build_ui() -> void:
 	util_grid.add_child(b_codex)
 
 	var b_wrong := Button.new()
-	b_wrong.text = "📝 오답노트 (%d)" % GameState.wrong_ids.size()
+	b_wrong.text = "◆ 오답노트 (%d)" % GameState.wrong_ids.size()
 	b_wrong.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b_wrong.custom_minimum_size = Vector2(0, 40)
 	b_wrong.pressed.connect(func():
@@ -157,7 +157,7 @@ func _build_ui() -> void:
 	util_grid.add_child(b_wrong)
 
 	var b_gal := Button.new()
-	b_gal.text = "🖼️ 추억 앨범 (%d/4)" % GameState.unlocked_cgs.size()
+	b_gal.text = "▣ 추억 앨범 (%d/4)" % GameState.unlocked_cgs.size()
 	b_gal.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b_gal.custom_minimum_size = Vector2(0, 40)
 	b_gal.pressed.connect(func():
@@ -167,7 +167,7 @@ func _build_ui() -> void:
 	util_grid.add_child(b_gal)
 
 	var b_save := Button.new()
-	b_save.text = "💾 세이브·로드"
+	b_save.text = "◉ 세이브·로드"
 	b_save.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b_save.custom_minimum_size = Vector2(0, 40)
 	b_save.pressed.connect(func():
@@ -234,7 +234,7 @@ func _build_ui() -> void:
 	var bv := VBoxContainer.new()
 	bv.add_theme_constant_override("separation", 8)
 	book_panel.add_child(bv)
-	bv.add_child(UiKit.make_section_label("📖 오픈북 HTML 원본 바로가기", 15, UiKit.COL_MINT))
+	bv.add_child(UiKit.make_section_label("■ 오픈북 HTML 원본 바로가기", 15, UiKit.COL_MINT))
 
 	var bflow := HFlowContainer.new()
 	bflow.add_theme_constant_override("h_separation", 8)
@@ -330,7 +330,7 @@ func _rebuild_routes() -> void:
 		btn_row.add_child(b_story)
 
 		var b_date := Button.new()
-		b_date.text = "🔬 실습·퀴즈"
+		b_date.text = "◈ 실습·퀴즈"
 		b_date.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b_date.custom_minimum_size = Vector2(0, 42)
 		b_date.pressed.connect(func():
@@ -372,7 +372,7 @@ func _show_chapter_drawer(route_id: String) -> void:
 		hb.add_child(info)
 
 		var t := Label.new()
-		t.text = ("✅ " if done else "○ ") + str(ch.get("title", ""))
+		t.text = ("✓ " if done else "○ ") + str(ch.get("title", ""))
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		t.add_theme_font_override("font", UiKit.font_bold)
 		t.add_theme_font_size_override("font_size", 14)

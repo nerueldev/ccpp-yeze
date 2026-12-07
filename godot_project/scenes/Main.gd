@@ -142,7 +142,7 @@ func _build_shell() -> void:
 	_hud_hbox.add_child(_btn_save)
 
 	_btn_sfx = Button.new()
-	_btn_sfx.custom_minimum_size = Vector2(40, 36)
+	_btn_sfx.custom_minimum_size = Vector2(58, 36)
 	_btn_sfx.pressed.connect(func():
 		GameState.toggle_sfx()
 		SoundManager.play_click()
@@ -319,7 +319,7 @@ func _on_affection_changed(new_val: int, delta: int) -> void:
 
 func _on_cg_unlocked(route_id: String) -> void:
 	var r := DataLoader.get_route(route_id)
-	show_toast("✨ 추억 CG 해금: %s!" % str(r.get("cg_title", route_id)))
+	show_toast("★ 추억 CG 해금: %s!" % str(r.get("cg_title", route_id)))
 
 
 func _refresh_hud() -> void:
@@ -327,7 +327,7 @@ func _refresh_hud() -> void:
 	_hud_aff_bar.value = GameState.affection
 	_hud_rank_lbl.text = "%s (%d EXP)" % [GameState.get_rank_title(), GameState.exp]
 	_btn_wrong.text = "오답(%d)" % GameState.wrong_ids.size()
-	_btn_sfx.text = "🔊" if GameState.sfx_enabled else "🔇"
+	_btn_sfx.text = "♪ ON" if GameState.sfx_enabled else "♪ OFF"
 
 
 func _on_layout_changed(is_portrait: bool, _sz: Vector2) -> void:

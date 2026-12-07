@@ -46,7 +46,7 @@ func _build_ui() -> void:
 	)
 	center.add_child(card)
 
-	_split_box = HBoxContainer.new()
+	_split_box = BoxContainer.new()
 	_split_box.add_theme_constant_override("separation", 22)
 	card.add_child(_split_box)
 
@@ -83,7 +83,8 @@ func _build_ui() -> void:
 	badges.add_child(UiKit.make_badge("모바일 가로/세로 지원", Color("#0c4a6e"), UiKit.COL_SKY))
 	_info_box.add_child(badges)
 
-	_title_lbl = UiKit.make_section_label("C/C++ Yeze ♡", 34, Color.WHITE)
+	_title_lbl = UiKit.make_section_label("C/C++ Yeze ♡", 32, Color.WHITE)
+	_title_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_info_box.add_child(_title_lbl)
 
 	_sub_lbl = Label.new()
@@ -155,9 +156,9 @@ func _apply_layout(is_portrait: bool, vp: Vector2) -> void:
 	_split_box.vertical = is_portrait
 	if is_portrait:
 		_hero_img.custom_minimum_size = Vector2(0, clampf(vp.y * 0.30, 190.0, 280.0))
-		_title_lbl.add_theme_font_size_override("font_size", 26)
+		_title_lbl.add_theme_font_size_override("font_size", 24)
 		_sub_lbl.add_theme_font_size_override("font_size", 14)
 	else:
 		_hero_img.custom_minimum_size = Vector2(clampf(vp.x * 0.34, 300.0, 460.0), clampf(vp.y * 0.56, 300.0, 440.0))
-		_title_lbl.add_theme_font_size_override("font_size", 34)
+		_title_lbl.add_theme_font_size_override("font_size", 32)
 		_sub_lbl.add_theme_font_size_override("font_size", 16)

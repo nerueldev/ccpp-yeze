@@ -108,7 +108,7 @@ func _build_ui() -> void:
 	mid_margin.add_theme_constant_override("margin_right", 12)
 	_root_vb.add_child(mid_margin)
 
-	_stage_split = HBoxContainer.new()
+	_stage_split = BoxContainer.new()
 	_stage_split.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_stage_split.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_stage_split.add_theme_constant_override("separation", 12)
@@ -137,7 +137,7 @@ func _build_ui() -> void:
 	var p_top := HBoxContainer.new()
 	p_ov.add_child(p_top)
 	_mood_badge = Label.new()
-	_mood_badge.text = "💬 1:1 수업 진행 중"
+	_mood_badge.text = "● 1:1 수업 진행 중"
 	_mood_badge.add_theme_font_override("font", UiKit.font_bold)
 	_mood_badge.add_theme_font_size_override("font_size", 12)
 	_mood_badge.add_theme_color_override("font_color", UiKit.COL_PURPLE_SOFT)
@@ -145,7 +145,7 @@ func _build_ui() -> void:
 	p_top.add_child(_mood_badge)
 
 	var pet_hint := Label.new()
-	pet_hint.text = "👆 탭해서 응원받기"
+	pet_hint.text = "▶ 탭해서 응원받기"
 	pet_hint.add_theme_font_size_override("font_size", 11)
 	pet_hint.add_theme_color_override("font_color", UiKit.COL_PINK)
 	p_top.add_child(pet_hint)
@@ -208,7 +208,7 @@ func _build_ui() -> void:
 	_cg_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	cgv.add_child(_cg_img)
 
-	_cg_lbl = UiKit.make_section_label("✨ 추억 CG 해금!", 15, UiKit.COL_PINK)
+	_cg_lbl = UiKit.make_section_label("★ 추억 CG 해금!", 15, UiKit.COL_PINK)
 	_cg_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cgv.add_child(_cg_lbl)
 
@@ -324,7 +324,7 @@ func _build_ui() -> void:
 	ctrl_row.add_child(_btn_next)
 
 	_btn_sim = Button.new()
-	_btn_sim.text = "🔬 실습"
+	_btn_sim.text = "◈ 실습"
 	_btn_sim.custom_minimum_size = Vector2(76, 42)
 	_btn_sim.pressed.connect(func():
 		SoundManager.play_click()
@@ -334,7 +334,7 @@ func _build_ui() -> void:
 	ctrl_row.add_child(_btn_sim)
 
 	_btn_quiz = Button.new()
-	_btn_quiz.text = "⚔️ 퀴즈"
+	_btn_quiz.text = "◆ 퀴즈"
 	_btn_quiz.custom_minimum_size = Vector2(76, 42)
 	_btn_quiz.pressed.connect(func():
 		SoundManager.play_click()
@@ -434,7 +434,7 @@ func _load_ending_sequence() -> void:
 	_node_idx = 0
 	GameState.mark_route_cleared(_route_id)
 	_cg_img.texture = DataLoader.get_texture_cached(str(_route_data.get("cg", "")))
-	_cg_lbl.text = "✨ " + str(_route_data.get("cg_title", "추억 CG 해금!"))
+	_cg_lbl.text = "★ " + str(_route_data.get("cg_title", "추억 CG 해금!"))
 	_cg_banner.visible = true
 	_rebuild_chapter_strip()
 	_render_current_node()
@@ -468,7 +468,7 @@ func _render_current_node() -> void:
 		_btn_next.disabled = true
 		_btn_next.text = "선택지를 골라줘 ♡"
 		var prompt: String = str(node.get("prompt", ""))
-		_card_title_lbl.text = "⚡ 스토리 선택지 퀴즈"
+		_card_title_lbl.text = "◆ 스토리 선택지 퀴즈"
 		_card_body_rtl.text = "[color=#94a3b8]정답을 맞히면 호감도가 올라가고, 틀려도 차감 없이 오답노트에 자동 정리돼요![/color]"
 		_start_typing(prompt)
 
@@ -494,7 +494,7 @@ func _render_current_node() -> void:
 			elif _chapter_idx < _chapters.size() - 1:
 				_btn_next.text = "다음 단원으로 ▶"
 			else:
-				_btn_next.text = "✨ 루트 엔딩 보기 ♡"
+				_btn_next.text = "★ 루트 엔딩 보기 ♡"
 		else:
 			_btn_next.text = "다음 대사 ▶"
 
@@ -524,12 +524,12 @@ func _answer_inline_quiz(node: Dictionary, qid: String, chosen: int, ans_idx: in
 		SoundManager.play_good()
 		_set_yeje_mood("happy")
 		_start_typing(str(node.get("react_correct", "정답이야!! ♡")))
-		_choice_feedback.text = "[b][color=#34d399]⭕ 정답![/color][/b] " + str(node.get("explanation", ""))
+		_choice_feedback.text = "[b][color=#34d399][O] 정답![/color][/b] " + str(node.get("explanation", ""))
 	else:
 		SoundManager.play_bad()
 		_set_yeje_mood("error")
 		_start_typing(str(node.get("react_wrong", "괜찮아, 오답노트에 저장해 뒀어!")))
-		_choice_feedback.text = "[b][color=#fb7185]💡 오답 해설 (호감도 차감 없음!):[/color][/b] " + str(node.get("explanation", ""))
+		_choice_feedback.text = "[b][color=#fb7185][TIP] 오답 해설 (호감도 차감 없음!):[/color][/b] " + str(node.get("explanation", ""))
 
 	_choice_feedback.visible = true
 	_btn_next.disabled = false
@@ -540,16 +540,16 @@ func _set_yeje_mood(mood: String) -> void:
 	_yeje_img.texture = DataLoader.get_yeje_texture(mood)
 	match mood:
 		"happy":
-			_mood_badge.text = "✨ 최고야! 대성공 ♡"
+			_mood_badge.text = "★ 최고야! 대성공 ♡"
 			UiKit.animate_pop(_yeje_img)
 		"error":
-			_mood_badge.text = "🚨 함정 주의 · 에러 경보!"
+			_mood_badge.text = "[!] 함정 주의 · 에러 경보!"
 			UiKit.animate_shake(_yeje_img)
 		"explain":
-			_mood_badge.text = "👓 핵심 원리 설명 중"
+			_mood_badge.text = "◈ 핵심 원리 설명 중"
 			UiKit.animate_pop(_yeje_img)
 		_:
-			_mood_badge.text = "💬 1:1 코딩 수업 중"
+			_mood_badge.text = "● 1:1 코딩 수업 중"
 			UiKit.animate_pop(_yeje_img)
 
 
