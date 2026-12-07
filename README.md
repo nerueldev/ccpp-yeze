@@ -6,7 +6,7 @@
 PC 가로 화면은 물론 모바일(iPhone Safari 등) **가로·세로 반응형 터치 UI**를 모두 지원합니다.
 
 ## 플레이 링크 (GitHub Pages)
-- **웹 플레이**: https://neruel.github.io/ccpp-yeze/
+- **웹 플레이**: https://nerueldev.github.io/ccpp-yeze/
 
 ## 주요 기능
 - **4개 메인 루트 (총 15단원)**
