@@ -58,3 +58,12 @@ GODOT=/path/to/Godot_v4.7.2-stable tools/build_web.sh   # docs/에 출력
 - **Engine**: Godot 4.7.2-stable (GDScript, GL Compatibility, Single-Threaded Web Export)
 - **Fonts**: Pretendard (Regular/Bold) + D2Coding (Monospace)
 - **Deploy**: GitHub Pages (`docs/` 정적 호스팅, COOP/COEP 없이 즉시 실행)
+
+## 새 웹 버전 (베타, `docs/v2`)
+
+Godot 캔버스 대신 HTML/CSS/JS로 다시 만든 버전입니다. 스크롤·글자 입력이 브라우저 기본 동작이라 iPhone Safari에서도 자연스럽고, 전체 용량이 약 4 MB입니다. 지금은 타이틀·이름 입력·허브·스토리(노트, 선택지 퀴즈, 로그, 오토, 엔딩)·추억 앨범·세이브 슬롯까지 옮겼고, 실습·보스전·도감·오답노트는 기존 버전을 씁니다.
+
+- 소스: `webapp/` (`js/story.js`가 스토리 화면, `css/app.css`가 디자인)
+- 데이터: `godot_project/data/*.json`을 그대로 씁니다.
+- 빌드: `pip install fonttools brotli` 후 `python3 tools/build_webapp.py` → `docs/v2/` (한글 폰트는 쓰는 글자만 woff2로 잘라 넣습니다)
+- 진행 기록은 브라우저 localStorage에 저장되고, 처음 열 때 기존 Godot 버전의 저장이 있으면 가져옵니다.

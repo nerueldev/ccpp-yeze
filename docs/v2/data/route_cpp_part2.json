@@ -1,0 +1,1458 @@
+{
+ "id": "cpp_part2",
+ "code": "C++ Part.2",
+ "title": "예외적인 사랑",
+ "tagline": "9~14주차 · 상속 · 가상 함수 · 템플릿/STL · 입출력 · 예외 처리",
+ "lang": "C++",
+ "accent": "#f472b6",
+ "bg": "res://assets/bg/bg_studio_night.jpg",
+ "cg": "res://assets/cg/cg_cpp_part2.jpg",
+ "cg_title": "Memory #04 — 예외 처리되지 않는 우리의 엔딩",
+ "opening": [
+  {
+   "type": "dialogue",
+   "speaker": "C++ 예제쨩",
+   "mood": "default",
+   "text": "드디어 마지막 루트야. 상속, 가상 함수, 템플릿, 파일 스트림, 그리고 [b][color=#f472b6]예외 처리[/color][/b]까지… 기말고사는 [b][color=#f8fafc]전 범위 온라인 코딩[/color][/b]이니까 끝까지 같이 달리자!",
+   "card_title": "C++ Part.2 — 예외적인 사랑",
+   "card_body": "• Ch.1 상속 (9주차)\n• Ch.2 가상 함수 · 추상 클래스 (10주차)\n• Ch.3 템플릿 · STL (11주차)\n• Ch.4 입출력 · 파일 (12~13주차)\n• Ch.5 예외 처리 · extern \"C\" (14주차)",
+   "code": "try {\n    studyWithYeze();\n} catch (...) {\n    // 컴파일은 실패해도, 우리의 사랑은 예외 처리되지 않아 ♡\n}",
+   "expr": "determined"
+  }
+ ],
+ "ending": [
+  {
+   "type": "dialogue",
+   "speaker": "C++ 예제쨩",
+   "mood": "happy",
+   "text": "수고했어, {name}…! C부터 C++ 마지막 단원까지 나랑 끝까지 달려줘서 정말 고마워. 컴파일은 가끔 실패해도, 우리의 사랑과 네 A+는 절대 예외 처리되지 않을 거야! ♡",
+   "card_title": "TRUE ENDING UNLOCKED — 예외적인 사랑 클리어!",
+   "card_body": "추억 앨범에 [Memory #04 — 예외 처리되지 않는 우리의 엔딩] CG가 해금되었어요!",
+   "code": "return 0; // All tests passed with A+ ♡"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "chap10",
+   "lang": "C++",
+   "short": "Ch.1 상속",
+   "title": "Ch.1 상속 (9주차)",
+   "subtitle": "public/protected/private 상속에 따른 접근 권한과 생성자·소멸자 순서를 정리해요.",
+   "tip": "생성은 기본 클래스부터, 소멸은 파생 클래스부터!",
+   "simulators": [
+    {
+     "id": "cpp_inherit",
+     "title": "상속 접근지정자 시뮬레이터"
+    }
+   ],
+   "cards": [
+    {
+     "index": 0,
+     "title": "1. 30초 직관 개념 & 핵심 비유",
+     "badge": "9주차",
+     "warn": false,
+     "body_bbcode": "[b][color=#c4b5fd]직관 비유[/color][/b]\n색연필로 찍은 점도 좌표를 가진 점이에요. 좌표를 관리하는 일을 Point에 맡기고 ColorPoint에는 색을 기억하는 기능을 더해요.\n\n• [b][color=#34d399]기본 클래스[/color][/b]: 다른 클래스에 공통 데이터와 동작을 제공하는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 파생 객체 안의 기본 클래스 부분이 먼저 생성돼요.\n\n• [b][color=#34d399]파생 클래스[/color][/b]: 기본 클래스를 상속하고 필요한 데이터나 기능을 추가하는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 기본 클래스의 private 데이터는 기본 클래스의 함수를 통해 다뤄요.\n\n• [b][color=#34d399]protected[/color][/b]: 클래스 내부와 파생 클래스의 멤버 함수 등에서 접근할 수 있는 접근 지정이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] main에서는 객체의 protected 함수를 직접 부를 수 없어요.\n\n• [b][color=#34d399]업캐스팅[/color][/b]: 파생 객체를 기본 클래스의 포인터나 참조로 다루는 변환이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] public 상속에서는 외부에서도 접근 가능한 모호하지 않은 기본 클래스로 자동 변환돼요.",
+     "code": ""
+    },
+    {
+     "index": 1,
+     "title": "2. 상속 방식에 따른 파생 클래스에서의 접근 등급",
+     "badge": "교재",
+     "warn": false,
+     "body_bbcode": "[b]상속 방식  |  기본의 public  |  기본의 protected  |  기본의 private[/b]\n• public  →  public  →  protected  →  직접 접근 불가\n• protected  →  protected  →  protected  →  직접 접근 불가\n• private  →  private  →  private  →  직접 접근 불가",
+     "code": ""
+    },
+    {
+     "index": 2,
+     "title": "3. 필수 예제 · Point의 좌표에 색 추가하기",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "ColorPoint가 Point의 좌표 설정과 출력을 그대로 사용해요.\n\n[b][color=#34d399]예상 출력:[/color][/b]\nRed:(3,4)\n\n[b][color=#fb7185]실수 주의:[/color][/b] ColorPoint에서 x와 y를 이름으로 읽으려 하면 Point의 private 접근 제한에 걸려요.",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nclass Point {\n    int x = 0, y = 0;\npublic:\n    void set(int a, int b) { x = a; y = b; }\n    void showPoint() const { cout << \"(\" << x << \",\" << y << \")\" << endl; }\n};\nclass ColorPoint : public Point {\n    string color;\npublic:\n    void setColor(string c) { color = c; }\n    void showColorPoint() const {\n        cout << color << \":\";\n        showPoint();\n    }\n};\nint main() {\n    ColorPoint cp;\n    cp.set(3, 4);\n    cp.setColor(\"Red\");\n    cp.showColorPoint();\n}"
+    },
+    {
+     "index": 3,
+     "title": "4. 필수 예제 · private 상속에서 가능한 호출",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "Derived 안에서는 Base의 공개·보호 함수를 쓸 수 있지만 main에서는 Derived가 공개한 함수를 호출해야 해요.\n\n[b][color=#34d399]예상 출력:[/color][/b]\n10\n\n[b][color=#fb7185]실수 주의:[/color][/b] private 상속이어도 Derived 내부에서는 Base의 protected 멤버에 접근할 수 있어요.",
+     "code": "#include <iostream>\nusing namespace std;\nclass Base {\n    int a = 0;\nprotected:\n    void setA(int value) { a = value; }\npublic:\n    void showA() const { cout << a << endl; }\n};\nclass Derived : private Base {\n    int b = 0;\nprotected:\n    void setB(int value) { b = value; }\npublic:\n    Derived() { setA(5); setB(10); }\n    void showB() const { cout << b << endl; }\n};\nint main() {\n    Derived x;\n    // x.a = 5;\n    // x.setA(10);\n    // x.showA();\n    // x.b = 10;\n    // x.setB(10);\n    x.showB();\n}"
+    },
+    {
+     "index": 4,
+     "title": "5. 필수 예제 · 보호된 move로 색점 옮기기",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "공개 함수 setPoint가 보호된 move를 불러 좌표를 옮겨요.\n\n[b][color=#34d399]예상 출력:[/color][/b]\nBLUE:(30,40)\n\n[b][color=#fb7185]실수 주의:[/color][/b] 파생 생성자 본문에서 Point(x, y);를 쓰면 이미 생성된 기본 클래스 부분을 초기화할 수 없어요.",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nclass Point {\n    int x, y;\npublic:\n    Point(int x, int y) : x(x), y(y) {}\n    int getX() const { return x; }\n    int getY() const { return y; }\nprotected:\n    void move(int x, int y) { this->x = x; this->y = y; }\n};\nclass ColorPoint : public Point {\n    string color;\npublic:\n    ColorPoint(int x, int y, string c) : Point(x, y), color(c) {}\n    void setPoint(int x, int y) { move(x, y); }\n    void setColor(string c) { color = c; }\n    void show() const {\n        cout << color << \":(\" << getX() << \",\" << getY() << \")\" << endl;\n    }\n};\nint main() {\n    ColorPoint cp(5, 5, \"RED\");\n    cp.setPoint(30, 40);\n    cp.setColor(\"BLUE\");\n    cp.show();\n}"
+    }
+   ],
+   "quizzes": [
+    {
+     "id": "chap10_q1",
+     "type": "short_answer",
+     "question": "외부에서 cp.set(3,4)를 호출할 수 있는 이유는 무엇인가요?",
+     "code": "class ColorPoint : public Point {};",
+     "choices": [
+      "set이 Point의 public 함수라서",
+      "x가 private라서",
+      "생성자가 두 개라서",
+      "색이 문자열이라서"
+     ],
+     "answer_index": 0,
+     "answer_text": "set이 Point의 public 함수라서",
+     "explanation": "public 상속은 기본 클래스의 공개 함수를 파생 객체에서도 공개해요.",
+     "npc_correct": "맞았어! 상속 방식과 원래 함수의 접근 등급을 같이 봐.",
+     "npc_wrong": "다시 한번 볼까? 상속 방식과 원래 함수의 접근 등급을 같이 봐."
+    },
+    {
+     "id": "chap10_q2",
+     "type": "ox",
+     "question": "private 상속이면 Derived의 멤버 함수에서도 Base의 protected 함수를 부를 수 없다.",
+     "code": "class Derived : private Base {};",
+     "choices": [
+      "O",
+      "X"
+     ],
+     "answer_index": 1,
+     "answer_text": "X",
+     "explanation": "Derived 내부에서는 Base의 보호 함수를 사용할 수 있어요.",
+     "npc_correct": "맞았어! 호출 위치가 main인지 Derived 내부인지 표시해.",
+     "npc_wrong": "다시 한번 볼까? 호출 위치가 main인지 Derived 내부인지 표시해."
+    },
+    {
+     "id": "chap10_q3",
+     "type": "fill_blank",
+     "question": "기본 클래스의 좌표를 초기화할 부분을 채우세요.",
+     "code": "ColorPoint(int x, int y, string c) : ____, color(c) {}",
+     "choices": [
+      "move(x, y)",
+      "Point(x, y)",
+      "ColorPoint(x, y)",
+      "getX()"
+     ],
+     "answer_index": 1,
+     "answer_text": "Point(x, y)",
+     "explanation": "기본 클래스 생성자를 초기화 목록에서 지정해요.",
+     "npc_correct": "맞았어! 좌표를 소유한 클래스 이름을 떠올려.",
+     "npc_wrong": "다시 한번 볼까? 좌표를 소유한 클래스 이름을 떠올려."
+    },
+    {
+     "id": "chap10_q4",
+     "type": "short_answer",
+     "question": "다음 코드가 출력하는 값은 무엇인가요?",
+     "code": "MyQueue q;\nq.enqueue(4); q.enqueue(7);\ncout << q.dequeue();",
+     "choices": [
+      "4",
+      "7",
+      "2",
+      "100"
+     ],
+     "answer_index": 0,
+     "answer_text": "4",
+     "explanation": "큐는 먼저 들어온 4를 먼저 꺼내요.",
+     "npc_correct": "맞았어! 줄 맨 앞에 선 숫자를 골라 봐.",
+     "npc_wrong": "다시 한번 볼까? 줄 맨 앞에 선 숫자를 골라 봐."
+    },
+    {
+     "id": "chap10_q5",
+     "type": "fill_blank",
+     "question": "들어 있는 원소 수를 확인할 함수를 채우세요.",
+     "code": "while (q.____() != 0) q.dequeue();",
+     "choices": [
+      "capacity",
+      "getCapacity",
+      "length",
+      "get"
+     ],
+     "answer_index": 2,
+     "answer_text": "length",
+     "explanation": "원소를 제거하면 length가 줄고 capacity는 유지돼요.",
+     "npc_correct": "맞았어! 다 꺼냈을 때 0이 되는 값을 찾아.",
+     "npc_wrong": "다시 한번 볼까? 다 꺼냈을 때 0이 되는 값을 찾아."
+    },
+    {
+     "id": "chap10_q6",
+     "type": "ox",
+     "question": "과제 코드에서 용지와 토너가 충분할 때 레이저로 세 장을 한 번에 인쇄하면 토너가 1 감소한다.",
+     "code": "laser->printLaser(3);",
+     "choices": [
+      "O",
+      "X"
+     ],
+     "answer_index": 0,
+     "answer_text": "O",
+     "explanation": "성공한 호출 한 번에 availableToner--가 한 번 실행돼요.",
+     "npc_correct": "맞았어! 토너를 줄이는 줄이 반복되는지 확인해.",
+     "npc_wrong": "다시 한번 볼까? 토너를 줄이는 줄이 반복되는지 확인해."
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "text": "이번엔 색깔 있는 점을 만들어 보자. 좌표를 다루는 코드는 Point에 이미 있어!",
+     "card_title": "Ch.1 상속 (9주차)",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n색연필로 찍은 점도 좌표를 가진 점이에요. 좌표를 관리하는 일을 Point에 맡기고 ColorPoint에는 색을 기억하는 기능을 더해요.\n\n• [b][color=#34d399]기본 클래스[/color][/b]: 다른 클래스에 공통 데이터와 동작을 제공하는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 파생 객체 안의 기본 클래스 부분이 먼저 생성돼요.\n\n• [b][color=#34d399]파생 클래스[/color][/b]: 기본 클래스를 상속하고 필요한 데이터나 기능을 추가하는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 기본 클래스의 private 데이터는 기본 클래스의 함수를 통해 다뤄요.\n\n• [b][color=#34d399]protected[/color][/b]: 클래스 내부와 파생 클래스의 멤버 함수 등에서 접근할 수 있는 접근 지정이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] main에서는 객체의 protected 함수를 직접 부를 수 없어요.\n\n• [b][color=#34d399]업캐스팅[/color][/b]: 파생 객체를 기본 클래스의 포인터나 참조로 다루는 변환이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] public 상속에서는 외부에서도 접근 가능한 모호하지 않은 기본 클래스로 자동 변환돼요.",
+     "code": "",
+     "expr": "soft_smile"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "호출하는 위치부터 표시해 봐. main에서 부를 때와 파생 클래스 안에서 부를 때 접근 권한이 달라.",
+     "card_title": "Ch.1 상속 (9주차)",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n색연필로 찍은 점도 좌표를 가진 점이에요. 좌표를 관리하는 일을 Point에 맡기고 ColorPoint에는 색을 기억하는 기능을 더해요.\n\n• [b][color=#34d399]기본 클래스[/color][/b]: 다른 클래스에 공통 데이터와 동작을 제공하는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 파생 객체 안의 기본 클래스 부분이 먼저 생성돼요.\n\n• [b][color=#34d399]파생 클래스[/color][/b]: 기본 클래스를 상속하고 필요한 데이터나 기능을 추가하는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 기본 클래스의 private 데이터는 기본 클래스의 함수를 통해 다뤄요.\n\n• [b][color=#34d399]protected[/color][/b]: 클래스 내부와 파생 클래스의 멤버 함수 등에서 접근할 수 있는 접근 지정이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] main에서는 객체의 protected 함수를 직접 부를 수 없어요.\n\n• [b][color=#34d399]업캐스팅[/color][/b]: 파생 객체를 기본 클래스의 포인터나 참조로 다루는 변환이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] public 상속에서는 외부에서도 접근 가능한 모호하지 않은 기본 클래스로 자동 변환돼요.",
+     "code": "",
+     "expr": "focus"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "색연필로 찍은 점도 좌표를 가진 점이야. 좌표는 Point에 맡기고 ColorPoint는 색만 더하면 돼. 이게 [b][color=#f8fafc]상속[/color][/b]!",
+     "card_title": "1. 30초 직관 개념 & 핵심 비유",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n색연필로 찍은 점도 좌표를 가진 점이에요. 좌표를 관리하는 일을 Point에 맡기고 ColorPoint에는 색을 기억하는 기능을 더해요.\n\n• [b][color=#34d399]기본 클래스[/color][/b]: 다른 클래스에 공통 데이터와 동작을 제공하는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 파생 객체 안의 기본 클래스 부분이 먼저 생성돼요.\n\n• [b][color=#34d399]파생 클래스[/color][/b]: 기본 클래스를 상속하고 필요한 데이터나 기능을 추가하는 클래스예요.\n  [color=#fbbf24]★ 시험 포인트:[/color] 기본 클래스의 private 데이터는 기본 클래스의 함수를 통해 다뤄요.\n\n• [b][color=#34d399]protected[/color][/b]: 클래스 내부와 파생 클래스의 멤버 함수 등에서 접근할 수 있는 접근 지정이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] main에서는 객체의 protected 함수를 직접 부를 수 없어요.\n\n• [b][color=#34d399]업캐스팅[/color][/b]: 파생 객체를 기본 클래스의 포인터나 참조로 다루는 변환이에요.\n  [color=#fbbf24]★ 시험 포인트:[/color] public 상속에서는 외부에서도 접근 가능한 모호하지 않은 기본 클래스로 자동 변환돼요.",
+     "code": "",
+     "expr": "thinking"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "지정 예제! ColorPoint는 Point의 좌표 설정과 출력을 그대로 써. set을 다시 만들 필요가 없지.",
+     "card_title": "4. 필수 예제 · private 상속에서 가능한 호출",
+     "card_body": "예상 출력:\nRed:(3,4)",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\nclass Point {\n    int x = 0, y = 0;\npublic:\n    void set(int a, int b) { x = a; y = b; }\n    void showPoint() const { cout << \"(\" << x << \",\" << y << \")\" << endl; }\n};\nclass ColorPoint : public Point {\n    string color;\npublic:\n    void setColor(string c) { color = c; }\n    void showColorPoint() const {\n        cout << color << \":\";\n        showPoint();\n    }\n};\nint main() {\n    ColorPoint cp;\n    cp.set(3, 4);\n    cp.setColor(\"Red\");\n    cp.showColorPoint();\n}",
+     "expr": "focus"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "prompt": "바로 확인해 보자! 외부에서 cp.set(3,4)를 호출할 수 있는 이유는 무엇인가요?",
+     "quiz_id": "chap10_q1",
+     "code": "class ColorPoint : public Point {};",
+     "choices": [
+      "set이 Point의 public 함수라서",
+      "x가 private라서",
+      "생성자가 두 개라서",
+      "색이 문자열이라서"
+     ],
+     "answer_index": 0,
+     "explanation": "public 상속은 기본 클래스의 공개 함수를 파생 객체에서도 공개해요.",
+     "react_correct": "맞았어! 상속 방식과 원래 함수의 접근 등급을 같이 봐.",
+     "react_wrong": "다시 한번 볼까? 상속 방식과 원래 함수의 접근 등급을 같이 봐.",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "8-4는 private 상속! main에서는 Base 함수를 못 부르지만, Derived 안에서는 Base의 public·protected 멤버를 쓸 수 있어.",
+     "card_title": "4. 필수 예제 · private 상속에서 가능한 호출",
+     "card_body": "예상 출력:\n10",
+     "code": "#include <iostream>\nusing namespace std;\nclass Base {\n    int a = 0;\nprotected:\n    void setA(int value) { a = value; }\npublic:\n    void showA() const { cout << a << endl; }\n};\nclass Derived : private Base {\n    int b = 0;\nprotected:\n    void setB(int value) { b = value; }\npublic:\n    Derived() { setA(5); setB(10); }\n    void showB() const { cout << b << endl; }\n};\nint main() {\n    Derived x;\n    // x.a = 5;\n    // x.setA(10);\n    // x.showA();\n    // x.b = 10;\n    // x.setB(10);\n    x.showB();\n}",
+     "expr": "puzzled"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "prompt": "이건 어때? private 상속이면 Derived의 멤버 함수에서도 Base의 protected 함수를 부를 수 없다.",
+     "quiz_id": "chap10_q2",
+     "code": "class Derived : private Base {};",
+     "choices": [
+      "O",
+      "X"
+     ],
+     "answer_index": 1,
+     "explanation": "Derived 내부에서는 Base의 보호 함수를 사용할 수 있어요.",
+     "react_correct": "맞았어! 호출 위치가 main인지 Derived 내부인지 표시해.",
+     "react_wrong": "다시 한번 볼까? 호출 위치가 main인지 Derived 내부인지 표시해.",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "text": "생성은 기본 → 파생, 소멸은 파생 → 기본 순서인 것도 잊지 마. 실습에서 나머지 퀴즈까지 풀어 봐 ♡",
+     "card_title": "2. 상속 방식에 따른 파생 클래스에서의 접근 등급",
+     "card_body": "[b]상속 방식  |  기본의 public  |  기본의 protected  |  기본의 private[/b]\n• public  →  public  →  protected  →  직접 접근 불가\n• protected  →  protected  →  protected  →  직접 접근 불가\n• private  →  private  →  private  →  직접 접근 불가",
+     "code": "",
+     "expr": "proud"
+    }
+   ],
+   "example_ids": [
+    "8-1",
+    "8-4",
+    "Prac8-3",
+    "Prac8-7",
+    "과제2-2"
+   ],
+   "source": "참고: 명품 C++ · 강의자료 9주차"
+  },
+  {
+   "id": "chap11",
+   "lang": "C++",
+   "short": "Ch.2 가상 함수·추상 클래스",
+   "title": "Ch.2 가상 함수와 추상 클래스 (10주차)",
+   "subtitle": "가상 함수와 동적 바인딩, 순수 가상 함수와 추상 클래스를 정리해요.",
+   "tip": "기본 클래스 포인터로 부를 땐 그 함수가 virtual인지부터 확인!",
+   "simulators": [
+    {
+     "id": "cpp_virtual",
+     "title": "virtual 동적 바인딩 시뮬레이터"
+    }
+   ],
+   "cards": [
+    {
+     "index": 0,
+     "title": "1. 30초 직관 개념 & 핵심 비유",
+     "badge": "10주차",
+     "warn": false,
+     "body_bbcode": "[b][color=#c4b5fd]직관 비유[/color][/b]\n리모컨에 ‘재생’ 버튼 하나만 있어도 연결된 기기가 TV인지 스피커인지에 따라 그 기기가 재생을 담당합니다. 가상 함수도 공통 호출 방법을 두고 실제 객체가 동작을 결정합니다.\n\n• [b][color=#34d399]가상 함수[/color][/b]: 기본 클래스에서 virtual로 선언해 실제 객체에 맞는 구현을 호출할 수 있는 멤버 함수입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 기본 클래스 포인터나 참조로 호출하는 문제에서 해당 함수가 가상인지 먼저 확인합니다.\n\n• [b][color=#34d399]오버라이딩[/color][/b]: 파생 클래스가 상속받은 가상 함수에 자신의 구현을 제공하는 것입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 함수 이름, 매개변수, 멤버 함수의 const 등을 맞추고 override로 확인합니다.\n\n• [b][color=#34d399]동적 바인딩[/color][/b]: 가상 함수의 호출 대상을 실행 중 실제 객체의 타입에 따라 결정하는 것입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] Base*가 Derived를 가리키면 일반적인 가상 호출은 Derived의 오버라이딩을 실행합니다.\n\n• [b][color=#34d399]순수 가상 함수[/color][/b]: `virtual void f() = 0;`처럼 선언해 파생 클래스에 구현할 인터페이스를 제시하는 가상 함수입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 끝의 `= 0`을 기억하고 파생 클래스에서 정확한 선언으로 구현합니다.\n\n• [b][color=#34d399]추상 클래스[/color][/b]: 객체를 직접 생성할 수 없으며 구현되지 않은 순수 가상 함수가 남아 있는 클래스입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 추상 클래스 타입의 포인터와 참조는 사용할 수 있습니다.\n\n• [b][color=#34d399]가상 소멸자[/color][/b]: 기본 클래스 포인터로 파생 객체를 삭제할 때 실제 객체의 소멸자부터 실행되게 하는 소멸자입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `delete basePtr`에서 파생 소멸자, 기본 소멸자 순서를 묻는 경우를 대비합니다.",
+     "code": ""
+    },
+    {
+     "index": 1,
+     "title": "2. Base 포인터로 Derived 객체의 함수를 호출할 때",
+     "badge": "교재",
+     "warn": false,
+     "body_bbcode": "[b]호출 형태  |  함수 선택 기준  |  결과[/b]\n• p->f() (비가상 함수)  →  포인터 선언 타입  →  Base::f()\n• p->f() (가상 함수)  →  실제 객체 타입  →  Derived::f()\n• p->Base::f()  →  :: 앞에 명시된 클래스  →  Base::f()\n• delete p (가상 소멸자)  →  실제 객체부터 상속 체인을 따라 소멸  →  ~Derived() 후 ~Base()",
+     "code": ""
+    },
+    {
+     "index": 2,
+     "title": "3. 필수 예제 · Converter를 상속한 WonToDollar",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "달러당 1,400원일 때 입력한 원화를 1,400으로 나누어 달러로 환산합니다.\n\n[b][color=#34d399]예상 출력:[/color][/b]\n원을(를) 달러(으)로 바꿉니다. 원 값을 입력하세요>> 20000\n변환 결과: 14.2857달러\n\n[b][color=#fb7185]실수 주의:[/color][/b] w2d를 선언하고 wd.run()으로 호출합니다. / 원/달러를 저장한 환율을 원화 금액에 곱합니다. / 파생 클래스에서 순수 가상 함수 세 개 중 일부만 구현합니다.",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Converter {\nprotected:\n    const string sourceUnit;\n    const string destUnit;\n    const double ratio;\n\n    virtual double convert(double src) = 0;\n    virtual string getSourceString() = 0;\n    virtual string getDestString() = 0;\n\npublic:\n    Converter(const string& source, const string& dest, double rate)\n        : sourceUnit(source), destUnit(dest), ratio(rate) {}\n    virtual ~Converter() = default;\n\n    void run() {\n        cout << getSourceString() << \"을(를) \" << getDestString() << \"(으)로 바꿉니다. \";\n        cout << getSourceString() << \" 값을 입력하세요>> \";\n        double src;\n        if (!(cin >> src)) {\n            return;\n        }\n        cout << \"변환 결과: \" << convert(src) << getDestString() << '\\n';\n    }\n};\n\nclass WonToDollar : public Converter {\npublic:\n    WonToDollar(const string& source, const string& dest, double rate)\n        : Converter(source, dest, rate) {}\n\nprotected:\n    double convert(double src) override { return src / ratio; }\n    string getSourceString() override { return sourceUnit; }\n    string getDestString() override { return destUnit; }\n};\n\nint main() {\n    WonToDollar w2d(\"원\", \"달러\", 1400);\n    w2d.run();\n    return 0;\n}\n"
+    },
+    {
+     "index": 3,
+     "title": "4. 필수 예제 · Converter를 상속한 Inch2Centimeter",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "같은 Converter의 실행 흐름을 써서 1인치당 2.54센티미터로 변환합니다.\n\n[b][color=#34d399]예상 출력:[/color][/b]\ninch을(를) cm(으)로 바꿉니다. inch 값을 입력하세요>> 10\n변환 결과: 25.4cm\n\n[b][color=#fb7185]실수 주의:[/color][/b] 앞 실습의 나눗셈을 그대로 복사합니다. / 비율을 int로 저장해 2.54의 소수 부분이 사라집니다. / 기본 클래스 생성자가 받는 인자의 개수와 호출하는 인자의 개수가 다릅니다.",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Converter {\nprotected:\n    const string sourceUnit;\n    const string destUnit;\n    const double ratio;\n\n    virtual double convert(double src) = 0;\n    virtual string getSourceString() = 0;\n    virtual string getDestString() = 0;\n\npublic:\n    Converter(const string& source, const string& dest, double rate)\n        : sourceUnit(source), destUnit(dest), ratio(rate) {}\n    virtual ~Converter() = default;\n\n    void run() {\n        cout << getSourceString() << \"을(를) \" << getDestString() << \"(으)로 바꿉니다. \";\n        cout << getSourceString() << \" 값을 입력하세요>> \";\n        double src;\n        if (!(cin >> src)) {\n            return;\n        }\n        cout << \"변환 결과: \" << convert(src) << getDestString() << '\\n';\n    }\n};\n\nclass Inch2Centimeter : public Converter {\npublic:\n    Inch2Centimeter(const string& source, const string& dest, double rate)\n        : Converter(source, dest, rate) {}\n\nprotected:\n    double convert(double src) override { return src * ratio; }\n    string getSourceString() override { return sourceUnit; }\n    string getDestString() override { return destUnit; }\n};\n\nint main() {\n    Inch2Centimeter i2m(\"inch\", \"cm\", 2.54);\n    i2m.run();\n    return 0;\n}\n"
+    },
+    {
+     "index": 4,
+     "title": "5. 필수 예제 · AbstractStack을 구현한 IntStack",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "고정 용량 정수 스택에서 push, pop, size를 구현하고 가득 찬 상태와 빈 상태를 처리합니다.\n\n[b][color=#34d399]예상 출력:[/color][/b]\npush 성공\npush 성공\npush 성공\npush 성공\npush 성공\n스택full\n스택full\n스택full\n스택full\n스택full\npop 성공4\npop 성공3\npop 성공2\npop 성공1\npop 성공0\n스택empty\n스택empty\n스택empty\n스택empty\n스택empty\n\n[b][color=#fb7185]실수 주의:[/color][/b] tos를 원소 개수로 사용하면서 -1로 초기화합니다. / 빈 스택에서 먼저 --tos를 수행해 음수 인덱스를 만듭니다. / new[]로 할당한 배열을 delete로 해제합니다.",
+     "code": "#include <iostream>\nusing namespace std;\n\nclass AbstractStack {\npublic:\n    virtual bool push(int n) = 0;\n    virtual bool pop(int& n) = 0;\n    virtual int size() = 0;\n    virtual ~AbstractStack() = default;\n};\n\nclass IntStack : public AbstractStack {\n    int capacity;\n    int tos;\n    int* p;\n\npublic:\n    explicit IntStack(int size)\n        : capacity(size > 0 ? size : 0), tos(0), p(new int[capacity]) {}\n    ~IntStack() override { delete[] p; }\n\n    IntStack(const IntStack&) = delete;\n    IntStack& operator=(const IntStack&) = delete;\n\n    bool push(int n) override {\n        if (tos == capacity) {\n            return false;\n        }\n        p[tos++] = n;\n        return true;\n    }\n\n    bool pop(int& n) override {\n        if (tos == 0) {\n            return false;\n        }\n        n = p[--tos];\n        return true;\n    }\n\n    int size() override { return tos; }\n};\n\nint main() {\n    IntStack a(5);\n    for (int i = 0; i < 10; ++i) {\n        cout << (a.push(i) ? \"push 성공\" : \"스택full\") << '\\n';\n    }\n\n    int n;\n    for (int i = 0; i < 10; ++i) {\n        if (a.pop(n)) {\n            cout << \"pop 성공\" << n << '\\n';\n        } else {\n            cout << \"스택empty\\n\";\n        }\n    }\n    return 0;\n}\n"
+    }
+   ],
+   "quizzes": [
+    {
+     "id": "chap11_q1",
+     "type": "short_answer",
+     "question": "9-1에서 base->f()와 base->g()는 순서대로 어느 구현을 호출합니까?",
+     "code": "Derived d;\nBase* base = &d;\nbase->f(); // Base::f는 비가상\nbase->g(); // Base::g는 가상",
+     "choices": [
+      "Base::f, Derived::g",
+      "Derived::f, Base::g",
+      "Base::f, Base::g",
+      "Derived::f, Derived::g"
+     ],
+     "answer_index": 0,
+     "answer_text": "Base::f, Derived::g",
+     "explanation": "비가상 f는 포인터의 선언 타입 Base를 따릅니다. 가상 g는 실제 객체 Derived의 구현을 실행합니다.",
+     "npc_correct": "맞아! f와 g의 호출 기준을 잘 나눴어.",
+     "npc_wrong": "Base 선언에서 virtual이 어느 함수에 붙었는지 봐 봐."
+    },
+    {
+     "id": "chap11_q2",
+     "type": "fill_blank",
+     "question": "Converter의 convert를 순수 가상 함수로 선언하려면 빈칸에 무엇을 넣습니까?",
+     "code": "virtual double convert(double src) ____;",
+     "choices": [
+      "= 0",
+      "override",
+      "= default",
+      "const"
+     ],
+     "answer_index": 0,
+     "answer_text": "= 0",
+     "explanation": "가상 함수 선언 끝에 `= 0`을 붙이면 순수 가상 함수가 됩니다.",
+     "npc_correct": "정확해! = 0까지 있어야 순수 가상 선언이야.",
+     "npc_wrong": "파생 클래스에 변환 구현을 맡길 때 선언 끝에 붙는 표시를 떠올려 봐."
+    },
+    {
+     "id": "chap11_q3",
+     "type": "ox",
+     "question": "추상 클래스 Calculator 타입의 포인터로 GoodCalc 객체를 가리킬 수 있습니다.",
+     "code": "Calculator* p = new GoodCalc();",
+     "choices": [
+      "O",
+      "X"
+     ],
+     "answer_index": 0,
+     "answer_text": "O",
+     "explanation": "추상 클래스의 객체는 직접 생성할 수 없지만 해당 타입의 포인터로 파생 객체를 가리킬 수 있습니다.",
+     "npc_correct": "맞아! 만들어지는 객체는 GoodCalc야.",
+     "npc_wrong": "new 바로 뒤에 적힌 클래스 이름부터 확인해 봐."
+    },
+    {
+     "id": "chap11_q4",
+     "type": "short_answer",
+     "question": "달러당 1,400원일 때 WonToDollar가 반환하는 2만 원의 환산값은 무엇입니까?",
+     "code": "WonToDollar w2d(\"원\", \"달러\", 1400);",
+     "choices": [
+      "약 14.2857달러",
+      "28,000,000달러",
+      "1,400달러",
+      "약 0.07달러"
+     ],
+     "answer_index": 0,
+     "answer_text": "약 14.2857달러",
+     "explanation": "원화 금액 20000을 달러당 원화 금액 1400으로 나누면 약 14.2857달러입니다.",
+     "npc_correct": "잘했어! 한 달러 가격으로 전체 원화를 나눴네.",
+     "npc_wrong": "1달러를 사는 데 1,400원이 든다고 생각해 봐."
+    },
+    {
+     "id": "chap11_q5",
+     "type": "fill_blank",
+     "question": "가상 호출 대신 Shape의 draw를 명시적으로 부르려면 빈칸에 무엇을 넣습니까?",
+     "code": "Circle circle;\nShape* pShape = &circle;\npShape->____draw();",
+     "choices": [
+      "Shape::",
+      "Circle::",
+      "virtual ",
+      "override "
+     ],
+     "answer_index": 0,
+     "answer_text": "Shape::",
+     "explanation": "`pShape->Shape::draw()`는 Shape 클래스의 구현을 명시하므로 Shape::draw를 호출합니다.",
+     "npc_correct": "딱 맞아! 범위 지정으로 호출 대상을 정했어.",
+     "npc_wrong": "실행할 클래스 이름 뒤에 콜론 두 개를 붙여 봐."
+    },
+    {
+     "id": "chap11_q6",
+     "type": "short_answer",
+     "question": "가상 소멸자가 있는 Calculator*로 GoodCalc 객체를 삭제할 때 소멸자 실행 순서는 무엇입니까?",
+     "code": "Calculator* p = new GoodCalc();\ndelete p;",
+     "choices": [
+      "~GoodCalc() → ~Calculator()",
+      "~Calculator() → ~GoodCalc()",
+      "~Calculator()만",
+      "~GoodCalc()만"
+     ],
+     "answer_index": 0,
+     "answer_text": "~GoodCalc() → ~Calculator()",
+     "explanation": "먼저 실제 객체의 GoodCalc 소멸자가 실행되고 이어서 Calculator 소멸자가 실행됩니다.",
+     "npc_correct": "맞아! 파생 클래스부터 정리한 뒤 기본 클래스로 올라가.",
+     "npc_wrong": "가상 호출이 정하는 첫 소멸자가 어느 것인지 생각해 봐."
+    },
+    {
+     "id": "chap11_q7",
+     "type": "short_answer",
+     "question": "다음 코드에서 성공한 pop 뒤 n과 s.size()는 각각 얼마입니까?",
+     "code": "IntStack s(2);\ns.push(4);\ns.push(8);\ns.push(9);\nint n;\ns.pop(n);",
+     "choices": [
+      "n = 8, size = 1",
+      "n = 9, size = 2",
+      "n = 4, size = 1",
+      "n = 8, size = 2"
+     ],
+     "answer_index": 0,
+     "answer_text": "n = 8, size = 1",
+     "explanation": "용량이 2이므로 9의 삽입은 실패합니다. 마지막으로 들어간 8을 꺼낸 뒤 남은 원소는 4 하나입니다.",
+     "npc_correct": "맞아! 가득 찬 상태랑 후입선출을 둘 다 적용했어.",
+     "npc_wrong": "먼저 세 번째 push가 성공하는지 확인해 봐."
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "text": "Base* 하나로 여러 종류의 객체를 다루는 방법, 같이 볼까?",
+     "card_title": "Ch.2 가상 함수와 추상 클래스 (10주차)",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n리모컨에 ‘재생’ 버튼 하나만 있어도 연결된 기기가 TV인지 스피커인지에 따라 그 기기가 재생을 담당합니다. 가상 함수도 공통 호출 방법을 두고 실제 객체가 동작을 결정합니다.\n\n• [b][color=#34d399]가상 함수[/color][/b]: 기본 클래스에서 virtual로 선언해 실제 객체에 맞는 구현을 호출할 수 있는 멤버 함수입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 기본 클래스 포인터나 참조로 호출하는 문제에서 해당 함수가 가상인지 먼저 확인합니다.\n\n• [b][color=#34d399]오버라이딩[/color][/b]: 파생 클래스가 상속받은 가상 함수에 자신의 구현을 제공하는 것입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 함수 이름, 매개변수, 멤버 함수의 const 등을 맞추고 override로 확인합니다.\n\n• [b][color=#34d399]동적 바인딩[/color][/b]: 가상 함수의 호출 대상을 실행 중 실제 객체의 타입에 따라 결정하는 것입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] Base*가 Derived를 가리키면 일반적인 가상 호출은 Derived의 오버라이딩을 실행합니다.\n\n• [b][color=#34d399]순수 가상 함수[/color][/b]: `virtual void f() = 0;`처럼 선언해 파생 클래스에 구현할 인터페이스를 제시하는 가상 함수입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 끝의 `= 0`을 기억하고 파생 클래스에서 정확한 선언으로 구현합니다.\n\n• [b][color=#34d399]추상 클래스[/color][/b]: 객체를 직접 생성할 수 없으며 구현되지 않은 순수 가상 함수가 남아 있는 클래스입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 추상 클래스 타입의 포인터와 참조는 사용할 수 있습니다.\n\n• [b][color=#34d399]가상 소멸자[/color][/b]: 기본 클래스 포인터로 파생 객체를 삭제할 때 실제 객체의 소멸자부터 실행되게 하는 소멸자입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `delete basePtr`에서 파생 소멸자, 기본 소멸자 순서를 묻는 경우를 대비합니다.",
+     "code": "",
+     "expr": "excited"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "호출 코드를 보면 기본 클래스에서 [color=#34d399]virtual[/color]부터 찾아 봐. 순수 가상 함수와 소멸자까지 확인하면 대부분 풀려.",
+     "card_title": "Ch.2 가상 함수와 추상 클래스 (10주차)",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n리모컨에 ‘재생’ 버튼 하나만 있어도 연결된 기기가 TV인지 스피커인지에 따라 그 기기가 재생을 담당합니다. 가상 함수도 공통 호출 방법을 두고 실제 객체가 동작을 결정합니다.\n\n• [b][color=#34d399]가상 함수[/color][/b]: 기본 클래스에서 virtual로 선언해 실제 객체에 맞는 구현을 호출할 수 있는 멤버 함수입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 기본 클래스 포인터나 참조로 호출하는 문제에서 해당 함수가 가상인지 먼저 확인합니다.\n\n• [b][color=#34d399]오버라이딩[/color][/b]: 파생 클래스가 상속받은 가상 함수에 자신의 구현을 제공하는 것입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 함수 이름, 매개변수, 멤버 함수의 const 등을 맞추고 override로 확인합니다.\n\n• [b][color=#34d399]동적 바인딩[/color][/b]: 가상 함수의 호출 대상을 실행 중 실제 객체의 타입에 따라 결정하는 것입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] Base*가 Derived를 가리키면 일반적인 가상 호출은 Derived의 오버라이딩을 실행합니다.\n\n• [b][color=#34d399]순수 가상 함수[/color][/b]: `virtual void f() = 0;`처럼 선언해 파생 클래스에 구현할 인터페이스를 제시하는 가상 함수입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 끝의 `= 0`을 기억하고 파생 클래스에서 정확한 선언으로 구현합니다.\n\n• [b][color=#34d399]추상 클래스[/color][/b]: 객체를 직접 생성할 수 없으며 구현되지 않은 순수 가상 함수가 남아 있는 클래스입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 추상 클래스 타입의 포인터와 참조는 사용할 수 있습니다.\n\n• [b][color=#34d399]가상 소멸자[/color][/b]: 기본 클래스 포인터로 파생 객체를 삭제할 때 실제 객체의 소멸자부터 실행되게 하는 소멸자입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `delete basePtr`에서 파생 소멸자, 기본 소멸자 순서를 묻는 경우를 대비합니다.",
+     "code": "",
+     "expr": "focus"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "리모컨의 '재생' 버튼 하나로 TV든 스피커든 연결된 기기가 알아서 재생하지? [b][color=#f8fafc]가상 함수[/color][/b]도 호출은 같고 동작은 실제 객체가 정해.",
+     "card_title": "1. 30초 직관 개념 & 핵심 비유",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n리모컨에 ‘재생’ 버튼 하나만 있어도 연결된 기기가 TV인지 스피커인지에 따라 그 기기가 재생을 담당합니다. 가상 함수도 공통 호출 방법을 두고 실제 객체가 동작을 결정합니다.\n\n• [b][color=#34d399]가상 함수[/color][/b]: 기본 클래스에서 virtual로 선언해 실제 객체에 맞는 구현을 호출할 수 있는 멤버 함수입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 기본 클래스 포인터나 참조로 호출하는 문제에서 해당 함수가 가상인지 먼저 확인합니다.\n\n• [b][color=#34d399]오버라이딩[/color][/b]: 파생 클래스가 상속받은 가상 함수에 자신의 구현을 제공하는 것입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 함수 이름, 매개변수, 멤버 함수의 const 등을 맞추고 override로 확인합니다.\n\n• [b][color=#34d399]동적 바인딩[/color][/b]: 가상 함수의 호출 대상을 실행 중 실제 객체의 타입에 따라 결정하는 것입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] Base*가 Derived를 가리키면 일반적인 가상 호출은 Derived의 오버라이딩을 실행합니다.\n\n• [b][color=#34d399]순수 가상 함수[/color][/b]: `virtual void f() = 0;`처럼 선언해 파생 클래스에 구현할 인터페이스를 제시하는 가상 함수입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 끝의 `= 0`을 기억하고 파생 클래스에서 정확한 선언으로 구현합니다.\n\n• [b][color=#34d399]추상 클래스[/color][/b]: 객체를 직접 생성할 수 없으며 구현되지 않은 순수 가상 함수가 남아 있는 클래스입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 추상 클래스 타입의 포인터와 참조는 사용할 수 있습니다.\n\n• [b][color=#34d399]가상 소멸자[/color][/b]: 기본 클래스 포인터로 파생 객체를 삭제할 때 실제 객체의 소멸자부터 실행되게 하는 소멸자입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `delete basePtr`에서 파생 소멸자, 기본 소멸자 순서를 묻는 경우를 대비합니다.",
+     "code": "",
+     "expr": "thinking"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "지정 예제! WonToDollar는 Converter를 상속해서 원화를 환율로 [b][color=#f8fafc]나눠[/color][/b] 달러로 바꿔. [color=#34d399]= 0[/color]인 순수 가상 함수만 채우면 돼.",
+     "card_title": "5. 필수 예제 · AbstractStack을 구현한 IntStack",
+     "card_body": "예상 출력:\n원을(를) 달러(으)로 바꿉니다. 원 값을 입력하세요>> 20000\n변환 결과: 14.2857달러",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Converter {\nprotected:\n    const string sourceUnit;\n    const string destUnit;\n    const double ratio;\n\n    virtual double convert(double src) = 0;\n    virtual string getSourceString() = 0;\n    virtual string getDestString() = 0;\n\npublic:\n    Converter(const string& source, const string& dest, double rate)\n        : sourceUnit(source), destUnit(dest), ratio(rate) {}\n    virtual ~Converter() = default;\n\n    void run() {\n        cout << getSourceString() << \"을(를) \" << getDestString() << \"(으)로 바꿉니다. \";\n        cout << getSourceString() << \" 값을 입력하세요>> \";\n        double src;\n        if (!(cin >> src)) {\n            return;\n        }\n        cout << \"변환 결과: \" << convert(src) << getDestString() << '\\n';\n    }\n};\n\nclass WonToDollar : public Converter {\npublic:\n    WonToDollar(const string& source, const string& dest, double rate)\n        : Converter(source, dest, rate) {}\n\nprotected:\n    double convert(double src) override { return src / ratio; }\n    string getSourceString() override { return sourceUnit; }\n    string getDestString() override { return destUnit; }\n};\n\nint main() {\n    WonToDollar w2d(\"원\", \"달러\", 1400);\n    w2d.run();\n    return 0;\n}\n",
+     "expr": "focus"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "prompt": "바로 확인해 보자! 9-1에서 base->f()와 base->g()는 순서대로 어느 구현을 호출합니까?",
+     "quiz_id": "chap11_q1",
+     "code": "Derived d;\nBase* base = &d;\nbase->f(); // Base::f는 비가상\nbase->g(); // Base::g는 가상",
+     "choices": [
+      "Base::f, Derived::g",
+      "Derived::f, Base::g",
+      "Base::f, Base::g",
+      "Derived::f, Derived::g"
+     ],
+     "answer_index": 0,
+     "explanation": "비가상 f는 포인터의 선언 타입 Base를 따릅니다. 가상 g는 실제 객체 Derived의 구현을 실행합니다.",
+     "react_correct": "맞아! f와 g의 호출 기준을 잘 나눴어.",
+     "react_wrong": "Base 선언에서 virtual이 어느 함수에 붙었는지 봐 봐.",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "9-2(Inch2Centimeter)는 같은 틀에서 인치에 2.54를 [b][color=#f8fafc]곱해[/color][/b]. 9-1의 나눗셈을 그대로 복사하면 틀리는 함정이야!",
+     "card_title": "5. 필수 예제 · AbstractStack을 구현한 IntStack",
+     "card_body": "예상 출력:\ninch을(를) cm(으)로 바꿉니다. inch 값을 입력하세요>> 10\n변환 결과: 25.4cm",
+     "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Converter {\nprotected:\n    const string sourceUnit;\n    const string destUnit;\n    const double ratio;\n\n    virtual double convert(double src) = 0;\n    virtual string getSourceString() = 0;\n    virtual string getDestString() = 0;\n\npublic:\n    Converter(const string& source, const string& dest, double rate)\n        : sourceUnit(source), destUnit(dest), ratio(rate) {}\n    virtual ~Converter() = default;\n\n    void run() {\n        cout << getSourceString() << \"을(를) \" << getDestString() << \"(으)로 바꿉니다. \";\n        cout << getSourceString() << \" 값을 입력하세요>> \";\n        double src;\n        if (!(cin >> src)) {\n            return;\n        }\n        cout << \"변환 결과: \" << convert(src) << getDestString() << '\\n';\n    }\n};\n\nclass Inch2Centimeter : public Converter {\npublic:\n    Inch2Centimeter(const string& source, const string& dest, double rate)\n        : Converter(source, dest, rate) {}\n\nprotected:\n    double convert(double src) override { return src * ratio; }\n    string getSourceString() override { return sourceUnit; }\n    string getDestString() override { return destUnit; }\n};\n\nint main() {\n    Inch2Centimeter i2m(\"inch\", \"cm\", 2.54);\n    i2m.run();\n    return 0;\n}\n",
+     "expr": "surprised"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "prompt": "이건 어때? Converter의 convert를 순수 가상 함수로 선언하려면 빈칸에 무엇을 넣습니까?",
+     "quiz_id": "chap11_q2",
+     "code": "virtual double convert(double src) ____;",
+     "choices": [
+      "= 0",
+      "override",
+      "= default",
+      "const"
+     ],
+     "answer_index": 0,
+     "explanation": "가상 함수 선언 끝에 `= 0`을 붙이면 순수 가상 함수가 됩니다.",
+     "react_correct": "정확해! = 0까지 있어야 순수 가상 선언이야.",
+     "react_wrong": "파생 클래스에 변환 구현을 맡길 때 선언 끝에 붙는 표시를 떠올려 봐.",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "text": "순수 가상 함수가 하나라도 있으면 추상 클래스라 객체를 만들 수 없어. 실습에서 나머지 퀴즈도 풀어 봐 ♡",
+     "card_title": "2. Base 포인터로 Derived 객체의 함수를 호출할 때",
+     "card_body": "[b]호출 형태  |  함수 선택 기준  |  결과[/b]\n• p->f() (비가상 함수)  →  포인터 선언 타입  →  Base::f()\n• p->f() (가상 함수)  →  실제 객체 타입  →  Derived::f()\n• p->Base::f()  →  :: 앞에 명시된 클래스  →  Base::f()\n• delete p (가상 소멸자)  →  실제 객체부터 상속 체인을 따라 소멸  →  ~Derived() 후 ~Base()",
+     "code": "",
+     "expr": "proud"
+    }
+   ],
+   "example_ids": [
+    "Prac9-1",
+    "Prac9-2",
+    "Prac9-5",
+    "9-1",
+    "9-4",
+    "9-6",
+    "과제2-3",
+    "과제2-4"
+   ],
+   "source": "참고: 명품 C++ · 강의자료 10주차"
+  },
+  {
+   "id": "chap12",
+   "lang": "C++",
+   "short": "Ch.3 템플릿·STL",
+   "title": "Ch.3 템플릿과 표준 템플릿 라이브러리(STL) (11주차)",
+   "subtitle": "함수·클래스 템플릿과 STL vector, 알고리즘, auto와 람다를 정리해요.",
+   "tip": "myswap(T&, T&)는 두 인자 타입이 같아야 T가 정해져!",
+   "simulators": [
+    {
+     "id": "cpp_vector",
+     "title": "vector + sort + for_each 시각화"
+    }
+   ],
+   "cards": [
+    {
+     "index": 0,
+     "title": "1. 30초 직관 개념 & 핵심 비유",
+     "badge": "11주차",
+     "warn": false,
+     "body_bbcode": "[b][color=#c4b5fd]직관 비유[/color][/b]\n템플릿은 같은 규격의 라벨에 이름만 바꾸어 찍는 틀과 같습니다. C++은 그 자리에 int나 string 같은 타입을 넣어 필요한 함수나 클래스를 만들어 씁니다.\n\n• [b][color=#34d399]함수 템플릿[/color][/b]: 타입을 매개변수로 받아 여러 타입에 적용되는 함수의 틀입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `myswap(T&, T&)`의 인자 두 개에서 같은 T를 추론할 수 있어야 합니다.\n\n• [b][color=#34d399]클래스 템플릿[/color][/b]: 타입 인자를 지정해 구체적인 클래스를 만드는 틀입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 클래스 밖 멤버 정의에 `template <class T>`와 `MyStack<T>::`를 함께 적습니다.\n\n• [b][color=#34d399]오버로드 해석[/color][/b]: 같은 이름의 함수 후보 중 호출 인자에 가장 잘 맞는 함수를 선택하는 과정입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 이 장의 print처럼 인자 변환 순위가 같으면 비템플릿 오버로드가 우선합니다.\n\n• [b][color=#34d399]컨테이너[/color][/b]: 여러 원소를 저장하는 자료구조를 제공하는 라이브러리 구성 요소입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `vector<T>`의 push_back은 끝에 원소를 추가하고 size는 현재 원소 수를 반환합니다.\n\n• [b][color=#34d399]반복자[/color][/b]: 컨테이너에서 원소 위치를 가리키고 순회할 수 있게 해 주는 객체입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `*it`는 현재 원소에 접근합니다. end는 마지막 원소 다음 위치입니다.\n\n• [b][color=#34d399]STL 알고리즘[/color][/b]: 반복자로 정한 원소 범위에 정렬, 검색, 순회 등의 연산을 수행하는 함수 템플릿입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `sort`와 `for_each`에는 <algorithm>이 필요하고 범위는 [first, last)입니다.",
+     "code": ""
+    },
+    {
+     "index": 1,
+     "title": "2. vector 접근과 정렬 비교",
+     "badge": "교재",
+     "warn": false,
+     "body_bbcode": "[b]표현  |  하는 일  |  시험 포인트[/b]\n• v[i]  →  인덱스로 원소 접근  →  0 <= i < v.size()를 호출자가 확인\n• v.at(i)  →  인덱스로 원소 접근  →  범위를 벗어나면 out_of_range 예외\n• v.end()  →  마지막 원소 다음의 반복자 반환  →  종료 조건 및 범위의 끝으로 사용\n• sort(v.begin(), v.end())  →  정수 벡터 전체를 오름차순 정렬  →  정렬 범위에는 end가 가리키는 위치가 포함되지 않음\n• sort(v.begin(), v.end(), greater<int>())  →  정수 벡터 전체를 내림차순 정렬  →  greater<int>()는 비교 객체",
+     "code": ""
+    },
+    {
+     "index": 2,
+     "title": "3. 필수 예제 · myswap으로 정수, 실수, Circle 교환",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "하나의 함수 템플릿이 참조로 받은 같은 타입의 값 두 개를 교환합니다.\n\n[b][color=#34d399]예상 출력:[/color][/b]\na=5, b=4\nc=12.5, d=0.3\ndonut반지름=20, pizza반지름=5\n\n[b][color=#fb7185]실수 주의:[/color][/b] T&를 T로 바꿔 원본 대신 복사본만 교환합니다. / `myswap(a, c)`처럼 int와 double을 섞어 하나의 T를 추론할 수 없게 합니다. / 임시 변수 없이 a에 먼저 b를 대입해 원래 a 값을 잃습니다.",
+     "code": "#include <iostream>\nusing namespace std;\n\nclass Circle {\n    int radius;\n\npublic:\n    explicit Circle(int radius = 1) : radius(radius) {}\n    int getRadius() const { return radius; }\n};\n\ntemplate <class T>\nvoid myswap(T& a, T& b) {\n    T temp = a;\n    a = b;\n    b = temp;\n}\n\nint main() {\n    int a = 4, b = 5;\n    myswap(a, b);\n    cout << \"a=\" << a << \", b=\" << b << '\\n';\n\n    double c = 0.3, d = 12.5;\n    myswap(c, d);\n    cout << \"c=\" << c << \", d=\" << d << '\\n';\n\n    Circle donut(5), pizza(20);\n    myswap(donut, pizza);\n    cout << \"donut반지름=\" << donut.getRadius()\n         << \", pizza반지름=\" << pizza.getRadius() << '\\n';\n    return 0;\n}\n"
+    },
+    {
+     "index": 3,
+     "title": "4. 필수 예제 · 일반 print 오버로드와 함수 템플릿",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "같은 수준으로 맞는 템플릿과 일반 함수 중 문자 배열을 정수 코드로 출력하는 일반 함수가 선택되는 경우를 보여 줍니다.\n\n[b][color=#34d399]예상 출력:[/color][/b]\n1\t2\t3\t4\t5\n1.1\t2.2\t3.3\t4.4\t5.5\n1\t2\t3\t4\t5\n\n[b][color=#fb7185]실수 주의:[/color][/b] 비템플릿 함수가 인자 변환에서 불리한 경우에도 언제나 우선이라고 외웁니다. / 문자 배열을 정수로 출력해야 하는데 `static_cast<int>`를 빠뜨립니다. / `char c[] = {1, 2}`와 `char c[] = {'1', '2'}`의 값이 같다고 생각합니다.",
+     "code": "#include <iostream>\nusing namespace std;\n\ntemplate <class T>\nvoid print(T array[], int n) {\n    for (int i = 0; i < n; ++i) {\n        if (i > 0) {\n            cout << '\\t';\n        }\n        cout << array[i];\n    }\n    cout << '\\n';\n}\n\nvoid print(char array[], int n) {\n    for (int i = 0; i < n; ++i) {\n        if (i > 0) {\n            cout << '\\t';\n        }\n        cout << static_cast<int>(array[i]);\n    }\n    cout << '\\n';\n}\n\nint main() {\n    int x[] = {1, 2, 3, 4, 5};\n    double d[] = {1.1, 2.2, 3.3, 4.4, 5.5};\n    char c[] = {1, 2, 3, 4, 5};\n    print(x, 5);\n    print(d, 5);\n    print(c, 5);\n    return 0;\n}\n"
+    },
+    {
+     "index": 4,
+     "title": "5. 필수 예제 · 클래스 템플릿 MyStack<T>",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "고정 배열에서 최상단 인덱스를 관리하며 int, double, char 스택을 같은 구현으로 만듭니다.\n\n[b][color=#34d399]예상 출력:[/color][/b]\n3\n3.5\na\n\n[b][color=#fb7185]실수 주의:[/color][/b] 클래스 밖 멤버 정의에서 `template <class T>` 또는 `MyStack<T>::`를 빠뜨립니다. / tos를 인덱스로 쓰면서 가득 찬 조건을 tos == 100으로 둡니다. / 빈 스택의 실패 표시를 무조건 `return 0;`으로 작성해 임의의 T에서도 통한다고 생각합니다.",
+     "code": "#include <iostream>\n#include <stdexcept>\nusing namespace std;\n\ntemplate <class T>\nclass MyStack {\n    int tos;\n    T data[100]{};\n\npublic:\n    MyStack();\n    void push(const T& element);\n    T pop();\n};\n\ntemplate <class T>\nMyStack<T>::MyStack() : tos(-1) {}\n\ntemplate <class T>\nvoid MyStack<T>::push(const T& element) {\n    if (tos == 99) {\n        throw overflow_error(\"stack full\");\n    }\n    data[tos + 1] = element;\n    ++tos;\n}\n\ntemplate <class T>\nT MyStack<T>::pop() {\n    if (tos == -1) {\n        throw underflow_error(\"stack empty\");\n    }\n    T result = data[tos];\n    --tos;\n    return result;\n}\n\nint main() {\n    MyStack<int> iStack;\n    iStack.push(3);\n    cout << iStack.pop() << '\\n';\n\n    MyStack<double> dStack;\n    dStack.push(3.5);\n    cout << dStack.pop() << '\\n';\n\n    MyStack<char> cStack;\n    cStack.push('a');\n    cout << cStack.pop() << '\\n';\n    return 0;\n}\n"
+    }
+   ],
+   "quizzes": [
+    {
+     "id": "chap12_q1",
+     "type": "short_answer",
+     "question": "myswap 호출 시 T는 어떤 타입으로 구체화됩니까?",
+     "code": "Circle donut(5), pizza(20);\nmyswap(donut, pizza);",
+     "choices": [
+      "Circle",
+      "int",
+      "double",
+      "Circle*"
+     ],
+     "answer_index": 0,
+     "answer_text": "Circle",
+     "explanation": "두 인자가 Circle 객체이므로 `myswap(T&, T&)`의 T는 Circle입니다.",
+     "npc_correct": "맞아! 반지름 타입 대신 넘긴 객체 타입을 읽었네.",
+     "npc_wrong": "myswap에 실제로 넘기는 두 변수의 선언을 봐 봐."
+    },
+    {
+     "id": "chap12_q2",
+     "type": "short_answer",
+     "question": "일반 함수와 템플릿 함수가 모두 보일 때 다음 호출은 어느 함수를 선택합니까?",
+     "code": "template <class T> void print(T array[], int n);\nvoid print(char array[], int n);\nchar c[] = {1, 2};\nprint(c, 2);",
+     "choices": [
+      "일반 print(char[], int)",
+      "템플릿 print<char>",
+      "템플릿 print<int>",
+      "두 후보가 모호해서 컴파일 오류"
+     ],
+     "answer_index": 0,
+     "answer_text": "일반 print(char[], int)",
+     "explanation": "두 후보의 인자 변환 순위가 같으므로 일반 함수를 선택합니다.",
+     "npc_correct": "정확해! 변환 순위가 같을 때의 규칙을 기억했네.",
+     "npc_wrong": "char 배열을 두 후보에 넘겨 보고 어느 쪽도 더 변환할 필요가 없는지 살펴봐."
+    },
+    {
+     "id": "chap12_q3",
+     "type": "fill_blank",
+     "question": "MyStack에서 tos를 최상단 인덱스로 쓰면 비어 있는 초기값은 얼마입니까?",
+     "code": "MyStack<T>::MyStack() : tos(____) {}",
+     "choices": [
+      "-1",
+      "0",
+      "1",
+      "99"
+     ],
+     "answer_index": 0,
+     "answer_text": "-1",
+     "explanation": "빈 상태의 tos를 -1로 두면 push가 첫 원소를 tos + 1인 인덱스 0에 넣습니다.",
+     "npc_correct": "그래, 첫 원소가 0에 들어가도록 시작값을 잡았어.",
+     "npc_wrong": "첫 push가 쓰는 인덱스가 tos + 1이라는 점을 떠올려 봐."
+    },
+    {
+     "id": "chap12_q4",
+     "type": "ox",
+     "question": "vector<int> v가 원소를 3개 갖고 있을 때 v.at(3)으로 마지막 원소를 읽을 수 있습니다.",
+     "code": "vector<int> v = {1, 2, 3};",
+     "choices": [
+      "O",
+      "X"
+     ],
+     "answer_index": 1,
+     "answer_text": "X",
+     "explanation": "유효한 인덱스는 0, 1, 2입니다. `v.at(3)`은 out_of_range 예외를 던집니다.",
+     "npc_correct": "맞아! 세 번째 원소의 인덱스는 2야.",
+     "npc_wrong": "크기와 마지막 인덱스가 각각 얼마인지 적어 봐."
+    },
+    {
+     "id": "chap12_q5",
+     "type": "ox",
+     "question": "다음 호출은 배열의 앞 세 문자만 비교하므로 true를 반환합니다.",
+     "code": "char c[] = {'j', 'a', 'v', 'a'};\nchar d[] = {'j', 'a', 'v', 'A'};\nequals(c, d, 3);",
+     "choices": [
+      "O",
+      "X"
+     ],
+     "answer_index": 0,
+     "answer_text": "O",
+     "explanation": "n이 3이므로 인덱스 0, 1, 2만 비교합니다. 세 위치 모두 값이 같습니다.",
+     "npc_correct": "맞아! 네 번째 문자는 비교할 범위 밖이야.",
+     "npc_wrong": "i가 0부터 시작해서 i < 3인 동안만 돈다고 생각해 봐."
+    },
+    {
+     "id": "chap12_q6",
+     "type": "short_answer",
+     "question": "다음 add 호출 후 print가 출력하는 값은 무엇입니까?",
+     "code": "int a[4] = {1, 2, 3, 4};\nadd(a, 4, 1, 99);\nprint(a, 4);",
+     "choices": [
+      "1 99 3 4",
+      "1 2 99 4",
+      "1 99 2 3",
+      "1 2 3 4"
+     ],
+     "answer_index": 0,
+     "answer_text": "1 99 3 4",
+     "explanation": "크기 4에서 인덱스 1은 유효합니다. add는 두 번째 칸의 값을 99로 덮어씁니다.",
+     "npc_correct": "정답! 1번 인덱스 한 칸만 바꿨어.",
+     "npc_wrong": "0번부터 세고, add가 어느 한 칸에 대입하는지 확인해 봐."
+    },
+    {
+     "id": "chap12_q7",
+     "type": "fill_blank",
+     "question": "정수 벡터를 내림차순으로 정렬하려면 빈칸에 무엇을 넣습니까?",
+     "code": "sort(vec.begin(), vec.end(), ____);",
+     "choices": [
+      "greater<int>()",
+      "less<int>()",
+      "greater<int>",
+      "vec.end()"
+     ],
+     "answer_index": 0,
+     "answer_text": "greater<int>()",
+     "explanation": "greater<int>()는 앞에 올 값이 뒤에 올 값보다 클 때 true를 반환하는 비교 객체입니다.",
+     "npc_correct": "맞아! 큰 값이 앞에 오도록 비교자를 골랐어.",
+     "npc_wrong": "큰 값이 먼저 와야 한다는 조건을 표현하는 이름을 찾아 봐."
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "text": "타입만 바꿔 같은 코드를 쓰는 [b][color=#f8fafc]템플릿[/color][/b] 차례야!",
+     "card_title": "Ch.3 템플릿과 표준 템플릿 라이브러리 STL (11주차)",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n템플릿은 같은 규격의 라벨에 이름만 바꾸어 찍는 틀과 같습니다. C++은 그 자리에 int나 string 같은 타입을 넣어 필요한 함수나 클래스를 만들어 씁니다.\n\n• [b][color=#34d399]함수 템플릿[/color][/b]: 타입을 매개변수로 받아 여러 타입에 적용되는 함수의 틀입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `myswap(T&, T&)`의 인자 두 개에서 같은 T를 추론할 수 있어야 합니다.\n\n• [b][color=#34d399]클래스 템플릿[/color][/b]: 타입 인자를 지정해 구체적인 클래스를 만드는 틀입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 클래스 밖 멤버 정의에 `template <class T>`와 `MyStack<T>::`를 함께 적습니다.\n\n• [b][color=#34d399]오버로드 해석[/color][/b]: 같은 이름의 함수 후보 중 호출 인자에 가장 잘 맞는 함수를 선택하는 과정입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 이 장의 print처럼 인자 변환 순위가 같으면 비템플릿 오버로드가 우선합니다.\n\n• [b][color=#34d399]컨테이너[/color][/b]: 여러 원소를 저장하는 자료구조를 제공하는 라이브러리 구성 요소입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `vector<T>`의 push_back은 끝에 원소를 추가하고 size는 현재 원소 수를 반환합니다.\n\n• [b][color=#34d399]반복자[/color][/b]: 컨테이너에서 원소 위치를 가리키고 순회할 수 있게 해 주는 객체입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `*it`는 현재 원소에 접근합니다. end는 마지막 원소 다음 위치입니다.\n\n• [b][color=#34d399]STL 알고리즘[/color][/b]: 반복자로 정한 원소 범위에 정렬, 검색, 순회 등의 연산을 수행하는 함수 템플릿입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `sort`와 `for_each`에는 <algorithm>이 필요하고 범위는 [first, last)입니다.",
+     "code": "",
+     "expr": "excited"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "함수 템플릿은 인자 타입을, STL 문제는 [color=#34d399]begin()[/color]과 [color=#34d399]end()[/color]가 정하는 범위를 먼저 확인해.",
+     "card_title": "Ch.3 템플릿과 표준 템플릿 라이브러리 STL (11주차)",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n템플릿은 같은 규격의 라벨에 이름만 바꾸어 찍는 틀과 같습니다. C++은 그 자리에 int나 string 같은 타입을 넣어 필요한 함수나 클래스를 만들어 씁니다.\n\n• [b][color=#34d399]함수 템플릿[/color][/b]: 타입을 매개변수로 받아 여러 타입에 적용되는 함수의 틀입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `myswap(T&, T&)`의 인자 두 개에서 같은 T를 추론할 수 있어야 합니다.\n\n• [b][color=#34d399]클래스 템플릿[/color][/b]: 타입 인자를 지정해 구체적인 클래스를 만드는 틀입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 클래스 밖 멤버 정의에 `template <class T>`와 `MyStack<T>::`를 함께 적습니다.\n\n• [b][color=#34d399]오버로드 해석[/color][/b]: 같은 이름의 함수 후보 중 호출 인자에 가장 잘 맞는 함수를 선택하는 과정입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 이 장의 print처럼 인자 변환 순위가 같으면 비템플릿 오버로드가 우선합니다.\n\n• [b][color=#34d399]컨테이너[/color][/b]: 여러 원소를 저장하는 자료구조를 제공하는 라이브러리 구성 요소입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `vector<T>`의 push_back은 끝에 원소를 추가하고 size는 현재 원소 수를 반환합니다.\n\n• [b][color=#34d399]반복자[/color][/b]: 컨테이너에서 원소 위치를 가리키고 순회할 수 있게 해 주는 객체입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `*it`는 현재 원소에 접근합니다. end는 마지막 원소 다음 위치입니다.\n\n• [b][color=#34d399]STL 알고리즘[/color][/b]: 반복자로 정한 원소 범위에 정렬, 검색, 순회 등의 연산을 수행하는 함수 템플릿입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `sort`와 `for_each`에는 <algorithm>이 필요하고 범위는 [first, last)입니다.",
+     "code": "",
+     "expr": "focus"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "템플릿은 이름 칸만 비워 둔 도장이야. 그 자리에 int나 string을 넣으면 컴파일러가 필요한 함수를 찍어 내.",
+     "card_title": "1. 30초 직관 개념 & 핵심 비유",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n템플릿은 같은 규격의 라벨에 이름만 바꾸어 찍는 틀과 같습니다. C++은 그 자리에 int나 string 같은 타입을 넣어 필요한 함수나 클래스를 만들어 씁니다.\n\n• [b][color=#34d399]함수 템플릿[/color][/b]: 타입을 매개변수로 받아 여러 타입에 적용되는 함수의 틀입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `myswap(T&, T&)`의 인자 두 개에서 같은 T를 추론할 수 있어야 합니다.\n\n• [b][color=#34d399]클래스 템플릿[/color][/b]: 타입 인자를 지정해 구체적인 클래스를 만드는 틀입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 클래스 밖 멤버 정의에 `template <class T>`와 `MyStack<T>::`를 함께 적습니다.\n\n• [b][color=#34d399]오버로드 해석[/color][/b]: 같은 이름의 함수 후보 중 호출 인자에 가장 잘 맞는 함수를 선택하는 과정입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 이 장의 print처럼 인자 변환 순위가 같으면 비템플릿 오버로드가 우선합니다.\n\n• [b][color=#34d399]컨테이너[/color][/b]: 여러 원소를 저장하는 자료구조를 제공하는 라이브러리 구성 요소입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `vector<T>`의 push_back은 끝에 원소를 추가하고 size는 현재 원소 수를 반환합니다.\n\n• [b][color=#34d399]반복자[/color][/b]: 컨테이너에서 원소 위치를 가리키고 순회할 수 있게 해 주는 객체입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `*it`는 현재 원소에 접근합니다. end는 마지막 원소 다음 위치입니다.\n\n• [b][color=#34d399]STL 알고리즘[/color][/b]: 반복자로 정한 원소 범위에 정렬, 검색, 순회 등의 연산을 수행하는 함수 템플릿입니다.\n  [color=#fbbf24]★ 시험 포인트:[/color] `sort`와 `for_each`에는 <algorithm>이 필요하고 범위는 [first, last)입니다.",
+     "code": "",
+     "expr": "thinking"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "지정 예제! [color=#34d399]myswap(T&, T&)[/color] 하나로 int, double, Circle을 다 교환해. 두 인자의 타입이 같아야 T가 정해져.",
+     "card_title": "5. 필수 예제 · 클래스 템플릿 MyStack<T>",
+     "card_body": "예상 출력:\na=5, b=4\nc=12.5, d=0.3\ndonut반지름=20, pizza반지름=5",
+     "code": "#include <iostream>\nusing namespace std;\n\nclass Circle {\n    int radius;\n\npublic:\n    explicit Circle(int radius = 1) : radius(radius) {}\n    int getRadius() const { return radius; }\n};\n\ntemplate <class T>\nvoid myswap(T& a, T& b) {\n    T temp = a;\n    a = b;\n    b = temp;\n}\n\nint main() {\n    int a = 4, b = 5;\n    myswap(a, b);\n    cout << \"a=\" << a << \", b=\" << b << '\\n';\n\n    double c = 0.3, d = 12.5;\n    myswap(c, d);\n    cout << \"c=\" << c << \", d=\" << d << '\\n';\n\n    Circle donut(5), pizza(20);\n    myswap(donut, pizza);\n    cout << \"donut반지름=\" << donut.getRadius()\n         << \", pizza반지름=\" << pizza.getRadius() << '\\n';\n    return 0;\n}\n",
+     "expr": "focus"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "prompt": "바로 확인해 보자! myswap 호출 시 T는 어떤 타입으로 구체화됩니까?",
+     "quiz_id": "chap12_q1",
+     "code": "Circle donut(5), pizza(20);\nmyswap(donut, pizza);",
+     "choices": [
+      "Circle",
+      "int",
+      "double",
+      "Circle*"
+     ],
+     "answer_index": 0,
+     "explanation": "두 인자가 Circle 객체이므로 `myswap(T&, T&)`의 T는 Circle입니다.",
+     "react_correct": "맞아! 반지름 타입 대신 넘긴 객체 타입을 읽었네.",
+     "react_wrong": "myswap에 실제로 넘기는 두 변수의 선언을 봐 봐.",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "10-5는 일반 함수와 템플릿이 [b][color=#f8fafc]똑같이 잘 맞으면[/color][/b] 일반 함수가 먼저 선택되는 예제야. 일반 함수가 형변환이 필요하면 템플릿이 이길 수도 있어!",
+     "card_title": "5. 필수 예제 · 클래스 템플릿 MyStack<T>",
+     "card_body": "예상 출력:\n1\t2\t3\t4\t5\n1.1\t2.2\t3.3\t4.4\t5.5\n1\t2\t3\t4\t5",
+     "code": "#include <iostream>\nusing namespace std;\n\ntemplate <class T>\nvoid print(T array[], int n) {\n    for (int i = 0; i < n; ++i) {\n        if (i > 0) {\n            cout << '\\t';\n        }\n        cout << array[i];\n    }\n    cout << '\\n';\n}\n\nvoid print(char array[], int n) {\n    for (int i = 0; i < n; ++i) {\n        if (i > 0) {\n            cout << '\\t';\n        }\n        cout << static_cast<int>(array[i]);\n    }\n    cout << '\\n';\n}\n\nint main() {\n    int x[] = {1, 2, 3, 4, 5};\n    double d[] = {1.1, 2.2, 3.3, 4.4, 5.5};\n    char c[] = {1, 2, 3, 4, 5};\n    print(x, 5);\n    print(d, 5);\n    print(c, 5);\n    return 0;\n}\n",
+     "expr": "puzzled"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "prompt": "이건 어때? 일반 함수와 템플릿 함수가 모두 보일 때 다음 호출은 어느 함수를 선택합니까?",
+     "quiz_id": "chap12_q2",
+     "code": "template <class T> void print(T array[], int n);\nvoid print(char array[], int n);\nchar c[] = {1, 2};\nprint(c, 2);",
+     "choices": [
+      "일반 print(char[], int)",
+      "템플릿 print<char>",
+      "템플릿 print<int>",
+      "두 후보가 모호해서 컴파일 오류"
+     ],
+     "answer_index": 0,
+     "explanation": "두 후보의 인자 변환 순위가 같으므로 일반 함수를 선택합니다.",
+     "react_correct": "정확해! 변환 순위가 같을 때의 규칙을 기억했네.",
+     "react_wrong": "char 배열을 두 후보에 넘겨 보고 어느 쪽도 더 변환할 필요가 없는지 살펴봐.",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "text": "vector, sort, 람다까지 실습에서 직접 돌려 보면 손코딩이 훨씬 쉬워져 ♡",
+     "card_title": "2. vector 접근과 정렬 비교",
+     "card_body": "[b]표현  |  하는 일  |  시험 포인트[/b]\n• v[i]  →  인덱스로 원소 접근  →  0 <= i < v.size()를 호출자가 확인\n• v.at(i)  →  인덱스로 원소 접근  →  범위를 벗어나면 out_of_range 예외\n• v.end()  →  마지막 원소 다음의 반복자 반환  →  종료 조건 및 범위의 끝으로 사용\n• sort(v.begin(), v.end())  →  정수 벡터 전체를 오름차순 정렬  →  정렬 범위에는 end가 가리키는 위치가 포함되지 않음\n• sort(v.begin(), v.end(), greater<int>())  →  정수 벡터 전체를 내림차순 정렬  →  greater<int>()는 비교 객체",
+     "code": "",
+     "expr": "proud"
+    }
+   ],
+   "example_ids": [
+    "10-1",
+    "10-5",
+    "10-6",
+    "10-8",
+    "10-9",
+    "Prac10-3",
+    "Prac10-4",
+    "Sample12",
+    "10-11",
+    "10-13"
+   ],
+   "source": "참고: 명품 C++ · 강의자료 11주차"
+  },
+  {
+   "id": "chap13",
+   "lang": "C++",
+   "short": "Ch.4 입출력·파일",
+   "title": "Ch.4 C++ 입출력 시스템과 파일 입출력 (12~13주차)",
+   "subtitle": "스트림 개념, 사용자 정의 <<, >> 연산자와 조작자, 파일 입출력을 정리해요.",
+   "tip": "<< 연산자 함수는 ostream&를 리턴해야 연속 출력이 된다!",
+   "simulators": [
+    {
+     "id": "cpp_stream",
+     "title": "스트림·파일 I/O 단계별 트레이서"
+    }
+   ],
+   "cards": [
+    {
+     "index": 0,
+     "title": "1. 30초 직관 개념 & 핵심 비유",
+     "badge": "12~13주차",
+     "warn": false,
+     "body_bbcode": "[b][color=#c4b5fd]직관 비유[/color][/b]\n스트림은 프로그램과 장치(키보드·화면·파일) 사이를 잇는 '수도관'이야. cout은 화면으로 가는 관, cin은 키보드에서 오는 관, ofstream/ifstream은 파일로 이어진 관. << 는 관에 데이터를 '밀어 넣는' 것, >> 는 관에서 데이터를 '뽑아내는' 것이고, 우리가 만든 클래스도 연산자 함수만 만들어 주면 이 관을 똑같이 쓸 수 있어.\n\n• [b][color=#34d399]스트림(stream)[/color][/b]: 데이터의 흐름 또는 데이터를 전송하는 소프트웨어 모듈. 보낸 순서대로 바이트 단위로 전달된다.\n  [color=#fbbf24]★ 시험 포인트:[/color] C++ 표준은 스트림(버퍼) 입출력 방식만 지원 → 호환성이 높다.\n\n• [b][color=#34d399]삽입 연산자 <<[/color][/b]: 출력 연산자. ostream 클래스에 중복 정의되어 있으며, 사용자 클래스용은 friend ostream& operator << (ostream&, 클래스) 로 작성한다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 리턴 ostream& 이어야 연속 출력 가능.\n\n• [b][color=#34d399]추출 연산자 >>[/color][/b]: 입력 연산자. 사용자 클래스용은 friend istream& operator >> (istream&, 클래스&) 로 작성한다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 객체 매개변수는 반드시 참조(&).\n\n• [b][color=#34d399]조작자(manipulator)[/color][/b]: << 나 >> 와 함께 쓰여 입출력 형식 등을 조작하는 함수. endl, hex, boolalpha(매개변수 없음), setw, setfill(매개변수 있음, <iomanip>).\n  [color=#fbbf24]★ 시험 포인트:[/color] 사용자 정의 원형: ostream& 이름(ostream& outs), 사용 시 괄호 없이 cout << 이름\n\n• [b][color=#34d399]cerr / clog[/color][/b]: 둘 다 오류 메시지용 ostream 객체. cerr는 버퍼를 거치지 않고, clog는 버퍼를 거쳐 출력한다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 버퍼 유무 구분 단답 대비.\n\n• [b][color=#34d399]텍스트 I/O vs 바이너리 I/O[/color][/b]: 텍스트 I/O는 바이트를 문자로 해석('\\r\\n' → '\\n'), 바이너리 I/O는 바이트를 그대로 읽고 쓴다(ios::binary).\n  [color=#fbbf24]★ 시험 포인트:[/color] ios::binary가 없으면 기본은 텍스트 I/O.\n\n• [b][color=#34d399]EOF[/color][/b]: 파일 끝에서 get()이 리턴하는 값(-1). 그래서 get() 결과는 int로 받는다.\n  [color=#fbbf24]★ 시험 포인트:[/color] while((c = fin.get()) != EOF) 공식.\n\n• [b][color=#34d399]getline[/color][/b]: 라인 단위 읽기. string용 전역 함수 getline(fin, line), char 배열용 멤버 함수 fin.getline(buf, 81).\n  [color=#fbbf24]★ 시험 포인트:[/color] fin >> 은 공백에서 끊긴다.\n\n• [b][color=#34d399]파일 모드[/color][/b]: open(\"파일\", 모드)로 지정. ios::in(읽기), ios::out(쓰기), ios::app(끝에 덧붙이기), ios::binary(바이너리). | 로 조합.\n  [color=#fbbf24]★ 시험 포인트:[/color] 덧붙이기 = ios::out | ios::app",
+     "code": ""
+    },
+    {
+     "index": 1,
+     "title": "2. 파일 입출력 클래스와 읽기 함수 한눈에 보기",
+     "badge": "교재",
+     "warn": false,
+     "body_bbcode": "[b]구분  |  용도 / 형태  |  대표 코드  |  시험 포인트[/b]\n• ifstream  →  파일 읽기 (istream 상속)  →  ifstream fin(\"a.txt\");  →  기본 모드 ios::in\n• ofstream  →  파일 쓰기 (ostream 상속)  →  ofstream fout(\"a.txt\");  →  기본은 덮어쓰기, 덧붙이기는 ios::app\n• fstream  →  읽기·쓰기 모두  →  fstream f(\"a.txt\", ios::in);  →  모드를 직접 지정\n• fin.get()  →  1바이트 읽기, int 리턴  →  while((c=fin.get()) != EOF)  →  파일 끝 EOF(-1)\n• fin.get(ch)  →  ch에 저장, istream& 리턴  →  cin.get(ch);  →  공백·엔터도 읽음\n• getline(fin, line)  →  한 줄 → string  →  while(getline(fin, line))\n• fin.getline(buf, n)  →  한 줄 → char 배열  →  fin.getline(buf, 81)  →  끝에 '\\0' 추가\n• fin >> x  →  공백 단위 읽기  →  fin >> name >> sid;",
+     "code": ""
+    },
+    {
+     "index": 2,
+     "title": "3. 필수 예제 · Point 객체를 스트림에 출력하는 << 연산자 작성",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "friend로 선언한 전역 함수 operator<<가 ostream&를 리턴해서 cout << p << endl처럼 연속 출력이 된다.\n\n[b][color=#34d399]예상 출력:[/color][/b]\n(3,4)\n(1,100)(2,200)\n\n[b][color=#fb7185]실수 주의:[/color][/b] 리턴 타입을 void로 작성 → cout << p << endl; 에서 컴파일 오류. / friend 선언을 빼먹어 private 멤버 a.x 접근 오류. / 강의 슬라이드에는 cout << q << r < endl; 로 '<' 하나가 빠진 오타가 있다. 반드시 << 두 개! / 함수 정의 쪽에도 friend를 붙이는 실수 — friend는 클래스 안 선언에만 쓴다.",
+     "code": "#include <iostream>\nusing namespace std;\n\nclass Point { // 한 점을 표현하는 클래스\n    int x, y; // private 멤버\npublic:\n    Point(int x = 0, int y = 0) {\n        this->x = x;\n        this->y = y;\n    }\n    friend ostream& operator << (ostream& stream, Point a); // friend 선언\n};\n\n// << 연산자 함수\nostream& operator << (ostream& stream, Point a) {\n    stream << \"(\" << a.x << \",\" << a.y << \")\";\n    return stream;\n}\n\nint main() {\n    Point p(3, 4);             // Point 객체 생성\n    cout << p << endl;         // Point 객체 화면 출력\n\n    Point q(1, 100), r(2, 200); // Point 객체 생성\n    cout << q << r << endl;     // Point 객체들 연속하여 화면 출력\n}\n"
+    },
+    {
+     "index": 3,
+     "title": "4. 필수 예제 · Point 객체를 스트림에서 입력받는 >> 연산자 작성",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "istream& operator >> (istream& ins, Point& a)로 키보드 입력을 객체에 채워 넣는다. 객체는 반드시 참조(&)로 받는다.\n\n[b][color=#34d399]예상 출력:[/color][/b]\nx 좌표>>100\ny 좌표>>200\n(100,200)\n\n[b][color=#fb7185]실수 주의:[/color][/b] Point a (값 전달)로 받아서 입력이 복사본에만 들어가고 원본 p는 (0,0)으로 남음. / 리턴 타입을 ostream& 로 잘못 씀 — >> 는 istream&. / ins 대신 cin >> a.x 로 써도 키보드 입력은 되지만, 파일 스트림에 쓰면 파일이 아니라 키보드를 읽어 버린다. 매개변수 ins를 쓰자. / return ins; 누락.",
+     "code": "#include <iostream>\nusing namespace std;\n\nclass Point { // 한 점을 표현하는 클래스\n    int x, y; // private 멤버\npublic:\n    Point(int x = 0, int y = 0) {\n        this->x = x;\n        this->y = y;\n    }\n    friend istream& operator >> (istream& ins, Point& a);   // friend 선언\n    friend ostream& operator << (ostream& stream, Point a); // friend 선언\n};\n\nistream& operator >> (istream& ins, Point& a) { // >> 연산자 함수\n    cout << \"x 좌표>>\";\n    ins >> a.x;\n    cout << \"y 좌표>>\";\n    ins >> a.y;\n    return ins;\n}\n\nostream& operator << (ostream& stream, Point a) { // << 연산자 함수\n    stream << \"(\" << a.x << \",\" << a.y << \")\";\n    return stream;\n}\n\nint main() {\n    Point p;    // Point 객체 생성\n    cin >> p;   // >> 연산자 호출하여 x 좌표와 y 좌표를 키보드로 읽어 객체 p 완성\n    cout << p;  // << 연산자 호출하여 객체 p 출력\n}\n"
+    },
+    {
+     "index": 4,
+     "title": "5. 필수 예제 · 사용자 정의 조작자 만들기",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "ostream& 이름(ostream& outs) 모양의 함수를 만들면 cout << 이름 처럼 endl같은 조작자로 쓸 수 있다.\n\n[b][color=#34d399]예상 출력:[/color][/b]\n벨이 울립니다\nC---->C++---->Java\nVisual*****C++\n(첫 줄 출력 시 삑 소리가 남)\n\n[b][color=#fb7185]실수 주의:[/color][/b] cout << fivestar(); 처럼 괄호를 붙여 호출 → 매개변수 부족 컴파일 오류. / 리턴 타입을 void로 만들어 연속 << 가 끊김. / 매개변수를 ostream (참조 없이)로 작성 → 스트림은 복사 불가라 컴파일 오류.",
+     "code": "#include <iostream>\nusing namespace std;\n\nostream& fivestar(ostream& outs) {\n    return outs << \"*****\";\n}\n\nostream& rightarrow(ostream& outs) {\n    return outs << \"---->\";\n}\n\nostream& beep(ostream& outs) {\n    return outs << '\\a'; // 시스템 beep(삑 소리) 발생\n}\n\nint main() {\n    cout << \"벨이 울립니다\" << beep << endl;\n    cout << \"C\" << rightarrow << \"C++\" << rightarrow << \"Java\" << endl;\n    cout << \"Visual\" << fivestar << \"C++\" << endl;\n}\n"
+    }
+   ],
+   "quizzes": [
+    {
+     "id": "chap13_q1",
+     "type": "short_answer",
+     "question": "Point 클래스 객체를 cout << p << endl; 처럼 연속 출력하려면 사용자 정의 << 연산자 함수의 리턴 타입은?",
+     "code": "friend ______ operator << (ostream& stream, Point a);",
+     "choices": [
+      "ostream&",
+      "istream&",
+      "void",
+      "Point"
+     ],
+     "answer_index": 0,
+     "answer_text": "ostream&",
+     "explanation": "출력 스트림 참조를 리턴해야 (cout << p)의 결과에 다시 << endl을 적용할 수 있다.",
+     "npc_correct": "정답! ostream& 리턴이 연속 출력의 비밀이야~",
+     "npc_wrong": "앗, 아깝다! cout은 ostream 타입이었지? 그걸 참조로 돌려줘야 해."
+    },
+    {
+     "id": "chap13_q2",
+     "type": "fill_blank",
+     "question": "Point 객체를 입력받는 >> 연산자의 friend 선언 빈칸에 들어갈 것은?",
+     "code": "friend istream& operator >> (istream& ins, ______ a);",
+     "choices": [
+      "Point&",
+      "Point",
+      "const Point&",
+      "Point*"
+     ],
+     "answer_index": 0,
+     "answer_text": "Point&",
+     "explanation": "입력받은 값을 원래 객체에 저장해야 하므로 참조(Point&)로 받는다. 값(Point)으로 받으면 복사본에만 저장된다.",
+     "npc_correct": "완벽해! 입력은 참조로 받아야 원본이 바뀌지~",
+     "npc_wrong": "음... 값으로 받으면 복사본만 바뀌잖아. 원본을 바꾸려면 & 가 필요해!"
+    },
+    {
+     "id": "chap13_q3",
+     "type": "ox",
+     "question": "매개변수 없는 사용자 정의 조작자는 ostream& fivestar(ostream& outs) 형태로 만들고, 사용할 때는 cout << fivestar(); 처럼 괄호를 붙여 호출한다.",
+     "code": "",
+     "choices": [
+      "O",
+      "X"
+     ],
+     "answer_index": 1,
+     "answer_text": "X",
+     "explanation": "조작자는 cout << fivestar; 처럼 함수 이름만 쓴다. 괄호를 붙이면 매개변수가 없어 컴파일 오류.",
+     "npc_correct": "맞아, X! endl() 이라고 안 쓰는 거랑 똑같아~",
+     "npc_wrong": "헉, 함정에 걸렸네! endl도 괄호 없이 쓰잖아? 조작자는 이름만!"
+    },
+    {
+     "id": "chap13_q4",
+     "type": "fill_blank",
+     "question": "get()으로 파일 끝까지 한 글자씩 읽는 코드의 빈칸은?",
+     "code": "int c;\nwhile ((c = fin.get()) != ______) {\n    cout << (char)c;\n}",
+     "choices": [
+      "EOF",
+      "NULL",
+      "'\\0'",
+      "-0"
+     ],
+     "answer_index": 0,
+     "answer_text": "EOF",
+     "explanation": "파일 끝에서 get()은 EOF(음수 매크로 상수, 보통 -1)를 리턴한다. char로 받으면 0xFF와 구분이 안 되므로 int로 선언한다.",
+     "npc_correct": "딩동댕! EOF = End Of File, 음수 상수(보통 -1)야.",
+     "npc_wrong": "흠, 문자열 끝('\\0')이랑 파일 끝은 달라! 파일 끝은 EOF야."
+    },
+    {
+     "id": "chap13_q5",
+     "type": "short_answer",
+     "question": "텍스트 파일을 한 라인씩 읽어 string 변수 line에 저장하는 올바른 코드는? (ifstream fin)",
+     "code": "",
+     "choices": [
+      "getline(fin, line)",
+      "fin.getline(line)",
+      "fin >> line",
+      "fin.get(line)"
+     ],
+     "answer_index": 0,
+     "answer_text": "getline(fin, line)",
+     "explanation": "string에 라인 단위로 읽을 때는 전역 함수 getline(istream&, string&)를 쓴다(cin과 ifstream 모두 가능). fin >> line은 공백 단위로 끊긴다.",
+     "npc_correct": "최고야! 라인 단위 읽기 핵심을 정확히 알고 있네~",
+     "npc_wrong": "아쉽다~ string은 전역 함수 getline(fin, line)이야. fin.getline은 char 배열용!"
+    },
+    {
+     "id": "chap13_q6",
+     "type": "ox",
+     "question": "파일을 열 때 ios::binary를 지정하지 않으면 디폴트로 텍스트 I/O 모드로 동작한다.",
+     "code": "",
+     "choices": [
+      "O",
+      "X"
+     ],
+     "answer_index": 0,
+     "answer_text": "O",
+     "explanation": "ios::binary가 없으면 텍스트 I/O. 텍스트 I/O에서는 윈도우의 '\\r\\n'이 '\\n' 하나로 읽힌다(12-3에서 206 바이트로 세지는 이유).",
+     "npc_correct": "정답! 그래서 12-3에서 219가 아니라 206이 나온 거야~",
+     "npc_wrong": "아니야~ binary를 따로 써야 바이너리 모드야. 기본은 텍스트!"
+    },
+    {
+     "id": "chap13_q7",
+     "type": "short_answer",
+     "question": "기존 student.txt 파일 끝에 이어서 쓰려고 할 때 올바른 파일 모드는?",
+     "code": "ofstream fout;\nfout.open(\"student.txt\", ______);",
+     "choices": [
+      "ios::out | ios::app",
+      "ios::in",
+      "ios::out | ios::binary",
+      "ios::out | ios::trunc"
+     ],
+     "answer_index": 0,
+     "answer_text": "ios::out | ios::app",
+     "explanation": "ios::app(append)은 파일 끝에 덧붙여 쓰는 모드이고, ios::trunc는 기존 내용을 지우고 새로 쓴다. 여러 모드는 | 로 조합한다.",
+     "npc_correct": "굿! app = append = 덧붙이기. 파일 복사 예제에서도 썼지~",
+     "npc_wrong": "어라? 덧붙이기는 append, 즉 ios::app이야. 쓰기니까 ios::out도 함께!"
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "text": "cin, cout 뒤에 숨어 있던 [b][color=#f8fafc]스트림[/color][/b]의 정체랑 파일 읽고 쓰기를 같이 정복하자!",
+     "card_title": "Ch.4 C++ 입출력 시스템과 파일 입출력 (12~13주차)",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n스트림은 프로그램과 장치(키보드·화면·파일) 사이를 잇는 '수도관'이야. cout은 화면으로 가는 관, cin은 키보드에서 오는 관, ofstream/ifstream은 파일로 이어진 관. << 는 관에 데이터를 '밀어 넣는' 것, >> 는 관에서 데이터를 '뽑아내는' 것이고, 우리가 만든 클래스도 연산자 함수만 만들어 주면 이 관을 똑같이 쓸 수 있어.\n\n• [b][color=#34d399]스트림(stream)[/color][/b]: 데이터의 흐름 또는 데이터를 전송하는 소프트웨어 모듈. 보낸 순서대로 바이트 단위로 전달된다.\n  [color=#fbbf24]★ 시험 포인트:[/color] C++ 표준은 스트림(버퍼) 입출력 방식만 지원 → 호환성이 높다.\n\n• [b][color=#34d399]삽입 연산자 <<[/color][/b]: 출력 연산자. ostream 클래스에 중복 정의되어 있으며, 사용자 클래스용은 friend ostream& operator << (ostream&, 클래스) 로 작성한다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 리턴 ostream& 이어야 연속 출력 가능.\n\n• [b][color=#34d399]추출 연산자 >>[/color][/b]: 입력 연산자. 사용자 클래스용은 friend istream& operator >> (istream&, 클래스&) 로 작성한다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 객체 매개변수는 반드시 참조(&).\n\n• [b][color=#34d399]조작자(manipulator)[/color][/b]: << 나 >> 와 함께 쓰여 입출력 형식 등을 조작하는 함수. endl, hex, boolalpha(매개변수 없음), setw, setfill(매개변수 있음, <iomanip>).\n  [color=#fbbf24]★ 시험 포인트:[/color] 사용자 정의 원형: ostream& 이름(ostream& outs), 사용 시 괄호 없이 cout << 이름\n\n• [b][color=#34d399]cerr / clog[/color][/b]: 둘 다 오류 메시지용 ostream 객체. cerr는 버퍼를 거치지 않고, clog는 버퍼를 거쳐 출력한다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 버퍼 유무 구분 단답 대비.\n\n• [b][color=#34d399]텍스트 I/O vs 바이너리 I/O[/color][/b]: 텍스트 I/O는 바이트를 문자로 해석('\\r\\n' → '\\n'), 바이너리 I/O는 바이트를 그대로 읽고 쓴다(ios::binary).\n  [color=#fbbf24]★ 시험 포인트:[/color] ios::binary가 없으면 기본은 텍스트 I/O.\n\n• [b][color=#34d399]EOF[/color][/b]: 파일 끝에서 get()이 리턴하는 값(-1). 그래서 get() 결과는 int로 받는다.\n  [color=#fbbf24]★ 시험 포인트:[/color] while((c = fin.get()) != EOF) 공식.\n\n• [b][color=#34d399]getline[/color][/b]: 라인 단위 읽기. string용 전역 함수 getline(fin, line), char 배열용 멤버 함수 fin.getline(buf, 81).\n  [color=#fbbf24]★ 시험 포인트:[/color] fin >> 은 공백에서 끊긴다.\n\n• [b][color=#34d399]파일 모드[/color][/b]: open(\"파일\", 모드)로 지정. ios::in(읽기), ios::out(쓰기), ios::app(끝에 덧붙이기), ios::binary(바이너리). | 로 조합.\n  [color=#fbbf24]★ 시험 포인트:[/color] 덧붙이기 = ios::out | ios::app",
+     "code": "",
+     "expr": "excited"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "핵심은 셋! ① [color=#34d399]<<[/color], [color=#34d399]>>[/color] 연산자를 friend로 직접 만들기 ② 조작자 원형 [color=#34d399]ostream& 이름(ostream&)[/color] ③ [color=#34d399]getline(fin, line)[/color]으로 파일 읽기.",
+     "card_title": "Ch.4 C++ 입출력 시스템과 파일 입출력 (12~13주차)",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n스트림은 프로그램과 장치(키보드·화면·파일) 사이를 잇는 '수도관'이야. cout은 화면으로 가는 관, cin은 키보드에서 오는 관, ofstream/ifstream은 파일로 이어진 관. << 는 관에 데이터를 '밀어 넣는' 것, >> 는 관에서 데이터를 '뽑아내는' 것이고, 우리가 만든 클래스도 연산자 함수만 만들어 주면 이 관을 똑같이 쓸 수 있어.\n\n• [b][color=#34d399]스트림(stream)[/color][/b]: 데이터의 흐름 또는 데이터를 전송하는 소프트웨어 모듈. 보낸 순서대로 바이트 단위로 전달된다.\n  [color=#fbbf24]★ 시험 포인트:[/color] C++ 표준은 스트림(버퍼) 입출력 방식만 지원 → 호환성이 높다.\n\n• [b][color=#34d399]삽입 연산자 <<[/color][/b]: 출력 연산자. ostream 클래스에 중복 정의되어 있으며, 사용자 클래스용은 friend ostream& operator << (ostream&, 클래스) 로 작성한다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 리턴 ostream& 이어야 연속 출력 가능.\n\n• [b][color=#34d399]추출 연산자 >>[/color][/b]: 입력 연산자. 사용자 클래스용은 friend istream& operator >> (istream&, 클래스&) 로 작성한다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 객체 매개변수는 반드시 참조(&).\n\n• [b][color=#34d399]조작자(manipulator)[/color][/b]: << 나 >> 와 함께 쓰여 입출력 형식 등을 조작하는 함수. endl, hex, boolalpha(매개변수 없음), setw, setfill(매개변수 있음, <iomanip>).\n  [color=#fbbf24]★ 시험 포인트:[/color] 사용자 정의 원형: ostream& 이름(ostream& outs), 사용 시 괄호 없이 cout << 이름\n\n• [b][color=#34d399]cerr / clog[/color][/b]: 둘 다 오류 메시지용 ostream 객체. cerr는 버퍼를 거치지 않고, clog는 버퍼를 거쳐 출력한다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 버퍼 유무 구분 단답 대비.\n\n• [b][color=#34d399]텍스트 I/O vs 바이너리 I/O[/color][/b]: 텍스트 I/O는 바이트를 문자로 해석('\\r\\n' → '\\n'), 바이너리 I/O는 바이트를 그대로 읽고 쓴다(ios::binary).\n  [color=#fbbf24]★ 시험 포인트:[/color] ios::binary가 없으면 기본은 텍스트 I/O.\n\n• [b][color=#34d399]EOF[/color][/b]: 파일 끝에서 get()이 리턴하는 값(-1). 그래서 get() 결과는 int로 받는다.\n  [color=#fbbf24]★ 시험 포인트:[/color] while((c = fin.get()) != EOF) 공식.\n\n• [b][color=#34d399]getline[/color][/b]: 라인 단위 읽기. string용 전역 함수 getline(fin, line), char 배열용 멤버 함수 fin.getline(buf, 81).\n  [color=#fbbf24]★ 시험 포인트:[/color] fin >> 은 공백에서 끊긴다.\n\n• [b][color=#34d399]파일 모드[/color][/b]: open(\"파일\", 모드)로 지정. ios::in(읽기), ios::out(쓰기), ios::app(끝에 덧붙이기), ios::binary(바이너리). | 로 조합.\n  [color=#fbbf24]★ 시험 포인트:[/color] 덧붙이기 = ios::out | ios::app",
+     "code": "",
+     "expr": "focus"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "스트림은 프로그램과 장치를 잇는 수도관이야. [color=#34d399]<<[/color]는 관에 밀어 넣기, [color=#34d399]>>[/color]는 뽑아내기. 내 클래스도 연산자만 만들면 같은 관을 쓸 수 있어.",
+     "card_title": "1. 30초 직관 개념 & 핵심 비유",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n스트림은 프로그램과 장치(키보드·화면·파일) 사이를 잇는 '수도관'이야. cout은 화면으로 가는 관, cin은 키보드에서 오는 관, ofstream/ifstream은 파일로 이어진 관. << 는 관에 데이터를 '밀어 넣는' 것, >> 는 관에서 데이터를 '뽑아내는' 것이고, 우리가 만든 클래스도 연산자 함수만 만들어 주면 이 관을 똑같이 쓸 수 있어.\n\n• [b][color=#34d399]스트림(stream)[/color][/b]: 데이터의 흐름 또는 데이터를 전송하는 소프트웨어 모듈. 보낸 순서대로 바이트 단위로 전달된다.\n  [color=#fbbf24]★ 시험 포인트:[/color] C++ 표준은 스트림(버퍼) 입출력 방식만 지원 → 호환성이 높다.\n\n• [b][color=#34d399]삽입 연산자 <<[/color][/b]: 출력 연산자. ostream 클래스에 중복 정의되어 있으며, 사용자 클래스용은 friend ostream& operator << (ostream&, 클래스) 로 작성한다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 리턴 ostream& 이어야 연속 출력 가능.\n\n• [b][color=#34d399]추출 연산자 >>[/color][/b]: 입력 연산자. 사용자 클래스용은 friend istream& operator >> (istream&, 클래스&) 로 작성한다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 객체 매개변수는 반드시 참조(&).\n\n• [b][color=#34d399]조작자(manipulator)[/color][/b]: << 나 >> 와 함께 쓰여 입출력 형식 등을 조작하는 함수. endl, hex, boolalpha(매개변수 없음), setw, setfill(매개변수 있음, <iomanip>).\n  [color=#fbbf24]★ 시험 포인트:[/color] 사용자 정의 원형: ostream& 이름(ostream& outs), 사용 시 괄호 없이 cout << 이름\n\n• [b][color=#34d399]cerr / clog[/color][/b]: 둘 다 오류 메시지용 ostream 객체. cerr는 버퍼를 거치지 않고, clog는 버퍼를 거쳐 출력한다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 버퍼 유무 구분 단답 대비.\n\n• [b][color=#34d399]텍스트 I/O vs 바이너리 I/O[/color][/b]: 텍스트 I/O는 바이트를 문자로 해석('\\r\\n' → '\\n'), 바이너리 I/O는 바이트를 그대로 읽고 쓴다(ios::binary).\n  [color=#fbbf24]★ 시험 포인트:[/color] ios::binary가 없으면 기본은 텍스트 I/O.\n\n• [b][color=#34d399]EOF[/color][/b]: 파일 끝에서 get()이 리턴하는 값(-1). 그래서 get() 결과는 int로 받는다.\n  [color=#fbbf24]★ 시험 포인트:[/color] while((c = fin.get()) != EOF) 공식.\n\n• [b][color=#34d399]getline[/color][/b]: 라인 단위 읽기. string용 전역 함수 getline(fin, line), char 배열용 멤버 함수 fin.getline(buf, 81).\n  [color=#fbbf24]★ 시험 포인트:[/color] fin >> 은 공백에서 끊긴다.\n\n• [b][color=#34d399]파일 모드[/color][/b]: open(\"파일\", 모드)로 지정. ios::in(읽기), ios::out(쓰기), ios::app(끝에 덧붙이기), ios::binary(바이너리). | 로 조합.\n  [color=#fbbf24]★ 시험 포인트:[/color] 덧붙이기 = ios::out | ios::app",
+     "code": "",
+     "expr": "thinking"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "지정 예제! friend 전역 함수 [color=#34d399]operator<<[/color]가 [color=#34d399]ostream&[/color]를 리턴해서 [color=#34d399]cout << p << endl[/color]처럼 이어서 출력할 수 있어.",
+     "card_title": "5. 필수 예제 · 사용자 정의 조작자 만들기",
+     "card_body": "예상 출력:\n(3,4)\n(1,100)(2,200)",
+     "code": "#include <iostream>\nusing namespace std;\n\nclass Point { // 한 점을 표현하는 클래스\n    int x, y; // private 멤버\npublic:\n    Point(int x = 0, int y = 0) {\n        this->x = x;\n        this->y = y;\n    }\n    friend ostream& operator << (ostream& stream, Point a); // friend 선언\n};\n\n// << 연산자 함수\nostream& operator << (ostream& stream, Point a) {\n    stream << \"(\" << a.x << \",\" << a.y << \")\";\n    return stream;\n}\n\nint main() {\n    Point p(3, 4);             // Point 객체 생성\n    cout << p << endl;         // Point 객체 화면 출력\n\n    Point q(1, 100), r(2, 200); // Point 객체 생성\n    cout << q << r << endl;     // Point 객체들 연속하여 화면 출력\n}\n",
+     "expr": "focus"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "prompt": "바로 확인해 보자! Point 클래스 객체를 cout << p << endl; 처럼 연속 출력하려면 사용자 정의 << 연산자 함수의 리턴 타입은?",
+     "quiz_id": "chap13_q1",
+     "code": "friend ______ operator << (ostream& stream, Point a);",
+     "choices": [
+      "ostream&",
+      "istream&",
+      "void",
+      "Point"
+     ],
+     "answer_index": 0,
+     "explanation": "출력 스트림 참조를 리턴해야 (cout << p)의 결과에 다시 << endl을 적용할 수 있다.",
+     "react_correct": "정답! ostream& 리턴이 연속 출력의 비밀이야~",
+     "react_wrong": "앗, 아깝다! cout은 ostream 타입이었지? 그걸 참조로 돌려줘야 해.",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "error",
+     "text": "11-11의 [color=#34d399]operator>>[/color]는 객체를 꼭 [b][color=#f8fafc]참조[/color][/b] [color=#34d399]Point&[/color]로 받아야 해. 값으로 받으면 입력이 복사본에만 들어가!",
+     "card_title": "5. 필수 예제 · 사용자 정의 조작자 만들기",
+     "card_body": "예상 출력:\nx 좌표>>100\ny 좌표>>200\n(100,200)",
+     "code": "#include <iostream>\nusing namespace std;\n\nclass Point { // 한 점을 표현하는 클래스\n    int x, y; // private 멤버\npublic:\n    Point(int x = 0, int y = 0) {\n        this->x = x;\n        this->y = y;\n    }\n    friend istream& operator >> (istream& ins, Point& a);   // friend 선언\n    friend ostream& operator << (ostream& stream, Point a); // friend 선언\n};\n\nistream& operator >> (istream& ins, Point& a) { // >> 연산자 함수\n    cout << \"x 좌표>>\";\n    ins >> a.x;\n    cout << \"y 좌표>>\";\n    ins >> a.y;\n    return ins;\n}\n\nostream& operator << (ostream& stream, Point a) { // << 연산자 함수\n    stream << \"(\" << a.x << \",\" << a.y << \")\";\n    return stream;\n}\n\nint main() {\n    Point p;    // Point 객체 생성\n    cin >> p;   // >> 연산자 호출하여 x 좌표와 y 좌표를 키보드로 읽어 객체 p 완성\n    cout << p;  // << 연산자 호출하여 객체 p 출력\n}\n",
+     "expr": "surprised"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "prompt": "이건 어때? Point 객체를 입력받는 >> 연산자의 friend 선언 빈칸에 들어갈 것은?",
+     "quiz_id": "chap13_q2",
+     "code": "friend istream& operator >> (istream& ins, ______ a);",
+     "choices": [
+      "Point&",
+      "Point",
+      "const Point&",
+      "Point*"
+     ],
+     "answer_index": 0,
+     "explanation": "입력받은 값을 원래 객체에 저장해야 하므로 참조(Point&)로 받는다. 값(Point)으로 받으면 복사본에만 저장된다.",
+     "react_correct": "완벽해! 입력은 참조로 받아야 원본이 바뀌지~",
+     "react_wrong": "음... 값으로 받으면 복사본만 바뀌잖아. 원본을 바꾸려면 & 가 필요해!",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "text": "파일은 열고 나서 [color=#34d399]is_open()[/color]으로 확인하는 습관까지! 실습에서 나머지 퀴즈도 풀어 봐 ♡",
+     "card_title": "2. 파일 입출력 클래스와 읽기 함수 한눈에 보기",
+     "card_body": "[b]구분  |  용도 / 형태  |  대표 코드  |  시험 포인트[/b]\n• ifstream  →  파일 읽기 (istream 상속)  →  ifstream fin(\"a.txt\");  →  기본 모드 ios::in\n• ofstream  →  파일 쓰기 (ostream 상속)  →  ofstream fout(\"a.txt\");  →  기본은 덮어쓰기, 덧붙이기는 ios::app\n• fstream  →  읽기·쓰기 모두  →  fstream f(\"a.txt\", ios::in);  →  모드를 직접 지정\n• fin.get()  →  1바이트 읽기, int 리턴  →  while((c=fin.get()) != EOF)  →  파일 끝 EOF(-1)\n• fin.get(ch)  →  ch에 저장, istream& 리턴  →  cin.get(ch);  →  공백·엔터도 읽음\n• getline(fin, line)  →  한 줄 → string  →  while(getline(fin, line))\n• fin.getline(buf, n)  →  한 줄 → char 배열  →  fin.getline(buf, 81)  →  끝에 '\\0' 추가\n• fin >> x  →  공백 단위 읽기  →  fin >> name >> sid;",
+     "code": "",
+     "expr": "proud"
+    }
+   ],
+   "example_ids": [
+    "11-9",
+    "11-11",
+    "11-12",
+    "12-3",
+    "12-6",
+    "Prac11-8",
+    "실습문제12-1",
+    "실습문제12-2"
+   ],
+   "source": "참고: 명품 C++ · 강의자료 12~13주차"
+  },
+  {
+   "id": "chap14",
+   "lang": "C++",
+   "short": "Ch.5 예외 처리",
+   "title": "Ch.5 예외 처리와 C 언어와의 링크 지정 (14주차)",
+   "subtitle": "try-throw-catch, 예외 클래스, 처리되지 않은 예외, extern \"C\"를 정리해요.",
+   "tip": "던진 값의 타입과 catch 타입이 맞아야 잡힌다!",
+   "simulators": [
+    {
+     "id": "cpp_exception",
+     "title": "try → throw → catch 예외 트레이서"
+    }
+   ],
+   "cards": [
+    {
+     "index": 0,
+     "title": "1. 30초 직관 개념 & 핵심 비유",
+     "badge": "14주차",
+     "warn": false,
+     "body_bbcode": "[b][color=#c4b5fd]직관 비유[/color][/b]\n피자 자동 기계를 떠올려 봐. 반죽에 이물질(예외)이 섞이면 기계가 멈추는 대신 '이물질 분리 처리기(catch)'로 보내 버리고, 나머지 피자는 정상적으로 만들어져. try는 '이물질이 나올 수 있는 구간', throw는 '이물질 발견! 하고 던지기', catch는 '받아서 처리하는 곳'이야.\n\n• [b][color=#34d399]예외(exception)[/color][/b]: 실행 중 프로그램 오동작이나 결과에 영향을 미치는 예상치 못한 상황.\n  [color=#fbbf24]★ 시험 포인트:[/color] 컴파일 오류가 아니라 실행 오류 쪽 개념.\n\n• [b][color=#34d399]try 블록[/color][/b]: 예외가 발생할 가능성이 있는 코드를 묶는 블록.\n  [color=#fbbf24]★ 시험 포인트:[/color] throw는 try 안(또는 try 안에서 호출한 함수 안)에서 실행되어야 한다.\n\n• [b][color=#34d399]throw[/color][/b]: 예외 발생을 알리고 예외 값을 던지는 문장. 이후 코드는 실행되지 않고 catch로 점프.\n  [color=#fbbf24]★ 시험 포인트:[/color] 처리할 catch가 없으면 abort()로 강제 종료.\n\n• [b][color=#34d399]catch[/color][/b]: throw된 예외를 처리하는 블록. 매개변수 타입이 던진 값의 타입과 일치해야 실행된다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 문자열 → catch(const char* s), 모든 예외 → catch(...)\n\n• [b][color=#34d399]예외 클래스[/color][/b]: 예외 정보를 담는 사용자 클래스. 객체를 throw하면 복사되어 catch 매개변수로 전달된다.\n  [color=#fbbf24]★ 시험 포인트:[/color] catch(MyException& e) 처럼 참조로 받기. 자식 catch를 부모보다 먼저.\n\n• [b][color=#34d399]동적 예외 명세 throw(타입)[/color][/b]: int get() throw(char*) 처럼 함수가 던질 예외 타입을 표시하는 옛 문법. C++17에서 제거.\n  [color=#fbbf24]★ 시험 포인트:[/color] MSVC는 경고 C4290과 함께 허용, C++17 엄격 컴파일러에서는 throw(타입)를 생략한다(예외를 절대 안 던지는 함수에만 noexcept 사용).\n\n• [b][color=#34d399]이름 규칙(name mangling)[/color][/b]: 컴파일 후 목적 코드에 이름을 붙이는 규칙. C는 _f, C++은 ?f@@YAHHH@Z처럼 매개변수 정보까지 넣는다.\n  [color=#fbbf24]★ 시험 포인트:[/color] C++에서 C 함수 호출 시 링크 오류의 원인.\n\n• [b][color=#34d399]extern \"C\"[/color][/b]: C 이름 규칙으로 목적 코드를 만들라고 지시. 함수 하나, 여러 함수 { }, 헤더 통째로 선언 가능.\n  [color=#fbbf24]★ 시험 포인트:[/color] extern \"C\" int f(int x, int y);\n\n• [b][color=#34d399]thread / join()[/color][/b]: <thread>의 thread 객체로 함수를 동시에 실행(멀티태스킹). join()은 그 스레드가 끝날 때까지 기다린다.\n  [color=#fbbf24]★ 시험 포인트:[/color] thread t(함수이름); t.join(); / sleep_for(chrono::milliseconds(1000))",
+     "code": ""
+    },
+    {
+     "index": 1,
+     "title": "2. getExp() 오류 처리 방식의 발전",
+     "badge": "교재",
+     "warn": false,
+     "body_bbcode": "[b]구분  |  방법  |  2의 -3승 결과  |  평가[/b]\n• ① 대처 없음 버전  →  대처 없음  →  1 (오답)  →  예상치 못한 입력에 대한 대처가 없는 부실한 코드\n• ② 리턴값 -1 버전  →  if문 + 리턴값 -1  →  오류 메시지  →  리턴값이 계산값과 오류를 함께 표시해 예민함\n• ③ bool 리턴 버전  →  bool 리턴 + 참조 매개변수  →  오류 메시지  →  리턴은 성공/실패만, 값은 참조로 — 정리된 코드\n• ④ 예외 처리 버전  →  try-throw-catch  →  예외 발생! 음수 사용 불가  →  오류 탐지(throw)와 처리(catch)를 분리한 완결판",
+     "code": ""
+    },
+    {
+     "index": 2,
+     "title": "3. 필수 예제 · getExp()로 지수 계산 — 예외 처리 도입 전 문제점",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "음수 지수에 대한 대처가 없어서 2의 -3승을 1이라고 잘못 계산하는 '부실한 코드' 사례.\n\n[b][color=#34d399]예상 출력:[/color][/b]\n2의 3승은 8입니다.\n2의 -3승은 1입니다.\n\n[b][color=#fb7185]실수 주의:[/color][/b] \"컴파일 오류\"라고 답하기 — 이건 실행 오류(논리 오류)다. / 2의 -3승 결과를 -8이나 0으로 착각. 반복 0회 → 1.",
+     "code": "#include <iostream>\nusing namespace std;\n\nint getExp(int base, int exp) { // base의 exp 지수승을 계산하여 리턴\n    int value = 1;\n    for (int n = 0; n < exp; n++)\n        value = value * base; // base를 exp번 곱하여 지수 값 계산\n    return value;\n}\n\nint main() {\n    int v = getExp(2, 3); // 2의 3승 = 8\n    cout << \"2의 3승은 \" << v << \"입니다.\" << endl;\n    int e = getExp(2, -3); // 2의 -3승은?\n    cout << \"2의 -3승은 \" << e << \"입니다.\" << endl;\n}\n"
+    },
+    {
+     "index": 3,
+     "title": "4. 필수 예제 · try-throw-catch로 0 또는 음수 인원수 예외 처리",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "인원수 n이 0 이하이면 throw n으로 예외를 던지고 catch(int x)에서 메시지를 출력한 뒤 다음 입력으로 넘어간다.\n\n[b][color=#34d399]예상 출력:[/color][/b]\n합을 입력하세요>>15\n인원수를 입력하세요>>5\n평균 = 3\n\n합을 입력하세요>>12\n인원수를 입력하세요>>-3\n예외 발생!! -3으로 나눌 수 없음\n\n합을 입력하세요>>25\n인원수를 입력하세요>>0\n예외 발생!! 0으로 나눌 수 없음\n\n합을 입력하세요>>0\n\n[b][color=#fb7185]실수 주의:[/color][/b] throw를 try 블록 밖에서 실행 → 처리할 catch가 없으면 abort()로 강제 종료. / throw n (int)인데 catch(double x)로 받음 → 타입 불일치로 못 잡음. / continue를 빼서 예외 후에도 '평균 = 0'이 출력되는 실수.",
+     "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, sum, average;\n    while (true) {\n        cout << \"합을 입력하세요>>\";\n        cin >> sum;\n        if (sum == 0) break; // 종료 조건\n\n        cout << \"인원수를 입력하세요>>\";\n        cin >> n;\n        try {\n            if (n <= 0)   // 오류 탐지\n                throw n;  // 예외 발생. catch(int x) 블록으로 점프\n            else\n                average = sum / n;\n        }\n        catch (int x) {\n            cout << \"예외 발생!! \" << x << \"으로 나눌 수 없음\" << endl;\n            average = 0;\n            cout << endl;\n            continue;\n        }\n        cout << \"평균 = \" << average << endl << endl; // 평균 출력\n    }\n}\n"
+    },
+    {
+     "index": 4,
+     "title": "5. 필수 예제 · stringToInt() — 문자열을 정수로 변환하며 throw x",
+     "badge": "시험 지정",
+     "warn": false,
+     "body_bbcode": "숫자가 아닌 문자가 섞이면 매개변수 문자열 x 자체를 throw하고, main의 catch(const char* s)에서 받는다.\n\n[b][color=#34d399]예상 출력:[/color][/b]\n\"123\" 은 정수 123로 변환됨\n1A3 처리에서 예외 발생!!\n\n[b][color=#fb7185]실수 주의:[/color][/b] catch(char* s)로 받아서 예외를 못 잡고 프로그램 종료(문자열 리터럴은 const char*). / x[i] - '0' 대신 x[i] - 0 을 써서 문자 코드(49 등)가 더해짐. / #include <cstring> 누락으로 strlen 오류.",
+     "code": "#include <iostream>\n#include <cstring>\nusing namespace std;\n\n// 문자열을 정수로 변환하여 리턴\n// 정수로 변환하기 어려운 문자열의 경우, char* 타입 예외 발생\nint stringToInt(const char x[]) {\n    int sum = 0;\n    int len = (int)strlen(x);\n    for (int i = 0; i < len; i++) {\n        if (x[i] >= '0' && x[i] <= '9')\n            sum = sum * 10 + x[i] - '0';\n        else\n            throw x; // char* 타입의 예외 발생\n    }\n    return sum;\n}\n\nint main() {\n    int n;\n    try {\n        n = stringToInt(\"123\"); // 문자열을 정수로 변환\n        cout << \"\\\"123\\\" 은 정수 \" << n << \"로 변환됨\" << endl;\n        n = stringToInt(\"1A3\"); // 문자열을 정수로 변환\n        cout << \"\\\"1A3\\\" 은 정수 \" << n << \"로 변환됨\" << endl;\n    }\n    catch (const char* s) {\n        cout << s << \" 처리에서 예외 발생!!\" << endl;\n        return 0;\n    }\n}\n"
+    }
+   ],
+   "quizzes": [
+    {
+     "id": "chap14_q1",
+     "type": "short_answer",
+     "question": "try 블록 안에서 예외가 발생했음을 알리는 키워드는?",
+     "code": "",
+     "choices": [
+      "throw",
+      "catch",
+      "try",
+      "return"
+     ],
+     "answer_index": 0,
+     "answer_text": "throw",
+     "explanation": "throw 예외값; 으로 예외를 던지면 실행이 즉시 해당 타입의 catch 블록으로 점프한다.",
+     "npc_correct": "정답! 던진다 = throw, 받는다 = catch~",
+     "npc_wrong": "아쉬워! 받는 쪽이 catch고, 알리는(던지는) 쪽은 throw야."
+    },
+    {
+     "id": "chap14_q2",
+     "type": "fill_blank",
+     "question": "문자열 예외를 받는 catch의 빈칸에 알맞은 것은?",
+     "code": "try {\n    throw \"음수 불가능\";\n}\ncatch (______ s) {\n    cout << s;\n}",
+     "choices": [
+      "const char*",
+      "char",
+      "string&",
+      "int"
+     ],
+     "answer_index": 0,
+     "answer_text": "const char*",
+     "explanation": "문자열 리터럴은 원래 const char[N] 배열이지만 throw 시 포인터(const char*)로 변환되므로 catch(const char* s)로 받는다.",
+     "npc_correct": "완벽! const 붙인 거 아주 칭찬해~",
+     "npc_wrong": "흠, 문자열 리터럴을 throw하면 const char*로 전달돼. 강의 슬라이드에서도 const char*로 받았지?"
+    },
+    {
+     "id": "chap14_q3",
+     "type": "short_answer",
+     "question": "인원수 n이 0 이하이면 throw n 하는 평균 계산 코드에 합 12, 인원수 -3을 입력하면 출력은?",
+     "code": "try {\n    if (n <= 0) throw n;\n    else average = sum / n;\n}\ncatch (int x) {\n    cout << \"예외 발생!! \" << x << \"으로 나눌 수 없음\" << endl;\n    continue;\n}\ncout << \"평균 = \" << average << endl;",
+     "choices": [
+      "예외 발생!! -3으로 나눌 수 없음",
+      "평균 = -4",
+      "평균 = 0",
+      "프로그램 강제 종료"
+     ],
+     "answer_index": 0,
+     "answer_text": "예외 발생!! -3으로 나눌 수 없음",
+     "explanation": "n <= 0 이므로 throw n; → catch(int x)에서 x=-3을 출력하고 continue로 평균 출력은 건너뛴다.",
+     "npc_correct": "딱 맞췄어! 조건이 n <= 0 이라 음수도 예외야~",
+     "npc_wrong": "앗, 조건을 다시 봐! n == 0 이 아니라 n <= 0 이야. -3도 예외로 던져져."
+    },
+    {
+     "id": "chap14_q4",
+     "type": "ox",
+     "question": "던져진 예외를 처리할 catch 블록이 호출 스택 어디에도 없으면 프로그램이 강제 종료된다.",
+     "code": "",
+     "choices": [
+      "O",
+      "X"
+     ],
+     "answer_index": 0,
+     "answer_text": "O",
+     "explanation": "함수가 직접 try 블록 안에 있지 않더라도 호출한 쪽(caller)의 try-catch가 받아 줄 수 있다. 반대로 어디에도 일치하는 catch가 없으면 std::terminate()(기본적으로 abort())가 호출되어 강제 종료된다.",
+     "npc_correct": "맞아! 받아줄 사람 없이 던지면 프로그램이 쓰러져~",
+     "npc_wrong": "아니야~ 예외는 받아줄 catch가 꼭 있어야 해. 없으면 abort()로 강제 종료!"
+    },
+    {
+     "id": "chap14_q5",
+     "type": "fill_blank",
+     "question": "0으로 나누는 예외 클래스 선언의 빈칸은?",
+     "code": "class DivideByZeroException : public ______ {\npublic:\n    DivideByZeroException(int lineNo, string func, string msg)\n        : MyException(lineNo, func, msg) { }\n};",
+     "choices": [
+      "MyException",
+      "exception",
+      "InvalidInputException",
+      "ostream"
+     ],
+     "answer_index": 0,
+     "answer_text": "MyException",
+     "explanation": "사용자가 만든 기본 예외 클래스 MyException을 public 상속한다. 초기화 리스트의 MyException(...)과 이름이 같아야 한다.",
+     "npc_correct": "굿! 부모 생성자 이름이랑 똑같이 맞췄네~",
+     "npc_wrong": "힌트: 바로 아래 초기화 리스트에서 누구 생성자를 부르고 있지?"
+    },
+    {
+     "id": "chap14_q6",
+     "type": "short_answer",
+     "question": "C 컴파일러로 컴파일된 함수 f를 C++ 코드에서 링크 오류 없이 호출하려면 함수 선언 앞에 무엇을 붙이는가?",
+     "code": "______ int f(int x, int y);",
+     "choices": [
+      "extern \"C\"",
+      "static",
+      "friend",
+      "inline"
+     ],
+     "answer_index": 0,
+     "answer_text": "extern \"C\"",
+     "explanation": "C++은 이름 규칙(name mangling)으로 매개변수 타입 정보까지 이름에 붙이고, C는 플랫폼/ABI 규칙(예: MSVC x86의 _f 등)에 따라 단순한 심볼 이름을 만든다. extern \"C\"는 C 링크 규칙을 적용해 링크가 성공하게 한다.",
+     "npc_correct": "정답! 이름 규칙 맞춰 주는 extern \"C\"~",
+     "npc_wrong": "앗! 링크 오류의 원인은 이름 규칙 차이야. C 방식으로 맞추는 키워드는 extern \"C\"!"
+    },
+    {
+     "id": "chap14_q7",
+     "type": "ox",
+     "question": "thread 객체의 join()은 해당 스레드의 작업이 끝날 때까지 호출한 쪽(main)을 기다리게 한다.",
+     "code": "",
+     "choices": [
+      "O",
+      "X"
+     ],
+     "answer_index": 0,
+     "answer_text": "O",
+     "explanation": "join()은 스레드 종료를 기다린다. join()이나 detach() 없이 joinable 상태의 thread 객체가 소멸되면 std::terminate()로 프로그램이 비정상 종료된다.",
+     "npc_correct": "맞았어! join = 끝날 때까지 기다려 주기~",
+     "npc_wrong": "어라? join은 '합류'라는 뜻이야. 스레드가 끝날 때까지 기다려 줘!"
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "드디어 마지막 단원! 예상 못 한 상황에서도 프로그램이 쓰러지지 않게 하는 [b][color=#f8fafc]예외 처리[/color][/b]야.",
+     "card_title": "Ch.5 예외 처리와 C 언어와의 링크 지정 + 스레드 (14주차)",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n피자 자동 기계를 떠올려 봐. 반죽에 이물질(예외)이 섞이면 기계가 멈추는 대신 '이물질 분리 처리기(catch)'로 보내 버리고, 나머지 피자는 정상적으로 만들어져. try는 '이물질이 나올 수 있는 구간', throw는 '이물질 발견! 하고 던지기', catch는 '받아서 처리하는 곳'이야.\n\n• [b][color=#34d399]예외(exception)[/color][/b]: 실행 중 프로그램 오동작이나 결과에 영향을 미치는 예상치 못한 상황.\n  [color=#fbbf24]★ 시험 포인트:[/color] 컴파일 오류가 아니라 실행 오류 쪽 개념.\n\n• [b][color=#34d399]try 블록[/color][/b]: 예외가 발생할 가능성이 있는 코드를 묶는 블록.\n  [color=#fbbf24]★ 시험 포인트:[/color] throw는 try 안(또는 try 안에서 호출한 함수 안)에서 실행되어야 한다.\n\n• [b][color=#34d399]throw[/color][/b]: 예외 발생을 알리고 예외 값을 던지는 문장. 이후 코드는 실행되지 않고 catch로 점프.\n  [color=#fbbf24]★ 시험 포인트:[/color] 처리할 catch가 없으면 abort()로 강제 종료.\n\n• [b][color=#34d399]catch[/color][/b]: throw된 예외를 처리하는 블록. 매개변수 타입이 던진 값의 타입과 일치해야 실행된다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 문자열 → catch(const char* s), 모든 예외 → catch(...)\n\n• [b][color=#34d399]예외 클래스[/color][/b]: 예외 정보를 담는 사용자 클래스. 객체를 throw하면 복사되어 catch 매개변수로 전달된다.\n  [color=#fbbf24]★ 시험 포인트:[/color] catch(MyException& e) 처럼 참조로 받기. 자식 catch를 부모보다 먼저.\n\n• [b][color=#34d399]동적 예외 명세 throw(타입)[/color][/b]: int get() throw(char*) 처럼 함수가 던질 예외 타입을 표시하는 옛 문법. C++17에서 제거.\n  [color=#fbbf24]★ 시험 포인트:[/color] MSVC는 경고 C4290과 함께 허용, C++17 엄격 컴파일러에서는 throw(타입)를 생략한다(예외를 절대 안 던지는 함수에만 noexcept 사용).\n\n• [b][color=#34d399]이름 규칙(name mangling)[/color][/b]: 컴파일 후 목적 코드에 이름을 붙이는 규칙. C는 _f, C++은 ?f@@YAHHH@Z처럼 매개변수 정보까지 넣는다.\n  [color=#fbbf24]★ 시험 포인트:[/color] C++에서 C 함수 호출 시 링크 오류의 원인.\n\n• [b][color=#34d399]extern \"C\"[/color][/b]: C 이름 규칙으로 목적 코드를 만들라고 지시. 함수 하나, 여러 함수 { }, 헤더 통째로 선언 가능.\n  [color=#fbbf24]★ 시험 포인트:[/color] extern \"C\" int f(int x, int y);\n\n• [b][color=#34d399]thread / join()[/color][/b]: <thread>의 thread 객체로 함수를 동시에 실행(멀티태스킹). join()은 그 스레드가 끝날 때까지 기다린다.\n  [color=#fbbf24]★ 시험 포인트:[/color] thread t(함수이름); t.join(); / sleep_for(chrono::milliseconds(1000))",
+     "code": "",
+     "expr": "determined"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "공식은 [color=#34d399]try { ... throw 값; } catch (타입 변수) { ... }[/color]. 던진 값의 타입과 catch 타입이 맞아야 잡혀. 문자열 리터럴은 [color=#34d399]const char*[/color]로 받기!",
+     "card_title": "Ch.5 예외 처리와 C 언어와의 링크 지정 + 스레드 (14주차)",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n피자 자동 기계를 떠올려 봐. 반죽에 이물질(예외)이 섞이면 기계가 멈추는 대신 '이물질 분리 처리기(catch)'로 보내 버리고, 나머지 피자는 정상적으로 만들어져. try는 '이물질이 나올 수 있는 구간', throw는 '이물질 발견! 하고 던지기', catch는 '받아서 처리하는 곳'이야.\n\n• [b][color=#34d399]예외(exception)[/color][/b]: 실행 중 프로그램 오동작이나 결과에 영향을 미치는 예상치 못한 상황.\n  [color=#fbbf24]★ 시험 포인트:[/color] 컴파일 오류가 아니라 실행 오류 쪽 개념.\n\n• [b][color=#34d399]try 블록[/color][/b]: 예외가 발생할 가능성이 있는 코드를 묶는 블록.\n  [color=#fbbf24]★ 시험 포인트:[/color] throw는 try 안(또는 try 안에서 호출한 함수 안)에서 실행되어야 한다.\n\n• [b][color=#34d399]throw[/color][/b]: 예외 발생을 알리고 예외 값을 던지는 문장. 이후 코드는 실행되지 않고 catch로 점프.\n  [color=#fbbf24]★ 시험 포인트:[/color] 처리할 catch가 없으면 abort()로 강제 종료.\n\n• [b][color=#34d399]catch[/color][/b]: throw된 예외를 처리하는 블록. 매개변수 타입이 던진 값의 타입과 일치해야 실행된다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 문자열 → catch(const char* s), 모든 예외 → catch(...)\n\n• [b][color=#34d399]예외 클래스[/color][/b]: 예외 정보를 담는 사용자 클래스. 객체를 throw하면 복사되어 catch 매개변수로 전달된다.\n  [color=#fbbf24]★ 시험 포인트:[/color] catch(MyException& e) 처럼 참조로 받기. 자식 catch를 부모보다 먼저.\n\n• [b][color=#34d399]동적 예외 명세 throw(타입)[/color][/b]: int get() throw(char*) 처럼 함수가 던질 예외 타입을 표시하는 옛 문법. C++17에서 제거.\n  [color=#fbbf24]★ 시험 포인트:[/color] MSVC는 경고 C4290과 함께 허용, C++17 엄격 컴파일러에서는 throw(타입)를 생략한다(예외를 절대 안 던지는 함수에만 noexcept 사용).\n\n• [b][color=#34d399]이름 규칙(name mangling)[/color][/b]: 컴파일 후 목적 코드에 이름을 붙이는 규칙. C는 _f, C++은 ?f@@YAHHH@Z처럼 매개변수 정보까지 넣는다.\n  [color=#fbbf24]★ 시험 포인트:[/color] C++에서 C 함수 호출 시 링크 오류의 원인.\n\n• [b][color=#34d399]extern \"C\"[/color][/b]: C 이름 규칙으로 목적 코드를 만들라고 지시. 함수 하나, 여러 함수 { }, 헤더 통째로 선언 가능.\n  [color=#fbbf24]★ 시험 포인트:[/color] extern \"C\" int f(int x, int y);\n\n• [b][color=#34d399]thread / join()[/color][/b]: <thread>의 thread 객체로 함수를 동시에 실행(멀티태스킹). join()은 그 스레드가 끝날 때까지 기다린다.\n  [color=#fbbf24]★ 시험 포인트:[/color] thread t(함수이름); t.join(); / sleep_for(chrono::milliseconds(1000))",
+     "code": "",
+     "expr": "focus"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "피자 기계에 이물질이 섞이면 멈추는 대신 처리기로 보내지? try는 위험 구간, throw는 '발견!' 하고 던지기, catch는 받아서 처리하는 곳이야.",
+     "card_title": "1. 30초 직관 개념 & 핵심 비유",
+     "card_body": "[b][color=#c4b5fd]직관 비유[/color][/b]\n피자 자동 기계를 떠올려 봐. 반죽에 이물질(예외)이 섞이면 기계가 멈추는 대신 '이물질 분리 처리기(catch)'로 보내 버리고, 나머지 피자는 정상적으로 만들어져. try는 '이물질이 나올 수 있는 구간', throw는 '이물질 발견! 하고 던지기', catch는 '받아서 처리하는 곳'이야.\n\n• [b][color=#34d399]예외(exception)[/color][/b]: 실행 중 프로그램 오동작이나 결과에 영향을 미치는 예상치 못한 상황.\n  [color=#fbbf24]★ 시험 포인트:[/color] 컴파일 오류가 아니라 실행 오류 쪽 개념.\n\n• [b][color=#34d399]try 블록[/color][/b]: 예외가 발생할 가능성이 있는 코드를 묶는 블록.\n  [color=#fbbf24]★ 시험 포인트:[/color] throw는 try 안(또는 try 안에서 호출한 함수 안)에서 실행되어야 한다.\n\n• [b][color=#34d399]throw[/color][/b]: 예외 발생을 알리고 예외 값을 던지는 문장. 이후 코드는 실행되지 않고 catch로 점프.\n  [color=#fbbf24]★ 시험 포인트:[/color] 처리할 catch가 없으면 abort()로 강제 종료.\n\n• [b][color=#34d399]catch[/color][/b]: throw된 예외를 처리하는 블록. 매개변수 타입이 던진 값의 타입과 일치해야 실행된다.\n  [color=#fbbf24]★ 시험 포인트:[/color] 문자열 → catch(const char* s), 모든 예외 → catch(...)\n\n• [b][color=#34d399]예외 클래스[/color][/b]: 예외 정보를 담는 사용자 클래스. 객체를 throw하면 복사되어 catch 매개변수로 전달된다.\n  [color=#fbbf24]★ 시험 포인트:[/color] catch(MyException& e) 처럼 참조로 받기. 자식 catch를 부모보다 먼저.\n\n• [b][color=#34d399]동적 예외 명세 throw(타입)[/color][/b]: int get() throw(char*) 처럼 함수가 던질 예외 타입을 표시하는 옛 문법. C++17에서 제거.\n  [color=#fbbf24]★ 시험 포인트:[/color] MSVC는 경고 C4290과 함께 허용, C++17 엄격 컴파일러에서는 throw(타입)를 생략한다(예외를 절대 안 던지는 함수에만 noexcept 사용).\n\n• [b][color=#34d399]이름 규칙(name mangling)[/color][/b]: 컴파일 후 목적 코드에 이름을 붙이는 규칙. C는 _f, C++은 ?f@@YAHHH@Z처럼 매개변수 정보까지 넣는다.\n  [color=#fbbf24]★ 시험 포인트:[/color] C++에서 C 함수 호출 시 링크 오류의 원인.\n\n• [b][color=#34d399]extern \"C\"[/color][/b]: C 이름 규칙으로 목적 코드를 만들라고 지시. 함수 하나, 여러 함수 { }, 헤더 통째로 선언 가능.\n  [color=#fbbf24]★ 시험 포인트:[/color] extern \"C\" int f(int x, int y);\n\n• [b][color=#34d399]thread / join()[/color][/b]: <thread>의 thread 객체로 함수를 동시에 실행(멀티태스킹). join()은 그 스레드가 끝날 때까지 기다린다.\n  [color=#fbbf24]★ 시험 포인트:[/color] thread t(함수이름); t.join(); / sleep_for(chrono::milliseconds(1000))",
+     "code": "",
+     "expr": "thinking"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "text": "지정 예제은 예외 처리 [b][color=#f8fafc]전[/color][/b] 코드야. 음수 지수가 들어오면 for문이 0번 돌아서 2의 -3승을 1이라고 잘못 계산해.",
+     "card_title": "2. getExp() 오류 처리 방식의 발전",
+     "card_body": "예상 출력:\n2의 3승은 8입니다.\n2의 -3승은 1입니다.",
+     "code": "#include <iostream>\nusing namespace std;\n\nint getExp(int base, int exp) { // base의 exp 지수승을 계산하여 리턴\n    int value = 1;\n    for (int n = 0; n < exp; n++)\n        value = value * base; // base를 exp번 곱하여 지수 값 계산\n    return value;\n}\n\nint main() {\n    int v = getExp(2, 3); // 2의 3승 = 8\n    cout << \"2의 3승은 \" << v << \"입니다.\" << endl;\n    int e = getExp(2, -3); // 2의 -3승은?\n    cout << \"2의 -3승은 \" << e << \"입니다.\" << endl;\n}\n",
+     "expr": "puzzled"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "prompt": "바로 확인해 보자! try 블록 안에서 예외가 발생했음을 알리는 키워드는?",
+     "quiz_id": "chap14_q1",
+     "code": "",
+     "choices": [
+      "throw",
+      "catch",
+      "try",
+      "return"
+     ],
+     "answer_index": 0,
+     "explanation": "throw 예외값; 으로 예외를 던지면 실행이 즉시 해당 타입의 catch 블록으로 점프한다.",
+     "react_correct": "정답! 던진다 = throw, 받는다 = catch~",
+     "react_wrong": "아쉬워! 받는 쪽이 catch고, 알리는(던지는) 쪽은 throw야.",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "error",
+     "text": "13-4는 인원수가 0 이하면 [color=#34d399]throw n;[/color]으로 던지고 [color=#34d399]catch (int x)[/color]에서 처리해. 받을 catch가 하나도 없으면 프로그램이 강제 종료돼!",
+     "card_title": "5. 필수 예제 · stringToInt() — 문자열을 정수로 변환하며 throw x",
+     "card_body": "예상 출력:\n합을 입력하세요>>15\n인원수를 입력하세요>>5\n평균 = 3\n\n합을 입력하세요>>12\n인원수를 입력하세요>>-3\n예외 발생!! -3으로 나눌 수 없음\n\n합을 입력하세요>>25\n인원수를 입력하세요>>0\n예외 발생!! 0으로 나눌 수 없음\n\n합을 입력하세요>>0",
+     "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, sum, average;\n    while (true) {\n        cout << \"합을 입력하세요>>\";\n        cin >> sum;\n        if (sum == 0) break; // 종료 조건\n\n        cout << \"인원수를 입력하세요>>\";\n        cin >> n;\n        try {\n            if (n <= 0)   // 오류 탐지\n                throw n;  // 예외 발생. catch(int x) 블록으로 점프\n            else\n                average = sum / n;\n        }\n        catch (int x) {\n            cout << \"예외 발생!! \" << x << \"으로 나눌 수 없음\" << endl;\n            average = 0;\n            cout << endl;\n            continue;\n        }\n        cout << \"평균 = \" << average << endl << endl; // 평균 출력\n    }\n}\n",
+     "expr": "surprised"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "prompt": "이건 어때? 문자열 예외를 받는 catch의 빈칸에 알맞은 것은?",
+     "quiz_id": "chap14_q2",
+     "code": "try {\n    throw \"음수 불가능\";\n}\ncatch (______ s) {\n    cout << s;\n}",
+     "choices": [
+      "const char*",
+      "char",
+      "string&",
+      "int"
+     ],
+     "answer_index": 0,
+     "explanation": "문자열 리터럴은 원래 const char[N] 배열이지만 throw 시 포인터(const char*)로 변환되므로 catch(const char* s)로 받는다.",
+     "react_correct": "완벽! const 붙인 거 아주 칭찬해~",
+     "react_wrong": "흠, 문자열 리터럴을 throw하면 const char*로 전달돼. 강의 슬라이드에서도 const char*로 받았지?",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "text": "C 함수와 링크할 때 쓰는 [color=#34d399]extern \"C\"[/color]까지 보면 C++ 끝! 실습에서 마지막 퀴즈들도 풀어 봐 ♡",
+     "card_title": "2. getExp() 오류 처리 방식의 발전",
+     "card_body": "[b]구분  |  방법  |  2의 -3승 결과  |  평가[/b]\n• ① 대처 없음 버전  →  대처 없음  →  1 (오답)  →  예상치 못한 입력에 대한 대처가 없는 부실한 코드\n• ② 리턴값 -1 버전  →  if문 + 리턴값 -1  →  오류 메시지  →  리턴값이 계산값과 오류를 함께 표시해 예민함\n• ③ bool 리턴 버전  →  bool 리턴 + 참조 매개변수  →  오류 메시지  →  리턴은 성공/실패만, 값은 참조로 — 정리된 코드\n• ④ 예외 처리 버전  →  try-throw-catch  →  예외 발생! 음수 사용 불가  →  오류 탐지(throw)와 처리(catch)를 분리한 완결판",
+     "code": "",
+     "expr": "proud"
+    }
+   ],
+   "example_ids": [
+    "13-1",
+    "13-4",
+    "13-6",
+    "13-8",
+    "Prac13-3",
+    "Prac13-2",
+    "Prac13-4",
+    "14주차 보너스 (std::thread)"
+   ],
+   "source": "참고: 명품 C++ · 강의자료 14주차"
+  }
+ ]
+}
