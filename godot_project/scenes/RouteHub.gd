@@ -309,7 +309,7 @@ func _route_row(r: Dictionary, idx: int) -> PanelContainer:
 	card.add_theme_stylebox_override("panel", sb)
 	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if not selected else Control.CURSOR_ARROW
 	card.gui_input.connect(func(ev: InputEvent):
-		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and _selected_route_id != rid:
+		if UiKit.is_tap_release(ev, card) and _selected_route_id != rid:
 			SoundManager.play_click()
 			_selected_route_id = rid
 			_rebuild_routes()

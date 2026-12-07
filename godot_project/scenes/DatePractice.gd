@@ -19,6 +19,7 @@ var _main_split: BoxContainer
 var _yeje_panel: PanelContainer
 var _yeje_img: TextureRect
 var _yeje_bubble: Label
+var _scroll_inner: VBoxContainer
 var _content_box: VBoxContainer
 var _sim_panel: Control
 
@@ -169,16 +170,21 @@ func _build_ui() -> void:
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_main_split.add_child(sc)
 
+	_scroll_inner = VBoxContainer.new()
+	_scroll_inner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll_inner.add_theme_constant_override("separation", 12)
+	sc.add_child(_scroll_inner)
+
 	_content_box = VBoxContainer.new()
 	_content_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_content_box.add_theme_constant_override("separation", 12)
-	sc.add_child(_content_box)
+	_scroll_inner.add_child(_content_box)
 
 
 func _set_yeje(mood: String, msg: String) -> void:
 	var ex := DataLoader.resolve_expr({"mood": mood, "text": msg}) if not DataLoader.has_expression(mood) else mood
 	_yeje_img.texture = DataLoader.get_yeje_sprite(ex)
-	_yeje_bubble.text = GameState.personalize(msg)
+	_yeje_bubble.text = UiKit.strip_bbcode(GameState.personalize(msg))
 	UiKit.react_face(_yeje_img, ex)
 
 
@@ -283,7 +289,7 @@ func _render_quiz_list(ch: Dictionary) -> void:
 		vb.add_theme_constant_override("separation", 8)
 		card.add_child(vb)
 
-		var q_lbl := UiKit.make_section_label("%d. %s" % [i + 1, str(q.get("question", ""))], 15, Color.WHITE)
+		var q_lbl := UiKit.make_section_label("%d. %s" % [i + 1, UiKit.strip_bbcode(str(q.get("question", "")))], 15, Color.WHITE)
 		vb.add_child(q_lbl)
 
 		var code_s: String = str(q.get("code", ""))
@@ -353,6 +359,12 @@ func _render_quiz_list(ch: Dictionary) -> void:
 
 func _apply_layout(is_portrait: bool, _vp: Vector2) -> void:
 	_main_split.vertical = is_portrait
+	# Portrait: Yeje scrolls away with the content instead of pinning a third
+	# of a phone screen. Landscape: she keeps her dock on the left.
+	var want_parent: Node = _scroll_inner if is_portrait else _main_split
+	if _yeje_panel.get_parent() != want_parent:
+		_yeje_panel.reparent(want_parent, false)
+	want_parent.move_child(_yeje_panel, 0)
 	var inner: BoxContainer = _yeje_panel.get_node("YejeInner")
 	inner.vertical = not is_portrait
 	if is_portrait:

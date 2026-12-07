@@ -41,6 +41,19 @@ PC 가로 화면은 물론 모바일(iPhone Safari 등) **가로·세로 반응�
 - **색은 의미가 있을 때만**: 강조색은 라일락 1개, 핑크는 호감도 전용, 민트·코랄은 정답·오답 전용입니다. 인라인 코드는 D2Coding 고정폭 글꼴로 표시합니다.
 - **테두리 최소화**: 패널은 테두리 대신 톤 차이로 구분하고, 모서리는 8px 이하로 맞췄습니다. 디자인 토큰은 `autoload/UiKit.gd` 한 곳에 모여 있습니다.
 
+## 모바일 (iPhone · Android)
+- **어디서 밀어도 스크롤**: 카드·코드 블록·버튼 위에서 시작한 스와이프도 목록을 움직이고(관성 포함), 스와이프는 탭으로 처리되지 않아요 (`autoload/TouchScroll.gd`).
+- **노트 크게 보기**: 폰에서는 스토리 노트 머리에 `크게 보기`가 생겨 노트가 화면을 넓게 써요. 긴 대사는 대사창 높이에 맞춰 글자 크기를 줄여요.
+- **가로 화면 확대**: 폰을 가로로 돌리면 글자가 절반 크기가 되지 않도록 화면을 확대해요.
+- **한글 이름 입력**: 터치 기기에서는 브라우저 기본 입력창으로 받아 한글 조합이 깨지지 않아요.
+
+## 웹 빌드
+```bash
+GODOT=/path/to/Godot_v4.7.2-stable tools/build_web.sh   # docs/에 출력
+```
+- 로딩 화면은 `godot_project/web/shell.html`(커스텀 HTML 셸)과 같은 폴더의 이미지로 만들어요.
+- 빌드마다 게임 데이터(`index.pck`) 주소에 버전 값을 붙여서, 업데이트 후에도 브라우저가 예전 데이터를 쓰지 않아요.
+
 ## 기술 스택
 - **Engine**: Godot 4.7.2-stable (GDScript, GL Compatibility, Single-Threaded Web Export)
 - **Fonts**: Pretendard (Regular/Bold) + D2Coding (Monospace)

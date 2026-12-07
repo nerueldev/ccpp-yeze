@@ -20,6 +20,7 @@ GameState="*res://autoload/GameState.gd"
 SoundManager="*res://autoload/SoundManager.gd"
 ResponsiveManager="*res://autoload/ResponsiveManager.gd"
 UiKit="*res://autoload/UiKit.gd"
+TouchScroll="*res://autoload/TouchScroll.gd"
 
 [display]
 
