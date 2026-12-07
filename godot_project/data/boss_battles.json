@@ -1,0 +1,452 @@
+{
+  "c_boss": [
+    {
+      "id": "b01",
+      "tag": "Ch.1 static",
+      "question": "f()를 x=f(); y=f(); 순차 호출 후 printf(\"%d %d\", x, y); 의 출력은?",
+      "code": "int f(void) { static int c = 1; return c += 2; }",
+      "choices": [
+        "3 3",
+        "3 5",
+        "1 3",
+        "2 4"
+      ],
+      "answer_index": 1,
+      "answer_text": "3 5",
+      "explanation": "static c는 최초 1회만 1로 초기화! 첫 호출 c=3 반환, 두 번째 호출 c=5 반환 → 3 5!"
+    },
+    {
+      "id": "b02",
+      "tag": "Ch.1 전역충돌",
+      "question": "전역변수 int x; 일 때 다음 코드에서 별(*)은 몇 개 출력될까요?",
+      "code": "int x;\nvoid sub(void) { for (x=0; x<5; x++) printf(\"*\"); }\nint main(void) { for (x=0; x<5; x++) sub(); }",
+      "choices": [
+        "25개",
+        "5개",
+        "10개",
+        "무한루프"
+      ],
+      "answer_index": 1,
+      "answer_text": "5개",
+      "explanation": "sub()가 끝나면 전역 x가 5가 되어 main의 for 루프가 단 1회만 돌고 종료돼요! 그래서 5개!"
+    },
+    {
+      "id": "b03",
+      "tag": "Ch.2 배열초기화",
+      "question": "int a[5] = {10, 20}; 에서 printf(\"%d %zu\", a[3], sizeof(a)/sizeof(a[0])); 의 출력은?",
+      "code": "",
+      "choices": [
+        "쓰레기값 2",
+        "0 5",
+        "0 2",
+        "20 5"
+      ],
+      "answer_index": 1,
+      "answer_text": "0 5",
+      "explanation": "부분 초기화 나머지는 0, sizeof(a)/sizeof(a[0])은 전체 칸 수 5!"
+    },
+    {
+      "id": "b04",
+      "tag": "Ch.2 이진탐색",
+      "question": "정렬된 16개 배열에서 이진탐색으로 key를 못 찾았을 때 교안 함수의 반환값은?",
+      "code": "",
+      "choices": [
+        "0",
+        "16",
+        "-1",
+        "NULL"
+      ],
+      "answer_index": 2,
+      "answer_text": "-1",
+      "explanation": "배열 인덱스는 0부터 시작하므로 탐색 실패 시 존재할 수 없는 인덱스 -1을 반환해요!"
+    },
+    {
+      "id": "b05",
+      "tag": "Ch.3 포인터 4종",
+      "question": "int a[]={10,20,30}, *p=a; int x=*++p; int y=++*p; 실행 후 x, y는?",
+      "code": "",
+      "choices": [
+        "x=10, y=11",
+        "x=20, y=21",
+        "x=20, y=30",
+        "x=11, y=21"
+      ],
+      "answer_index": 1,
+      "answer_text": "x=20, y=21",
+      "explanation": "*++p는 p를 a[1]로 옮긴 뒤 읽기(20), ++*p는 a[1]의 값을 +1한 뒤 읽기(21)!"
+    },
+    {
+      "id": "b06",
+      "tag": "Ch.3 리틀엔디언",
+      "question": "Windows(x86)에서 int data=0x0A0B0C0D; 의 첫 바이트 ((unsigned char*)&data)[0] 값은?",
+      "code": "",
+      "choices": [
+        "0x0A",
+        "0x0D",
+        "0x0C",
+        "0x0B"
+      ],
+      "answer_index": 1,
+      "answer_text": "0x0D",
+      "explanation": "리틀엔디언에서는 최하위 바이트(LSB)인 0x0D가 가장 낮은 메모리 주소([0])에 저장돼요!"
+    },
+    {
+      "id": "b07",
+      "tag": "Ch.4 함수 sizeof",
+      "question": "64비트 환경에서 void f(int b[]){ printf(\"%zu\", sizeof(b)); } 에 int a[10]; 을 넘겨 f(a); 호출 시 출력은?",
+      "code": "",
+      "choices": [
+        "40",
+        "10",
+        "8",
+        "4"
+      ],
+      "answer_index": 2,
+      "answer_text": "8",
+      "explanation": "함수 매개변수 int b[]는 int *b(포인터)로 변환되므로 64비트 환경에서 sizeof(b)는 8이에요!"
+    },
+    {
+      "id": "b08",
+      "tag": "Ch.5 문자열",
+      "question": "char s[] = \"Man is immortal, because\"; 에 strtok(s, \" \")만 구분자로 썼을 때 3번째 토큰은?",
+      "code": "",
+      "choices": [
+        "\"immortal\"",
+        "\"immortal,\"",
+        "\"because\"",
+        "NULL"
+      ],
+      "answer_index": 1,
+      "answer_text": "\"immortal,\"",
+      "explanation": "구분자에 쉼표(,)가 없고 공백(\" \")만 있으므로 쉼표가 붙은 채로 \"immortal,\"이 잘려 나와요!"
+    },
+    {
+      "id": "b09",
+      "tag": "Ch.5 문자열 함정",
+      "question": "다음 중 컴파일 오류(제약 위반)가 발생하는 문장은?",
+      "code": "",
+      "choices": [
+        "char s[10]=\"Hi\"; strcpy(s,\"Bye\");",
+        "char *p=\"Hi\"; p=\"Bye\";",
+        "char s[10]; s=\"Bye\";",
+        "char s[5]=\"Hello\";"
+      ],
+      "answer_index": 2,
+      "answer_text": "char s[10]; s=\"Bye\";",
+      "explanation": "배열 이름 s에 문자열을 직접 대입(s = \"Bye\")하는 것은 컴파일 오류! strcpy를 써야 해요."
+    },
+    {
+      "id": "b10",
+      "tag": "Ch.6 구조체",
+      "question": "struct S a = {1}, b = {1}; 에서 다음 중 컴파일 오류가 나는 것은?",
+      "code": "",
+      "choices": [
+        "a = b;",
+        "if (a == b)",
+        "struct S *p = &a;",
+        "printf(\"%d\", a.id);"
+      ],
+      "answer_index": 1,
+      "answer_text": "if (a == b)",
+      "explanation": "구조체는 대입(a = b)은 가능하지만 직접 비교(a == b)는 컴파일 오류예요! 멤버별로 비교해야 해요."
+    },
+    {
+      "id": "b11",
+      "tag": "Ch.7 파일 !feof",
+      "question": "파일 내용이 \"10 30\\n\"(끝 개행 있음)일 때 while(!feof(fp)){ fscanf(fp,\"%d\",&x); printf(\"%d \",x); } 출력은?",
+      "code": "",
+      "choices": [
+        "10 30 ",
+        "10 30 30 ",
+        "10 ",
+        "무한루프"
+      ],
+      "answer_index": 1,
+      "answer_text": "10 30 30 ",
+      "explanation": "30 뒤의 개행 때문에 feof가 아직 0이라 한 번 더 진입하고, fscanf 실패로 기존 x=30이 한 번 더 출력돼요!"
+    },
+    {
+      "id": "b12",
+      "tag": "Ch.8 임의접근",
+      "question": "이진 파일에 Student 레코드(학번 1, 2, 3)가 저장되어 있을 때 fseek(fp, (long)sizeof(Student), SEEK_SET); 후 읽히는 학번은?",
+      "code": "",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "EOF"
+      ],
+      "answer_index": 1,
+      "answer_text": "2",
+      "explanation": "0번 오프셋이 학번 1, 1 * sizeof(Student) 오프셋이 두 번째 레코드인 학번 2예요!"
+    },
+    {
+      "id": "b13",
+      "tag": "Ch.9 동적할당",
+      "question": "int *p = calloc(3, sizeof(int)); 성공 직후 p[0]과 p[2]의 값은?",
+      "code": "",
+      "choices": [
+        "쓰레기값, 쓰레기값",
+        "0, 0",
+        "3, 3",
+        "NULL, NULL"
+      ],
+      "answer_index": 1,
+      "answer_text": "0, 0",
+      "explanation": "calloc은 할당한 모든 비트를 0으로 초기화해 주므로 p[0], p[2] 모두 0이에요! (malloc은 쓰레기값)"
+    },
+    {
+      "id": "b14",
+      "tag": "Ch.9 연결리스트",
+      "question": "연결 리스트 전체를 해제하는 while(head != NULL) 루프에서 올바른 코드는?",
+      "code": "",
+      "choices": [
+        "free(head); head = head->link;",
+        "NODE *next = head->link; free(head); head = next;",
+        "head = head->link; free(head);",
+        "free(head->link);"
+      ],
+      "answer_index": 1,
+      "answer_text": "NODE *next = head->link; free(head); head = next;",
+      "explanation": "free(head)를 먼저 하면 head->link를 읽을 때 이미 해제된 메모리 접근(UB)이 돼요! 반드시 next 백업 먼저!"
+    },
+    {
+      "id": "b15",
+      "tag": "Ch.10 UB/순서점",
+      "question": "다음 중 표준 C에서 안전하게 동작하는(UB나 컴파일 오류가 아닌) 문장은?",
+      "code": "",
+      "choices": [
+        "int *p = NULL; free(p);",
+        "i = i++ + 1;",
+        "char *p = \"Hi\"; p[0] = 'h';",
+        "free(p); free(p); (p!=NULL)"
+      ],
+      "answer_index": 0,
+      "answer_text": "int *p = NULL; free(p);",
+      "explanation": "free(NULL)은 아무 동작도 하지 않는 100% 안전한 표준 동작이에요! 나머지 셋은 모두 UB!"
+    }
+  ],
+  "cpp_boss": [
+    {
+      "id": "cpp_boss_1_1",
+      "tag": "9주차 CHAP9",
+      "question": "equals만 Rect의 비공개 멤버에 접근하도록 빈칸을 채우세요.",
+      "code": "friend bool ____::equals(Rect r, Rect s);",
+      "choices": [
+        "Rect",
+        "RectManager",
+        "Power",
+        "friend"
+      ],
+      "answer_index": 1,
+      "answer_text": "RectManager",
+      "explanation": "함수가 원래 소속된 클래스 이름을 범위 지정 연산자 앞에 써요."
+    },
+    {
+      "id": "cpp_boss_1_2",
+      "tag": "9주차 CHAP9",
+      "question": "a가 왼쪽 피연산자인 멤버 함수 호출은 무엇인가요?",
+      "code": "a + b",
+      "choices": [
+        "a.operator+(b)",
+        "b.operator+(a)",
+        "operator+(a, b)",
+        "a.operator+()"
+      ],
+      "answer_index": 0,
+      "answer_text": "a.operator+(b)",
+      "explanation": "멤버 방식에서는 왼쪽 객체가 호출 대상이 되고 오른쪽 객체가 인수로 들어가요."
+    },
+    {
+      "id": "cpp_boss_1_3",
+      "tag": "9주차 CHAP9",
+      "question": "같은 a에 연속으로 더하려면 어떤 반환형을 넣어야 하나요?",
+      "code": "____ operator+=(const Power& rhs);",
+      "choices": [
+        "Power",
+        "int",
+        "Power&",
+        "void"
+      ],
+      "answer_index": 2,
+      "answer_text": "Power&",
+      "explanation": "변경한 객체를 계속 가리키도록 참조를 반환해요."
+    },
+    {
+      "id": "cpp_boss_2_1",
+      "tag": "10주차 CHAP10",
+      "question": "외부에서 cp.set(3,4)를 호출할 수 있는 이유는 무엇인가요?",
+      "code": "class ColorPoint : public Point {};",
+      "choices": [
+        "set이 Point의 public 함수라서",
+        "x가 private라서",
+        "생성자가 두 개라서",
+        "색이 문자열이라서"
+      ],
+      "answer_index": 0,
+      "answer_text": "set이 Point의 public 함수라서",
+      "explanation": "public 상속은 기본 클래스의 공개 함수를 파생 객체에서도 공개해요."
+    },
+    {
+      "id": "cpp_boss_2_2",
+      "tag": "10주차 CHAP10",
+      "question": "private 상속이면 Derived의 멤버 함수에서도 Base의 protected 함수를 부를 수 없다.",
+      "code": "class Derived : private Base {};",
+      "choices": [
+        "O",
+        "X"
+      ],
+      "answer_index": 1,
+      "answer_text": "X",
+      "explanation": "Derived 내부에서는 Base의 보호 함수를 사용할 수 있어요."
+    },
+    {
+      "id": "cpp_boss_3_1",
+      "tag": "11주차 CHAP11",
+      "question": "9-1에서 base->f()와 base->g()는 순서대로 어느 구현을 호출합니까?",
+      "code": "Derived d;\nBase* base = &d;\nbase->f(); // Base::f는 비가상\nbase->g(); // Base::g는 가상",
+      "choices": [
+        "Base::f, Derived::g",
+        "Derived::f, Base::g",
+        "Base::f, Base::g",
+        "Derived::f, Derived::g"
+      ],
+      "answer_index": 0,
+      "answer_text": "Base::f, Derived::g",
+      "explanation": "비가상 f는 포인터의 선언 타입 Base를 따릅니다. 가상 g는 실제 객체 Derived의 구현을 실행합니다."
+    },
+    {
+      "id": "cpp_boss_3_2",
+      "tag": "11주차 CHAP11",
+      "question": "Converter의 convert를 순수 가상 함수로 선언하려면 빈칸에 무엇을 넣습니까?",
+      "code": "virtual double convert(double src) ____;",
+      "choices": [
+        "= 0",
+        "override",
+        "= default",
+        "const"
+      ],
+      "answer_index": 0,
+      "answer_text": "= 0",
+      "explanation": "가상 함수 선언 끝에 `= 0`을 붙이면 순수 가상 함수가 됩니다."
+    },
+    {
+      "id": "cpp_boss_3_3",
+      "tag": "11주차 CHAP11",
+      "question": "추상 클래스 Calculator 타입의 포인터로 GoodCalc 객체를 가리킬 수 있습니다.",
+      "code": "Calculator* p = new GoodCalc();",
+      "choices": [
+        "O",
+        "X"
+      ],
+      "answer_index": 0,
+      "answer_text": "O",
+      "explanation": "추상 클래스의 객체는 직접 생성할 수 없지만 해당 타입의 포인터로 파생 객체를 가리킬 수 있습니다."
+    },
+    {
+      "id": "cpp_boss_4_1",
+      "tag": "12주차 CHAP12",
+      "question": "myswap 호출 시 T는 어떤 타입으로 구체화됩니까?",
+      "code": "Circle donut(5), pizza(20);\nmyswap(donut, pizza);",
+      "choices": [
+        "Circle",
+        "int",
+        "double",
+        "Circle*"
+      ],
+      "answer_index": 0,
+      "answer_text": "Circle",
+      "explanation": "두 인자가 Circle 객체이므로 `myswap(T&, T&)`의 T는 Circle입니다."
+    },
+    {
+      "id": "cpp_boss_4_2",
+      "tag": "12주차 CHAP12",
+      "question": "일반 함수와 템플릿 함수가 모두 보일 때 다음 호출은 어느 함수를 선택합니까?",
+      "code": "template <class T> void print(T array[], int n);\nvoid print(char array[], int n);\nchar c[] = {1, 2};\nprint(c, 2);",
+      "choices": [
+        "일반 print(char[], int)",
+        "템플릿 print<char>",
+        "템플릿 print<int>",
+        "두 후보가 모호해서 컴파일 오류"
+      ],
+      "answer_index": 0,
+      "answer_text": "일반 print(char[], int)",
+      "explanation": "두 후보의 인자 변환 순위가 같으므로 일반 함수를 선택합니다."
+    },
+    {
+      "id": "cpp_boss_4_3",
+      "tag": "12주차 CHAP12",
+      "question": "MyStack에서 tos를 최상단 인덱스로 쓰면 비어 있는 초기값은 얼마입니까?",
+      "code": "MyStack<T>::MyStack() : tos(____) {}",
+      "choices": [
+        "-1",
+        "0",
+        "1",
+        "99"
+      ],
+      "answer_index": 0,
+      "answer_text": "-1",
+      "explanation": "빈 상태의 tos를 -1로 두면 push가 첫 원소를 tos + 1인 인덱스 0에 넣습니다."
+    },
+    {
+      "id": "cpp_boss_5_1",
+      "tag": "13주차 CHAP13",
+      "question": "Point 클래스 객체를 cout << p << endl; 처럼 연속 출력하려면 사용자 정의 << 연산자 함수의 리턴 타입은?",
+      "code": "friend ______ operator << (ostream& stream, Point a);",
+      "choices": [
+        "ostream&",
+        "istream&",
+        "void",
+        "Point"
+      ],
+      "answer_index": 0,
+      "answer_text": "ostream&",
+      "explanation": "출력 스트림 참조를 리턴해야 (cout << p)의 결과에 다시 << endl을 적용할 수 있다."
+    },
+    {
+      "id": "cpp_boss_5_2",
+      "tag": "13주차 CHAP13",
+      "question": "예제 11-11에서 Point 객체를 입력받는 >> 연산자의 friend 선언 빈칸에 들어갈 것은?",
+      "code": "friend istream& operator >> (istream& ins, ______ a);",
+      "choices": [
+        "Point&",
+        "Point",
+        "const Point&",
+        "Point*"
+      ],
+      "answer_index": 0,
+      "answer_text": "Point&",
+      "explanation": "입력받은 값을 원래 객체에 저장해야 하므로 참조(Point&)로 받는다. 값(Point)으로 받으면 복사본에만 저장된다."
+    },
+    {
+      "id": "cpp_boss_6_1",
+      "tag": "14주차 CHAP14",
+      "question": "문자열 예외를 받는 catch의 빈칸에 알맞은 것은?",
+      "code": "try {\n    throw \"음수 불가능\";\n}\ncatch (______ s) {\n    cout << s;\n}",
+      "choices": [
+        "const char*",
+        "char",
+        "string&",
+        "int"
+      ],
+      "answer_index": 0,
+      "answer_text": "const char*",
+      "explanation": "문자열 리터럴은 원래 const char[N] 배열이지만 throw 시 포인터(const char*)로 변환되므로 catch(const char* s)로 받는다."
+    },
+    {
+      "id": "cpp_boss_6_2",
+      "tag": "14주차 CHAP14",
+      "question": "예제 13-8에서 0으로 나누는 예외 클래스 선언의 빈칸은?",
+      "code": "class DivideByZeroException : public ______ {\npublic:\n    DivideByZeroException(int lineNo, string func, string msg)\n        : MyException(lineNo, func, msg) { }\n};",
+      "choices": [
+        "MyException",
+        "exception",
+        "InvalidInputException",
+        "ostream"
+      ],
+      "answer_index": 0,
+      "answer_text": "MyException",
+      "explanation": "사용자가 만든 기본 예외 클래스 MyException을 public 상속한다. 초기화 리스트의 MyException(...)과 이름이 같아야 한다."
+    }
+  ]
+}

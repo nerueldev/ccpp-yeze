@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>C언어 기말고사 초보자 맞춤형 10페이지 실전 공략집</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+    color: #000;
+    background: #d0d0d0;
+    font-size: 7.35pt;
+    line-height: 1.28;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    background: #fff;
+    margin: 5mm auto;
+    padding: 5.2mm 6.6mm 4.9mm 6.6mm;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  @media print {
+    body { background: #fff; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+    }
+  }
+
+  /* Header */
+  .phead {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 2px solid #000;
+    padding-bottom: 1.6mm;
+    margin-bottom: 1.8mm;
+    gap: 2.2mm;
+    flex-shrink: 0;
+  }
+  .pnum {
+    background: #000;
+    color: #fff;
+    font-weight: 800;
+    font-size: 10.4pt;
+    padding: 0.9mm 2.4mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.05;
+    min-width: 14.5mm;
+  }
+  .pnum span {
+    font-size: 5.8pt;
+    font-weight: 600;
+    margin-top: 1px;
+  }
+  .ptitle-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .ptitle {
+    font-size: 10.9pt;
+    font-weight: 800;
+    letter-spacing: -0.35px;
+    line-height: 1.15;
+  }
+  .psub {
+    font-size: 6.65pt;
+    color: #222;
+    margin-top: 0.45mm;
+  }
+  .ptag {
+    border: 1.2px solid #000;
+    padding: 0.7mm 1.9mm;
+    font-size: 6.4pt;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    background: #efefef;
+    white-space: nowrap;
+  }
+
+  /* Body */
+  .pbody {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.65mm;
+    min-height: 0;
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.2mm;
+    align-items: start;
+  }
+  .grid2-w {
+    display: grid;
+    grid-template-columns: 1.03fr 0.97fr;
+    gap: 2.2mm;
+    align-items: start;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.65mm;
+    min-width: 0;
+  }
+
+  /* Box */
+  .box {
+    border: 0.9px solid #111;
+    background: #fff;
+  }
+  .bhead {
+    background: #1a1a1a;
+    color: #fff;
+    font-weight: 700;
+    font-size: 7.45pt;
+    padding: 0.8mm 1.9mm;
+    letter-spacing: -0.2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5mm;
+  }
+  .bhead .bt {
+    flex: 1;
+    min-width: 0;
+  }
+  .bhead.light {
+    background: #e6e6e6;
+    color: #000;
+    border-bottom: 0.9px solid #111;
+  }
+  .bhead .badge {
+    font-size: 5.95pt;
+    border: 0.7px solid #fff;
+    padding: 0 1.2mm;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .bhead.light .badge {
+    border-color: #000;
+  }
+  .bbody {
+    padding: 1.25mm 1.75mm;
+  }
+
+  /* Guide Strip */
+  .guide {
+    border: 1.1px solid #000;
+    border-left: 3.4px solid #000;
+    background: #f5f5f5;
+    padding: 1mm 1.7mm;
+    font-size: 6.95pt;
+    line-height: 1.26;
+  }
+  .guide-title {
+    font-weight: 800;
+    font-size: 7.2pt;
+    margin-bottom: 0.5mm;
+    border-bottom: 0.7px solid #333;
+    padding-bottom: 0.25mm;
+    display: flex;
+    justify-content: space-between;
+  }
+  .steps-line {
+    font-weight: 800;
+    background: #fff;
+    border: 0.7px solid #000;
+    padding: 0.5mm 1.2mm;
+    margin: 0.5mm 0;
+    font-size: 6.85pt;
+  }
+
+  /* Trap & Trace Box */
+  .trap-box {
+    border: 1.1px solid #000;
+    border-left: 3.4px solid #000;
+    background: #f8f8f8;
+  }
+  .trap-head {
+    background: #000;
+    color: #fff;
+    font-weight: 800;
+    font-size: 7.35pt;
+    padding: 0.75mm 1.9mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .trap-body {
+    padding: 1.2mm 1.7mm;
+  }
+
+  /* Monochrome X / O Badges */
+  .bx {
+    display: inline-block;
+    background: #000;
+    color: #fff;
+    font-weight: 800;
+    font-size: 6.1pt;
+    padding: 0 1mm;
+    line-height: 1.25;
+    margin-right: 0.5mm;
+  }
+  .bo {
+    display: inline-block;
+    background: #fff;
+    color: #000;
+    border: 0.85px solid #000;
+    font-weight: 800;
+    font-size: 6.1pt;
+    padding: 0 1mm;
+    line-height: 1.18;
+    margin-right: 0.5mm;
+  }
+
+  /* Wrong vs Right comparison */
+  .ox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.3mm;
+    margin-top: 0.65mm;
+  }
+  .ox-bad {
+    border: 0.8px dashed #000;
+    background: #f1f1f1;
+    padding: 0.8mm 1.2mm;
+    font-size: 6.7pt;
+  }
+  .ox-good {
+    border: 0.9px solid #000;
+    background: #fff;
+    padding: 0.8mm 1.2mm;
+    font-size: 6.7pt;
+  }
+  .ox-lbl {
+    font-weight: 800;
+    font-size: 6.65pt;
+    margin-bottom: 0.35mm;
+    display: block;
+  }
+
+  /* Lists */
+  ul {
+    padding-left: 3.1mm;
+    margin: 0;
+  }
+  li {
+    margin-bottom: 0.58mm;
+  }
+  li:last-child {
+    margin-bottom: 0;
+  }
+  .tight li {
+    margin-bottom: 0.38mm;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 6.75pt;
+    line-height: 1.20;
+  }
+  th, td {
+    border: 0.6px solid #333;
+    padding: 0.55mm 1.1mm;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #222;
+    color: #fff;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tr:nth-child(even) td {
+    background: #f5f5f5;
+  }
+  .t-c { text-align: center; }
+
+  /* Code */
+  code {
+    font-family: "Consolas", "D2Coding", "Malgun Gothic", monospace;
+    font-size: 6.95pt;
+    background: #e9e9e9;
+    color: #000;
+    padding: 0 0.55mm;
+    border-radius: 1px;
+    font-weight: 600;
+  }
+  th code,
+  .bhead:not(.light) code,
+  .trap-head code {
+    background: #3d3d3d;
+    color: #fff;
+    border: 0.5px solid #999;
+    font-weight: 700;
+  }
+  .bhead.light code {
+    background: #fff;
+    color: #000;
+    border: 0.5px solid #333;
+  }
+  pre {
+    font-family: "Consolas", "D2Coding", "Malgun Gothic", monospace;
+    font-size: 6.75pt;
+    line-height: 1.20;
+    background: #f4f4f4;
+    border: 0.7px solid #555;
+    border-left: 2.2px solid #000;
+    padding: 0.9mm 1.5mm;
+    margin: 0.65mm 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  pre:last-child { margin-bottom: 0; }
+
+  .titem {
+    border-bottom: 0.6px dashed #555;
+    padding-bottom: 0.75mm;
+    margin-bottom: 0.75mm;
+  }
+  .titem:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+  .tnum {
+    display: inline-block;
+    background: #000;
+    color: #fff;
+    font-weight: 800;
+    font-size: 6.1pt;
+    padding: 0 1mm;
+    margin-right: 0.75mm;
+  }
+  .out {
+    display: inline-block;
+    border: 0.8px solid #000;
+    background: #fff;
+    font-family: "Consolas", "Malgun Gothic", monospace;
+    font-weight: 800;
+    font-size: 6.65pt;
+    padding: 0 0.95mm;
+  }
+  .pill {
+    display: inline-block;
+    border: 0.7px solid #000;
+    background: #e6e6e6;
+    font-weight: 700;
+    font-size: 6.1pt;
+    padding: 0 0.95mm;
+    margin-right: 0.55mm;
+  }
+  .pill.blk {
+    background: #000;
+    color: #fff;
+  }
+  .note-strip {
+    border: 0.8px dashed #000;
+    background: #f3f3f3;
+    padding: 0.72mm 1.4mm;
+    font-size: 6.68pt;
+    margin-top: 0.65mm;
+  }
+  .sub-h {
+    font-weight: 800;
+    font-size: 7pt;
+    border-bottom: 0.7px solid #333;
+    margin: 0.75mm 0 0.5mm 0;
+    padding-bottom: 0.18mm;
+  }
+  .sub-h:first-child { margin-top: 0; }
+
+  /* Footer */
+  .pfoot {
+    margin-top: auto;
+    padding-top: 1mm;
+    border-top: 1px solid #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 6pt;
+    color: #222;
+    flex-shrink: 0;
+  }
+  .minimap {
+    display: flex;
+    gap: 0.8mm;
+    align-items: center;
+  }
+  .mm {
+    padding: 0.16mm 0.95mm;
+    border: 0.6px solid #777;
+    color: #333;
+    font-weight: 600;
+  }
+  .mm.on {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<section class="page">
+  <div class="phead">
+    <div class="pnum">P01<span>1장 앞면</span></div>
+    <div class="ptitle-wrap">
+      <div class="ptitle">선수 문법 · 입출력 · 연산자 · 제어문 · 함수 · 기억부류 · 재귀 (1~12강)</div>
+      <div class="psub">2026.12.08(화) 09:00 · 70분 필기 오픈북 (A4 5장 양면) · 손코딩 기초 실수 차단 &amp; 실행 추적 기초</div>
+    </div>
+    <div class="ptag">1~12강 기초</div>
+  </div>
+
+  <div class="pbody">
+    <div class="grid2">
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">1. 자료형(MSVC) · 서식지정자 · 입출력 기본틀</span><span class="badge">실수 1순위</span></div>
+          <div class="bbody">
+            <table>
+              <tr><th>자료형</th><th>크기</th><th>printf</th><th>scanf</th><th>꼭 기억할 주의점</th></tr>
+              <tr><td><code>char</code></td><td>1B</td><td><code>%c</code>/<code>%d</code></td><td><code>%c</code></td><td>문자 1개 (<code>'A'</code>=65, <code>'a'</code>=97, <code>'0'</code>=48)</td></tr>
+              <tr><td><code>int</code></td><td>4B</td><td><code>%d</code></td><td><code>%d</code></td><td>기본 정수 (<code>short</code> 2B <code>%hd</code>, <code>long long</code> 8B <code>%lld</code>)</td></tr>
+              <tr><td><code>unsigned</code></td><td>4B</td><td><code>%u</code></td><td><code>%u</code></td><td>음수 없음 (<code>%d</code> 출력 금지)</td></tr>
+              <tr><td><code>float</code></td><td>4B</td><td><code>%f</code></td><td><code>%f</code></td><td>유효숫자 6자리 (<code>%.2f</code>=소수 둘째자리)</td></tr>
+              <tr><td><code>double</code></td><td>8B</td><td><code>%f</code>/<code>%lf</code></td><td><strong><code>%lf</code></strong></td><td><strong>scanf에 <code>%f</code> 쓰면 UB!</strong></td></tr>
+              <tr><td>문자열/주소</td><td>-</td><td><code>%s</code>/<code>%p</code></td><td><code>%19s</code></td><td>배열은 <strong><code>&amp;</code> 생략</strong>, 주소는 <code>(void*)p</code></td></tr>
+            </table>
+            <div class="ox-grid">
+              <div class="ox-bad">
+                <span class="ox-lbl"><span class="bx">X</span> 자주 하는 입출력 실수</span>
+                • <code>scanf("%d", n);</code> (<code>&amp;</code> 빠짐!)<br>
+                • <code>scanf("%f", &amp;d);</code> (<code>double</code>은 <code>%lf</code>)<br>
+                • <code>scanf("%d\n", &amp;n);</code> (끝 <code>\n</code>이 다음 비공백까지 대기!)<br>
+                • <code>scanf("%s", &amp;str);</code> (배열에 <code>&amp;</code> X)
+              </div>
+              <div class="ox-good">
+                <span class="ox-lbl"><span class="bo">O</span> 올바른 작성법</span>
+                • <code>scanf("%d", &amp;n);</code><br>
+                • <code>scanf("%lf", &amp;d);</code><br>
+                • <code>scanf(" %c", &amp;ch);</code> (앞 공백이 <code>\n</code> 무시)<br>
+                • <code>scanf("%19s", str);</code> (<code>char str[20]</code>)
+              </div>
+            </div>
+            <ul class="tight" style="margin-top:0.65mm;">
+              <li><strong>진법·오버플로우(MSVC)</strong>: 8진 <code>%o</code>(<code>010</code>=8), 16진 <code>%x</code>/<code>%08X</code>(<code>0x10</code>=16), <code>size_t</code> <code>%zu</code>. <code>(short)(SHRT_MAX+1)→-32768</code>, <code>(unsigned short)(USHRT_MAX+1u)→0</code>.</li>
+              <li><strong>기호상수 &amp; MSVC</strong>: <code>#define N 10</code>(배열 크기 O, <code>;</code> X) vs <code>const int N=10;</code>(MSVC 배열크기 X!). VS 경고 억제: <code>#define _CRT_SECURE_NO_WARNINGS</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead"><span class="bt">2. 연산자 우선순위 &amp; 연산 순서 실수 차단</span><span class="badge">5~6강</span></div>
+          <div class="bbody">
+            <table>
+              <tr><th>순위</th><th>연산자</th><th>결합</th><th>시험 함정</th></tr>
+              <tr><td class="t-c">1</td><td><code>() [] . -&gt;</code> 후위<code>++ --</code></td><td>→</td><td><code>*p++</code> ≡ <code>*(p++)</code> (포인터 이동)</td></tr>
+              <tr><td class="t-c">2</td><td>단항 <code>+ - ! ~</code> 전위<code>++ -- * &amp; (type) sizeof</code></td><td><strong>←</strong></td><td><code>-++x</code> ≡ <code>-(++x)</code></td></tr>
+              <tr><td class="t-c">3</td><td>산술 <code>* / %</code> &gt; <code>+ -</code></td><td>→</td><td><strong>정수 <code>5/9 == 0</code>!</strong> <code>%</code>는 정수만</td></tr>
+              <tr><td class="t-c">4</td><td>시프트 <code>&lt;&lt; &gt;&gt;</code></td><td>→</td><td><code>0&lt;=x&lt;=INT_MAX/2</code>에서 <code>&lt;&lt;1</code>=×2</td></tr>
+              <tr><td class="t-c">5</td><td>관계 <code>&lt; &lt;= &gt; &gt;=</code> &gt; <code>== !=</code></td><td>→</td><td><code>2&lt;x&lt;5</code> X → <code>2&lt;x &amp;&amp; x&lt;5</code></td></tr>
+              <tr><td class="t-c">6</td><td>비트 <code>&amp;</code> &gt; <code>^</code> &gt; <code>|</code></td><td>→</td><td><code>==</code>보다 낮음 → 괄호 필수</td></tr>
+              <tr><td class="t-c">7</td><td>논리 <strong><code>&amp;&amp;</code> &gt; <code>||</code></strong></td><td>→</td><td>단축계산(앞에서 결정되면 뒤 미실행)</td></tr>
+              <tr><td class="t-c">8~10</td><td>조건 <code>?:</code>(←) &gt; 대입 <code>= +=</code>(←) &gt; 콤마 <code>,</code>(→)</td><td>-</td><td><code>x=y=1</code> 우측부터</td></tr>
+            </table>
+            <ul class="tight" style="margin-top:0.65mm;">
+              <li><strong>참/거짓·실수·비트</strong>: <strong>0만 거짓</strong>, 0 이외(음수 포함) 참(<code>!-3==0</code>). 실수 비교 <code>fabs(a-b)&lt;0.0001</code>. 2의 보수 <code>~a+1 == -a</code>(<code>a!=INT_MIN</code>), XOR 암·복호화 <code>x ^= key</code>.</li>
+              <li><strong>나눗셈·형변환</strong>: <code>-7/2→-3</code>, <code>-7%2→-1</code>. <code>(int)1.3+(int)1.8→2</code> vs <code>(int)(1.3+1.8)→3</code>. 평균은 <strong><code>(double)sum / n</code></strong>!</li>
+              <li><strong>signed/unsigned</strong>: <strong><code>-1 &lt; 1u</code> → <code>0</code>(거짓!)</strong>. 빈 문자열 역순 안전형: <code>for(size_t i=strlen(s); i&gt;0;) putchar(s[--i]);</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead light"><span class="bt">3. 조건문 · 반복문 · 함수 실수 비교</span><span class="badge">7~11강</span></div>
+          <div class="bbody">
+            <ul class="tight">
+              <li><span class="bx">X</span> <code>if (x = 0)</code> (대입→항상 거짓!) → <span class="bo">O</span> <strong><code>if (x == 0)</code></strong></li>
+              <li><span class="bx">X</span> <code>for (int i=0; i&lt;n; i++);</code> (빈 루프!) → <span class="bo">O</span> <code>;</code> 제거</li>
+              <li><span class="bx">X</span> <code>switch</code> <code>case</code>에 변수/실수/문자열 → <span class="bo">O</span> 정수 상수식(<code>'a'</code>,<code>1</code>,열거상수)만! <code>break</code> 생략 시 아래 <code>case</code> 연속 실행(fall-through).</li>
+              <li><strong><code>do { ... } while (조건);</code></strong>: 최소 1회 실행, 끝 <strong><code>;</code> 필수</strong>. <code>continue</code>는 <code>for</code>→증감식, <code>while</code>→조건식.</li>
+              <li><strong>함수 원형 &amp; 난수</strong>: 정의가 <code>main</code> 아래면 상단 원형 필수! 난수: <code>srand((unsigned)time(NULL));</code>, <code>a~b</code>: <code>rand()%(b-a+1)+a</code>.</li>
+              <li><strong>입력 버퍼 줄 비우기 정석</strong>: <code>int c; while ((c = getchar()) != '\n' &amp;&amp; c != EOF) {}</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">4. 기억부류(저장유형지정자) 완전 비교표</span><span class="badge">12강 핵심</span></div>
+          <div class="bbody">
+            <table>
+              <tr><th>구분</th><th>위치</th><th>범위</th><th>생존기간</th><th>초기값</th><th>특징</th></tr>
+              <tr><td><strong><code>auto</code></strong>(지역)</td><td>블록 안</td><td>블록 내</td><td>블록 진입~종료</td><td><strong>쓰레기값</strong></td><td>호출마다 새로 생성</td></tr>
+              <tr><td><strong><code>static</code> 지역</strong></td><td>블록 안</td><td>블록 내</td><td><strong>프로그램 끝</strong></td><td><strong>0 (1회!)</strong></td><td>호출 끝나도 값 유지!</td></tr>
+              <tr><td><strong>전역변수</strong></td><td>함수 밖</td><td>선언~파일끝</td><td>프로그램 끝</td><td><strong>0</strong></td><td>모든 함수가 공유</td></tr>
+              <tr><td><strong><code>static</code> 전역</strong></td><td>함수 밖</td><td>현재 파일만</td><td>프로그램 끝</td><td><strong>0</strong></td><td>다른 파일 <code>extern</code> 차단</td></tr>
+              <tr><td><strong><code>extern</code></strong></td><td>외부/블록</td><td>선언 범위</td><td>프로그램 끝</td><td>원본 따름</td><td>전역변수 참조 선언</td></tr>
+              <tr><td><strong><code>register</code></strong></td><td>블록 안</td><td>블록 내</td><td>블록 진입~종료</td><td>쓰레기값</td><td><code>&amp;</code> 주소 연산 불가</td></tr>
+            </table>
+            <ul class="tight" style="margin-top:0.6mm;">
+              <li><strong>동명·<code>extern</code> 추적(12강 p.35)</strong>: 지역·전역 동명이면 지역 우선. 단, <code>int x=50; main(){ int x=100; { extern int x; printf("%d",x); } }</code> → <span class="out">50</span>! <code>volatile</code>은 하드웨어 접근 최적화 억제.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="trap-box">
+          <div class="trap-head"><span>★ 단계별 실행 결과 추적표 (선수 범위 최빈출 4종)</span><span>STEP TRACE</span></div>
+          <div class="trap-body">
+            <div class="titem">
+              <span class="tnum">추적1</span> <strong><code>static</code> 지역 vs <code>auto</code> 지역 (12강 p.23)</strong>
+<pre>void sub(void) {
+  static int s = 0;   // 최초 1회만 0으로 초기화!
+  int a = 0;          // 호출할 때마다 0으로 새로 생성!
+  printf("%d %d / ", s, a);
+  s++; a++;
+}</pre>
+              <table>
+                <tr><th>호출</th><th>진입 시 s</th><th>진입 시 a</th><th>화면 출력</th><th>종료 시 s / a</th></tr>
+                <tr><td class="t-c">1회</td><td class="t-c">0</td><td class="t-c">0</td><td><code>0 0 / </code></td><td class="t-c">s=1(유지) / a 소멸</td></tr>
+                <tr><td class="t-c">2회</td><td class="t-c">1</td><td class="t-c">0</td><td><code>1 0 / </code></td><td class="t-c">s=2(유지) / a 소멸</td></tr>
+                <tr><td class="t-c">3회</td><td class="t-c">2</td><td class="t-c">0</td><td><code>2 0 / </code></td><td class="t-c">s=3(유지) / a 소멸</td></tr>
+              </table>
+            </div>
+
+            <div class="titem">
+              <span class="tnum">추적2</span> <strong>전역변수 루프 충돌 (12강 p.16)</strong>
+<pre>int x; // 전역변수!
+void sub(void) { for (x = 0; x &lt; 5; x++) printf("*"); }
+int main(void) { for (x = 0; x &lt; 5; x++) sub(); }</pre>
+              → <code>sub()</code> 후 전역 <code>x==5</code> → <code>main</code> <code>x++</code>→<code>6</code> → 루프 <strong>1회만</strong> 실행! 출력: <span class="out">*****</span>
+            </div>
+
+            <div class="titem">
+              <span class="tnum">추적3</span> <strong>단축계산 &amp; 전위·후위 증감 (5~6강)</strong>
+<pre>int x = 1, y = 1;
+int r1 = (2 &gt; 3) &amp;&amp; (++x &lt; 5); // 2&gt;3 거짓 → ++x 미실행! x=1 유지
+int r2 = - ++x + y--;          // ++x(2) → -2 + y(1) = -1, 후 y=0</pre>
+              → <span class="out">r1=0, x=2, y=0, r2=-1</span>
+            </div>
+
+            <div class="titem">
+              <span class="tnum">추적4</span> <strong>재귀 함수 스택 추적 — <code>print_bin(9)</code> (12강 p.46)</strong>
+<pre>void print_bin(int x) {
+  if (x &gt; 0) { print_bin(x / 2); printf("%d", x % 2); }
+}</pre>
+              <table>
+                <tr><th>호출(내려감)</th><th>종료 조건</th><th>복귀(올라오며 역순 출력!)</th></tr>
+                <tr><td><code>9→4→2→1→0</code></td><td><code>0&gt;0</code> 거짓</td><td><code>1%2=1</code>→<code>2%2=0</code>→<code>4%2=0</code>→<code>9%2=1</code> ⇒ <span class="out">1001</span></td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead light"><span class="bt">5. 교안 핵심 재귀 템플릿 (팩토리얼 · GCD · 하노이 탑)</span></div>
+          <div class="bbody">
+<pre>int fact(int n) { if (n &lt;= 1) return 1; return n * fact(n - 1); } // 5! = 120
+int gcd(int x, int y) { if (y == 0) return x; return gcd(y, x % y); } // 30,20→10
+void hanoi(int n, char from, char tmp, char to) { // 이동 횟수 2^n - 1
+  if (n &lt;= 0) return;
+  if (n == 1) printf("원판1: %c -&gt; %c\n", from, to);
+  else {
+    hanoi(n - 1, from, to, tmp);
+    printf("원판%d: %c -&gt; %c\n", n, from, to);
+    hanoi(n - 1, tmp, from, to);
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pfoot">
+    <span>C언어 기말 초보자 맞춤형 실전 공략집</span>
+    <div class="minimap"><span class="mm on">1선수</span><span class="mm">2배열</span><span class="mm">3포인터1</span><span class="mm">4포인터2</span><span class="mm">5문자열</span><span class="mm">6구조체</span><span class="mm">7파일1</span><span class="mm">8파일2</span><span class="mm">9동적</span><span class="mm">10실전</span></div>
+    <span>Page 1 / 10 (1장 앞면)</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2 ==================== -->
+<section class="page">
+  <div class="phead">
+    <div class="pnum">P02<span>1장 뒷면</span></div>
+    <div class="ptitle-wrap">
+      <div class="ptitle">배열 (13~14강): 기본 계산 완성 코드 · 2차원 배열 · 선택정렬 · 이진탐색 · 행렬</div>
+      <div class="psub">기말 첫 단원 · N개 입력/합계/평균/최대·최소/역순/복사/정렬/탐색/행렬 손코딩 완전 템플릿</div>
+    </div>
+    <div class="ptag">13~14강 기말</div>
+  </div>
+
+  <div class="pbody">
+    <div class="guide">
+      <div class="guide-title"><span>▶ 배열 손코딩 6단계 풀이 매뉴얼</span><span>언제? "N개 숫자 저장·합계·최대·정렬·행렬"</span></div>
+      <div class="steps-line">① 크기·타입 확인 → ② 배열 선언·변수 초기화(sum=0, cnt=0) → ③ for(i=0; i&lt;n; i++) 입력 → ④ 처리(누적/비교/정렬) → ⑤ 출력 → ⑥ 검산(P10 체크)</div>
+      <strong>확인할 점</strong>: 인덱스 <code>0 ~ n-1</code> (절대 <code>i &lt;= n</code> 금지!) · 2차원은 <strong>열 크기 필수</strong> · <strong>수정 포인트</strong>: 배열 크기, 부등호(<code>&gt;</code>/<code>&lt;</code>), 출력 형식(<code>%.2f</code>) · <strong>흔한 실수</strong>: 지역 배열/<code>sum</code> 미초기화, <code>a=b</code> 대입, 행렬곱 <code>c[i][j]=0</code> 누락!
+    </div>
+
+    <div class="grid2">
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">1. 배열 기본 문법 · 초기화 · 핵심 함정</span><span class="badge">13~14강</span></div>
+          <div class="bbody">
+            <ul class="tight">
+              <li><strong>범위 초과 UB</strong>: <code>int s[5]; s[5]=60;</code>은 컴파일되지만 메모리 침범(UB)!</li>
+              <li><strong>초기화 4규칙</strong>: ① <code>int a[5]={31,63};</code> → 나머지 자동 <code>0</code>(<code>31 63 0 0 0</code>) ② <code>{0}</code> → 전부 0 ③ <code>int a[]={1,2,3};</code> → 크기 3 자동 ④ 지역 미초기화 → <strong>쓰레기값</strong>.</li>
+              <li><strong>2차원 초기화</strong>: <code>int s[][3]={1,2,3,4,5};</code> → <code>{{1,2,3},{4,5,0}}</code> (행 생략 O) / <strong><code>int s[2][]</code> 컴파일 오류</strong>(열 크기 필수!). 3차원 <code>a[3][2][10]</code> = 60개.</li>
+              <li><strong>원소 개수</strong>: <code>size_t len = sizeof(a) / sizeof(a[0]);</code> (함수 매개변수 배열엔 불가!).</li>
+              <li><strong>복사·비교</strong>: <span class="bx">X</span> <code>a = b;</code> (컴파일 오류 → <code>for</code>로 복사; <code>a[i]=b[i]</code>는 b→a!) / <code>a == b</code>는 <strong>첫 원소 주소 비교</strong>(서로 다른 배열이면 거짓, 같은 배열 포인터면 참).</li>
+              <li><strong>함수 전달</strong>: 배열명 전달 = <strong>원본 주소 전달</strong>! <code>mod(list,5)</code>에서 <code>++a[i]</code> 하면 원본 <code>1..5</code>→<strong><code>2 3 4 5 6</code></strong>! 보호는 <code>const int a[]</code>. 2D 매개변수: <code>void f(int a[][3], int rows)</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead"><span class="bt">2. 초보자 필수 기초 손코딩 완성 템플릿 (생략 없음)</span><span class="badge">바로 활용</span></div>
+          <div class="bbody">
+            <div class="sub-h">① 입력 · 합계 · 평균 · 최댓값 · 최솟값 · 조건 개수</div>
+<pre>int a[100], n, sum = 0, cnt = 0;
+if (scanf("%d", &amp;n) != 1 || n &lt; 1 || n &gt; 100) return 1;
+for (int i = 0; i &lt; n; i++) {
+  scanf("%d", &amp;a[i]);
+  sum += a[i];
+  if (a[i] &gt;= 80) cnt++;       // 조건 만족 개수
+}
+int max = a[0], min = a[0];    // 반드시 첫 원소로 초기화!
+for (int i = 1; i &lt; n; i++) {
+  if (a[i] &gt; max) max = a[i];
+  if (a[i] &lt; min) min = a[i];
+}
+double avg = (double)sum / n;  // 실수 나눗셈 필수!
+printf("합=%d 평균=%.2f 최대=%d 최소=%d 개수=%d\n",
+       sum, avg, max, min, cnt);</pre>
+            <div class="sub-h">② 배열 역순 출력 &amp; 배열 복사 (a → dst)</div>
+<pre>for (int i = n - 1; i &gt;= 0; i--) printf("%d ", a[i]); // 역순
+for (int i = 0; i &lt; n; i++) dst[i] = a[i];            // 복사</pre>
+            <div class="sub-h">③ 2차원 배열 입력 · 출력 · 합계 (행 r, 열 c)</div>
+<pre>int m[3][4], total = 0;
+for (int r = 0; r &lt; 3; r++) {
+  int row_sum = 0;
+  for (int c = 0; c &lt; 4; c++) {
+    scanf("%d", &amp;m[r][c]);
+    row_sum += m[r][c];
+    total += m[r][c];
+  }
+  printf("%d행 합: %d\n", r, row_sum);
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">3. 교안 핵심 알고리즘 완성 코드 (정렬 · 탐색 · 행렬)</span><span class="badge">14강 빈출</span></div>
+          <div class="bbody">
+            <div class="sub-h">① 선택정렬 (Selection Sort) — 오름차순 (내림차순은 <code>&gt;</code>, <code>tmp</code> 3줄 필수!)</div>
+<pre>for (int i = 0; i &lt; n - 1; i++) {
+  int least = i;
+  for (int j = i + 1; j &lt; n; j++) {
+    if (list[j] &lt; list[least]) least = j;
+  }
+  int tmp = list[i];
+  list[i] = list[least];
+  list[least] = tmp;
+}</pre>
+            <div class="sub-h">② 이진탐색 (Binary Search) — <strong>정렬된 배열 필수</strong>, 실패 시 -1</div>
+<pre>int binary_search(int list[], int n, int key) {
+  int low = 0, high = n - 1;
+  while (low &lt;= high) {
+    int mid = low + (high - low) / 2;
+    if (key == list[mid]) return mid;
+    else if (key &gt; list[mid]) low = mid + 1;
+    else high = mid - 1;
+  }
+  return -1;
+}</pre>
+            <div class="sub-h">③ 순차탐색 · 행렬 전치(Project2) · 행렬 곱셈(Project3)</div>
+<pre>// 순차탐색: for(int i=0;i&lt;n;i++) if(list[i]==key) return i; (교안은 break없이 전부출력)
+// 전치 행렬: b[j][i] = a[i][j];  |  스칼라곱: a[i][j] *= k;
+// 3x3 행렬 곱셈 (c[i][j] = 0 초기화 빠뜨리면 쓰레기값 누적!)
+for (int i = 0; i &lt; 3; i++) {
+  for (int j = 0; j &lt; 3; j++) {
+    c[i][j] = 0;
+    for (int k = 0; k &lt; 3; k++)
+      c[i][j] += a[i][k] * b[k][j];
+  }
+}</pre>
+          </div>
+        </div>
+
+        <div class="trap-box">
+          <div class="trap-head"><span>★ 실행 결과 추적표 &amp; 실습 포인트</span><span>STEP TRACE</span></div>
+          <div class="trap-body">
+            <div class="titem">
+              <span class="tnum">추적1</span> <strong>선택정렬 1·2회전 (초기: <code>{3,2,9,7,1,4,8,0,6,5}</code>)</strong><br>
+              • <code>i=0</code>: 최소 <code>0</code>(idx7)↔idx0 ⇒ <span class="out">{0,2,9,7,1,4,8,3,6,5}</span><br>
+              • <code>i=1</code>: 최소 <code>1</code>(idx4)↔idx1 ⇒ <span class="out">{0,1,9,7,2,4,8,3,6,5}</span>
+            </div>
+            <div class="titem">
+              <span class="tnum">추적2</span> <strong>이진탐색 <code>key=34</code></strong> (<code>{2,6,11,13,18,20,22,27,29,30,34,38,41,42,45,47}</code>)
+              <table style="margin-top:0.45mm;">
+                <tr><th>회차</th><th>[low, high]</th><th>mid</th><th>list[mid]</th><th>판정 → 다음 범위</th></tr>
+                <tr><td class="t-c">1</td><td>[0, 15]</td><td class="t-c">7</td><td class="t-c">27</td><td>34&gt;27 → low=8</td></tr>
+                <tr><td class="t-c">2</td><td>[8, 15]</td><td class="t-c">11</td><td class="t-c">38</td><td>34&lt;38 → high=10</td></tr>
+                <tr><td class="t-c">3</td><td>[8, 10]</td><td class="t-c">9</td><td class="t-c">30</td><td>34&gt;30 → low=10</td></tr>
+                <tr><td class="t-c">4</td><td>[10, 10]</td><td class="t-c">10</td><td class="t-c">34</td><td><strong>일치 → 반환 10</strong></td></tr>
+              </table>
+            </div>
+            <div class="titem">
+              <span class="tnum">실습</span> <strong>교안·프로젝트 핵심 패턴</strong><br>
+              • 2차원 부분합: <code>int s[3][5]={{1,2,3},{4,5,6},{7,8,9}};</code> (빈 칸 0) → 전체 합 <span class="out">45</span><br>
+              • 빈도: <code>int freq[6]={0}; ++freq[rand()%6];</code> / 1-based 보정: <code>days[month-1]</code><br>
+              • <strong>Project4(6×6 중 3×3 최대)</strong>: 시작 <code>i=0..3, j=0..3</code>, 내부 <code>r=i..i+2, c=j..j+2</code><br>
+              • <strong>Project5(틱택토)</strong>: 가로·세로·대각 첫 칸 <code>!= EMPTY</code> 확인, 빈칸·승자 없으면 <code>'D'</code><br>
+              • <strong>11/10 #3</strong>: <code>void array_fill(int A[], int n){ for(int i=0;i&lt;n;i++) A[i]=rand(); }</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pfoot">
+    <span>C언어 기말 초보자 맞춤형 실전 공략집</span>
+    <div class="minimap"><span class="mm">1선수</span><span class="mm on">2배열</span><span class="mm">3포인터1</span><span class="mm">4포인터2</span><span class="mm">5문자열</span><span class="mm">6구조체</span><span class="mm">7파일1</span><span class="mm">8파일2</span><span class="mm">9동적</span><span class="mm">10실전</span></div>
+    <span>Page 2 / 10 (1장 뒷면)</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3 ==================== -->
+<section class="page">
+  <div class="phead">
+    <div class="pnum">P03<span>2장 앞면</span></div>
+    <div class="ptitle-wrap">
+      <div class="ptitle">포인터 (15강): 주소와 값 · 포인터 연산 · *p++ 4종 단계별 추적 · 배열 순회</div>
+      <div class="psub">필기시험 출력 추적 최다 출제 단원 · 화살표(주소) vs 상자 안 내용(값) 완벽 구분</div>
+    </div>
+    <div class="ptag">15강 최빈출</div>
+  </div>
+
+  <div class="pbody">
+    <div class="guide">
+      <div class="guide-title"><span>▶ 포인터 문제 6단계 풀이 매뉴얼</span><span>언제? "*p, &amp;x, *p++, 포인터로 배열 순회·역순 출력"</span></div>
+      <div class="steps-line">① 변수=상자, 포인터=화살표 그리기 → ② p가 가리키는 대상 표시 → ③ *p를 상자 값으로 치환 → ④ 전위/후위 순서 적용 → ⑤ p 이동 확인 → ⑥ 최종 출력 확인</div>
+      <strong>핵심 규칙</strong>: <strong>선언할 때 <code>*</code></strong>는 "포인터 변수" 표시, <strong>사용할 때 <code>*p</code></strong>는 "가리키는 값"! · <strong><code>p = &amp;y</code></strong>는 화살표 방향 변경, <strong><code>*p = 30</code></strong>은 상자 안 숫자 변경! · <strong>흔한 실수</strong>: 미초기화 <code>*p</code> 쓰기, <code>*p++</code>를 값 증가로 착각!
+    </div>
+
+    <div class="grid2">
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">1. 포인터 기본 문법 · 선언 함정 · NULL</span><span class="badge">15강</span></div>
+          <div class="bbody">
+            <ul class="tight">
+              <li><strong><code>&amp;x</code> (주소)</strong>: 변수 <code>x</code>의 메모리 시작 주소 (메모리는 1바이트 단위 주소).</li>
+              <li><strong><code>*p</code> (간접참조)</strong>: <code>p</code>가 가리키는 주소의 값을 포인터 타입 크기(<code>char</code> 1B, <code>int</code> 4B, <code>double</code> 8B)만큼 읽거나 수정.</li>
+              <li><strong><code>NULL</code></strong>: 가리킬 대상 없을 때 초기값(<code>int *p = NULL;</code>). <code>NULL</code> 역참조 시 UB!</li>
+              <li><strong>주소 출력 정석</strong>: <code>printf("%p", (void *)p);</code> (포인터를 <code>%u/%d</code>로 직접 출력하면 32비트에서도 UB!).</li>
+            </ul>
+            <div class="ox-grid">
+              <div class="ox-bad">
+                <span class="ox-lbl"><span class="bx">X</span> 초보자 포인터 실수 4종</span>
+                • <code>int *p1, p2;</code> (<code>p2</code>는 일반 <code>int</code>!)<br>
+                • <code>int *p; *p = 10;</code> (미초기화 UB!)<br>
+                • <code>int i=5; double *pd=&amp;i;</code> (타입 불일치)<br>
+                • <code>p1 + p2</code>, <code>p * 2</code> (포인터 덧셈·곱셈 불가)
+              </div>
+              <div class="ox-good">
+                <span class="ox-lbl"><span class="bo">O</span> 올바른 작성법</span>
+                • <code>int *p1, *p2;</code> (변수마다 <code>*</code>!)<br>
+                • <code>int x=0, *p=&amp;x; *p=10;</code><br>
+                • <code>int *pi = &amp;i;</code> (같은 타입 일치)<br>
+                • <code>p + n</code>, <code>p++</code>, <code>p2 - p1</code>(같은 배열)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead"><span class="bt">2. 포인터 산술 &amp; 증감 4종 완전 비교표</span><span class="badge">암기 1순위</span></div>
+          <div class="bbody">
+            <div class="note-strip" style="margin-top:0; margin-bottom:0.8mm;">
+              • <strong><code>p + 1</code></strong> = 주소가 <strong><code>sizeof(*p)</code>바이트</strong> 증가 (<code>char</code> +1, <code>int</code> +4, <code>double</code> +8)!<br>
+              • <strong><code>&amp;a[3] - &amp;a[1]</code></strong> = 바이트 차이(8)가 아니라 <strong>원소 개수 <code>2</code></strong> (<code>ptrdiff_t</code>)!
+            </div>
+            <table>
+              <tr><th>수식</th><th>괄호 해석</th><th>읽히는 값(v)</th><th>p(화살표)</th><th>*p(상자 값)</th></tr>
+              <tr><td><strong><code>v = *p++</code></strong></td><td><code>*(p++)</code></td><td>현재 칸 값</td><td><strong>다음 칸 이동</strong></td><td>변화 없음</td></tr>
+              <tr><td><strong><code>v = (*p)++</code></strong></td><td><code>(*p)++</code></td><td>현재 칸 값</td><td>그대로</td><td><strong>값 +1 증가</strong></td></tr>
+              <tr><td><strong><code>v = *++p</code></strong></td><td><code>*(++p)</code></td><td><strong>다음 칸 값</strong></td><td><strong>다음 칸 이동</strong></td><td>변화 없음</td></tr>
+              <tr><td><strong><code>v = ++*p</code></strong></td><td><code>++(*p)</code></td><td><strong>+1된 값</strong></td><td>그대로</td><td><strong>값 +1 증가</strong></td></tr>
+            </table>
+            <ul class="tight" style="margin-top:0.65mm;">
+              <li><strong>절대 공식</strong>: 후위 <code>++</code>가 <code>*</code>보다 우선 → <code>*p++</code>는 <strong>화살표 이동</strong>! 값을 올리려면 반드시 괄호 <strong><code>(*p)++</code></strong>! 전위 <code>*++p</code>·<code>++*p</code>는 오른쪽부터 차례로 적용!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead light"><span class="bt">3. 포인터 배열 순회 · 역순 출력 완성 템플릿</span><span class="badge">11/10 #2,#4</span></div>
+          <div class="bbody">
+            <div class="sub-h">① 포인터로 배열 순회하며 합계·출력하기</div>
+<pre>int a[5] = {10, 20, 30, 40, 50};
+int sum = 0;
+int *p = a;                  // p는 a[0]을 가리킴
+for (int i = 0; i &lt; 5; i++) {
+  printf("%d ", *p);
+  sum += *p;
+  p++;                       // 다음 원소 이동 (sum += *p++ 동일)
+}</pre>
+            <div class="sub-h">② 11/10 #2 주소·값 출력 &amp; #4 포인터만으로 역순 출력</div>
+<pre>// #2 주소와 값 출력 (int 배열 주소는 4바이트씩 증가)
+for (int i = 0; i &lt; 3; i++)
+  printf("%p %d\n", (void *)&amp;a[i], a[i]);
+// #4 포인터 역순 출력 (표준 안전형: A-1 계산 UB 방지!)
+for (int *q = a + 5; q &gt; a; ) {
+  printf("%d ", *--q);       // 뒤로 이동 후 출력 → 50 40 30 20 10
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="trap-box">
+          <div class="trap-head"><span>★ 포인터 단계별 실행 추적표 (4종 연쇄 + 교안 빈출)</span><span>STEP TRACE</span></div>
+          <div class="trap-body">
+            <div class="titem">
+              <span class="tnum">추적1</span> <strong><code>*p++</code> 4종 연쇄 실행표 (시험 직전 필수 확인!)</strong><br>
+              초기: <code>int a[5] = {10, 20, 30, 40, 50}; int *p = a; int v;</code>
+              <table style="margin-top:0.5mm;">
+                <tr><th>실행 코드</th><th>동작 순서</th><th>v</th><th>p 위치</th><th>배열 a 상태</th></tr>
+                <tr><td><code>v = *p++;</code></td><td>*p(10)→v, 후 p이동</td><td class="t-c"><strong>10</strong></td><td class="t-c"><code>a[1]</code></td><td>10, 20, 30, 40, 50</td></tr>
+                <tr><td><code>v = (*p)++;</code></td><td>*p(20)→v, 후 a[1]+1</td><td class="t-c"><strong>20</strong></td><td class="t-c"><code>a[1]</code></td><td>10, <strong>21</strong>, 30, 40, 50</td></tr>
+                <tr><td><code>v = *++p;</code></td><td>p이동→a[2], 값→v</td><td class="t-c"><strong>30</strong></td><td class="t-c"><code>a[2]</code></td><td>10, 21, 30, 40, 50</td></tr>
+                <tr><td><code>v = ++*p;</code></td><td>a[2]+1(31), 값→v</td><td class="t-c"><strong>31</strong></td><td class="t-c"><code>a[2]</code></td><td>10, 21, <strong>31</strong>, 40, 50</td></tr>
+              </table>
+              → 최종: <code>a = {10,21,31,40,50}</code>, <code>v = 31</code>, <code>p - a = 2</code>!
+            </div>
+
+            <div class="titem">
+              <span class="tnum">추적2</span> <strong>단독 문장 <code>(*pi)++</code> vs <code>*pi++</code> (교안 15강)</strong>
+<pre>int i = 10, *pi = &amp;i;  // 가정: i의 주소 = 1000
+(*pi)++;               // i = 11, pi = 1000 (값 증가!)
+*pi++;                 // i = 11 그대로! pi만 1004(+4B)로 이동!</pre>
+            </div>
+
+            <div class="titem">
+              <span class="tnum">추적3</span> <strong>타입별 주소 증가량 (원소 2개 이상 배열 시작 주소 10000 가정)</strong>
+              <table style="margin-top:0.45mm;">
+                <tr><th>포인터 타입</th><th>sizeof(*p)</th><th>p</th><th>p + 1</th><th>p + 2</th></tr>
+                <tr><td><code>char *pc</code></td><td class="t-c">1B</td><td class="t-c">10000</td><td class="t-c"><strong>10001</strong></td><td class="t-c"><strong>10002</strong></td></tr>
+                <tr><td><code>int *pi</code></td><td class="t-c">4B</td><td class="t-c">10000</td><td class="t-c"><strong>10004</strong></td><td class="t-c"><strong>10008</strong></td></tr>
+                <tr><td><code>double *pd</code></td><td class="t-c">8B</td><td class="t-c">10000</td><td class="t-c"><strong>10008</strong></td><td class="t-c"><strong>10016</strong></td></tr>
+              </table>
+            </div>
+
+            <div class="titem">
+              <span class="tnum">추적4</span> <strong>화살표 변경 vs 값 변경 (교안 15강)</strong>
+<pre>int x = 10, y = 20, *p = &amp;x;
+*p = 30;  // x가 30으로 변경 (p는 여전히 &amp;x)
+p = &amp;y;   // p가 y를 가리킴 (x는 30 유지)
+printf("%d %d %d", x, y, *p);</pre>
+              → <span class="out">30 20 20</span>
+            </div>
+
+            <div class="titem">
+              <span class="tnum">추적5</span> <strong>리틀엔디언(x86/MSVC) &amp; 바이트 관찰·하드웨어 I/O (교안 15강)</strong>
+<pre>int data = 0x0A0B0C0D;
+unsigned char *pc = (unsigned char *)&amp;data;
+for (int i = 0; i &lt; 4; i++) printf("%02X ", (unsigned)pc[i]);</pre>
+              → <span class="out">0D 0C 0B 0A</span> (하위 바이트 <code>0D</code>가 낮은 주소 <code>pc[0]</code>에 저장!)<br>
+              • 하드웨어 LED 제어: <code>volatile char *p=(volatile char*)0x30000000; *p |= 0x01;</code>(ON) / <code>*p &amp;= ~0x01;</code>(OFF). 객체 바이트 관찰은 문자형 포인터(<code>unsigned char*</code>) 사용!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pfoot">
+    <span>C언어 기말 초보자 맞춤형 실전 공략집</span>
+    <div class="minimap"><span class="mm">1선수</span><span class="mm">2배열</span><span class="mm on">3포인터1</span><span class="mm">4포인터2</span><span class="mm">5문자열</span><span class="mm">6구조체</span><span class="mm">7파일1</span><span class="mm">8파일2</span><span class="mm">9동적</span><span class="mm">10실전</span></div>
+    <span>Page 3 / 10 (2장 앞면)</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4 ==================== -->
+<section class="page">
+  <div class="phead">
+    <div class="pnum">P04<span>2장 뒷면</span></div>
+    <div class="ptitle-wrap">
+      <div class="ptitle">포인터 응용 (16강): 함수 전달(swap) · 배열=포인터 · 이중 포인터 · 교안 응용</div>
+      <div class="psub">함수에서 원본 변수 바꾸기, 결과 2개 이상 반환, 이중 포인터(**) 원리, const 포인터 완벽 정리</div>
+    </div>
+    <div class="ptag">16강 기말</div>
+  </div>
+
+  <div class="pbody">
+    <div class="guide">
+      <div class="guide-title"><span>▶ "함수로 원본 변수 변경 / 결과 2개 반환" 5단계 풀이 매뉴얼</span><span>언제? "swap", "정수부·소수부 반환", "기울기·절편"</span></div>
+      <div class="steps-line">① 변경할 변수 파악 → ② 매개변수를 포인터(int *px)로 선언 → ③ 함수 내부에서 *px로 저장 → ④ 호출 시 주소(&amp;a) 전달 → ⑤ 원형·정의 타입 일치 검산</div>
+      <strong>수정 포인트</strong>: 반환할 타입에 맞춰 <code>int *</code>/<code>double *</code> 통일 · <strong>흔한 실수</strong>: 호출 시 <code>&amp;</code> 누락, 함수 안에서 <code>*px</code> 대신 <code>px</code>에 대입, 원형 <code>void swap(int,int);</code>와 정의 <code>int*</code> 불일치(컴파일 오류), 지역변수 주소 <code>return &amp;r;</code>!
+    </div>
+
+    <div class="grid2">
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">1. 값 전달 vs 포인터 전달 + 단계 추적표</span><span class="badge">16강 핵심</span></div>
+          <div class="bbody">
+            <table>
+              <tr><th>호출 방식</th><th>코드 형태</th><th>함수 안 수정</th><th>원본 변화</th></tr>
+              <tr><td><strong>값 전달</strong><br>(Call by Value)</td><td><code>void swapV(int x, int y)</code><br>호출: <code>swapV(a, b);</code></td><td>복사본 <code>x, y</code>만 교환</td><td><strong>변화 없음!</strong><br><code>a=100, b=200</code></td></tr>
+              <tr><td><strong>포인터 값 전달</strong><br>(참조 흉내)</td><td><code>void swap(int *px, int *py)</code><br>호출: <code>swap(&amp;a, &amp;b);</code></td><td>복사된 주소로 <code>*px, *py</code> 수정</td><td><strong>원본 바뀜!</strong><br><code>a=200, b=100</code></td></tr>
+            </table>
+<pre>// 완성형 swap 템플릿 (원형과 정의 모두 int * 일치 필수!)
+void swap(int *px, int *py) {
+  int tmp = *px;
+  *px = *py;
+  *py = tmp;
+}
+// main: int a = 100, b = 200; swap(&amp;a, &amp;b); → a=200, b=100</pre>
+            <table style="margin-top:0.6mm;">
+              <tr><th>단계 (<code>swap(&amp;a,&amp;b)</code>)</th><th>tmp</th><th>*px (원본 a)</th><th>*py (원본 b)</th></tr>
+              <tr><td>진입 직후</td><td class="t-c">-</td><td class="t-c">100</td><td class="t-c">200</td></tr>
+              <tr><td><code>tmp = *px;</code></td><td class="t-c">100</td><td class="t-c">100</td><td class="t-c">200</td></tr>
+              <tr><td><code>*px = *py;</code></td><td class="t-c">100</td><td class="t-c"><strong>200</strong></td><td class="t-c">200</td></tr>
+              <tr><td><code>*py = tmp;</code></td><td class="t-c">100</td><td class="t-c">200</td><td class="t-c"><strong>100</strong></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead"><span class="bt">2. 배열=포인터 등가 공식 &amp; <code>const</code> 포인터</span><span class="badge">초빈출</span></div>
+          <div class="bbody">
+            <ul class="tight">
+              <li><strong>등가 공식</strong>: <code>a == &amp;a[0]</code>, <code>a + i == &amp;a[i]</code>, <strong><code>a[i] == *(a + i)</code></strong>, <strong><code>p[i] == *(p + i)</code></strong>.</li>
+              <li><strong>배열명 vs 포인터</strong>: <code>a</code>는 대부분 식에서 첫 원소 주소로 변환(<code>sizeof a</code>, <code>&amp;a</code> 제외). <code>p=a; p++;</code> <span class="bo">O</span> / <code>a=p; a++;</code> <span class="bx">X</span>(컴파일 오류).</li>
+              <li><strong>배열 매개변수 함정</strong>: <code>void f(int b[], int n)</code> ≡ <code>void f(int *b, int n)</code>! 함수 안에서 <code>sizeof(b)</code>는 <strong>포인터 크기(64비트 8B / 32비트 4B)</strong> → 길이 <code>n</code> 별도 전달 필수!</li>
+            </ul>
+            <table style="margin-top:0.6mm;">
+              <tr><th><code>const</code> 선언</th><th>값 <code>*p</code> 수정</th><th>주소 <code>p</code> 변경</th><th>핵심 용도</th></tr>
+              <tr><td><code>const int *p</code></td><td><strong>불가 (컴파일X)</strong></td><td>가능</td><td>읽기 전용 매개변수(16강)</td></tr>
+              <tr><td><code>int *const p</code></td><td>가능</td><td><strong>불가 (컴파일X)</strong></td><td>고정 주소 포인터</td></tr>
+              <tr><td><code>const int *const p</code></td><td>불가</td><td>불가</td><td>값·주소 모두 잠금</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead light"><span class="bt">3. 이중 포인터 (<code>int **</code>) 직관 이해</span><span class="badge">23강 2D동적 연결</span></div>
+          <div class="bbody">
+            <div class="steps-line" style="margin-top:0;"><code>pp</code> (p의 주소) ──→ <code>p</code> (x의 주소) ──→ <code>x</code> (값 10) &nbsp; ⇒ &nbsp; <code>*pp == p</code>, <code>**pp == 10</code></div>
+<pre>int x = 10, *p = &amp;x, **pp = &amp;p;
+**pp = 99;           // x가 99로 변경!
+// ※ 15~16강 단독 단원 없으나, 23강 2차원 동적배열(int **img, P09)에 필수!</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">4. 교안 &amp; 11/10 실습 핵심 응용 완성 코드</span><span class="badge">손코딩 대비</span></div>
+          <div class="bbody">
+            <div class="sub-h">① 11/10 실습 #1 — 실수의 정수부·소수부 동시 반환</div>
+<pre>void get_frac(double f, int *pi, double *pd) {
+  *pi = (int)f;       // f가 int 범위 유한 실수일 때 정수부 추출
+  *pd = f - *pi;      // 소수부 추출
+}
+// 호출: int i; double d; get_frac(3.14, &amp;i, &amp;d); → i=3, d=0.140000</pre>
+            <div class="sub-h">② 교안 <code>get_line_parameter</code> — 기울기·y절편 반환 (성공 0 / 실패 -1)</div>
+<pre>int get_line(int x1, int y1, int x2, int y2, float *s, float *y) {
+  if (x1 == x2) return -1;
+  *s = (float)(((double)y2 - y1) / ((double)x2 - x1));
+  *y = y1 - (*s) * x1;
+  return 0;
+}
+// (3,3),(6,6) → 반환 0, *s = 1.000000, *y = 0.000000</pre>
+            <div class="sub-h">③ 센서 데이터 채우기 &amp; 2차원 순회 (16강)</div>
+<pre>void getSensorData(double *p) {
+  for (int i = 0; i &lt; 3; i++) p[i] = rand() % 100;
+}
+// 2차원 이미지 밝기 +10 (표준 정석 2중 for; 교안은 *p++ 연속 순회 소개)
+void brighten(int img[][5], int rows) {
+  for (int r = 0; r &lt; rows; r++)
+    for (int c = 0; c &lt; 5; c++)
+      img[r][c] += 10;
+}</pre>
+          </div>
+        </div>
+
+        <div class="trap-box">
+          <div class="trap-head"><span>★ 실행 추적 &amp; 오류 판별</span><span>TRACE &amp; OX</span></div>
+          <div class="trap-body">
+            <div class="titem">
+              <span class="tnum">추적1</span> <strong>포인터 인덱싱 <code>p[i]</code>로 원본 변경 (16강)</strong>
+<pre>int a[5] = {10, 20, 30, 40, 50};
+int *p = a;
+p[0] = 60;  *(p + 2) = 80;
+printf("%d %d %d", a[0], a[1], a[2]);</pre>
+              → <span class="out">60 20 80</span> (<code>p</code>와 <code>a</code>는 같은 배열 메모리를 가리킴!)
+            </div>
+            <div class="titem">
+              <span class="tnum">추적2</span> <strong>함수 내부 <code>sizeof</code> 함정 (MSVC x64)</strong><br>
+              <code>void f(int b[]){ printf("%zu", sizeof(b)); }</code> / <code>int a[10]; printf("%zu ",sizeof(a)); f(a);</code> → <span class="out">40 8</span> (32비트는 <code>40 4</code>)
+            </div>
+            <div class="titem">
+              <span class="tnum">오류</span> <strong>지역변수 주소 반환 &amp; 원형·const 오류</strong>
+              <div class="ox-grid">
+                <div class="ox-bad">
+                  <span class="ox-lbl"><span class="bx">X</span> 단골 오류 3종</span>
+                  • <code>int *add(int x,int y){ int r=x+y; return &amp;r; }</code> (종료 시 r 소멸→역참조 UB!)<br>
+                  • 원형 <code>swap(int,int);</code> + 정의 <code>swap(int*,int*)</code> (컴파일X!)<br>
+                  • <code>void f(const int *q){ *q=0; }</code> (컴파일X!)
+                </div>
+                <div class="ox-good">
+                  <span class="ox-lbl"><span class="bo">O</span> 올바른 해결책</span>
+                  • 값 반환: <code>int add(int x,int y){ return x+y; }</code><br>
+                  • 포인터 출력: <code>void add(int x,int y,int *out)</code><br>
+                  • 원형과 정의의 매개변수 타입 정확히 일치!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pfoot">
+    <span>C언어 기말 초보자 맞춤형 실전 공략집</span>
+    <div class="minimap"><span class="mm">1선수</span><span class="mm">2배열</span><span class="mm">3포인터1</span><span class="mm on">4포인터2</span><span class="mm">5문자열</span><span class="mm">6구조체</span><span class="mm">7파일1</span><span class="mm">8파일2</span><span class="mm">9동적</span><span class="mm">10실전</span></div>
+    <span>Page 4 / 10 (2장 뒷면)</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5 ==================== -->
+<section class="page">
+  <div class="phead">
+    <div class="pnum">P05<span>3장 앞면</span></div>
+    <div class="ptitle-wrap">
+      <div class="ptitle">문자열 (17~18강): 기본 처리 · 라이브러리 함수 전체표 · 문자 분류 · 실습 패턴</div>
+      <div class="psub">널문자('\0') 원리, char[] vs char*, 역순/문자제거/빈도/사전순 정렬 완성 코드</div>
+    </div>
+    <div class="ptag">17~18강 기말</div>
+  </div>
+
+  <div class="pbody">
+    <div class="guide">
+      <div class="guide-title"><span>▶ 문자열 손코딩 6단계 풀이 매뉴얼</span><span>언제? "문자열 입력·길이·역순·문자제거·단어분리·정렬"</span></div>
+      <div class="steps-line">① char 배열 넉넉히 선언(길이+1 이상) → ② 입력(공백없음 scanf("%19s",s) / 한줄 gets_s(s,sizeof(s))) → ③ for(i=0; s[i]!='\0'; i++) 순회 → ④ 새 배열 끝 dst[j]='\0' → ⑤ 출력 → ⑥ 검산</div>
+      <strong>흔한 실수</strong>: <span class="bx">X</span> <code>s = "Hello"</code> 대입(→<code>strcpy</code>) · <span class="bx">X</span> <code>s1 == s2</code> 비교(→<code>strcmp==0</code>) · <span class="bx">X</span> <strong><code>dst[j]='\0'</code> 누락</strong> · <span class="bx">X</span> 앞 <code>scanf</code>의 <code>'\n'</code> 안 비우고 <code>gets_s</code> 호출!
+    </div>
+
+    <div class="grid2">
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">1. 문자열 원리 · <code>char[]</code> vs <code>char*</code> · 초기화 함정</span><span class="badge">17강</span></div>
+          <div class="bbody">
+            <ul class="tight">
+              <li><strong>널문자 <code>'\0'</code>(ASCII 0)</strong>: 문자열 끝 표시! <code>sizeof("B")==2</code>(<code>{'B','\0'}</code>), <code>sizeof("Hi")==3</code>.</li>
+              <li><strong>초기화 함정</strong>: <code>char s[5]="Hello";</code>는 C에서 허용되지만 <strong><code>'\0'</code> 없음 → <code>strlen</code>·<code>%s</code> UB!</strong> 반드시 길이+1 이상(<code>char s[6]="Hello";</code> 또는 <code>char s[]="Hello";</code>).</li>
+            </ul>
+            <table style="margin-top:0.55mm;">
+              <tr><th>구분</th><th><code>char s[] = "Hello";</code></th><th><code>char *p = "Hello";</code></th></tr>
+              <tr><td>성격</td><td>배열에 복사본 저장 (수정 O)</td><td>읽기 전용 문자열 리터럴 지시</td></tr>
+              <tr><td>수정</td><td><code>s[0]='h';</code> <strong><span class="bo">O</span> OK</strong></td><td><code>p[0]='h';</code> <strong><span class="bx">X</span> UB(크래시 미보장)</strong></td></tr>
+              <tr><td>재지정</td><td><code>s = "Bye";</code> <strong><span class="bx">X</span> 컴파일 오류</strong></td><td><code>p = "Bye";</code> <strong><span class="bo">O</span> OK</strong></td></tr>
+              <tr><td><code>sizeof</code></td><td><strong>6</strong> (<code>'\0'</code> 포함 크기)</td><td>4 또는 8 (포인터 크기)</td></tr>
+            </table>
+            <ul class="tight" style="margin-top:0.55mm;">
+              <li><strong>문자열 배열</strong>: 수정 필요하면 <code>char s[100][50]</code> (2차원 배열), 상수 목록이면 <code>char *s[3]</code> (포인터 배열).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead"><span class="bt">2. 교안 수록 문자열·문자·변환 함수 전체표</span><span class="badge">17~18강</span></div>
+          <div class="bbody">
+            <table>
+              <tr><th>함수 (헤더)</th><th>기능 · 반환값 · 주의점</th></tr>
+              <tr><td><code>getchar()</code> / <code>putchar(c)</code><br><code>&lt;stdio.h&gt;</code></td><td><strong><code>int</code></strong> 반환(끝/오류=<code>EOF</code>, MSVC -1). 버퍼 입력.</td></tr>
+              <tr><td><code>_getch()</code> / <code>_putch(c)</code><br><code>&lt;conio.h&gt;</code></td><td><code>_getch</code>: 즉시 1키(버퍼·에코 X). <code>_putch</code>: 1문자 출력.</td></tr>
+              <tr><td><code>scanf("%19s",s)</code><br><code>gets_s(s,sz)</code> / <code>puts(s)</code></td><td><code>scanf</code>: <strong>공백에서 끊김</strong> / <code>gets_s</code>(MSVC·C11 선택): 1줄 입력 / <code>puts</code>: <strong>자동 <code>\n</code></strong>.</td></tr>
+              <tr><td><code>strlen(s)</code> <code>&lt;string.h&gt;</code></td><td><code>'\0'</code> <strong>제외</strong> 길이 (<code>size_t</code>).</td></tr>
+              <tr><td><code>strcpy(d,s)</code> / <code>strncpy</code></td><td>복사. <code>strncpy(d,s,n)</code>은 <code>'\0'</code> 미보장 → 끝 직접 처리.</td></tr>
+              <tr><td><code>strcat(d,s)</code> / <code>strncat</code></td><td><code>d</code> 뒤에 <code>s</code> 연결 (<code>d</code> 공간 충분 필수).</td></tr>
+              <tr><td><code>strcmp(a,b)</code> / <code>strncmp</code></td><td>사전순: <code>a&lt;b</code> 음수, <strong>같으면 <code>0</code></strong>, <code>a&gt;b</code> 양수!</td></tr>
+              <tr><td><code>strchr(s,c)</code> / <code>strstr(s,t)</code></td><td>첫 위치 <code>char*</code>(없으면 <code>NULL</code>). <code>if(p!=NULL) p-s</code>(<code>%td</code>).</td></tr>
+              <tr><td><code>strtok(s, sep)</code></td><td>첫 호출 <code>s</code>, 이후 <strong><code>NULL</code></strong>! <strong>원본을 <code>'\0'</code>으로 변경</strong>(리터럴 넘기면 UB!).</td></tr>
+              <tr><td><code>sprintf</code> / <code>sscanf</code></td><td><code>&lt;stdio.h&gt;</code>. 문자열에 서식 쓰기 / 문자열에서 값 읽기.</td></tr>
+              <tr><td><code>atoi(s)</code> / <code>atof(s)</code></td><td><code>&lt;stdlib.h&gt;</code>. 문자열 → <code>int</code> / <strong><code>double</code></strong> 변환.</td></tr>
+              <tr><td><code>&lt;ctype.h&gt;</code> 10종</td><td><code>isalpha isupper islower isdigit isalnum isxdigit isspace ispunct</code>(참≠0) / <code>toupper tolower</code></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">3. 초보자 필수 문자열 완성 손코딩 템플릿</span><span class="badge">11/10·12주차</span></div>
+          <div class="bbody">
+            <div class="sub-h">① 길이 구하기 &amp; 역순 출력 (11/10 #5)</div>
+<pre>int len = 0;
+while (s[len] != '\0') len++;         // strlen(s)와 동일
+for (int i = len - 1; i &gt;= 0; i--)
+  putchar(s[i]);                      // "Hello" → "olleH"</pre>
+            <div class="sub-h">② 특정 문자 개수 세기 &amp; 제거 (11/10 #6·#7, <code>dst</code> 크기 <code>strlen(s)+1</code> 이상)</div>
+<pre>int cnt = 0, j = 0;
+for (int i = 0; s[i] != '\0'; i++) {
+  if (s[i] == ch) cnt++;              // 개수 세기
+  else dst[j++] = s[i];               // ch가 아닐 때만 복사!
+}
+dst[j] = '\0';                        // ★ 빠뜨리면 쓰레기 출력!</pre>
+            <div class="sub-h">③ 알파벳 빈도 (12주차 Prob1) &amp; 문자열 사전순 정렬 (Prob3)</div>
+<pre>// Prob1: 대소문자 통합 빈도 (count[26]={0}, ASCII 기준)
+for (int i = 0; s[i] != '\0'; i++) {
+  int c = tolower((unsigned char)s[i]);
+  if (c &gt;= 'a' &amp;&amp; c &lt;= 'z') count[c - 'a']++;
+}
+// Prob3: 2차원 문자 배열 입력 후 사전순 정렬 (strcmp + strcpy!)
+char str[100][50], tmp[50];
+for (int i = 0; i &lt; n; i++) scanf("%49s", str[i]);
+for (int i = 0; i &lt; n - 1; i++) {
+  for (int j = 0; j &lt; n - 1 - i; j++) {
+    if (strcmp(str[j], str[j + 1]) &gt; 0) {
+      strcpy(tmp, str[j]); strcpy(str[j], str[j + 1]); strcpy(str[j + 1], tmp);
+    }
+  }
+}</pre>
+          </div>
+        </div>
+
+        <div class="trap-box">
+          <div class="trap-head"><span>★ 문자열 실행 추적 &amp; 함정 4선</span><span>TRACE</span></div>
+          <div class="trap-body">
+            <div class="titem">
+              <span class="tnum">T1</span> <strong><code>sizeof</code> vs <code>strlen</code> &amp; <code>strcmp</code> 0 함정</strong><br>
+              <code>char s[10]="Hello", t[]="Hello";</code> → <code>sizeof(s)=</code><span class="out">10</span>, <code>strlen(s)=</code><span class="out">5</span>, <code>sizeof(t)=</code><span class="out">6</span><br>
+              <code>if (strcmp("dog","dog"))</code> → 반환 <strong><code>0</code>(거짓)</strong>! 같을 때 참은 <strong><code>strcmp(a,b) == 0</code></strong>!
+            </div>
+            <div class="titem">
+              <span class="tnum">T2</span> <strong><code>strchr</code> / <code>strstr</code> 인덱스 계산 (교안 18강)</strong><br>
+              • <code>char s[]="language"; p=strchr(s,'g');</code> → <code>p-s=</code><span class="out">3</span><br>
+              • <code>char t[]="A bird in hand"; p=strstr(t,"bird");</code> → <code>p-t=</code><span class="out">2</span>
+            </div>
+            <div class="titem">
+              <span class="tnum">T3</span> <strong><code>strtok</code> 구분자 추적 (교안 18강)</strong><br>
+              <code>char s[] = "Man is immortal, because he has a soul";</code><br>
+              • <code>" ,\t\n"</code>: <code>Man/is/</code><span class="out">immortal</span><code>/because/...</code> (8토큰) / <code>" "</code>만: 3번째 <span class="out">immortal,</span>
+            </div>
+            <div class="titem">
+              <span class="tnum">T4</span> <strong><code>sscanf</code>·<code>atoi</code>·<code>atof</code>·시저암호</strong><br>
+              • <code>sscanf("file 12","%s %d",name,&amp;n);</code> → <code>file</code>, <code>12</code> / <code>atoi("100")+atof("12.93")</code> → <span class="out">112.93</span><br>
+              • 시저(+3, <code>&gt;'z'</code>면 <code>-26</code>): <code>"meet at midnight"</code> → <span class="out">phhw dw plgqljkw</span> (교안 <code>plgqjkw</code>는 오타)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pfoot">
+    <span>C언어 기말 초보자 맞춤형 실전 공략집</span>
+    <div class="minimap"><span class="mm">1선수</span><span class="mm">2배열</span><span class="mm">3포인터1</span><span class="mm">4포인터2</span><span class="mm on">5문자열</span><span class="mm">6구조체</span><span class="mm">7파일1</span><span class="mm">8파일2</span><span class="mm">9동적</span><span class="mm">10실전</span></div>
+    <span>Page 5 / 10 (3장 앞면)</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 6 ==================== -->
+<section class="page">
+  <div class="phead">
+    <div class="pnum">P06<span>3장 뒷면</span></div>
+    <div class="ptitle-wrap">
+      <div class="ptitle">구조체 (19~20강): 구조체 배열 · 함수 전달 · 공용체(union) · 열거형(enum) · typedef</div>
+      <div class="psub">. vs -> 혼동 차단, 구조체 배열 입력/출력/함수 완성 템플릿, 12주차 복소수·블랙잭 패턴</div>
+    </div>
+    <div class="ptag">19~20강 기말</div>
+  </div>
+
+  <div class="pbody">
+    <div class="guide">
+      <div class="guide-title"><span>▶ 구조체 문제 6단계 풀이 매뉴얼</span><span>언제? "학생(학번·이름·점수), 복소수, 좌표, 카드 52장"</span></div>
+      <div class="steps-line">① struct 정의(끝 ; 필수!) → ② 변수/배열 선언(struct S list[N]) → ③ for 입력(일반 &amp;, 문자열 &amp; 없음!) → ④ 처리/함수 전달 → ⑤ 출력 → ⑥ 검산</div>
+      <strong>접근 공식</strong>: 일반 변수는 점(<strong><code>s.id</code></strong>), 포인터 변수는 화살표(<strong><code>p-&gt;id</code> ≡ <code>(*p).id</code></strong>)! · <strong>흔한 실수</strong>: 정의 끝 <code>;</code> 누락, <code>*p.id</code>(괄호 누락 오류), <code>s1 == s2</code> 직접 비교!
+    </div>
+
+    <div class="grid2">
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">1. 구조체 핵심 규칙 &amp; 실수 비교</span><span class="badge">19강</span></div>
+          <div class="bbody">
+            <ul class="tight">
+              <li><strong>초기화 3종</strong>: <code>{1,"Kim",4.2}</code> / 지정 <code>{.id=1}</code> / 복합 리터럴 <code>s=(struct S){2,"Lee",3.9};</code>.</li>
+              <li><strong>대입 <span class="bo">O</span> vs 비교 <span class="bx">X</span></strong>: <code>s2 = s1;</code>은 배열 멤버까지 통째 복사(포인터 멤버는 주소만 얕은 복사). <code>s1 == s2</code>는 <strong>컴파일 오류</strong> → 모든 멤버별 비교!</li>
+              <li><strong>크기 &amp; 패딩</strong>: 메모리 정렬로 멤버 합보다 클 수 있음(<code>char+int</code> → 8B). 항상 <code>sizeof(struct S)</code> 사용!</li>
+            </ul>
+            <div class="ox-grid">
+              <div class="ox-bad">
+                <span class="ox-lbl"><span class="bx">X</span> 구조체 단골 실수</span>
+                • <code>struct S { int id; }</code> (<code>;</code> 누락!)<br>
+                • <code>*p.id = 10;</code> (<code>.</code>이 <code>*</code>보다 우선!)<br>
+                • <code>scanf("%s", &amp;s.name);</code> (<code>&amp;</code> X)<br>
+                • <code>if (s1 == s2)</code> (컴파일 오류!)
+              </div>
+              <div class="ox-good">
+                <span class="ox-lbl"><span class="bo">O</span> 올바른 작성법</span>
+                • <code>struct S { int id; };</code> (<code>;</code> 필수)<br>
+                • <code>p-&gt;id = 10;</code> 또는 <code>(*p).id = 10;</code><br>
+                • <code>scanf("%d %19s %lf", &amp;s.id, s.name, &amp;s.grade);</code><br>
+                • <code>s1.id==s2.id &amp;&amp; !strcmp(s1.name,s2.name) &amp;&amp; s1.grade==s2.grade</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead"><span class="bt">2. 구조체 배열 · 함수 전달 완성 템플릿</span><span class="badge">손코딩 핵심</span></div>
+          <div class="bbody">
+            <div class="sub-h">① 구조체 정의 + 배열 입력·탐색·출력</div>
+<pre>typedef struct {
+  int id;
+  char name[20];
+  double grade;
+} Student;
+
+Student list[3];
+for (int i = 0; i &lt; 3; i++) {
+  if (scanf("%d %19s %lf", &amp;list[i].id, list[i].name, &amp;list[i].grade) != 3)
+    return 1;
+}
+int best = 0;
+for (int i = 1; i &lt; 3; i++) {
+  if (list[i].grade &gt; list[best].grade) best = i;
+}
+printf("최고점: %s (%.2f)\n", list[best].name, list[best].grade);</pre>
+            <div class="sub-h">② 구조체와 함수 3가지 패턴 (값 반환 · 원본 수정 · 읽기 전용)</div>
+<pre>// (1) 값 전달 &amp; 값 반환 (교안 POINT translate / 12주차 복소수)
+Student make_stu(int id, const char *name, double g) {
+  Student r;
+  r.id = id;
+  strncpy(r.name, name, sizeof(r.name) - 1);
+  r.name[sizeof(r.name) - 1] = '\0';
+  r.grade = g;
+  return r;
+}
+// (2) 포인터 전달: 원본 수정 가능 (호출: raise_grade(&amp;list[0], 0.5);)
+void raise_grade(Student *p, double add) { p-&gt;grade += add; }
+// (3) const 포인터 전달: 복사 절약 + 수정 금지
+void print_stu(const Student *p) {
+  printf("%d %s %.2f\n", p-&gt;id, p-&gt;name, p-&gt;grade);
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">3. 공용체(<code>union</code>) · 열거형(<code>enum</code>) · <code>typedef</code></span><span class="badge">20강</span></div>
+          <div class="bbody">
+            <ul class="tight">
+              <li><strong>공용체 (<code>union</code>)</strong>: 모든 멤버가 <strong>같은 메모리 공유</strong>(크기 = 가장 큰 멤버 이상). 마지막 저장 멤버가 값 결정 → <strong>타입 필드(<code>type</code>)</strong>와 함께 <code>struct</code>로 묶어 <code>switch</code> 분기!
+<pre>struct Person {
+  int type;                   // 1:학번, 2:주민번호
+  union { int stu_no; char reg_no[15]; } id;
+};</pre>
+              </li>
+              <li><strong>열거형 (<code>enum</code>)</strong>: 정수 기호 상수. 첫 생략값 = <strong><code>0</code></strong>, 이후 생략값 = <strong>바로 앞 값 + 1</strong>. 중복값 가능(단 같은 <code>switch</code>에 중복 <code>case</code> 불가).</li>
+              <li><strong><code>typedef</code></strong>: 자료형 별칭. <code>typedef struct point { int x, y; } POINT;</code> / 배열 별칭 <code>typedef float VECTOR[2];</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="trap-box">
+          <div class="trap-head"><span>★ 구조체·공용체·열거형 단계 추적표</span><span>STEP TRACE</span></div>
+          <div class="trap-body">
+            <div class="titem">
+              <span class="tnum">추적1</span> <strong>값 전달 vs 포인터 전달 (<code>S a = {1, "Kim"};</code>)</strong>
+              <table style="margin-top:0.45mm;">
+                <tr><th>호출 코드</th><th>함수 내부 동작</th><th>호출 후 <code>a.id</code></th></tr>
+                <tr><td><code>void f(S s){ s.id=2; }</code> → <code>f(a);</code></td><td>복사본 <code>s.id</code>만 2</td><td class="t-c"><strong>1</strong> (원본 유지)</td></tr>
+                <tr><td><code>void g(S *p){ p-&gt;id=3; }</code> → <code>g(&amp;a);</code></td><td>원본 <code>a.id</code>를 3</td><td class="t-c"><strong>3</strong> (원본 변경!)</td></tr>
+              </table>
+            </div>
+            <div class="titem">
+              <span class="tnum">추적2</span> <strong>구조체 대입 — 배열 멤버 독립 복사!</strong>
+<pre>S a = {1, "Kim"}, b = a;
+b.name[0] = 'L';
+printf("%s %s", a.name, b.name);</pre>
+              → <span class="out">Kim Lim</span> (구조체 <code>=</code>는 내부 <code>char[]</code>도 별도 복사!)
+            </div>
+            <div class="titem">
+              <span class="tnum">추적3</span> <strong><code>union</code> 덮어쓰기 &amp; <code>enum</code> 값 추적 (20강)</strong><br>
+              • <code>union U{int i; char c;} u; u.c='A'; printf("%c ",u.c); u.i=10000; printf("%d",u.i);</code> → <span class="out">A 10000</span> (MSVC <code>sizeof(u)==4</code>)<br>
+              • <code>enum E { A, B = 5, C, D = 5, F };</code> → <code>A,B,C,D,F =</code> <span class="out">0 5 6 5 6</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead light"><span class="bt">4. 12주차 실습 핵심 코드 (Prob4 복소수 · Prob5 블랙잭 52장)</span></div>
+          <div class="bbody">
+<pre>// Prob4 복소수 곱: (a+bi)(c+di) = (ac-bd) + (ad+bc)i
+// (1+2i)*(3+4i) → -5.00 + 10.00i | 나눗셈: D=c*c+d*d (D==0 체크!)
+// Prob5 카드 52장 초기화 (deck[12]=13c, deck[13]=1d)
+struct card deck[52];
+char suits[4] = {'c', 'd', 'h', 's'};
+int idx = 0;
+for (int i = 0; i &lt; 4; i++)
+  for (int j = 1; j &lt;= 13; j++) {
+    deck[idx].suit = suits[i];  deck[idx].value = j;  idx++;
+  }
+// 2장 블랙잭(Prob5): J/Q/K→10, A→11, 합&gt;21이고 A 있으면 -10 (A+A=12, A+K=21)</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pfoot">
+    <span>C언어 기말 초보자 맞춤형 실전 공략집</span>
+    <div class="minimap"><span class="mm">1선수</span><span class="mm">2배열</span><span class="mm">3포인터1</span><span class="mm">4포인터2</span><span class="mm">5문자열</span><span class="mm on">6구조체</span><span class="mm">7파일1</span><span class="mm">8파일2</span><span class="mm">9동적</span><span class="mm">10실전</span></div>
+    <span>Page 6 / 10 (3장 뒷면)</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 7 ==================== -->
+<section class="page">
+  <div class="phead">
+    <div class="pnum">P07<span>4장 앞면</span></div>
+    <div class="ptitle-wrap">
+      <div class="ptitle">텍스트 파일 입출력 (21강): 파일 모드 · 읽기/쓰기 완성 코드 · EOF/feof 단계 추적</div>
+      <div class="psub">5단계 파일 처리 공식, 끝까지 읽기 3대 패턴, fgets 분할·while(!feof) 중복출력 함정 완전 분해</div>
+    </div>
+    <div class="ptag">21강 기말</div>
+  </div>
+
+  <div class="pbody">
+    <div class="guide">
+      <div class="guide-title"><span>▶ 텍스트 파일 손코딩 5단계 풀이 매뉴얼</span><span>언제? "파일에 저장", "파일에서 성적 읽기", "복사·검색"</span></div>
+      <div class="steps-line">① FILE *fp = fopen("이름", "모드") → ② if (fp == NULL) return 1; → ③ 반복문 읽기/쓰기(반환값 조건!) → ④ fclose(fp) → ⑤ 검산</div>
+      <strong>모드 선택법</strong>: 읽기 <code>"r"</code> / 새로 쓰기 <code>"w"</code>(기존 삭제!) / 뒤에 덧붙이기 <code>"a"</code> · <strong>흔한 실수</strong>: <span class="bx">X</span> <code>NULL</code> 검사 생략 · <span class="bx">X</span> <code>char c = fgetc(fp)</code>(반드시 <code>int</code>!) · <span class="bx">X</span> <strong><code>while (!feof(fp))</code></strong> 사용!
+    </div>
+
+    <div class="grid2">
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">1. <code>fopen()</code> 모드표 &amp; 텍스트 입출력 함수 요약</span><span class="badge">21강</span></div>
+          <div class="bbody">
+            <table>
+              <tr><th>모드</th><th>기능</th><th>파일 있을 때</th><th>파일 없을 때</th></tr>
+              <tr><td class="t-c"><strong><code>"r"</code> / <code>"r+"</code></strong></td><td>읽기 / 읽기·쓰기</td><td>기존 보존</td><td><strong>실패 (<code>NULL</code>)</strong></td></tr>
+              <tr><td class="t-c"><strong><code>"w"</code> / <code>"w+"</code></strong></td><td>쓰기 / 읽기·쓰기</td><td><strong>기존 삭제(0B)</strong></td><td>새 파일 생성</td></tr>
+              <tr><td class="t-c"><strong><code>"a"</code> / <code>"a+"</code></strong></td><td>추가 / 읽기·추가</td><td>보존, <strong>항상 끝 쓰기</strong></td><td>새 파일 생성</td></tr>
+            </table>
+            <div class="note-strip" style="margin-bottom:0.7mm;">
+              • 표준 스트림: <code>stdin</code>/<code>stdout</code>/<code>stderr</code>. Windows 텍스트(MSVC <code>t</code> 확장)는 <code>\n</code>↔<code>\r\n(CRLF)</code> 변환.<br>
+              • <strong><code>+</code> 전환 규칙</strong>: 쓰기→읽기: <code>fflush</code> 또는 위치이동(<code>fseek</code>/<code>rewind</code>) / 읽기→쓰기: EOF 직후 아니면 위치이동 필수(읽기 뒤 <code>fflush</code>는 UB!).
+            </div>
+            <table>
+              <tr><th>함수 요약 (<code>&lt;stdio.h&gt;</code>)</th><th>반환값 · 핵심 주의</th></tr>
+              <tr><td><code>fopen(path, mode)</code></td><td>성공 <code>FILE*</code>, 실패 <strong><code>NULL</code></strong></td></tr>
+              <tr><td><code>fclose(fp)</code> / <code>remove(path)</code></td><td>성공 <strong><code>0</code></strong> (실패: <code>fclose</code>=<code>EOF</code>, <code>remove</code>≠0)</td></tr>
+              <tr><td><code>int fgetc(fp)</code> / <code>fputc(c,fp)</code></td><td>문자값(<code>int</code>), 끝/오류 <strong><code>EOF</code></strong>(음수 <code>int</code>, MSVC -1)</td></tr>
+              <tr><td><code>char *fgets(s, n, fp)</code></td><td>성공 <code>s</code>, 끝/오류 <strong><code>NULL</code></strong>. 최대 <code>n-1</code>자+<code>'\0'</code>, <strong><code>'\n'</code> 보존</strong>!</td></tr>
+              <tr><td><code>int fputs(s, fp)</code></td><td>오류 시 <code>EOF</code>. <strong>줄바꿈 자동 추가 X</strong>!</td></tr>
+              <tr><td><code>int fscanf(fp, fmt, …)</code></td><td>성공 대입 개수(변환 전 입력 실패 <code>EOF</code>, 첫 형식 불일치 <code>0</code>)</td></tr>
+              <tr><td><code>int fprintf(fp, fmt, …)</code></td><td>출력 문자 수 (오류 시 음수)</td></tr>
+              <tr><td><code>feof(fp)</code> / <code>ferror(fp)</code></td><td>파일 끝/오류 표시자 켜지면 0 이외</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead"><span class="bt">2. 텍스트 파일 쓰기 &amp; 끝까지 읽기 완성 코드</span><span class="badge">생략 없음</span></div>
+          <div class="bbody">
+            <div class="sub-h">① 파일에 쓰기 (<code>fprintf</code>) &amp; 닫기</div>
+<pre>FILE *fp = fopen("score.txt", "w");
+if (fp == NULL) { printf("열기 실패\n"); return 1; }
+fprintf(fp, "%d %s %.1f\n", 101, "Kim", 95.5);
+fclose(fp);</pre>
+            <div class="sub-h">② 끝까지 읽기 3대 정석 패턴 (문제에 맞춰 선택!)</div>
+<pre>// [패턴 A] 한 글자씩 읽기 — 반환형 int 필수!
+int c;
+while ((c = fgetc(fp)) != EOF) putchar(c);
+
+// [패턴 B] 한 줄씩 읽기 — 복사 &amp; 단어검색 (각 줄 255B 이내 전제)
+char buf[256];
+int line = 0;
+while (fgets(buf, sizeof(buf), fp) != NULL) {
+  line++;
+  fputs(buf, out);                    // 복사할 때
+  if (strstr(buf, word) != NULL)      // 검색할 때
+    printf("%d행: %s", line, buf);
+}
+
+// [패턴 C] 서식(학번 이름 점수) 읽기 &amp; 평균 집계
+int id, cnt = 0;  char name[20];  double score, sum = 0.0;
+while (fscanf(fp, "%d %19s %lf", &amp;id, name, &amp;score) == 3) {
+  sum += score;  cnt++;
+}
+if (cnt &gt; 0) printf("평균 = %.2f\n", sum / cnt);</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="trap-box">
+          <div class="trap-head"><span>★ 텍스트 파일 단계별 실행 추적표 (함정 3선)</span><span>STEP TRACE</span></div>
+          <div class="trap-body">
+            <div class="titem">
+              <span class="tnum">추적1</span> <strong><code>fgets(b, 4, fp)</code> 긴 줄 분할 추적!</strong><br>
+              파일 내용: <code>ABCD\nE</code> (실제 줄바꿈) / <code>while(fgets(b,4,fp)!=NULL) printf("[%s]",b);</code>
+              <table style="margin-top:0.45mm;">
+                <tr><th>회차</th><th>읽은 문자 (최대 4-1=3자)</th><th>버퍼 <code>b</code> 내용</th><th>출력</th></tr>
+                <tr><td class="t-c">1</td><td><code>'A','B','C'</code></td><td><code>{'A','B','C','\0'}</code></td><td><code>[ABC]</code></td></tr>
+                <tr><td class="t-c">2</td><td><code>'D','\n'</code> (개행에서 중단!)</td><td><code>{'D','\n','\0'}</code></td><td><code>[D</code>↵<code>]</code></td></tr>
+                <tr><td class="t-c">3</td><td><code>'E'</code> (파일 끝)</td><td><code>{'E','\0'}</code></td><td><code>[E]</code></td></tr>
+                <tr><td class="t-c">4</td><td>읽을 문자 없음 → <code>NULL</code></td><td>종료</td><td><span class="out">[ABC][D\n][E]</span></td></tr>
+              </table>
+            </div>
+
+            <div class="titem">
+              <span class="tnum">추적2</span> <strong><code>while (!feof(fp))</code> 마지막 값 2번 출력 함정!!</strong><br>
+              파일 내용: <code>10 30\n</code> (끝 개행 있음!) / <code>while(!feof(fp)){ fscanf(fp,"%d",&amp;x); printf("%d ",x); }</code>
+              <table style="margin-top:0.45mm;">
+                <tr><th>회차</th><th>진입 시 feof</th><th>fscanf 결과</th><th>변수 x</th><th>화면 출력</th></tr>
+                <tr><td class="t-c">1</td><td class="t-c">0 (진입)</td><td>성공 (1)</td><td class="t-c">10</td><td><code>10 </code></td></tr>
+                <tr><td class="t-c">2</td><td class="t-c">0 (진입)</td><td>성공 (1), <code>\n</code> 남아 feof=0!</td><td class="t-c">30</td><td><code>30 </code></td></tr>
+                <tr><td class="t-c">3</td><td class="t-c"><strong>0 (또 진입!)</strong></td><td><strong>실패(EOF)</strong> → x 안 바뀜!</td><td class="t-c"><strong>30 유지!</strong></td><td><strong><code>30 </code> (중복!)</strong></td></tr>
+                <tr><td class="t-c">4</td><td class="t-c">≠0 (종료)</td><td>-</td><td>-</td><td><span class="out">10 30 30 </span></td></tr>
+              </table>
+              ※ 단, 파일이 <code>"10 30"</code>처럼 <strong>개행 없이 끝나면</strong> 2회차에 EOF가 켜져 <code>10 30</code>만 출력! (시험 문제의 끝 개행 유무 확인!)
+            </div>
+
+            <div class="titem">
+              <span class="tnum">추적3</span> <strong><code>fscanf</code> 형식 불일치 &amp; <code>"a+"</code> 쓰기 위치</strong><br>
+              • 파일 <code>"X"</code>에 <code>int r = fscanf(fp,"%d",&amp;x);</code> → <code>r=0, feof=0</code> (<code>!=EOF</code> 조건이면 무한루프!)<br>
+              • 기존 <code>"AB"</code>를 <code>"a+"</code>로 열고 <code>fseek(fp,0,SEEK_SET); fputc('X',fp);</code> → 결과: <span class="out">ABX</span> (추가 모드는 무조건 끝!)
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead light"><span class="bt">3. 텍스트 파일 틀린 코드 vs 올바른 코드</span></div>
+          <div class="bbody">
+            <div class="ox-grid" style="margin-top:0;">
+              <div class="ox-bad">
+                <span class="ox-lbl"><span class="bx">X</span> 감점·오동작 코드</span>
+                • <code>char c; while((c=fgetc(fp))!=EOF)</code><br>
+                (0xFF 바이트와 EOF 혼동!)<br>
+                • <code>while (!feof(fp)) { fscanf(...); }</code><br>
+                (마지막 줄 중복 처리 위험!)<br>
+                • <code>fopen</code> 뒤 <code>NULL</code> 검사·<code>fclose</code> 생략
+              </div>
+              <div class="ox-good">
+                <span class="ox-lbl"><span class="bo">O</span> 만점 정석 코드</span>
+                • <code>int c; while((c=fgetc(fp))!=EOF)</code><br>
+                (반드시 <code>int</code>로 받아 비교!)<br>
+                • <code>while (fscanf(fp,"%d",&amp;x) == 1)</code><br>
+                (반환값 == 읽을 항목 개수!)<br>
+                • <code>if (fp == NULL) return 1;</code> &amp; <code>fclose(fp);</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pfoot">
+    <span>C언어 기말 초보자 맞춤형 실전 공략집</span>
+    <div class="minimap"><span class="mm">1선수</span><span class="mm">2배열</span><span class="mm">3포인터1</span><span class="mm">4포인터2</span><span class="mm">5문자열</span><span class="mm">6구조체</span><span class="mm on">7파일1</span><span class="mm">8파일2</span><span class="mm">9동적</span><span class="mm">10실전</span></div>
+    <span>Page 7 / 10 (4장 앞면)</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 8 ==================== -->
+<section class="page">
+  <div class="phead">
+    <div class="pnum">P08<span>4장 뒷면</span></div>
+    <div class="ptitle-wrap">
+      <div class="ptitle">이진 파일 입출력 (22강): fread · fwrite · 파일 위치 이동(fseek/ftell/rewind) · 추적</div>
+      <div class="psub">초보자가 가장 헷갈리는 인자 순서·반환값(항목 수)·오프셋(0-based) 계산을 단계표로 완전 정복</div>
+    </div>
+    <div class="ptag">22강 기말</div>
+  </div>
+
+  <div class="pbody">
+    <div class="guide">
+      <div class="guide-title"><span>▶ 이진 파일 &amp; 임의접근 6단계 풀이 매뉴얼</span><span>언제? "이진(binary) 저장/읽기", "i번째 레코드 찾기/수정", "파일 크기"</span></div>
+      <div class="steps-line">① 모드에 b 붙이기("wb","rb","r+b") → ② NULL 검사 → ③ fread/fwrite(주소, 1개크기, 개수, fp) → ④ 필요 시 fseek(fp, 오프셋, 기준) → ⑤ fclose(fp) → ⑥ 검산</div>
+      <strong>인자 순서 암기</strong>: <code>fwrite(&amp;변수, sizeof(변수), 개수, fp)</code> — <strong><code>fp</code>가 맨 뒤!</strong> 반환값은 바이트 수가 아니라 <strong>"읽고 쓴 항목 개수"</strong>! · <strong>수정 포인트</strong>: 레코드 <code>i</code>번째(0-based!) 오프셋 = <code>(long)(i * sizeof(REC))</code>.
+    </div>
+
+    <div class="grid2">
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">1. 텍스트 vs 이진 비교 &amp; 함수 전체표 (<code>&lt;stdio.h&gt;</code>)</span><span class="badge">22강</span></div>
+          <div class="bbody">
+            <table>
+              <tr><th>구분</th><th>텍스트 (<code>r/w/a</code>)</th><th>이진 (<code>rb/wb/ab/r+b</code>)</th></tr>
+              <tr><td>저장 방식</td><td>문자·줄 단위 (<code>\n</code>↔<code>\r\n</code> 변환)</td><td>메모리 바이트 그대로 (변환 X)</td></tr>
+              <tr><td>주 함수</td><td><code>fprintf/fscanf/fgets/fgetc</code></td><td><strong><code>fwrite / fread</code></strong> + <code>fseek</code></td></tr>
+              <tr><td>주의점</td><td>임의 오프셋 비이식적</td><td><strong>포인터 멤버 구조체 저장 금지</strong>(주소만 저장!)</td></tr>
+            </table>
+            <table style="margin-top:0.7mm;">
+              <tr><th>함수 원형</th><th>반환값 · 핵심 규칙</th></tr>
+              <tr><td><code>size_t fread(void *buf, size_t sz, size_t cnt, FILE *fp)</code></td><td>읽은 <strong>완전한 항목 수</strong> (<code>sz==1</code>일 때만 바이트 수!)</td></tr>
+              <tr><td><code>size_t fwrite(const void *buf, size_t sz, size_t cnt, FILE *fp)</code></td><td>쓴 항목 수 (<code>sz&gt;0,cnt&gt;0</code>에서 <code>&lt; cnt</code>면 오류)</td></tr>
+              <tr><td><code>int fseek(FILE *fp, long off, int origin)</code></td><td>성공 <strong><code>0</code></strong>, 실패 ≠0. 성공 시 <strong>EOF 해제</strong>.<br><code>SEEK_SET</code>(처음,0) / <code>SEEK_CUR</code>(현재,1) / <code>SEEK_END</code>(끝,2) [MSVC값]</td></tr>
+              <tr><td><code>long ftell(FILE *fp)</code></td><td>이진 파일 현재 바이트 위치 (실패 <code>-1L</code>)</td></tr>
+              <tr><td><code>void rewind(FILE *fp)</code></td><td>처음(0)으로 이동 + <strong>EOF·오류 표시자 리셋</strong></td></tr>
+              <tr><td><code>fflush(fp)</code> / <code>setbuf(fp,buf)</code></td><td>출력 버퍼 비움(입력 스트림 <code>fflush</code>는 UB!) / 버퍼 설정</td></tr>
+            </table>
+            <div class="note-strip">
+              <strong>파일 크기 구하기(일반 이진 파일)</strong>:<br>
+              <code>if (fseek(fp, 0, SEEK_END) == 0) { long sz = ftell(fp); rewind(fp); }</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead"><span class="bt">2. 이진 파일 핵심 완성 손코딩 템플릿</span><span class="badge">생략 없음</span></div>
+          <div class="bbody">
+            <div class="sub-h">① 구조체 배열 이진 저장 &amp; 읽기</div>
+<pre>// 쓰기 ("wb")
+FILE *fp = fopen("stu.bin", "wb");
+if (fp == NULL) return 1;
+fwrite(table, sizeof(table[0]), 3, fp);
+fclose(fp);
+
+// 읽기 ("rb") — 1개씩 끝까지 읽기
+fp = fopen("stu.bin", "rb");
+if (fp == NULL) return 1;
+Student s;
+while (fread(&amp;s, sizeof(s), 1, fp) == 1) {
+  printf("%d %s\n", s.id, s.name);
+}
+fclose(fp);</pre>
+            <div class="sub-h">② 바이너리(이미지) 복사 — 마지막 조각 <code>n</code>바이트만 쓰기!</div>
+<pre>unsigned char buf[1024];
+size_t n;
+while ((n = fread(buf, 1, sizeof(buf), in)) &gt; 0) {
+  if (fwrite(buf, 1, n, out) != n) break; // sizeof(buf) 금지! 반드시 n!
+}</pre>
+            <div class="sub-h">③ i번째 레코드 제자리 수정 (<code>"r+b"</code>, <code>i &gt;= 0</code> 전제)</div>
+<pre>FILE *fp = fopen("stu.bin", "r+b"); // "w+b"는 기존 삭제됨!
+if (fp == NULL) return 1;
+if (fseek(fp, (long)(i * sizeof(Student)), SEEK_SET) == 0)
+  fwrite(&amp;updated, sizeof(Student), 1, fp);
+fclose(fp);</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="trap-box">
+          <div class="trap-head"><span>★ 파일 위치 이동 &amp; fread 단계별 추적표</span><span>STEP TRACE</span></div>
+          <div class="trap-body">
+            <div class="titem">
+              <span class="tnum">추적1</span> <strong><code>fseek</code> + <code>fgetc</code> + <code>ftell</code> (교안 22강 p.28)</strong><br>
+              파일 내용: <code>ABCDEFGHIJKLMNOPQRSTUVWXYZ</code> (26B, 인덱스 0~25)
+              <table style="margin-top:0.45mm;">
+                <tr><th>실행 코드</th><th>이동 후 위치</th><th>읽은 문자</th><th>읽기 후 ftell</th></tr>
+                <tr><td><code>fseek(fp, 3, SEEK_SET);</code></td><td class="t-c">3 (<code>'D'</code> 앞)</td><td class="t-c">-</td><td class="t-c">3</td></tr>
+                <tr><td><code>c1 = fgetc(fp);</code></td><td class="t-c">3 → 4</td><td class="t-c"><strong><code>'D'</code></strong></td><td class="t-c">4</td></tr>
+                <tr><td><code>fseek(fp, -1, SEEK_END);</code></td><td class="t-c">25 (<code>'Z'</code> 앞)</td><td class="t-c">-</td><td class="t-c">25</td></tr>
+                <tr><td><code>c2 = fgetc(fp);</code></td><td class="t-c">25 → 26</td><td class="t-c"><strong><code>'Z'</code></strong></td><td class="t-c"><strong>26</strong></td></tr>
+              </table>
+              → 출력: <span class="out">DZ 26</span> (0번=<code>'A'</code>, 끝에서 -1=<code>'Z'</code>! 읽으면 위치가 +1 자동 전진!)
+            </div>
+
+            <div class="titem">
+              <span class="tnum">추적2</span> <strong><code>fread</code> 반환값(항목 수) vs 불완전 항목 함정!</strong>
+              <table style="margin-top:0.45mm;">
+                <tr><th>파일 크기</th><th>호출 코드</th><th>반환값</th><th>ftell</th><th>이유</th></tr>
+                <tr><td class="t-c">20B (int 5개)</td><td><code>fread(a, 4, 5, fp)</code></td><td class="t-c"><strong>5</strong></td><td class="t-c">20</td><td>20이 아니라 항목 수 5!</td></tr>
+                <tr><td class="t-c"><strong>6B</strong></td><td><code>fread(b, 4, 2, fp)</code></td><td class="t-c"><strong>1</strong></td><td class="t-c">6</td><td>완전한 4B 항목 1개만 인정(feof≠0)</td></tr>
+                <tr><td class="t-c"><strong>6B</strong></td><td><code>fread(b, 1, 8, fp)</code></td><td class="t-c"><strong>6</strong></td><td class="t-c">6</td><td>1B 단위라 6개 모두 인정</td></tr>
+              </table>
+            </div>
+
+            <div class="titem">
+              <span class="tnum">추적3</span> <strong><code>rewind()</code>의 <code>feof</code> 리셋 추적 (파일 내용: <code>Q</code> 1B)</strong>
+<pre>fgetc(fp);           // 'Q' 읽음 (위치=1, feof==0)
+fgetc(fp);           // 끝 도달 → EOF 반환, feof!=0
+printf("%d ", !!feof(fp)); // 1
+rewind(fp);          // 위치=0, feof==0 리셋!
+int c = fgetc(fp);
+printf("%d %c", !!feof(fp), c);</pre>
+              → <span class="out">1 0 Q</span>
+            </div>
+
+            <div class="titem">
+              <span class="tnum">추적4</span> <strong>구조체 레코드 0-based 임의 접근</strong><br>
+              학번 <code>1, 2, 3</code>이 차례로 저장된 파일에서 <code>fseek(fp, (long)(1 * sizeof(rec)), SEEK_SET);</code> 후 <code>fread</code> → 0번=1, <strong>1번=2</strong>, 2번=3 ⇒ <span class="out">2</span>! (방금 읽은 레코드를 덮어쓰려면 <code>fseek(fp, -(long)sizeof(rec), SEEK_CUR);</code>로 한 칸 뒤로!)
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead light"><span class="bt">3. 교안 특수 알고리즘 (RLE · XOR) &amp; <code>r+b</code> 전환 규칙</span></div>
+          <div class="bbody">
+            <ul class="tight">
+              <li><strong>RLE 압축 (22강)</strong>: 문자가 바뀔 때 <code>(연속횟수, 이전문자)</code> 출력 + EOF 시 마지막 묶음 출력! 예: <code>aaaaaacccccyxx</code> → <strong><code>6a5c1y2x</code></strong></li>
+              <li><strong>XOR 파일 암호화 (22강)</strong>: <code>buf[i] ^= key[i % 10];</code> (같은 키로 2번 실행 시 복호화!)</li>
+              <li><strong><code>r+b</code> 전환 규칙</strong>: 쓰기→읽기는 <code>fflush</code>/<code>fseek</code>/<code>rewind</code> 필요! 읽기→쓰기는 EOF 직후가 아니면 <code>fseek</code>/<code>rewind</code> 필수(읽기 직후 <code>fflush</code>는 ISO C UB!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pfoot">
+    <span>C언어 기말 초보자 맞춤형 실전 공략집</span>
+    <div class="minimap"><span class="mm">1선수</span><span class="mm">2배열</span><span class="mm">3포인터1</span><span class="mm">4포인터2</span><span class="mm">5문자열</span><span class="mm">6구조체</span><span class="mm">7파일1</span><span class="mm on">8파일2</span><span class="mm">9동적</span><span class="mm">10실전</span></div>
+    <span>Page 8 / 10 (4장 뒷면)</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 9 ==================== -->
+<section class="page">
+  <div class="phead">
+    <div class="pnum">P09<span>5장 앞면</span></div>
+    <div class="ptitle-wrap">
+      <div class="ptitle">동적 메모리 할당 &amp; 연결 리스트 (23~24강): 구조체 동적배열 · 2D 동적배열 · 리스트</div>
+      <div class="psub">초보자 약점 집중 보강 · 메모리 4영역, malloc→입력→해제 전체 흐름, 2차원 역순 해제, 연결 리스트 추적</div>
+    </div>
+    <div class="ptag">23~24강 기말</div>
+  </div>
+
+  <div class="pbody">
+    <div class="guide">
+      <div class="guide-title"><span>▶ 동적 구조체 배열 문제 8단계 풀이 매뉴얼</span><span>언제? "실행 중 N 입력받아 N개 저장(성적·영화·도서)"</span></div>
+      <div class="steps-line">① 구조체 정의 → ② 개수 n 입력 → ③ malloc(n * sizeof(T)) → ④ NULL 검사 → ⑤ for 입력(절대 생략 X!) → ⑥ 계산 → ⑦ 출력 → ⑧ free(p); p=NULL;</div>
+      <strong>초보자 핵심 약점 차단</strong>: <span class="bx">X</span> <code>malloc</code> 직후 입력 없이 바로 출력(쓰레기값!) · <span class="bx">X</span> <code>p = realloc(p, sz)</code>(실패 시 기존 주소 유실!) → <span class="bo">O</span> 반드시 임시 포인터 <code>q</code>로 검사 후 <code>p = q</code>!
+    </div>
+
+    <div class="grid2">
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">1. 메모리 4영역 · <code>&lt;stdlib.h&gt;</code> 4대 함수 · 4대 버그</span><span class="badge">23강</span></div>
+          <div class="bbody">
+            <div class="note-strip" style="margin-top:0; margin-bottom:0.7mm;">
+              <strong>메모리 4영역</strong>: <strong>코드</strong>(명령어) | <strong>데이터</strong>(전역·<code>static</code>) | <strong>힙</strong>(<code>malloc</code>~<code>free</code>) | <strong>스택</strong>(지역·매개변수)
+            </div>
+            <table>
+              <tr><th>함수 원형</th><th>초기화</th><th>핵심 주의</th></tr>
+              <tr><td><code>void *malloc(size_t bytes)</code></td><td><strong>쓰레기값</strong></td><td>인자=<strong>총 바이트</strong>(<code>n*sizeof(T)</code>), 실패 <code>NULL</code></td></tr>
+              <tr><td><code>void *calloc(size_t cnt, size_t sz)</code></td><td><strong>전 비트 0</strong></td><td>인자 2개(개수, 크기). <code>int</code> 배열 모두 <code>0</code></td></tr>
+              <tr><td><code>void *realloc(void *p, size_t bytes)</code></td><td>min 보존,<br>추가 쓰레기</td><td><code>bytes&gt;0</code> 실패 시 <code>NULL</code> &amp; <strong>기존 유지</strong>! 반드시 임시포인터 <code>q</code>로 받기!</td></tr>
+              <tr><td><code>void free(void *p)</code></td><td>-</td><td><code>free(NULL)</code> 안전. 해제 후 <code>p = NULL;</code> 습관!</td></tr>
+            </table>
+            <div class="ox-grid">
+              <div class="ox-bad">
+                <span class="ox-lbl"><span class="bx">X</span> 4대 메모리 버그</span>
+                • 누수: <code>free</code> 누락 / <code>p=malloc</code> 덮어쓰기<br>
+                • 댕글링: <code>free(p); printf("%d",*p);</code><br>
+                • 이중해제: <code>free(p); free(p);</code> (UB)<br>
+                • 잘못된 주소: <code>free(p+1)</code>, <code>free(&amp;x)</code>
+              </div>
+              <div class="ox-good">
+                <span class="ox-lbl"><span class="bo">O</span> 안전한 realloc (<code>new_sz &gt; 0</code>)</span>
+                <code>int *q = realloc(p, new_sz);</code><br>
+                <code>if (q == NULL) { free(p); exit(1); }</code><br>
+                <code>p = q; // 성공 확인 후 갱신!</code><br>
+                (크기 0이면 <code>free(p); p=NULL;</code> 별도 처리)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead"><span class="bt">2. 동적 구조체 배열 &amp; 2차원 동적 배열 완성 코드</span><span class="badge">생략 없음</span></div>
+          <div class="bbody">
+            <div class="sub-h">① 동적 구조체 배열 — 24강 영화 관리 패턴 (MSVC <code>gets_s</code>, 49B 이내)</div>
+<pre>typedef struct { char title[50]; double rating; } Movie;
+int n;
+if (scanf("%d", &amp;n) != 1 || n &lt;= 0) return 1;
+Movie *m = (Movie *)malloc((size_t)n * sizeof(Movie));
+if (m == NULL) return 1;
+for (int i = 0; i &lt; n; i++) {
+  int c; while ((c = getchar()) != '\n' &amp;&amp; c != EOF) {} // '\n' 제거!
+  if (!gets_s(m[i].title, sizeof(m[i].title)) ||
+      scanf("%lf", &amp;m[i].rating) != 1) { free(m); return 1; }
+}
+for (int i = 0; i &lt; n; i++)
+  printf("%s: %.1f\n", m[i].title, m[i].rating);
+free(m);  m = NULL;</pre>
+            <div class="sub-h">② 2차원 동적 배열 <code>int **img</code> 할당 &amp; 역순 해제 (23강)</div>
+<pre>if (rows &lt;= 0 || cols &lt;= 0) return 1;
+int **img = (int **)malloc((size_t)rows * sizeof(int *));
+if (img == NULL) return 1;
+for (int i = 0; i &lt; rows; i++) {
+  img[i] = (int *)malloc((size_t)cols * sizeof(int));
+  if (img[i] == NULL) { while (i--) free(img[i]); free(img); return 1; }
+}
+// 해제 순서 필수(각 행 먼저 → 마지막에 img!)
+for (int i = 0; i &lt; rows; i++) free(img[i]);
+free(img);</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">3. 24강 연결 리스트 (Linked List) 완전 템플릿</span><span class="badge">24강 심화</span></div>
+          <div class="bbody">
+            <ul class="tight">
+              <li><strong>구조</strong>: 노드 = <code>data</code> + 다음 주소 <code>link</code>. 첫 노드 <code>head</code>, 끝 노드 <code>link == NULL</code>, 빈 리스트 <code>head == NULL</code>. (배열: O(1) 접근·고정크기 vs 리스트: O(n) 순차·동적크기·링크 수정으로 삽입/삭제)</li>
+            </ul>
+<pre>typedef struct NODE { int data; struct NODE *link; } NODE;
+
+// ① 새 노드 생성 헬퍼
+NODE *make_node(int val) {
+  NODE *n = (NODE *)malloc(sizeof(NODE));
+  if (n == NULL) exit(1);
+  n-&gt;data = val;  n-&gt;link = NULL;
+  return n;
+}
+// ②~⑤는 용도별 독립 조각 (매번 새 노드 n=make_node(값), a=기준, prev=꼬리)
+// [조각 ②] 맨 앞 삽입:
+n-&gt;link = head;  head = n;
+// [조각 ③] 꼬리 추가 (prev가 마지막 노드 유지):
+if (head == NULL) head = n; else prev-&gt;link = n;  prev = n;
+// [조각 ④] 노드 a 뒤에 n 삽입 (★ 순서 절대 고정!):
+n-&gt;link = a-&gt;link;  a-&gt;link = n;
+// [조각 ⑤] 맨 앞 삭제 / 노드 a 다음 삭제:
+if (head != NULL) { NODE *d = head; head = head-&gt;link; free(d); }
+if (a &amp;&amp; a-&gt;link) { NODE *d = a-&gt;link; a-&gt;link = d-&gt;link; free(d); }
+// ⑥ 전체 순회 &amp; 전체 해제 (★ free 전에 next 백업 필수!)
+for (NODE *p = head; p != NULL; p = p-&gt;link) printf("%d ", p-&gt;data);
+while (head != NULL) { NODE *next = head-&gt;link; free(head); head = next; }</pre>
+          </div>
+        </div>
+
+        <div class="trap-box">
+          <div class="trap-head"><span>★ 연결 리스트 &amp; 동적 할당 단계별 추적표</span><span>STEP TRACE</span></div>
+          <div class="trap-body">
+            <div class="titem">
+              <span class="tnum">추적1</span> <strong>리스트 중간 삽입·삭제 추적 (초기: <code>10(a) → 20 → NULL</code>)</strong>
+              <table style="margin-top:0.4mm;">
+                <tr><th>실행 단계</th><th>링크 변화</th><th>리스트 상태</th></tr>
+                <tr><td><code>n = make_node(15);</code></td><td><code>n-&gt;link = NULL</code></td><td><code>10 → 20 → NULL</code></td></tr>
+                <tr><td><code>n-&gt;link = a-&gt;link;</code></td><td><code>15</code>가 <code>20</code> 가리킴</td><td><code>10→20</code>, <code>15→20</code></td></tr>
+                <tr><td><code>a-&gt;link = n;</code></td><td><code>10</code>이 <code>15</code> 가리킴</td><td><strong><code>10 → 15 → 20 → NULL</code></strong></td></tr>
+                <tr><td><code>d=a-&gt;link; a-&gt;link=d-&gt;link; free(d);</code></td><td><code>10</code>이 <code>20</code> 가리킴, 15 해제</td><td><strong><code>10 → 20 → NULL</code></strong></td></tr>
+              </table>
+              <span class="bx">X</span> 순서 바꿔 <code>a-&gt;link=n; n-&gt;link=a-&gt;link;</code> 하면 <code>n-&gt;link=n</code>(자기 순환 + 20 유실)!
+            </div>
+            <div class="titem">
+              <span class="tnum">추적2</span> <strong><code>calloc</code> vs <code>malloc</code> &amp; 별칭 댕글링 &amp; <code>realloc</code> 확장</strong><br>
+              • <code>int *p=calloc(3,sizeof(int));</code> → 성공 시 <code>p[0],p[2]</code> = <span class="out">0 0</span> (<code>malloc</code>은 쓰레기값)<br>
+              • <code>int *q=p; free(p); p=NULL;</code> → <code>free(p)</code>는 안전(<code>free(NULL)</code>), <code>*q</code>는 <strong>댕글링 UB!</strong><br>
+              • 문자열 2배 확장(23강): <code>if(len+1&gt;=cap){ char *t=realloc(s,cap*2); if(!t){free(s);exit(1);} s=t; cap*=2; }</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pfoot">
+    <span>C언어 기말 초보자 맞춤형 실전 공략집</span>
+    <div class="minimap"><span class="mm">1선수</span><span class="mm">2배열</span><span class="mm">3포인터1</span><span class="mm">4포인터2</span><span class="mm">5문자열</span><span class="mm">6구조체</span><span class="mm">7파일1</span><span class="mm">8파일2</span><span class="mm on">9동적</span><span class="mm">10실전</span></div>
+    <span>Page 9 / 10 (5장 앞면)</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 10 ==================== -->
+<section class="page">
+  <div class="phead">
+    <div class="pnum">P10<span>5장 뒷면</span></div>
+    <div class="ptitle-wrap">
+      <div class="ptitle">실전 총공략: 문제→코드 대응표 · 통합 종합 완성 코드 · 10대 OX 오류 · 70분 운영</div>
+      <div class="psub">시험장에서 문제 읽고 5초 만에 풀이 페이지 찾기 + 고난도 통합 문제 방어 + 감점 방지 체크리스트</div>
+    </div>
+    <div class="ptag">실전 매뉴얼</div>
+  </div>
+
+  <div class="pbody">
+    <div class="box">
+      <div class="bhead"><span class="bt">1. 문제 표현 → 구현 문법 &amp; 바로 찾는 페이지 대응표</span><span class="badge">시험장 1번 지도</span></div>
+      <div class="bbody" style="padding:0.85mm 1.4mm;">
+        <table>
+          <tr><th style="width:34%;">시험 문제에 나오는 표현</th><th style="width:56%;">바로 떠올려야 할 C 구현 패턴</th><th style="width:10%; text-align:center;">페이지</th></tr>
+          <tr><td>"다음 코드의 실행 결과를 쓰시오"</td><td>변수·배열·포인터 표 그리기 → UB/미지정 체크 → P01(static·재귀)/P03(*p++)/P07(feof)/P08(fseek)</td><td class="t-c"><strong>P01·3·7·8</strong></td></tr>
+          <tr><td>"재귀 함수로 구하시오 (팩토리얼·GCD·하노이·2진수)"</td><td>종료 조건(<code>if(n&lt;=1)</code>) + 자기 호출(호출 앞/뒤 출력 순서 주의!)</td><td class="t-c"><strong>P01</strong></td></tr>
+          <tr><td>"N개 입력 / 합계·평균(%.2f)·최대·최소·개수"</td><td>고정 <code>int a[100]</code>(<code>#define N 100</code>) / 동적 <code>malloc</code> + <code>sum=0,cnt=0</code> + <code>(double)sum/n</code></td><td class="t-c"><strong>P02·P09</strong></td></tr>
+          <tr><td>"오름차순 정렬 / 정렬된 배열 탐색 / 행렬"</td><td>선택정렬(<code>least</code>+<code>tmp</code>) / 이진탐색(<code>low,high,mid</code>,-1) / <code>c[i][j]=0</code> 행렬곱</td><td class="t-c"><strong>P02</strong></td></tr>
+          <tr><td>"원본 변수를 바꾸는 함수 / 결과 2개 반환"</td><td>포인터 매개변수 <code>void f(int *px, double *py)</code> + 내부 <code>*px=...</code> + 호출 <code>f(&amp;a,&amp;b)</code></td><td class="t-c"><strong>P04</strong></td></tr>
+          <tr><td>"문자열 문자제거·역순·정렬 / 분리·검색·변환"</td><td><code>i,j</code> 분리+<strong><code>dst[j]='\0'</code></strong> / <code>strcmp&gt;0</code>+<code>strcpy</code> / <code>strtok</code>·<code>strchr</code>·<code>atoi</code>·<code>atof</code></td><td class="t-c"><strong>P05</strong></td></tr>
+          <tr><td>"학생·복소수 구조체 / union·enum 값 계산"</td><td><code>typedef struct{...} S;</code>(<code>;</code>!) + <code>s.x</code>/<code>p-&gt;x</code> / <code>union</code> 공유·<code>enum</code> 직전값+1</td><td class="t-c"><strong>P06</strong></td></tr>
+          <tr><td>"텍스트 파일 저장·읽기 / 이진·i번째 레코드"</td><td><code>fopen</code>→<code>NULL</code>→<code>fgets!=NULL</code>/<code>fscanf==개수</code> / <code>"wb"/"rb"/"r+b"</code>+<code>fread/fwrite</code>+<code>fseek</code></td><td class="t-c"><strong>P07·P08</strong></td></tr>
+          <tr><td>"실행 중 크기만큼 동적 할당 / 2D / 연결 리스트"</td><td><code>malloc/calloc/realloc</code>+<code>NULL</code>+입력+<code>free</code> / <code>int **img</code> / <code>NODE</code>(<code>n-&gt;link=a-&gt;link;a-&gt;link=n;</code>)</td><td class="t-c"><strong>P09</strong></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid2-w">
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">2. 통합 종합 완성 코드 (구조체+동적할당+파일) &amp; 요구사항 분해</span><span class="badge">고난도 방어</span></div>
+          <div class="bbody">
+<pre>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+/* [1] 구조체 정의 */
+typedef struct {
+  int id;
+  char name[20];
+  double score;
+} Student;
+
+int main(void) {
+  int n;
+  double sum = 0.0;                  /* [2] 변수 선언·초기화 */
+  if (scanf("%d", &amp;n) != 1 || n &lt;= 0) return 1;
+
+  /* [3] 동적 할당 + [4] 실패(NULL) 검사 */
+  Student *a = (Student *)malloc((size_t)n * sizeof(Student));
+  if (a == NULL) return 1;
+
+  /* [5] 반복문 입력 + [6] 계산 로직 */
+  for (int i = 0; i &lt; n; i++) {
+    if (scanf("%d %19s %lf", &amp;a[i].id, a[i].name, &amp;a[i].score) != 3) {
+      free(a); return 1;
+    }
+    sum += a[i].score;
+  }
+  /* [7] 결과 출력 */
+  printf("평균: %.2f\n", sum / n);
+
+  /* [8] 파일 처리 (열기 → NULL검사 → 쓰기 → 닫기) */
+  FILE *fp = fopen("out.txt", "w");
+  if (fp == NULL) { free(a); return 1; }
+  for (int i = 0; i &lt; n; i++)
+    fprintf(fp, "%d %s %.1f\n", a[i].id, a[i].name, a[i].score);
+  fclose(fp);
+
+  /* [9] 메모리 해제 */
+  free(a);
+  a = NULL;
+  return 0;
+}</pre>
+            <div class="note-strip">
+              <strong>고난도 문제 방어</strong>: 막혀도 <strong>[1]구조체→[2]선언→[3]할당→[4]NULL검사→[5]입력→[6]계산→[7]출력→[8]파일→[9]free</strong> 중 요구된 틀을 끝까지 작성! (※ 실제 부분점수 기준은 교수님 채점에 따름)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="box">
+          <div class="bhead"><span class="bt">3. 핵심 오류·UB 판별 10선 &amp; 순서점 규칙</span><span class="badge">OX/빈칸 대비</span></div>
+          <div class="bbody">
+            <table>
+              <tr><th>코드</th><th>판정</th><th>이유</th></tr>
+              <tr><td><code>a = b;</code> / <code>int m[2][]</code> / <code>s1 == s2</code></td><td class="t-c"><strong>컴파일X</strong></td><td>배열 대입·2D 열생략·구조체 <code>==</code> 불가</td></tr>
+              <tr><td><code>const int *p=&amp;x; *p=5;</code></td><td class="t-c"><strong>컴파일X</strong></td><td>읽기 전용 대상 수정 금지</td></tr>
+              <tr><td><code>int a[3]={1}, b[3]={1}; a==b</code></td><td class="t-c"><strong>정상(0)</strong></td><td>값 아닌 첫 원소 주소 비교 → 거짓!</td></tr>
+              <tr><td><code>struct S a, b; a = b;</code></td><td class="t-c"><strong>정상 O</strong></td><td>구조체 멤버(내부 배열 포함) 전체 복사</td></tr>
+              <tr><td><code>if (x = 0) ...</code></td><td class="t-c"><strong>정상(거짓)</strong></td><td>대입식 값 0 → 거짓! 비교는 <code>==</code></td></tr>
+              <tr><td><code>int *p=NULL; free(p);</code></td><td class="t-c"><strong>정상 O</strong></td><td><code>free(NULL)</code>은 안전 무동작</td></tr>
+              <tr><td><code>char *p="Hi"; p[0]='h';</code></td><td class="t-c"><strong>UB</strong></td><td>읽기전용 문자열 리터럴 수정</td></tr>
+              <tr><td><code>free(p); free(p);</code> / <code>return &amp;r</code> 역참조</td><td class="t-c"><strong>UB</strong></td><td>이중 해제 / 수명 끝난 지역변수 접근</td></tr>
+              <tr><td><code>i=i+++1;</code> / <code>printf("%d %d",i,i++);</code> / <code>*++p + ++*p</code></td><td class="t-c"><strong>UB</strong></td><td>순서점 없이 같은 객체 수정·읽기 혼재</td></tr>
+              <tr><td><code>printf("%d %d", f(), f());</code></td><td class="t-c"><strong>미지정</strong></td><td>인자 평가 순서 미지정(<code>x=f();y=f();</code>)</td></tr>
+            </table>
+            <div class="note-strip">
+              <strong>순서 보장 지점</strong>: <code>&amp;&amp;</code>, <code>||</code>, <code>,</code>, <code>?:</code>, 문장 끝 <code>;</code> 뿐! <code>+ - *</code> 피연산자·함수 인자 순서는 미지정.
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead"><span class="bt">4. 70분 운영 · 헤더 색인 · 30초 감점방지 체크리스트</span></div>
+          <div class="bbody">
+            <ul class="tight">
+              <li><strong>실전 루틴 (70분)</strong>: <code>0~5분</code> 전체 훑기 → <code>5~30분</code> 객관식/단답/OX/빈칸 확보 → <code>30~60분</code> 추적(표 작성) &amp; 손코딩(위 대응표→헤더·초기화→루프) → <code>60~70분</code> 보강+검산!</li>
+              <li><strong>헤더 색인</strong>: <code>&lt;stdio.h&gt;</code> 입출력·파일·EOF·NULL | <code>&lt;stdlib.h&gt;</code> malloc·calloc·realloc·free·rand·srand·atoi·atof·exit | <code>&lt;string.h&gt;</code> strlen·strcpy·strcat·strcmp·strchr·strstr·strtok | <code>&lt;ctype.h&gt;</code> isalpha·isdigit·tolower·toupper | <code>&lt;math.h&gt;</code> sqrt·pow·fabs | <code>&lt;time.h&gt;</code> time(NULL)</li>
+              <li><span class="pill blk">1</span> <code>scanf</code>: 일반·<code>s.id</code> <code>&amp;</code> <span class="bo">O</span> / 배열·<code>s.name</code> <code>&amp;</code> <span class="bx">X</span> / <code>double</code>은 <strong><code>%lf</code></strong>!</li>
+              <li><span class="pill blk">2</span> 문자열 직접 복사·제거 끝 <strong><code>dst[j]='\0';</code></strong> / 비교 <code>strcmp==0</code> / <code>'A'</code> vs <code>"A"</code>!</li>
+              <li><span class="pill blk">3</span> 초기화(<code>sum=0, c[i][j]=0</code>) · 범위(<code>0~n-1</code>) · 구조체 끝 <code>;</code> · <code>s.x</code> vs <code>p-&gt;x</code>!</li>
+              <li><span class="pill blk">4</span> 파일 끝 <code>while(!feof)</code> <span class="bx">X</span> → <code>fgetc!=EOF</code>(<code>int</code>)·<code>fgets!=NULL</code>·<code>fscanf==개수</code>·<code>fread==1</code>!</li>
+              <li><span class="pill blk">5</span> <code>malloc</code>→<code>NULL</code>검사→<strong>입력</strong>→<code>free</code> 짝! 2D는 행→<code>img</code>, 리스트는 <code>next</code> 백업→<code>free</code>!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pfoot">
+    <span>C언어 기말 초보자 맞춤형 실전 공략집</span>
+    <div class="minimap"><span class="mm">1선수</span><span class="mm">2배열</span><span class="mm">3포인터1</span><span class="mm">4포인터2</span><span class="mm">5문자열</span><span class="mm">6구조체</span><span class="mm">7파일1</span><span class="mm">8파일2</span><span class="mm">9동적</span><span class="mm on">10실전</span></div>
+    <span>Page 10 / 10 (5장 뒷면)</span>
+  </div>
+</section>
+
+</body>
+</html>

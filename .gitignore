@@ -1,0 +1,7 @@
+# Godot cache
+godot_project/.godot/
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
