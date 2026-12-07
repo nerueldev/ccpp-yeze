@@ -1,9 +1,9 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
-import { data, route, face, resolveExpr, asset } from './data.js?v=065fe427e8';
-import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast } from './state.js?v=065fe427e8';
-import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=065fe427e8';
-import { play } from './sound.js?v=065fe427e8';
+import { data, route, face, resolveExpr, asset } from './data.js?v=dcecc0ecb7';
+import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast } from './state.js?v=dcecc0ecb7';
+import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=dcecc0ecb7';
+import { play } from './sound.js?v=dcecc0ecb7';
 
 const PAGE_CHARS = 70;
 const PAGE_CHARS_PORTRAIT = 52;
@@ -388,8 +388,9 @@ export function openStory(root, opts, nav) {
   el.noteBtn.addEventListener('click', () => { play('click'); noteHidden = !noteHidden; updateNote(); });
   $('.n-close').addEventListener('click', () => { play('click'); noteHidden = true; updateNote(); });
   el.nBig.addEventListener('click', () => { play('click'); noteBig = !noteBig; updateNote(); });
-  $('.q-sim').addEventListener('click', () => nav.notReady('실습'));
-  $('.q-quiz').addEventListener('click', () => nav.notReady('퀴즈'));
+  const practice = (tab) => () => { play('click'); nav.go(`#/practice/${rid}/${chapters[chapterIdx]?.id || ''}/${tab}`); };
+  $('.q-sim').addEventListener('click', practice('sim'));
+  $('.q-quiz').addEventListener('click', practice('quiz'));
   el.chap.addEventListener('click', () => {
     play('click');
     if (!el.menu.hidden) { el.menu.hidden = true; return; }

@@ -227,6 +227,8 @@ function hlLine(line) {
   return res;
 }
 
+export const codeLine = hlLine;
+
 export function codeBlock(code) {
   const lines = String(code ?? '').replace(/\r\n/g, '\n').split('\n').map(hlLine).join('\n');
   return `<pre class="code"><code>${lines}</code></pre>`;

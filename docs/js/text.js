@@ -1,6 +1,6 @@
 // Text helpers: the data's [b]/[color]/[code] markup → HTML, Korean josa,
 // VN pagination, structured notes and C/C++ highlighting.
-import { state } from './state.js?v=065fe427e8';
+import { state } from './state.js?v=dcecc0ecb7';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -226,6 +226,8 @@ function hlLine(line) {
   }
   return res;
 }
+
+export const codeLine = hlLine;
 
 export function codeBlock(code) {
   const lines = String(code ?? '').replace(/\r\n/g, '\n').split('\n').map(hlLine).join('\n');
