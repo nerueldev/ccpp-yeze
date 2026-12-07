@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbgkg1gj5eutk"
-path="res://.godot/imported/yeje_explain.jpg-c201f7043609fe35d0c64fd3c09e58eb.ctex"
+uid="uid://cosgxjdlq5aqx"
+path="res://.godot/imported/focus.png-a0e3fca1e30183cfe55aef1cedb0776a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/yeje/yeje_explain.jpg"
-dest_files=["res://.godot/imported/yeje_explain.jpg-c201f7043609fe35d0c64fd3c09e58eb.ctex"]
+source_file="res://assets/characters/yeje/expr/focus.png"
+dest_files=["res://.godot/imported/focus.png-a0e3fca1e30183cfe55aef1cedb0776a.ctex"]
 
 [params]
 

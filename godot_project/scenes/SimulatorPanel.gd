@@ -18,7 +18,7 @@ func _ready() -> void:
 	add_child(_vec_timer)
 
 
-func load_simulator(sim_id: String) -> void:
+func load_simulator(sim_id: String, spec: Dictionary = {}) -> void:
 	_sim_id = sim_id
 	_state.clear()
 	if _vec_timer != null:
@@ -27,6 +27,9 @@ func load_simulator(sim_id: String) -> void:
 		if c != _vec_timer:
 			c.queue_free()
 
+	if str(spec.get("kind", "")) == "trace":
+		_build_trace(spec)
+		return
 	match sim_id:
 		"c_static": _build_c_static()
 		"c_bsearch": _build_c_bsearch()
@@ -52,7 +55,7 @@ func load_simulator(sim_id: String) -> void:
 func _make_card(title: String, subtitle: String = "") -> VBoxContainer:
 	var pc := PanelContainer.new()
 	pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	pc.add_theme_stylebox_override("panel", UiKit.make_style(Color(0.08, 0.10, 0.21, 0.94), UiKit.COL_BORDER, 14, 1, 14, 12))
+	pc.add_theme_stylebox_override("panel", UiKit.make_style(Color(0.055, 0.05, 0.095, 0.94), UiKit.COL_BORDER, 14, 1, 14, 12))
 	_root_vb.add_child(pc)
 
 	var vb := VBoxContainer.new()
@@ -60,7 +63,7 @@ func _make_card(title: String, subtitle: String = "") -> VBoxContainer:
 	vb.add_theme_constant_override("separation", 10)
 	pc.add_child(vb)
 
-	vb.add_child(UiKit.make_section_label(title, 16, UiKit.COL_MINT))
+	vb.add_child(UiKit.make_section_label(title, 16, UiKit.COL_TEXT))
 	if subtitle != "":
 		var sub := Label.new()
 		sub.text = subtitle
@@ -137,7 +140,7 @@ func _add_btn(parent: Control, label: String, cb: Callable, accent: Color = Colo
 	b.text = label
 	b.custom_minimum_size = Vector2(0, 40)
 	if accent.a > 0.01:
-		UiKit.style_accent_button(b, accent)
+		UiKit.style_accent_button(b, UiKit.COL_PURPLE_DEEP)
 	b.pressed.connect(cb)
 	parent.add_child(b)
 	return b
@@ -1017,3 +1020,112 @@ func _build_cpp_exception() -> void:
 	_add_btn(ctrl, "▶ 다음 단계", func(): _state["step"] = int(_state["step"]) + 1; draw_ex.call(true), UiKit.COL_PURPLE)
 	_add_btn(ctrl, "↺ 처음부터", func(): SoundManager.play_click(); _state["step"] = 0; draw_ex.call(false))
 	draw_ex.call(false)
+
+
+# ==================== DATA-DRIVEN CODE TRACER ====================
+# spec: {title, desc, code, scenarios:[{label, steps:[{line, vars:{}, out, note}]}]}
+#   or  {title, desc, code, steps:[...]} for a single run.
+func _build_trace(spec: Dictionary) -> void:
+	var card := _make_card("◈ " + str(spec.get("title", "코드 추적")), str(spec.get("desc", "다음 ▶을 눌러 한 줄씩 실행해 봐요. 변수 값과 출력이 어떻게 바뀌는지 따라가 보세요.")))
+	var scenarios: Array = spec.get("scenarios", [])
+	if scenarios.is_empty():
+		scenarios = [{"label": "", "steps": spec.get("steps", [])}]
+	var code_lines: PackedStringArray = str(spec.get("code", "")).split("\n")
+	_state = {"sc": 0, "i": 0}
+
+	var sc_row: HFlowContainer = null
+	if scenarios.size() > 1:
+		sc_row = _btn_row(card)
+
+	var code_pc := PanelContainer.new()
+	var sb := UiKit.raw_style(Color(0.035, 0.03, 0.07, 0.92), Color(0, 0, 0, 0), 6, 0, 12, 10)
+	sb.border_width_left = 3
+	sb.border_color = Color(UiKit.COL_PURPLE, 0.55)
+	code_pc.add_theme_stylebox_override("panel", sb)
+	var code_rtl := RichTextLabel.new()
+	code_rtl.bbcode_enabled = true
+	code_rtl.fit_content = true
+	code_rtl.scroll_active = false
+	code_rtl.add_theme_font_override("normal_font", UiKit.font_mono)
+	code_rtl.add_theme_font_override("bold_font", UiKit.font_mono)
+	code_rtl.add_theme_font_size_override("normal_font_size", 13)
+	code_rtl.add_theme_font_size_override("bold_font_size", 13)
+	code_rtl.add_theme_constant_override("line_separation", 3)
+	code_rtl.add_theme_color_override("default_color", Color("#cfc9e6"))
+	code_pc.add_child(code_rtl)
+	card.add_child(code_pc)
+
+	card.add_child(UiKit.make_caps_label("VARIABLES", 11, UiKit.COL_PURPLE_SOFT))
+	var vars_row := HFlowContainer.new()
+	vars_row.add_theme_constant_override("h_separation", 8)
+	vars_row.add_theme_constant_override("v_separation", 8)
+	card.add_child(vars_row)
+
+	card.add_child(UiKit.make_caps_label("OUTPUT", 11, UiKit.COL_PURPLE_SOFT))
+	var out_log := _attach_log(card, "")
+	var note := UiKit.make_label("", 14, Color("#f1eefb"))
+	card.add_child(note)
+
+	var nav := _btn_row(card)
+	var step_lbl := UiKit.make_label("", 12, UiKit.COL_DIM)
+	step_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
+
+	var render := func():
+		var steps: Array = scenarios[int(_state["sc"])].get("steps", [])
+		if steps.is_empty():
+			return
+		var i: int = clampi(int(_state["i"]), 0, steps.size() - 1)
+		var st: Dictionary = steps[i]
+		var cur := int(st.get("line", 0))
+		var bb := ""
+		for li in code_lines.size():
+			var ln: String = code_lines[li]
+			var num := "%2d  " % (li + 1)
+			if li + 1 == cur:
+				bb += "[bgcolor=#6b54c955][color=#ffffff]%s▶ %s[/color][/bgcolor]\n" % [num, ln.replace("[", "[lb]")]
+			else:
+				bb += "[color=#5d5878]%s[/color]  %s\n" % [num, UiKit.highlight_cpp_bbcode(ln)]
+		code_rtl.text = bb.strip_edges(false, true)
+		for c in vars_row.get_children():
+			c.queue_free()
+		var vars: Dictionary = st.get("vars", {})
+		var prev: Dictionary = steps[i - 1].get("vars", {}) if i > 0 else {}
+		for k in vars.keys():
+			var changed: bool = (not prev.has(k)) or str(prev[k]) != str(vars[k])
+			vars_row.add_child(_make_cell(str(k), str(vars[k]), "변경!" if changed and i > 0 else "", UiKit.COL_PURPLE_SOFT if changed and i > 0 else UiKit.COL_BORDER, UiKit.COL_SURFACE_ALT, 72))
+		var out := ""
+		for j in i + 1:
+			out += str(steps[j].get("out", ""))
+		out_log.text = "[color=#6ee7c5]" + (out.replace("[", "[lb]") if out != "" else "(아직 출력 없음)") + "[/color]"
+		note.text = GameState.personalize(str(st.get("note", "")))
+		step_lbl.text = "  STEP %d / %d" % [i + 1, steps.size()]
+
+	_add_btn(nav, "처음으로", func():
+		_state["i"] = 0
+		render.call()
+	)
+	_add_btn(nav, "◀ 이전", func():
+		_state["i"] = maxi(0, int(_state["i"]) - 1)
+		render.call()
+	)
+	_add_btn(nav, "다음 ▶", func():
+		var steps: Array = scenarios[int(_state["sc"])].get("steps", [])
+		if int(_state["i"]) < steps.size() - 1:
+			_state["i"] = int(_state["i"]) + 1
+			SoundManager.play_click()
+			render.call()
+			if int(_state["i"]) == steps.size() - 1:
+				npc_react.emit("proud", str(spec.get("done", "끝까지 추적 완료! 이 흐름 그대로 시험지에 손으로 따라가면 돼 ♡")))
+	, UiKit.COL_PURPLE)
+	nav.add_child(step_lbl)
+
+	if sc_row != null:
+		for si in scenarios.size():
+			var idx := si
+			_add_btn(sc_row, str(scenarios[si].get("label", "실행 %d" % (si + 1))), func():
+				_state["sc"] = idx
+				_state["i"] = 0
+				SoundManager.play_click()
+				render.call()
+			)
+	render.call()

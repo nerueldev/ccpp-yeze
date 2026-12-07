@@ -13,11 +13,16 @@ var cleared_routes: Array[String] = []
 var unlocked_cgs: Array[String] = []
 var answered_quizzes: Dictionary = {}
 var wrong_ids: Array[String] = []
-var boss_best: Dictionary = {"c_boss": 0, "cpp_boss": 0}
+var boss_best: Dictionary = {"c_mid": 0, "c_boss": 0, "cpp_mid": 0, "cpp_boss": 0}
 var last_route_id: String = "c_part1"
-var last_chapter_id: String = "c_ch1"
+var last_chapter_id: String = "c_m1"
 var sfx_enabled: bool = true
 var auto_advance: bool = false
+var player_name: String = ""
+
+const DEFAULT_NAME := "코더"
+# Josa pairs: [with final consonant, without]. Longest first.
+const JOSA := [["이랑", "랑"], ["이야", "야"], ["이에요", "예요"], ["과", "와"], ["을", "를"], ["은", "는"], ["이", "가"], ["아", "야"]]
 
 
 func _ready() -> void:
@@ -37,6 +42,7 @@ func to_dict() -> Dictionary:
 		"last_route_id": last_route_id,
 		"last_chapter_id": last_chapter_id,
 		"sfx_enabled": sfx_enabled,
+		"player_name": player_name,
 		"saved_at": Time.get_datetime_string_from_system(false, true),
 	}
 
@@ -51,13 +57,14 @@ func from_dict(d: Dictionary) -> void:
 	answered_quizzes = aq.duplicate(true) if aq is Dictionary else {}
 	wrong_ids = _to_str_array(d.get("wrong_ids", []))
 	var bb: Variant = d.get("boss_best", {})
-	boss_best = {"c_boss": 0, "cpp_boss": 0}
+	boss_best = {"c_mid": 0, "c_boss": 0, "cpp_mid": 0, "cpp_boss": 0}
 	if bb is Dictionary:
-		boss_best["c_boss"] = int(bb.get("c_boss", 0))
-		boss_best["cpp_boss"] = int(bb.get("cpp_boss", 0))
+		for k in boss_best.keys():
+			boss_best[k] = int(bb.get(k, 0))
 	last_route_id = str(d.get("last_route_id", "c_part1"))
-	last_chapter_id = str(d.get("last_chapter_id", "c_ch1"))
+	last_chapter_id = str(d.get("last_chapter_id", "c_m1"))
 	sfx_enabled = bool(d.get("sfx_enabled", true))
+	player_name = str(d.get("player_name", player_name))
 	SoundManager.set_enabled(sfx_enabled)
 	state_changed.emit()
 
@@ -143,8 +150,9 @@ func record_boss_score(kind: String, score: int, total: int) -> void:
 	if score > prev:
 		boss_best[kind] = score
 	if total > 0 and float(score) / float(total) >= 0.7:
-		var unlock_route := "c_part2" if kind == "c_boss" else "cpp_part2"
-		mark_route_cleared(unlock_route)
+		var unlock_route := DataLoader.boss_route(kind)
+		if unlock_route != "":
+			mark_route_cleared(unlock_route)
 	add_reward(score * 8, mini(10, int(score / 2)))
 
 
@@ -226,9 +234,9 @@ func reset_progress() -> void:
 	unlocked_cgs.clear()
 	answered_quizzes.clear()
 	wrong_ids.clear()
-	boss_best = {"c_boss": 0, "cpp_boss": 0}
+	boss_best = {"c_mid": 0, "c_boss": 0, "cpp_mid": 0, "cpp_boss": 0}
 	last_route_id = "c_part1"
-	last_chapter_id = "c_ch1"
+	last_chapter_id = "c_m1"
 	save_auto()
 	state_changed.emit()
 
@@ -250,3 +258,49 @@ func _load_from_path(path: String) -> bool:
 		from_dict(parsed)
 		return true
 	return false
+
+
+func display_name() -> String:
+	return player_name if player_name.strip_edges() != "" else DEFAULT_NAME
+
+
+func set_player_name(n: String) -> void:
+	player_name = n.strip_edges().left(10)
+	save_auto()
+	state_changed.emit()
+
+
+static func has_final_consonant(word: String) -> bool:
+	if word == "":
+		return false
+	var c := word.unicode_at(word.length() - 1)
+	if c >= 0xAC00 and c <= 0xD7A3:
+		return (c - 0xAC00) % 28 != 0
+	# Latin / digits: rough guess by sound of the last letter
+	var last := word.right(1).to_lower()
+	return last in ["l", "m", "n", "r", "k", "p", "t", "0", "1", "3", "6", "7", "8"]
+
+
+## Replace {name} (and the josa that follows it) with the player's name.
+func personalize(text: String) -> String:
+	if not text.contains("{name}"):
+		return text
+	var nm := display_name()
+	var fc := has_final_consonant(nm)
+	var out := ""
+	var parts := text.split("{name}")
+	out = parts[0]
+	for i in range(1, parts.size()):
+		var rest: String = parts[i]
+		var fixed := false
+		for pair in JOSA:
+			for form in pair:
+				if rest.begins_with(form):
+					out += nm + (pair[0] if fc else pair[1]) + rest.substr(form.length())
+					fixed = true
+					break
+			if fixed:
+				break
+		if not fixed:
+			out += nm + rest
+	return out

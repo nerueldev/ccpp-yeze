@@ -1,412 +1,2118 @@
 {
-  "id": "c_part1",
-  "code": "C Part.1",
-  "title": "첫 만남",
-  "tagline": "기초 문법 · static · 재귀 · 배열 · 정렬 · 이진탐색",
-  "lang": "C",
-  "accent": "#34d399",
-  "bg": "res://assets/bg/bg_campus_sunset.jpg",
-  "cg": "res://assets/cg/cg_c_part1.jpg",
-  "cg_title": "Memory #01 — 노을 진 실습실의 첫 컴파일",
-  "opening": [
+ "id": "c_part1",
+ "code": "C Part.1",
+ "title": "첫 만남",
+ "tagline": "1~7주차 · 자료형 · 연산자 · 조건문 · 반복문 · 함수 · static · 재귀",
+ "lang": "C",
+ "accent": "#34d399",
+ "bg": "res://assets/bg/bg_campus_sunset.jpg",
+ "cg": "res://assets/cg/cg_c_part1.jpg",
+ "cg_title": "Memory #01 — 노을 진 실습실의 첫 컴파일",
+ "opening": [
+  {
+   "type": "dialogue",
+   "speaker": "C++ 예제쨩",
+   "mood": "happy",
+   "expr": "excited",
+   "text": "안녕, {name}! 난 [b][color=#f8fafc]C++ 예제쨩[/color][/b]이야. 오늘부터 시험 끝날 때까지 1:1 전담 코딩 파트너가 되어줄게 ♡",
+   "card_title": "C Part.1 — 첫 만남",
+   "card_body": "C언어 [b][color=#f8fafc]중간고사 범위[/color][/b](1~7주차)를 처음부터 차근차근 다져요.\n• 참고: C익스프레스, 강의자료",
+   "code": ""
+  },
+  {
+   "type": "dialogue",
+   "speaker": "C++ 예제쨩",
+   "mood": "explain",
+   "expr": "pout",
+   "text": "내 이름이 C++ 예제쨩인데 왜 C부터 하냐고? 흥, 내 뿌리인 C를 제대로 알아야 나중에 내 진짜 모습도 이해할 수 있거든!",
+   "card_title": "학습 목표",
+   "card_body": "• Ch.1 C 시작 · 자료형\n• Ch.2 수식과 연산자\n• Ch.3 조건문\n• Ch.4 반복문\n• Ch.5 함수(1)\n• Ch.6 함수(2) 범위 · static · 재귀",
+   "code": ""
+  }
+ ],
+ "ending": [
+  {
+   "type": "dialogue",
+   "speaker": "C++ 예제쨩",
+   "mood": "happy",
+   "expr": "lovestruck",
+   "text": "C Part.1 완료!! 자료형부터 재귀까지, 중간고사 범위를 이렇게 깔끔하게 통과하다니. 생각보다 훨씬 든든한걸? ♡",
+   "card_title": "ENDING UNLOCKED — 첫 만남 클리어!",
+   "card_body": "추억 앨범에 [b][color=#f8fafc]Memory #01 — 노을 진 실습실의 첫 컴파일[/color][/b] CG가 해금되었어요!",
+   "code": "// Route 1 Clear! Next: C Part.2 — 너의 주소를 알고 싶어"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "c_m1",
+   "lang": "C",
+   "short": "Ch.1 C 시작·자료형",
+   "title": "Ch.1 C 프로그램 구조 · 변수와 자료형 (1~2주차)",
+   "subtitle": "main의 구조, 자료형 크기, 서식 지정자, 진법과 오버플로우까지 기초 체력을 다져요.",
+   "tip": "double 입력은 %lf, 일반 변수엔 &! short 32767+1은 -32768!",
+   "simulators": [
     {
-      "type": "dialogue",
-      "speaker": "C++ 예제쨩",
-      "mood": "happy",
-      "text": "안녕, 네루엘! 난 [b][color=#c4b5fd]C++ 예제쨩[/color][/b]이야. 오늘부터 기말고사 끝날 때까지 1:1 전담 코딩 파트너가 되어줄게 ♡",
-      "card_title": "C Part.1 — 첫 만남",
-      "card_body": "C언어의 뿌리(입출력 함정, static, 재귀, 배열, 선택정렬, 이진탐색)를 완벽하게 다지고 시작해요.",
-      "code": "#include <stdio.h>\nint main(void) {\n    printf(\"Hello, Yeze!\\n\");\n    return 0;\n}"
+     "id": "c_trace_types",
+     "title": "오버플로우 & 문자 연산 추적",
+     "kind": "trace",
+     "desc": "변수 상자가 어떻게 바뀌는지 한 줄씩 따라가 봐요.",
+     "code": "#include <stdio.h>\nint main(void) {\n    short s = 32767;\n    char c = 'A';\n    s = s + 1;\n    c = c + 2;\n    printf(\"%d %c %d\\n\", s, c, c);\n    return 0;\n}",
+     "steps": [
+      {
+       "line": 3,
+       "vars": {
+        "s": "32767"
+       },
+       "out": "",
+       "note": "short의 최댓값 32767로 시작해요."
+      },
+      {
+       "line": 4,
+       "vars": {
+        "s": "32767",
+        "c": "'A'(65)"
+       },
+       "out": "",
+       "note": "문자 'A'는 내부적으로 정수 65예요."
+      },
+      {
+       "line": 5,
+       "vars": {
+        "s": "-32768",
+        "c": "'A'(65)"
+       },
+       "out": "",
+       "note": "32767 + 1 → 오버플로우! 최솟값 -32768로 넘어가요."
+      },
+      {
+       "line": 6,
+       "vars": {
+        "s": "-32768",
+        "c": "'C'(67)"
+       },
+       "out": "",
+       "note": "65 + 2 = 67 = 'C'. 문자도 덧셈이 돼요."
+      },
+      {
+       "line": 7,
+       "vars": {
+        "s": "-32768",
+        "c": "'C'(67)"
+       },
+       "out": "-32768 C 67\n",
+       "note": "%c는 문자로, %d는 정수로 같은 값을 다르게 보여줘요."
+      },
+      {
+       "line": 8,
+       "vars": {
+        "s": "-32768",
+        "c": "'C'(67)"
+       },
+       "out": "",
+       "note": "return 0; 프로그램 정상 종료!"
+      }
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "title": "1. C 프로그램의 뼈대",
+     "badge": "1주차",
+     "warn": false,
+     "body_bbcode": "• [color=#34d399]#include <stdio.h>[/color] : printf/scanf가 들어 있는 헤더를 불러와요.\n• [color=#34d399]int main(void) { ... return 0; }[/color] : 실행은 언제나 [b][color=#f8fafc]main[/color][/b]에서 시작해요.\n• 문장 끝에는 [color=#34d399];[/color] — 빠지면 바로 컴파일 에러!\n• 소스(.c) → [b][color=#f8fafc]컴파일[/color][/b](목적 파일) → [b][color=#f8fafc]링크[/color][/b](라이브러리 결합) → 실행 파일(.exe)\n• 주석: [color=#34d399]// 한 줄[/color], [color=#34d399]/* 여러 줄 */[/color]",
+     "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, C!\\n\");   // \\n = 줄바꿈\n    return 0;\n}",
+     "index": 0
     },
     {
-      "type": "dialogue",
-      "speaker": "C++ 예제쨩",
-      "mood": "explain",
-      "text": "내 이름이 C++ 예제쨩인데 왜 C부터 하냐고? 흥, 내 뿌리인 [b][color=#34d399]C언어[/color][/b]의 메모리와 배열부터 제대로 알아야 나중에 내 진짜 모습도 이해할 수 있거든!",
-      "card_title": "학습 목표",
-      "card_body": "• Ch.1 선수 함정(scanf %lf, 정수나눗셈, static, 재귀)\n• Ch.2 배열, 2차원 배열, 선택정렬, 이진탐색",
-      "code": ""
-    }
-  ],
-  "ending": [
-    {
-      "type": "dialogue",
-      "speaker": "C++ 예제쨩",
-      "mood": "happy",
-      "text": "C Part.1 완료!! 기초 함정이랑 배열·이진탐색을 이 정도로 깔끔하게 통과하다니, 생각보다 훨씬 든든한걸? ♡",
-      "card_title": "ENDING UNLOCKED — 첫 만남 클리어!",
-      "card_body": "추억 앨범에 [Memory #01 — 노을 진 실습실의 첫 컴파일] CG가 해금되었어요!",
-      "code": "// Route 1 Clear! Next: C Part.2 — 너의 주소를 알고 싶어"
-    }
-  ],
-  "chapters": [
-    {
-      "id": "c_ch1",
-      "lang": "C",
-      "short": "Ch.1 선수·재귀",
-      "title": "Ch.1 선수 필수 함정 · static · 재귀 (1~12강)",
-      "subtitle": "기말 문제 풀 때 감점 1순위인 입출력/연산자/static/재귀를 5분 만에 잡아요!",
-      "tip": "double 입력은 %lf! static은 딱 한 번만 초기화된다냥!",
-      "simulators": [
-        {
-          "id": "c_static",
-          "title": "static vs auto & 재귀 print_bin(9)"
-        }
-      ],
-      "cards": [
-        {
-          "index": 0,
-          "title": "1. 입출력(scanf/printf) 실수 차단표",
-          "badge": "감점 1순위",
-          "warn": true,
-          "body_bbcode": "시험장 손코딩에서 제일 아까운 실수가 바로 [color=#34d399]scanf[/color]의 [b][color=#f8fafc]&[/color][/b]와 [b][color=#f8fafc]%lf[/color][/b]예요!\n\n          [b][color=#f8fafc][X] 이렇게 쓰면 감점/버그![/color][/b]\n\n          • [color=#34d399]scanf(\"%d\", n);[/color] (& 누락)\n\n          • [color=#34d399]scanf(\"%f\", &d);[/color] (double인데 %f)\n\n          • [color=#34d399]scanf(\"%s\", &str);[/color] (배열에 &)\n\n          • [color=#34d399]if (x = 0)[/color] (비교가 아니라 대입!)\n\n          [b][color=#f8fafc][O] 예제쨩 정석![/color][/b]\n\n          • [color=#34d399]scanf(\"%d\", &n);[/color]\n\n          • [color=#34d399]scanf(\"%lf\", &d);[/color]\n\n          • [color=#34d399]scanf(\"%19s\", str);[/color]\n\n          • [color=#34d399]scanf(\" %c\", &ch);[/color] (앞 공백이 \\n 무시)",
-          "code": ""
-        },
-        {
-          "index": 1,
-          "title": "2. 연산자 & 형변환 필수 3원칙",
-          "badge": "5~6강",
-          "warn": false,
-          "body_bbcode": "• [b][color=#f8fafc]정수 나눗셈 주의[/color][/b]: [color=#34d399]5 / 9 == 0[/color] → 실수 결과는 [color=#34d399](double)sum / n[/color] 또는 [color=#34d399]5.0 / 9.0[/color]\n\n          • [b][color=#f8fafc]참/거짓 & 단축계산[/color][/b]: [b][color=#f8fafc]0만 거짓[/color][/b], 0 이외(음수 포함) 모두 참! [color=#34d399](2 > 3) && (++x < 5)[/color]에서 앞이 거짓이면 뒤 [color=#34d399]++x[/color]는 아예 실행 안 됨!\n\n          • [b][color=#f8fafc]signed/unsigned 함정[/color][/b]: [color=#34d399]-1 < 1u[/color]는 [b][color=#f8fafc]거짓(0)[/color][/b]! 음수가 거대한 양수로 변환돼요.",
-          "code": ""
-        },
-        {
-          "index": 2,
-          "title": "3. 기억부류: static 지역 vs auto 지역 vs 전역",
-          "badge": "12강 최빈출",
-          "warn": false,
-          "body_bbcode": "| 종류 | 생존기간 | 초기값 | 호출 시 동작\n\n           | [color=#34d399]auto[/color] (일반 지역) | 블록 진입~종료 | [b][color=#f8fafc]쓰레기값[/color][/b] | 매번 새로 생성\n\n           | [color=#34d399]static[/color] 지역 | [b][color=#f8fafc]프로그램 끝[/color][/b] | [b][color=#f8fafc]0 (최초 1회!)[/color][/b] | 이전 값 계속 유지!\n\n           | 전역변수 | 프로그램 끝 | [b][color=#f8fafc]0[/color][/b] | 모든 함수 공유 (루프 변수 공유 충돌 주의!)",
-          "code": ""
-        },
-        {
-          "index": 3,
-          "title": "4. 교안 핵심 재귀 3종 (팩토리얼 · GCD · 2진수)",
-          "badge": "12강",
-          "warn": false,
-          "body_bbcode": "int fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); } // 5! = 120\nint gcd(int x, int y) { return (y == 0) ? x : gcd(y, x % y); }   // gcd(30,20) = 10\nvoid print_bin(int x) {\n  if (x > 0) {\n    print_bin(x / 2);      // ① 먼저 끝까지 내려간 뒤\n    printf(\"%d\", x % 2);   // ② 올라오면서 역순 출력 → 9는 1001!\n  }\n}",
-          "code": "int fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); } // 5! = 120\nint gcd(int x, int y) { return (y == 0) ? x : gcd(y, x % y); }   // gcd(30,20) = 10\nvoid print_bin(int x) {\n  if (x > 0) {\n    print_bin(x / 2);      // ① 먼저 끝까지 내려간 뒤\n    printf(\"%d\", x % 2);   // ② 올라오면서 역순 출력 → 9는 1001!\n  }\n}"
-        }
-      ],
-      "quizzes": [
-        {
-          "id": "q1_1",
-          "type": "multiple_choice",
-          "question": "다음 코드를 실행하고 sub()를 3번 호출했을 때 출력은?",
-          "code": "void sub(void) {\n  static int s = 0;\n  int a = 0;\n  printf(\"%d-%d \", s++, a++);\n}",
-          "choices": [
-            "0-0 0-0 0-0",
-            "0-0 1-0 2-0",
-            "1-1 2-1 3-1",
-            "0-0 1-1 2-2"
-          ],
-          "answer_index": 1,
-          "answer_text": "0-0 1-0 2-0",
-          "explanation": "static int s = 0은 최초 1회만 초기화되고 값이 유지(0→1→2)돼요! 반면 일반 지역변수 a는 호출마다 0으로 새로 태어나서 항상 0이 출력됩니다.",
-          "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 네루엘 선배 최고야! ♡",
-          "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
-        },
-        {
-          "id": "q1_2",
-          "type": "multiple_choice",
-          "question": "다음 코드 실행 후 변수 x와 r1의 값은?",
-          "code": "int x = 1;\nint r1 = (2 > 3) && (++x < 5);",
-          "choices": [
-            "r1 = 0, x = 1",
-            "r1 = 0, x = 2",
-            "r1 = 1, x = 2",
-            "r1 = 1, x = 1"
-          ],
-          "answer_index": 0,
-          "answer_text": "r1 = 0, x = 1",
-          "explanation": "&&의 단축계산(Short-circuit)! 왼쪽 (2 > 3)이 이미 거짓(0)이므로 오른쪽 (++x < 5)은 아예 실행되지 않아 x는 1 그대로예요!",
-          "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 네루엘 선배 최고야! ♡",
-          "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
-        },
-        {
-          "id": "q1_3",
-          "type": "multiple_choice",
-          "question": "print_bin(9)를 호출했을 때 화면에 출력되는 값은?",
-          "code": "void print_bin(int x) {\n  if (x > 0) { print_bin(x / 2); printf(\"%d\", x % 2); }\n}",
-          "choices": [
-            "1001",
-            "1010",
-            "0110",
-            "9421"
-          ],
-          "answer_index": 0,
-          "answer_text": "1001",
-          "explanation": "9→4→2→1→0 순으로 내려갔다가 복귀하면서 1%2(1) → 2%2(0) → 4%2(0) → 9%2(1) 순으로 출력되어 1001(9의 2진수)이 나와요!",
-          "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 네루엘 선배 최고야! ♡",
-          "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
-        }
-      ],
-      "vn_nodes": [
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "happy",
-          "text": "선배님 반가워요! [b][color=#f8fafc]예제쨩[/color][/b]이에요 ♡ 기말 범위는 배열부터지만, 선배님이 자주 실수하시는 [color=#34d399]scanf[/color]랑 [color=#34d399]static[/color]부터 딱 3분만 워밍업할게요!",
-          "card_title": "1. 입출력(scanf/printf) 실수 차단표 [감점 1순위]",
-          "card_body": "시험장 손코딩에서 제일 아까운 실수가 바로 [color=#34d399]scanf[/color]의 [b][color=#f8fafc]&[/color][/b]와 [b][color=#f8fafc]%lf[/color][/b]예요!\n\n          [b][color=#f8fafc][X] 이렇게 쓰면 감점/버그![/color][/b]\n\n          • [color=#34d399]scanf(\"%d\", n);[/color] (& 누락)\n\n          • [color=#34d399]scanf(\"%f\", &d);[/color] (double인데 %f)\n\n          • [color=#34d399]scanf(\"%s\", &str);[/color] (배열에 &)\n\n          • [color=#34d399]if (x = 0)[/color] (비교가 아니라 대입!)\n\n          [b][color=#f8fafc][O] 예제쨩 정석![/color][/b]\n\n          • [color=#34d399]scanf(\"%d\", &n);[/color]\n\n          • [color=#34d399]scanf(\"%lf\", &d);[/color]\n\n          • [color=#34d399]scanf(\"%19s\", str);[/color]\n\n          • [color=#34d399]scanf(\" %c\", &ch);[/color] (앞 공백이 \\n 무시)",
-          "code": ""
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "error",
-          "text": "제일 먼저 [b][color=#fb7185]감점 1순위 경보!![/color][/b] [color=#34d399]double[/color] 변수에 [color=#34d399]scanf(\"%f\", &d)[/color] 쓰면 안 돼요! 반드시 [b][color=#f8fafc][color=#34d399]%lf[/color][/color][/b]! 그리고 일반 변수엔 [color=#34d399]&[/color] 필수, 배열·문자열엔 [color=#34d399]&[/color] 생략이에요!",
-          "card_title": "1. 입출력(scanf/printf) 실수 차단표 [감점 1순위]",
-          "card_body": "시험장 손코딩에서 제일 아까운 실수가 바로 [color=#34d399]scanf[/color]의 [b][color=#f8fafc]&[/color][/b]와 [b][color=#f8fafc]%lf[/color][/b]예요!\n\n          [b][color=#f8fafc][X] 이렇게 쓰면 감점/버그![/color][/b]\n\n          • [color=#34d399]scanf(\"%d\", n);[/color] (& 누락)\n\n          • [color=#34d399]scanf(\"%f\", &d);[/color] (double인데 %f)\n\n          • [color=#34d399]scanf(\"%s\", &str);[/color] (배열에 &)\n\n          • [color=#34d399]if (x = 0)[/color] (비교가 아니라 대입!)\n\n          [b][color=#f8fafc][O] 예제쨩 정석![/color][/b]\n\n          • [color=#34d399]scanf(\"%d\", &n);[/color]\n\n          • [color=#34d399]scanf(\"%lf\", &d);[/color]\n\n          • [color=#34d399]scanf(\"%19s\", str);[/color]\n\n          • [color=#34d399]scanf(\" %c\", &ch);[/color] (앞 공백이 \\n 무시)",
-          "code": ""
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "text": "후훗, 두 번째 함정! [color=#34d399]5 / 9[/color]는 C에서 [b][color=#f8fafc]0[/color][/b]이에요(정수 나눗셈!). 평균 구할 때 [color=#34d399](double)(sum / n)[/color] 말고 반드시 [b][color=#f8fafc][color=#34d399](double)sum / n[/color][/color][/b]으로 적으셔야 해요!",
-          "card_title": "2. 연산자 & 형변환 필수 3원칙 [5~6강]",
-          "card_body": "• [b][color=#f8fafc]정수 나눗셈 주의[/color][/b]: [color=#34d399]5 / 9 == 0[/color] → 실수 결과는 [color=#34d399](double)sum / n[/color] 또는 [color=#34d399]5.0 / 9.0[/color]\n\n          • [b][color=#f8fafc]참/거짓 & 단축계산[/color][/b]: [b][color=#f8fafc]0만 거짓[/color][/b], 0 이외(음수 포함) 모두 참! [color=#34d399](2 > 3) && (++x < 5)[/color]에서 앞이 거짓이면 뒤 [color=#34d399]++x[/color]는 아예 실행 안 됨!\n\n          • [b][color=#f8fafc]signed/unsigned 함정[/color][/b]: [color=#34d399]-1 < 1u[/color]는 [b][color=#f8fafc]거짓(0)[/color][/b]! 음수가 거대한 양수로 변환돼요.",
-          "code": ""
-        },
-        {
-          "type": "choice_quiz",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "prompt": "잠깐, 방금 배운 거 바로 확인해 볼까? 다음 코드를 실행하고 sub()를 3번 호출했을 때 출력은?",
-          "quiz_id": "q1_1",
-          "code": "void sub(void) {\n  static int s = 0;\n  int a = 0;\n  printf(\"%d-%d \", s++, a++);\n}",
-          "choices": [
-            "0-0 0-0 0-0",
-            "0-0 1-0 2-0",
-            "1-1 2-1 3-1",
-            "0-0 1-1 2-2"
-          ],
-          "answer_index": 1,
-          "explanation": "static int s = 0은 최초 1회만 초기화되고 값이 유지(0→1→2)돼요! 반면 일반 지역변수 a는 호출마다 0으로 새로 태어나서 항상 0이 출력됩니다.",
-          "react_correct": "정답이야!! 완벽하게 이해했네, 역시 네루엘 선배 최고야! ♡",
-          "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "text": "자, 교수님 최애 단골 문제! 함수 안의 [b][color=#f8fafc][color=#34d399]static int s = 0;[/color][/color][/b]은 프로그램 전체 동안 살아남고 초기화가 [b][color=#f8fafc]최초 1회만[/color][/b] 실행돼요! 일반 지역변수 [color=#34d399]int a = 0;[/color]은 호출할 때마다 0으로 리셋되죠!",
-          "card_title": "3. 기억부류: static 지역 vs auto 지역 vs 전역 [12강 최빈출]",
-          "card_body": "| 종류 | 생존기간 | 초기값 | 호출 시 동작\n\n           | [color=#34d399]auto[/color] (일반 지역) | 블록 진입~종료 | [b][color=#f8fafc]쓰레기값[/color][/b] | 매번 새로 생성\n\n           | [color=#34d399]static[/color] 지역 | [b][color=#f8fafc]프로그램 끝[/color][/b] | [b][color=#f8fafc]0 (최초 1회!)[/color][/b] | 이전 값 계속 유지!\n\n           | 전역변수 | 프로그램 끝 | [b][color=#f8fafc]0[/color][/b] | 모든 함수 공유 (루프 변수 공유 충돌 주의!)",
-          "code": ""
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "default",
-          "text": "마지막으로 [b][color=#f8fafc]재귀 함수[/color][/b]! [color=#34d399]print_bin(9)[/color]처럼 [color=#34d399]printf[/color]가 재귀 호출 [b][color=#f8fafc]뒤에[/color][/b] 있으면 끝까지 내려갔다가 올라오면서 거꾸로 출력돼요([color=#34d399]1001[/color])! 오른쪽 [b][color=#f8fafc][◈ 라이브 시뮬레이터][/color][/b] 탭에서 직접 버튼 눌러보세요 ♡",
-          "card_title": "4. 교안 핵심 재귀 3종 (팩토리얼 · GCD · 2진수) [12강]",
-          "card_body": "int fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); } // 5! = 120\nint gcd(int x, int y) { return (y == 0) ? x : gcd(y, x % y); }   // gcd(30,20) = 10\nvoid print_bin(int x) {\n  if (x > 0) {\n    print_bin(x / 2);      // ① 먼저 끝까지 내려간 뒤\n    printf(\"%d\", x % 2);   // ② 올라오면서 역순 출력 → 9는 1001!\n  }\n}",
-          "code": "int fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); } // 5! = 120\nint gcd(int x, int y) { return (y == 0) ? x : gcd(y, x % y); }   // gcd(30,20) = 10\nvoid print_bin(int x) {\n  if (x > 0) {\n    print_bin(x / 2);      // ① 먼저 끝까지 내려간 뒤\n    printf(\"%d\", x % 2);   // ② 올라오면서 역순 출력 → 9는 1001!\n  }\n}"
-        },
-        {
-          "type": "choice_quiz",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "prompt": "마지막 확인 퀴즈 하나만 더 맞혀 봐! 다음 코드 실행 후 변수 x와 r1의 값은?",
-          "quiz_id": "q1_2",
-          "code": "int x = 1;\nint r1 = (2 > 3) && (++x < 5);",
-          "choices": [
-            "r1 = 0, x = 1",
-            "r1 = 0, x = 2",
-            "r1 = 1, x = 2",
-            "r1 = 1, x = 1"
-          ],
-          "answer_index": 0,
-          "explanation": "&&의 단축계산(Short-circuit)! 왼쪽 (2 > 3)이 이미 거짓(0)이므로 오른쪽 (++x < 5)은 아예 실행되지 않아 x는 1 그대로예요!",
-          "react_correct": "우와, 단번에 맞혔어! 다음 단원도 이 기세로 가자 ♡",
-          "react_wrong": "아깝다! 그래도 지금 원리를 짚고 넘어가면 시험장에서는 절대 안 헷갈릴 거야."
-        }
-      ]
+     "title": "2. 자료형과 크기 (sizeof)",
+     "badge": "2주차",
+     "warn": false,
+     "body_bbcode": "| 자료형 | 크기 | 용도\n| [color=#34d399]char[/color] | 1바이트 | 문자 ('A' = 65)\n| [color=#34d399]short[/color] | 2바이트 | 작은 정수 (약 ±3만 2천)\n| [color=#34d399]int[/color] | 4바이트 | 기본 정수 (약 ±21억)\n| [color=#34d399]long[/color] | 4바이트 | MSVC 기준 int와 같음\n| [color=#34d399]long long[/color] | 8바이트 | 아주 큰 정수\n| [color=#34d399]float[/color] | 4바이트 | 실수 (유효숫자 약 7자리)\n| [color=#34d399]double[/color] | 8바이트 | 실수 (유효숫자 약 15자리)\n• 크기는 [color=#34d399]sizeof(int)[/color]처럼 직접 확인할 수 있어요.",
+     "code": "",
+     "index": 1
     },
     {
-      "id": "c_ch2",
-      "lang": "C",
-      "short": "Ch.2 배열·정렬·탐색",
-      "title": "Ch.2 배열 · 2차원 배열 · 선택정렬 · 이진탐색 (13~14강)",
-      "subtitle": "기말 범위의 첫 단원! 배열 초기화, 함수 전달, 선택정렬과 이진탐색 원리를 정복해요.",
-      "tip": "배열 인덱스는 0 ~ n-1! 2차원 배열 열 크기는 절대 생략 불가다냥!",
-      "simulators": [
-        {
-          "id": "c_bsearch",
-          "title": "이진탐색 (key = 34) 실시간 추적기"
-        }
-      ],
-      "cards": [
-        {
-          "index": 0,
-          "title": "1. 배열 초기화 & 필수 계산 공식 (생략 없는 손코딩 틀)",
-          "badge": "13강",
-          "warn": false,
-          "body_bbcode": "int a[100], n, sum = 0;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {  // 절대 i <= n 금지!\n  scanf(\"%d\", &a[i]);\n  sum += a[i];\n}\nint max = a[0], min = a[0];    // 반드시 첫 원소로 초기화!\nfor (int i = 1; i < n; i++) {\n  if (a[i] > max) max = a[i];\n  if (a[i] < min) min = a[i];\n}",
-          "code": "int a[100], n, sum = 0;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {  // 절대 i <= n 금지!\n  scanf(\"%d\", &a[i]);\n  sum += a[i];\n}\nint max = a[0], min = a[0];    // 반드시 첫 원소로 초기화!\nfor (int i = 1; i < n; i++) {\n  if (a[i] > max) max = a[i];\n  if (a[i] < min) min = a[i];\n}"
-        },
-        {
-          "index": 1,
-          "title": "2. 배열 복사·비교·함수 전달 핵심 규칙",
-          "badge": "함정 주의",
-          "warn": true,
-          "body_bbcode": "• [b][color=#f8fafc]부분 초기화[/color][/b]: [color=#34d399]int a[5] = {31, 63};[/color] → [color=#34d399]31 63 0 0 0[/color] / 전체 0: [color=#34d399]{0}[/color]\n\n          • [b][color=#f8fafc]원소 개수[/color][/b]: [color=#34d399]sizeof(a) / sizeof(a[0])[/color] (함수 매개변수 배열엔 불가!)\n\n          • [b][color=#f8fafc]원본 수정[/color][/b]: 배열을 함수에 넘기면 [b][color=#f8fafc]시작 주소가 전달[/color][/b]되어 함수 안 수정이 원본에 반영! 막으려면 [color=#34d399]const int a[][/color].\n\n          • [b][color=#f8fafc]2차원 배열[/color][/b]: [color=#34d399]int s[][3] = {1,2,3,4,5};[/color] → [color=#34d399]{{1,2,3},{4,5,0}}[/color] (열 생략 [color=#34d399]s[2][][/color] 오류!). 행렬곱은 누적 전 [b][color=#f8fafc][color=#34d399]c[i][j] = 0;[/color][/color][/b] 필수!",
-          "code": ""
-        },
-        {
-          "index": 2,
-          "title": "3. 선택정렬 & 이진탐색 완성 코드 (교안 14강)",
-          "badge": "시험 빈출",
-          "warn": false,
-          "body_bbcode": "// ① 선택정렬 (오름차순)\nfor (int i = 0; i < n - 1; i++) {\n  int least = i;\n  for (int j = i + 1; j < n; j++)\n    if (list[j] < list[least]) least = j;\n  int tmp = list[i]; list[i] = list[least]; list[least] = tmp;\n}\n// ② 이진탐색 (정렬된 배열 필수, 못 찾으면 -1)\nint binary_search(int list[], int n, int key) {\n  int low = 0, high = n - 1;\n  while (low <= high) {\n    int mid = (low + high) / 2;\n    if (key == list[mid]) return mid;\n    else if (key > list[mid]) low = mid + 1;\n    else high = mid - 1;\n  }\n  return -1;\n}",
-          "code": "// ① 선택정렬 (오름차순)\nfor (int i = 0; i < n - 1; i++) {\n  int least = i;\n  for (int j = i + 1; j < n; j++)\n    if (list[j] < list[least]) least = j;\n  int tmp = list[i]; list[i] = list[least]; list[least] = tmp;\n}\n// ② 이진탐색 (정렬된 배열 필수, 못 찾으면 -1)\nint binary_search(int list[], int n, int key) {\n  int low = 0, high = n - 1;\n  while (low <= high) {\n    int mid = (low + high) / 2;\n    if (key == list[mid]) return mid;\n    else if (key > list[mid]) low = mid + 1;\n    else high = mid - 1;\n  }\n  return -1;\n}"
-        },
-        {
-          "index": 3,
-          "title": "4. 학생 실습(Project1~5) 단골 패턴 요약",
-          "badge": "실습 코드",
-          "warn": false,
-          "body_bbcode": "• [b][color=#f8fafc]빈도수[/color][/b]: [color=#34d399]int freq[6]={0}; ++freq[rand()%6];[/color]\n\n          • [b][color=#f8fafc]전치 행렬[/color][/b]: [color=#34d399]b[j][i] = a[i][j];[/color] (행과 열을 맞바꿈!)\n\n          • [b][color=#f8fafc]6×6 중 3×3 최대 구역[/color][/b]: 시작점 [color=#34d399]i=0..3, j=0..3[/color], 내부 [color=#34d399]r=i..i+2, c=j..j+2[/color] 4중 루프!",
-          "code": ""
-        }
-      ],
-      "quizzes": [
-        {
-          "id": "q2_1",
-          "type": "multiple_choice",
-          "question": "int s[5] = {10, 20}; 으로 선언했을 때 s[4]의 값은?",
-          "code": "",
-          "choices": [
-            "쓰레기값",
-            "0",
-            "20",
-            "컴파일 오류"
-          ],
-          "answer_index": 1,
-          "answer_text": "0",
-          "explanation": "일부라도 중괄호로 초기화하면 나머지 칸은 전부 0으로 자동 채워져요! ({10, 20, 0, 0, 0})",
-          "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 네루엘 선배 최고야! ♡",
-          "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
-        },
-        {
-          "id": "q2_2",
-          "type": "multiple_choice",
-          "question": "다음 중 2차원 배열 선언·초기화로 컴파일 오류가 발생하는 것은?",
-          "code": "",
-          "choices": [
-            "int a[2][3] = {1,2,3,4,5};",
-            "int a[][3] = {1,2,3,4,5};",
-            "int a[2][] = {{1,2},{3,4}};",
-            "int a[3][3] = {0};"
-          ],
-          "answer_index": 2,
-          "answer_text": "int a[2][] = {{1,2},{3,4}};",
-          "explanation": "2차원 배열은 행 크기는 생략할 수 있지만, 열 크기(한 행의 길이)는 메모리를 계산해야 하므로 절대 생략할 수 없어요!",
-          "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 네루엘 선배 최고야! ♡",
-          "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
-        },
-        {
-          "id": "q2_3",
-          "type": "multiple_choice",
-          "question": "선택정렬로 {3, 2, 9, 7, 1}을 오름차순 정렬할 때, 1회전(i=0) 완료 후 배열 상태는?",
-          "code": "",
-          "choices": [
-            "{1, 2, 9, 7, 3}",
-            "{2, 3, 9, 7, 1}",
-            "{1, 3, 2, 9, 7}",
-            "{1, 2, 3, 7, 9}"
-          ],
-          "answer_index": 0,
-          "answer_text": "{1, 2, 9, 7, 3}",
-          "explanation": "i=0에서 전체 최솟값 1(인덱스 4)을 찾아 맨 앞 3(인덱스 0)과 1:1 교환하므로 {1, 2, 9, 7, 3}이 됩니다!",
-          "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 네루엘 선배 최고야! ♡",
-          "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
-        }
-      ],
-      "vn_nodes": [
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "default",
-          "text": "드디어 본격적인 [b][color=#f8fafc]기말 시험 범위[/color][/b] 첫 단원, [b][color=#f8fafc]배열(Array)[/color][/b]이에요! 배열은 같은 타입의 상자를 메모리에 [b][color=#f8fafc]일렬로 딱 붙여서[/color][/b] 여러 개 만드는 거예요.",
-          "card_title": "1. 배열 초기화 & 필수 계산 공식 (생략 없는 손코딩 틀) [13강]",
-          "card_body": "int a[100], n, sum = 0;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {  // 절대 i <= n 금지!\n  scanf(\"%d\", &a[i]);\n  sum += a[i];\n}\nint max = a[0], min = a[0];    // 반드시 첫 원소로 초기화!\nfor (int i = 1; i < n; i++) {\n  if (a[i] > max) max = a[i];\n  if (a[i] < min) min = a[i];\n}",
-          "code": "int a[100], n, sum = 0;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {  // 절대 i <= n 금지!\n  scanf(\"%d\", &a[i]);\n  sum += a[i];\n}\nint max = a[0], min = a[0];    // 반드시 첫 원소로 초기화!\nfor (int i = 1; i < n; i++) {\n  if (a[i] > max) max = a[i];\n  if (a[i] < min) min = a[i];\n}"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "error",
-          "text": "선배님 조심하세요!! [color=#34d399]int a[5];[/color]를 만들면 칸 번호는 [b][color=#f8fafc]0, 1, 2, 3, 4[/color][/b]까지예요! [color=#34d399]a[5] = 60;[/color]을 쓰면 컴파일은 되지만 남의 메모리를 밟아버리는 [b][color=#f8fafc]치명적 UB[/color][/b]랍니다!",
-          "card_title": "1. 배열 초기화 & 필수 계산 공식 (생략 없는 손코딩 틀) [13강]",
-          "card_body": "int a[100], n, sum = 0;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {  // 절대 i <= n 금지!\n  scanf(\"%d\", &a[i]);\n  sum += a[i];\n}\nint max = a[0], min = a[0];    // 반드시 첫 원소로 초기화!\nfor (int i = 1; i < n; i++) {\n  if (a[i] > max) max = a[i];\n  if (a[i] < min) min = a[i];\n}",
-          "code": "int a[100], n, sum = 0;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {  // 절대 i <= n 금지!\n  scanf(\"%d\", &a[i]);\n  sum += a[i];\n}\nint max = a[0], min = a[0];    // 반드시 첫 원소로 초기화!\nfor (int i = 1; i < n; i++) {\n  if (a[i] > max) max = a[i];\n  if (a[i] < min) min = a[i];\n}"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "text": "초기화 꿀팁! [color=#34d399]int a[5] = {31, 63};[/color]처럼 앞부분만 채우면 나머지는 전부 자동으로 [b][color=#f8fafc]0[/color][/b]이 들어가요! 하지만 [color=#34d399]int a[5];[/color]처럼 아예 초기화 안 한 지역 배열은 [b][color=#f8fafc]쓰레기값[/color][/b]이 들어있어요.",
-          "card_title": "2. 배열 복사·비교·함수 전달 핵심 규칙 [함정 주의]",
-          "card_body": "• [b][color=#f8fafc]부분 초기화[/color][/b]: [color=#34d399]int a[5] = {31, 63};[/color] → [color=#34d399]31 63 0 0 0[/color] / 전체 0: [color=#34d399]{0}[/color]\n\n          • [b][color=#f8fafc]원소 개수[/color][/b]: [color=#34d399]sizeof(a) / sizeof(a[0])[/color] (함수 매개변수 배열엔 불가!)\n\n          • [b][color=#f8fafc]원본 수정[/color][/b]: 배열을 함수에 넘기면 [b][color=#f8fafc]시작 주소가 전달[/color][/b]되어 함수 안 수정이 원본에 반영! 막으려면 [color=#34d399]const int a[][/color].\n\n          • [b][color=#f8fafc]2차원 배열[/color][/b]: [color=#34d399]int s[][3] = {1,2,3,4,5};[/color] → [color=#34d399]{{1,2,3},{4,5,0}}[/color] (열 생략 [color=#34d399]s[2][][/color] 오류!). 행렬곱은 누적 전 [b][color=#f8fafc][color=#34d399]c[i][j] = 0;[/color][/color][/b] 필수!",
-          "code": ""
-        },
-        {
-          "type": "choice_quiz",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "prompt": "잠깐, 방금 배운 거 바로 확인해 볼까? int s[5] = {10, 20}; 으로 선언했을 때 s[4]의 값은?",
-          "quiz_id": "q2_1",
-          "code": "",
-          "choices": [
-            "쓰레기값",
-            "0",
-            "20",
-            "컴파일 오류"
-          ],
-          "answer_index": 1,
-          "explanation": "일부라도 중괄호로 초기화하면 나머지 칸은 전부 0으로 자동 채워져요! ({10, 20, 0, 0, 0})",
-          "react_correct": "정답이야!! 완벽하게 이해했네, 역시 네루엘 선배 최고야! ♡",
-          "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "error",
-          "text": "그리고 배열은 [color=#34d399]a = b;[/color](복사)도 [b][color=#f8fafc]컴파일 오류[/color][/b], [color=#34d399]a == b[/color](비교)도 값이 아니라 [b][color=#f8fafc]시작 주소 비교[/color][/b]라 항상 거짓! 무조건 [color=#34d399]for[/color]문으로 한 칸씩 다뤄야 해요! 2차원 배열 [color=#34d399]int m[][3][/color]은 [b][color=#f8fafc]열 크기 생략 절대 금지[/color][/b]!",
-          "card_title": "3. 선택정렬 & 이진탐색 완성 코드 (교안 14강) [시험 빈출]",
-          "card_body": "// ① 선택정렬 (오름차순)\nfor (int i = 0; i < n - 1; i++) {\n  int least = i;\n  for (int j = i + 1; j < n; j++)\n    if (list[j] < list[least]) least = j;\n  int tmp = list[i]; list[i] = list[least]; list[least] = tmp;\n}\n// ② 이진탐색 (정렬된 배열 필수, 못 찾으면 -1)\nint binary_search(int list[], int n, int key) {\n  int low = 0, high = n - 1;\n  while (low <= high) {\n    int mid = (low + high) / 2;\n    if (key == list[mid]) return mid;\n    else if (key > list[mid]) low = mid + 1;\n    else high = mid - 1;\n  }\n  return -1;\n}",
-          "code": "// ① 선택정렬 (오름차순)\nfor (int i = 0; i < n - 1; i++) {\n  int least = i;\n  for (int j = i + 1; j < n; j++)\n    if (list[j] < list[least]) least = j;\n  int tmp = list[i]; list[i] = list[least]; list[least] = tmp;\n}\n// ② 이진탐색 (정렬된 배열 필수, 못 찾으면 -1)\nint binary_search(int list[], int n, int key) {\n  int low = 0, high = n - 1;\n  while (low <= high) {\n    int mid = (low + high) / 2;\n    if (key == list[mid]) return mid;\n    else if (key > list[mid]) low = mid + 1;\n    else high = mid - 1;\n  }\n  return -1;\n}"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "C++ 예제쨩",
-          "mood": "happy",
-          "text": "교안 14강 핵심 알고리즘 2대장 — [b][color=#f8fafc]선택정렬[/color][/b](최솟값 골라 맨 앞과 교환)과 [b][color=#f8fafc]이진탐색[/color][/b](정렬된 배열의 가운데 [color=#34d399]mid[/color]와 비교)! 지금 [b][color=#f8fafc][◈ 라이브 시뮬레이터][/color][/b]에서 스텝 버튼 눌러보면 10초 만에 머리에 박혀요 ♡",
-          "card_title": "4. 학생 실습(Project1~5) 단골 패턴 요약 [실습 코드]",
-          "card_body": "• [b][color=#f8fafc]빈도수[/color][/b]: [color=#34d399]int freq[6]={0}; ++freq[rand()%6];[/color]\n\n          • [b][color=#f8fafc]전치 행렬[/color][/b]: [color=#34d399]b[j][i] = a[i][j];[/color] (행과 열을 맞바꿈!)\n\n          • [b][color=#f8fafc]6×6 중 3×3 최대 구역[/color][/b]: 시작점 [color=#34d399]i=0..3, j=0..3[/color], 내부 [color=#34d399]r=i..i+2, c=j..j+2[/color] 4중 루프!",
-          "code": ""
-        },
-        {
-          "type": "choice_quiz",
-          "speaker": "C++ 예제쨩",
-          "mood": "explain",
-          "prompt": "마지막 확인 퀴즈 하나만 더 맞혀 봐! 다음 중 2차원 배열 선언·초기화로 컴파일 오류가 발생하는 것은?",
-          "quiz_id": "q2_2",
-          "code": "",
-          "choices": [
-            "int a[2][3] = {1,2,3,4,5};",
-            "int a[][3] = {1,2,3,4,5};",
-            "int a[2][] = {{1,2},{3,4}};",
-            "int a[3][3] = {0};"
-          ],
-          "answer_index": 2,
-          "explanation": "2차원 배열은 행 크기는 생략할 수 있지만, 열 크기(한 행의 길이)는 메모리를 계산해야 하므로 절대 생략할 수 없어요!",
-          "react_correct": "우와, 단번에 맞혔어! 다음 단원도 이 기세로 가자 ♡",
-          "react_wrong": "아깝다! 그래도 지금 원리를 짚고 넘어가면 시험장에서는 절대 안 헷갈릴 거야."
-        }
-      ]
+     "title": "3. 서식 지정자 총정리",
+     "badge": "감점 1순위",
+     "warn": true,
+     "body_bbcode": "| 지정자 | 의미 | 예\n| [color=#34d399]%d[/color] | 10진 정수 | 255\n| [color=#34d399]%u[/color] | 부호 없는 정수 | 4000000000\n| [color=#34d399]%f[/color] | 실수 (printf) | 3.140000\n| [color=#34d399]%lf[/color] | [b][color=#f8fafc]double 입력 (scanf)[/color][/b] | scanf(\"%lf\", &d)\n| [color=#34d399]%e[/color] | 지수 표기 | 1.235670e+02\n| [color=#34d399]%c[/color] / [color=#34d399]%s[/color] | 문자 / 문자열 | A / Hello\n| [color=#34d399]%o[/color] / [color=#34d399]%x[/color] | 8진수 / 16진수 | 377 / ff\n• scanf에는 변수 앞에 [color=#34d399]&[/color]! (배열·문자열은 예외)\n• [color=#34d399]%.2f[/color] = 소수점 둘째 자리까지, [color=#34d399]%5d[/color] = 5칸 폭",
+     "code": "",
+     "index": 2
+    },
+    {
+     "title": "4. 상수 · 진법 · 오버플로우",
+     "badge": "2주차",
+     "warn": false,
+     "body_bbcode": "• 8진수는 앞에 [color=#34d399]0[/color]: [color=#34d399]012[/color] = 10 / 16진수는 [color=#34d399]0x[/color]: [color=#34d399]0x1A[/color] = 26\n• 기호 상수: [color=#34d399]#define PI 3.141592[/color] 또는 [color=#34d399]const double PI = 3.141592;[/color]\n  → 읽기 쉽고, 값을 한 곳에서만 바꾸면 돼요.\n• [b][color=#f8fafc]오버플로우[/color][/b]: [color=#34d399]short[/color]의 최댓값 32767에 1을 더하면 [b][color=#f8fafc]-32768[/color][/b]로 넘어가요.\n• [color=#34d399]unsigned short[/color] 0에서 1을 빼면 65535가 돼요.\n• 문자도 정수! [color=#34d399]'A' + 2[/color] = [color=#34d399]'C'[/color], [color=#34d399]'a' - 'A'[/color] = 32",
+     "code": "",
+     "index": 3
     }
-  ]
+   ],
+   "quizzes": [
+    {
+     "id": "cm1_1",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "printf(\"%d %d %d\", 012, 0x1A, 10);",
+     "choices": [
+      "12 1A 10",
+      "10 26 10",
+      "10 26 A",
+      "12 26 10"
+     ],
+     "answer_index": 1,
+     "answer_text": "10 26 10",
+     "explanation": "앞에 [color=#34d399]0[/color]이 붙으면 8진수(012 = 8+2 = 10), [color=#34d399]0x[/color]면 16진수(0x1A = 16+10 = 26)예요. [color=#34d399]%d[/color]는 전부 10진수로 출력해요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm1_2",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "short s = 32767;\ns = s + 1;\nprintf(\"%d\", s);",
+     "choices": [
+      "32768",
+      "-32768",
+      "32767",
+      "0"
+     ],
+     "answer_index": 1,
+     "answer_text": "-32768",
+     "explanation": "[color=#34d399]short[/color]는 2바이트라 32767이 최댓값이에요. 1을 더하면 [b][color=#f8fafc]오버플로우[/color][/b]로 최솟값 -32768로 넘어가요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm1_3",
+     "type": "multiple_choice",
+     "question": "[color=#34d399]double d;[/color]에 키보드로 실수를 입력받는 올바른 문장은?",
+     "code": "",
+     "choices": [
+      "scanf(\"%f\", &d);",
+      "scanf(\"%lf\", d);",
+      "scanf(\"%lf\", &d);",
+      "scanf(\"%d\", &d);"
+     ],
+     "answer_index": 2,
+     "answer_text": "scanf(\"%lf\", &d);",
+     "explanation": "double 입력은 반드시 [color=#34d399]%lf[/color], 그리고 일반 변수에는 주소 연산자 [color=#34d399]&[/color]가 필요해요. printf로 출력할 때는 [color=#34d399]%f[/color]도 괜찮아요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm1_4",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "printf(\"%c %d\", 'A' + 2, 'a' - 'A');",
+     "choices": [
+      "C 32",
+      "B 32",
+      "C -32",
+      "67 32"
+     ],
+     "answer_index": 0,
+     "answer_text": "C 32",
+     "explanation": "문자는 아스키 코드 정수예요. 'A'(65)+2 = 67 = 'C'이고, 'a'(97) - 'A'(65) = 32예요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm1_5",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은? (MSVC/gcc 공통 크기 기준)",
+     "code": "printf(\"%d\", (int)(sizeof(char) + sizeof(int) + sizeof(double)));",
+     "choices": [
+      "10",
+      "12",
+      "13",
+      "16"
+     ],
+     "answer_index": 2,
+     "answer_text": "13",
+     "explanation": "char 1 + int 4 + double 8 = 13바이트예요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "excited",
+     "text": "{name}, 드디어 시작이야! 중간고사 범위 첫 단원은 C 프로그램의 [b][color=#f8fafc]뼈대[/color][/b]부터. 모든 실행은 [color=#34d399]main[/color]에서 출발해.",
+     "card_title": "1. C 프로그램의 뼈대 [1주차]",
+     "card_body": "• [color=#34d399]#include <stdio.h>[/color] : printf/scanf가 들어 있는 헤더를 불러와요.\n• [color=#34d399]int main(void) { ... return 0; }[/color] : 실행은 언제나 [b][color=#f8fafc]main[/color][/b]에서 시작해요.\n• 문장 끝에는 [color=#34d399];[/color] — 빠지면 바로 컴파일 에러!\n• 소스(.c) → [b][color=#f8fafc]컴파일[/color][/b](목적 파일) → [b][color=#f8fafc]링크[/color][/b](라이브러리 결합) → 실행 파일(.exe)\n• 주석: [color=#34d399]// 한 줄[/color], [color=#34d399]/* 여러 줄 */[/color]",
+     "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, C!\\n\");   // \\n = 줄바꿈\n    return 0;\n}"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "tease",
+     "text": "문장 끝의 [color=#34d399];[/color] 하나 빠지면 컴파일러가 바로 화내. 소스 → 컴파일 → 링크 → 실행 파일, 이 순서도 객관식 단골이야.",
+     "card_title": "1. C 프로그램의 뼈대 [1주차]",
+     "card_body": "• [color=#34d399]#include <stdio.h>[/color] : printf/scanf가 들어 있는 헤더를 불러와요.\n• [color=#34d399]int main(void) { ... return 0; }[/color] : 실행은 언제나 [b][color=#f8fafc]main[/color][/b]에서 시작해요.\n• 문장 끝에는 [color=#34d399];[/color] — 빠지면 바로 컴파일 에러!\n• 소스(.c) → [b][color=#f8fafc]컴파일[/color][/b](목적 파일) → [b][color=#f8fafc]링크[/color][/b](라이브러리 결합) → 실행 파일(.exe)\n• 주석: [color=#34d399]// 한 줄[/color], [color=#34d399]/* 여러 줄 */[/color]",
+     "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, C!\\n\");   // \\n = 줄바꿈\n    return 0;\n}"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "focus",
+     "text": "변수는 메모리에 만든 [b][color=#f8fafc]이름 붙은 상자[/color][/b]야. 상자 크기가 자료형마다 달라서 [color=#34d399]sizeof[/color]로 직접 재볼 수 있어.",
+     "card_title": "2. 자료형과 크기 (sizeof) [2주차]",
+     "card_body": "| 자료형 | 크기 | 용도\n| [color=#34d399]char[/color] | 1바이트 | 문자 ('A' = 65)\n| [color=#34d399]short[/color] | 2바이트 | 작은 정수 (약 ±3만 2천)\n| [color=#34d399]int[/color] | 4바이트 | 기본 정수 (약 ±21억)\n| [color=#34d399]long[/color] | 4바이트 | MSVC 기준 int와 같음\n| [color=#34d399]long long[/color] | 8바이트 | 아주 큰 정수\n| [color=#34d399]float[/color] | 4바이트 | 실수 (유효숫자 약 7자리)\n| [color=#34d399]double[/color] | 8바이트 | 실수 (유효숫자 약 15자리)\n• 크기는 [color=#34d399]sizeof(int)[/color]처럼 직접 확인할 수 있어요.",
+     "code": ""
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "error",
+     "expr": "shocked",
+     "text": "[b][color=#fb7185]감점 1순위 경보[/color][/b] double을 입력받을 땐 [color=#34d399]%lf[/color], 일반 변수엔 [color=#34d399]&[/color]! 이거 틀리면 손코딩 점수 그대로 날아가.",
+     "card_title": "3. 서식 지정자 총정리 [감점 1순위]",
+     "card_body": "| 지정자 | 의미 | 예\n| [color=#34d399]%d[/color] | 10진 정수 | 255\n| [color=#34d399]%u[/color] | 부호 없는 정수 | 4000000000\n| [color=#34d399]%f[/color] | 실수 (printf) | 3.140000\n| [color=#34d399]%lf[/color] | [b][color=#f8fafc]double 입력 (scanf)[/color][/b] | scanf(\"%lf\", &d)\n| [color=#34d399]%e[/color] | 지수 표기 | 1.235670e+02\n| [color=#34d399]%c[/color] / [color=#34d399]%s[/color] | 문자 / 문자열 | A / Hello\n| [color=#34d399]%o[/color] / [color=#34d399]%x[/color] | 8진수 / 16진수 | 377 / ff\n• scanf에는 변수 앞에 [color=#34d399]&[/color]! (배열·문자열은 예외)\n• [color=#34d399]%.2f[/color] = 소수점 둘째 자리까지, [color=#34d399]%5d[/color] = 5칸 폭",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "determined",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "바로 확인! [color=#34d399]double d;[/color]에 키보드로 실수를 입력받는 올바른 문장은?",
+     "quiz_id": "cm1_3",
+     "code": "",
+     "choices": [
+      "scanf(\"%f\", &d);",
+      "scanf(\"%lf\", d);",
+      "scanf(\"%lf\", &d);",
+      "scanf(\"%d\", &d);"
+     ],
+     "answer_index": 2,
+     "explanation": "double 입력은 반드시 [color=#34d399]%lf[/color], 그리고 일반 변수에는 주소 연산자 [color=#34d399]&[/color]가 필요해요. printf로 출력할 때는 [color=#34d399]%f[/color]도 괜찮아요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "smug",
+     "text": "숫자 앞에 [color=#34d399]0[/color]이 붙으면 8진수, [color=#34d399]0x[/color]면 16진수야. 보기엔 12인데 사실 10인 함정, 시험에 잘 나와.",
+     "card_title": "4. 상수 · 진법 · 오버플로우 [2주차]",
+     "card_body": "• 8진수는 앞에 [color=#34d399]0[/color]: [color=#34d399]012[/color] = 10 / 16진수는 [color=#34d399]0x[/color]: [color=#34d399]0x1A[/color] = 26\n• 기호 상수: [color=#34d399]#define PI 3.141592[/color] 또는 [color=#34d399]const double PI = 3.141592;[/color]\n  → 읽기 쉽고, 값을 한 곳에서만 바꾸면 돼요.\n• [b][color=#f8fafc]오버플로우[/color][/b]: [color=#34d399]short[/color]의 최댓값 32767에 1을 더하면 [b][color=#f8fafc]-32768[/color][/b]로 넘어가요.\n• [color=#34d399]unsigned short[/color] 0에서 1을 빼면 65535가 돼요.\n• 문자도 정수! [color=#34d399]'A' + 2[/color] = [color=#34d399]'C'[/color], [color=#34d399]'a' - 'A'[/color] = 32",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "후훗, 이건 어때? 다음 코드의 출력은?",
+     "quiz_id": "cm1_1",
+     "code": "printf(\"%d %d %d\", 012, 0x1A, 10);",
+     "choices": [
+      "12 1A 10",
+      "10 26 10",
+      "10 26 A",
+      "12 26 10"
+     ],
+     "answer_index": 1,
+     "explanation": "앞에 [color=#34d399]0[/color]이 붙으면 8진수(012 = 8+2 = 10), [color=#34d399]0x[/color]면 16진수(0x1A = 16+10 = 26)예요. [color=#34d399]%d[/color]는 전부 10진수로 출력해요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "surprised",
+     "text": "마지막으로 [b][color=#f8fafc]오버플로우[/color][/b]! 상자보다 큰 값을 넣으면 반대쪽 끝으로 넘어가. 시계 바늘이 12 다음에 1로 돌아가는 거랑 비슷해.",
+     "card_title": "4. 상수 · 진법 · 오버플로우 [2주차]",
+     "card_body": "• 8진수는 앞에 [color=#34d399]0[/color]: [color=#34d399]012[/color] = 10 / 16진수는 [color=#34d399]0x[/color]: [color=#34d399]0x1A[/color] = 26\n• 기호 상수: [color=#34d399]#define PI 3.141592[/color] 또는 [color=#34d399]const double PI = 3.141592;[/color]\n  → 읽기 쉽고, 값을 한 곳에서만 바꾸면 돼요.\n• [b][color=#f8fafc]오버플로우[/color][/b]: [color=#34d399]short[/color]의 최댓값 32767에 1을 더하면 [b][color=#f8fafc]-32768[/color][/b]로 넘어가요.\n• [color=#34d399]unsigned short[/color] 0에서 1을 빼면 65535가 돼요.\n• 문자도 정수! [color=#34d399]'A' + 2[/color] = [color=#34d399]'C'[/color], [color=#34d399]'a' - 'A'[/color] = 32",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "puzzled",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "그럼 이 코드는? 다음 코드의 출력은?",
+     "quiz_id": "cm1_2",
+     "code": "short s = 32767;\ns = s + 1;\nprintf(\"%d\", s);",
+     "choices": [
+      "32768",
+      "-32768",
+      "32767",
+      "0"
+     ],
+     "answer_index": 1,
+     "explanation": "[color=#34d399]short[/color]는 2바이트라 32767이 최댓값이에요. 1을 더하면 [b][color=#f8fafc]오버플로우[/color][/b]로 최솟값 -32768로 넘어가요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "soft_smile",
+     "text": "실습 탭에서 코드 추적기로 한 줄씩 따라가 봐. 변수 상자 안의 값이 바뀌는 게 눈에 보일 거야 ♡",
+     "card_title": "",
+     "card_body": "",
+     "code": ""
+    }
+   ],
+   "source": "참고: C익스프레스 · 강의자료 1~2주차"
+  },
+  {
+   "id": "c_m2",
+   "lang": "C",
+   "short": "Ch.2 수식과 연산자",
+   "title": "Ch.2 수식과 연산자 · 형변환 · 비트 연산 (3주차)",
+   "subtitle": "정수 나눗셈, 증감 연산자, 단축 계산, 형변환처럼 출력 예측 문제의 단골을 정리해요.",
+   "tip": "5/4는 1! x++는 쓰고 나서 증가! &&는 왼쪽이 거짓이면 오른쪽을 안 봐!",
+   "simulators": [
+    {
+     "id": "c_trace_ops",
+     "title": "나눗셈 · 증감 연산자 추적",
+     "kind": "trace",
+     "desc": "x++와 ++x가 언제 값을 바꾸는지 한 줄씩 확인해요.",
+     "code": "int main(void) {\n    int input = 1000;\n    int minute = input / 60;\n    int second = input % 60;\n    int x = 10;\n    int y = x++;\n    int z = ++x;\n    printf(\"%d:%d %d %d %d\\n\", minute, second, x, y, z);\n    return 0;\n}",
+     "steps": [
+      {
+       "line": 2,
+       "vars": {
+        "input": "1000"
+       },
+       "out": "",
+       "note": "1000초를 분과 초로 나눠 볼게요."
+      },
+      {
+       "line": 3,
+       "vars": {
+        "input": "1000",
+        "minute": "16"
+       },
+       "out": "",
+       "note": "1000 / 60 = 16 (정수 나눗셈이라 소수점 버림)"
+      },
+      {
+       "line": 4,
+       "vars": {
+        "input": "1000",
+        "minute": "16",
+        "second": "40"
+       },
+       "out": "",
+       "note": "1000 % 60 = 40 (나머지)"
+      },
+      {
+       "line": 5,
+       "vars": {
+        "minute": "16",
+        "second": "40",
+        "x": "10"
+       },
+       "out": "",
+       "note": "이제 증감 연산자! x는 10에서 시작."
+      },
+      {
+       "line": 6,
+       "vars": {
+        "minute": "16",
+        "second": "40",
+        "x": "11",
+        "y": "10"
+       },
+       "out": "",
+       "note": "x++: 현재 값 10을 y에 먼저 주고, 그다음 x가 11로 증가."
+      },
+      {
+       "line": 7,
+       "vars": {
+        "minute": "16",
+        "second": "40",
+        "x": "12",
+        "y": "10",
+        "z": "12"
+       },
+       "out": "",
+       "note": "++x: x를 먼저 12로 올리고, 그 값을 z에 대입."
+      },
+      {
+       "line": 8,
+       "vars": {
+        "minute": "16",
+        "second": "40",
+        "x": "12",
+        "y": "10",
+        "z": "12"
+       },
+       "out": "16:40 12 10 12\n",
+       "note": "최종 출력! y와 z가 다른 이유를 설명할 수 있으면 완벽해요."
+      }
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "title": "1. 산술 연산자와 정수 나눗셈",
+     "badge": "3주차",
+     "warn": false,
+     "body_bbcode": "• 정수 ÷ 정수 = [b][color=#f8fafc]정수[/color][/b]: [color=#34d399]7 / 2[/color] = 3, [color=#34d399]7 % 2[/color] = 1\n• 한쪽만 실수여도 실수 계산: [color=#34d399]7.0 / 2[/color] = 3.5\n• [color=#34d399]%[/color]는 정수 전용. 짝수 판별 [color=#34d399]x % 2 == 0[/color], 배수 판별 [color=#34d399]x % 3 == 0[/color]\n• 초 → 분/초: [color=#34d399]min = sec / 60; s = sec % 60;[/color] (1000초 = 16분 40초)\n• C에는 거듭제곱 연산자가 없어요 → [color=#34d399]x * x[/color] 또는 [color=#34d399]pow(x, 2)[/color]",
+     "code": "",
+     "index": 0
+    },
+    {
+     "title": "2. 증감 연산자 · 복합 대입",
+     "badge": "단골 함정",
+     "warn": true,
+     "body_bbcode": "| 식 | 의미 | x=10일 때 식의 값 → x\n| [color=#34d399]++x[/color] | 먼저 증가 후 사용 | 11 → 11\n| [color=#34d399]x++[/color] | 먼저 사용 후 증가 | 10 → 11\n| [color=#34d399]--x[/color] | 먼저 감소 후 사용 | 9 → 9\n• 상수·수식엔 못 써요: [color=#34d399]10++[/color], [color=#34d399](x+1)++[/color] → 오류\n• [color=#34d399]x *= y + 1;[/color]은 [color=#34d399]x = x * (y + 1);[/color] (오른쪽 전체가 먼저!)\n• [color=#34d399]y = x = 3;[/color] → 오른쪽부터 대입되어 둘 다 3",
+     "code": "",
+     "index": 1
+    },
+    {
+     "title": "3. 관계 · 논리 · 조건 연산자",
+     "badge": "3주차",
+     "warn": false,
+     "body_bbcode": "• 참/거짓: [b][color=#f8fafc]0만 거짓[/color][/b], 0이 아니면 전부 참 (음수도 참!)\n• [color=#34d399]&&[/color]: 왼쪽이 거짓이면 오른쪽은 [b][color=#f8fafc]아예 실행 안 함[/color][/b] (단축 계산)\n• [color=#34d399]||[/color]: 왼쪽이 참이면 오른쪽은 실행 안 함\n• 조건 연산자: [color=#34d399]max = (x > y) ? x : y;[/color] / [color=#34d399]abs = (x > 0) ? x : -x;[/color]\n• 비교는 [color=#34d399]==[/color], 대입은 [color=#34d399]=[/color] — [color=#34d399]if (x = 0)[/color]은 대입이라 항상 거짓!",
+     "code": "",
+     "index": 2
+    },
+    {
+     "title": "4. 형변환 · 비트 연산 · 우선순위",
+     "badge": "3주차",
+     "warn": false,
+     "body_bbcode": "• 올림 변환: [color=#34d399]double f = 10;[/color] → 10.0 / 내림 변환: [color=#34d399]int i = 3.14;[/color] → 3\n• [color=#34d399]f = 5 / 4;[/color] → 1.0 (정수 나눗셈 먼저!) / [color=#34d399]f = (double)5 / 4;[/color] → 1.25\n• 비트: [color=#34d399]0x9 & 0xA[/color] = 8, [color=#34d399]|[/color] = 11(0xB), [color=#34d399]^[/color] = 3, [color=#34d399]<< 1[/color]은 ×2, [color=#34d399]>> 1[/color]은 ÷2\n• 우선순위(높음 → 낮음): [b][color=#f8fafc]단항 > 산술 > 관계 > 논리 > 대입 > 콤마[/color][/b]\n• 헷갈리면 괄호! 괄호가 가장 높아요.",
+     "code": "",
+     "index": 3
+    }
+   ],
+   "quizzes": [
+    {
+     "id": "cm2_1",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "printf(\"%d %d %.2f\", 17 / 5, 17 % 5, 17 / 5.0);",
+     "choices": [
+      "3 2 3.40",
+      "3.40 2 3.40",
+      "3 2 3.00",
+      "4 2 3.40"
+     ],
+     "answer_index": 0,
+     "answer_text": "3 2 3.40",
+     "explanation": "17/5는 정수 나눗셈이라 3, 17%5는 나머지 2, 17/5.0은 한쪽이 실수라 3.4예요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm2_2",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "int x = 5;\nint y = x++ * 2;\nprintf(\"%d %d\", x, y);",
+     "choices": [
+      "5 10",
+      "6 10",
+      "6 12",
+      "5 12"
+     ],
+     "answer_index": 1,
+     "answer_text": "6 10",
+     "explanation": "[color=#34d399]x++[/color]는 현재 값 5를 먼저 식에 쓰고 나서 증가해요. 그래서 y = 5*2 = 10, x는 6이에요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "q1_2",
+     "type": "multiple_choice",
+     "question": "다음 코드 실행 후 변수 [color=#34d399]x[/color]와 [color=#34d399]r1[/color]의 값은?",
+     "code": "int x = 1;\nint r1 = (2 > 3) && (++x < 5);",
+     "choices": [
+      "r1 = 0, x = 1",
+      "r1 = 0, x = 2",
+      "r1 = 1, x = 2",
+      "r1 = 1, x = 1"
+     ],
+     "answer_index": 0,
+     "answer_text": "r1 = 0, x = 1",
+     "explanation": "&&의 단축계산(Short-circuit)! 왼쪽 (2 > 3)이 이미 거짓(0)이므로 오른쪽 (++x < 5)은 아예 실행되지 않아 x는 1 그대로예요!",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+    },
+    {
+     "id": "cm2_4",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "int x = 3;\nx *= 2 + 1;\nprintf(\"%d\", x);",
+     "choices": [
+      "7",
+      "9",
+      "6",
+      "12"
+     ],
+     "answer_index": 1,
+     "answer_text": "9",
+     "explanation": "복합 대입은 오른쪽 전체가 먼저예요. [color=#34d399]x *= 2 + 1[/color]은 [color=#34d399]x = x * (2 + 1)[/color] → 3 × 3 = 9.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm2_5",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "double f = 5 / 4;\nprintf(\"%f\", f);",
+     "choices": [
+      "1.250000",
+      "1.000000",
+      "1.200000",
+      "0.000000"
+     ],
+     "answer_index": 1,
+     "answer_text": "1.000000",
+     "explanation": "[color=#34d399]5 / 4[/color]가 정수 나눗셈으로 먼저 1이 된 뒤 double에 저장돼서 1.0이에요. 1.25를 원하면 [color=#34d399](double)5 / 4[/color]!",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "determined",
+     "text": "이번엔 [b][color=#f8fafc]연산자[/color][/b]! 출력 예측 문제의 절반이 여기서 나와. 첫 번째 함정은 정수 나눗셈이야.",
+     "card_title": "1. 산술 연산자와 정수 나눗셈 [3주차]",
+     "card_body": "• 정수 ÷ 정수 = [b][color=#f8fafc]정수[/color][/b]: [color=#34d399]7 / 2[/color] = 3, [color=#34d399]7 % 2[/color] = 1\n• 한쪽만 실수여도 실수 계산: [color=#34d399]7.0 / 2[/color] = 3.5\n• [color=#34d399]%[/color]는 정수 전용. 짝수 판별 [color=#34d399]x % 2 == 0[/color], 배수 판별 [color=#34d399]x % 3 == 0[/color]\n• 초 → 분/초: [color=#34d399]min = sec / 60; s = sec % 60;[/color] (1000초 = 16분 40초)\n• C에는 거듭제곱 연산자가 없어요 → [color=#34d399]x * x[/color] 또는 [color=#34d399]pow(x, 2)[/color]",
+     "code": ""
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "focus",
+     "text": "[color=#34d399]7 / 2[/color]는 3.5가 아니라 [b][color=#f8fafc]3[/color][/b]. 나머지는 [color=#34d399]%[/color]로 따로 구해. 초를 분·초로 바꾸는 실습 문제가 딱 이 원리야.",
+     "card_title": "1. 산술 연산자와 정수 나눗셈 [3주차]",
+     "card_body": "• 정수 ÷ 정수 = [b][color=#f8fafc]정수[/color][/b]: [color=#34d399]7 / 2[/color] = 3, [color=#34d399]7 % 2[/color] = 1\n• 한쪽만 실수여도 실수 계산: [color=#34d399]7.0 / 2[/color] = 3.5\n• [color=#34d399]%[/color]는 정수 전용. 짝수 판별 [color=#34d399]x % 2 == 0[/color], 배수 판별 [color=#34d399]x % 3 == 0[/color]\n• 초 → 분/초: [color=#34d399]min = sec / 60; s = sec % 60;[/color] (1000초 = 16분 40초)\n• C에는 거듭제곱 연산자가 없어요 → [color=#34d399]x * x[/color] 또는 [color=#34d399]pow(x, 2)[/color]",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "smug",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "몸풀기 문제! 다음 코드의 출력은?",
+     "quiz_id": "cm2_1",
+     "code": "printf(\"%d %d %.2f\", 17 / 5, 17 % 5, 17 / 5.0);",
+     "choices": [
+      "3 2 3.40",
+      "3.40 2 3.40",
+      "3 2 3.00",
+      "4 2 3.40"
+     ],
+     "answer_index": 0,
+     "explanation": "17/5는 정수 나눗셈이라 3, 17%5는 나머지 2, 17/5.0은 한쪽이 실수라 3.4예요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "thinking",
+     "text": "다음은 [color=#34d399]++[/color]! 앞에 붙으면 [b][color=#f8fafc]먼저 증가[/color][/b], 뒤에 붙으면 [b][color=#f8fafc]쓰고 나서 증가[/color][/b]. 이것만 기억하면 돼.",
+     "card_title": "2. 증감 연산자 · 복합 대입 [단골 함정]",
+     "card_body": "| 식 | 의미 | x=10일 때 식의 값 → x\n| [color=#34d399]++x[/color] | 먼저 증가 후 사용 | 11 → 11\n| [color=#34d399]x++[/color] | 먼저 사용 후 증가 | 10 → 11\n| [color=#34d399]--x[/color] | 먼저 감소 후 사용 | 9 → 9\n• 상수·수식엔 못 써요: [color=#34d399]10++[/color], [color=#34d399](x+1)++[/color] → 오류\n• [color=#34d399]x *= y + 1;[/color]은 [color=#34d399]x = x * (y + 1);[/color] (오른쪽 전체가 먼저!)\n• [color=#34d399]y = x = 3;[/color] → 오른쪽부터 대입되어 둘 다 3",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "tease",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "그럼 이건? 다음 코드의 출력은?",
+     "quiz_id": "cm2_2",
+     "code": "int x = 5;\nint y = x++ * 2;\nprintf(\"%d %d\", x, y);",
+     "choices": [
+      "5 10",
+      "6 10",
+      "6 12",
+      "5 12"
+     ],
+     "answer_index": 1,
+     "explanation": "[color=#34d399]x++[/color]는 현재 값 5를 먼저 식에 쓰고 나서 증가해요. 그래서 y = 5*2 = 10, x는 6이에요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "surprised",
+     "text": "논리 연산자의 [b][color=#f8fafc]단축 계산[/color][/b]도 꼭 기억해. [color=#34d399]&&[/color] 왼쪽이 거짓이면 오른쪽 식은 실행조차 안 돼서, 안에 있던 [color=#34d399]++x[/color]도 무시돼!",
+     "card_title": "3. 관계 · 논리 · 조건 연산자 [3주차]",
+     "card_body": "• 참/거짓: [b][color=#f8fafc]0만 거짓[/color][/b], 0이 아니면 전부 참 (음수도 참!)\n• [color=#34d399]&&[/color]: 왼쪽이 거짓이면 오른쪽은 [b][color=#f8fafc]아예 실행 안 함[/color][/b] (단축 계산)\n• [color=#34d399]||[/color]: 왼쪽이 참이면 오른쪽은 실행 안 함\n• 조건 연산자: [color=#34d399]max = (x > y) ? x : y;[/color] / [color=#34d399]abs = (x > 0) ? x : -x;[/color]\n• 비교는 [color=#34d399]==[/color], 대입은 [color=#34d399]=[/color] — [color=#34d399]if (x = 0)[/color]은 대입이라 항상 거짓!",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "교수님 최애 유형! 다음 코드 실행 후 변수 [color=#34d399]x[/color]와 [color=#34d399]r1[/color]의 값은?",
+     "quiz_id": "q1_2",
+     "code": "int x = 1;\nint r1 = (2 > 3) && (++x < 5);",
+     "choices": [
+      "r1 = 0, x = 1",
+      "r1 = 0, x = 2",
+      "r1 = 1, x = 2",
+      "r1 = 1, x = 1"
+     ],
+     "answer_index": 0,
+     "explanation": "&&의 단축계산(Short-circuit)! 왼쪽 (2 > 3)이 이미 거짓(0)이므로 오른쪽 (++x < 5)은 아예 실행되지 않아 x는 1 그대로예요!",
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "puzzled",
+     "text": "형변환은 '계산이 먼저, 저장은 나중'이야. [color=#34d399]double f = 5 / 4;[/color]는 이미 1로 잘린 뒤에 저장돼서 1.0이 돼.",
+     "card_title": "4. 형변환 · 비트 연산 · 우선순위 [3주차]",
+     "card_body": "• 올림 변환: [color=#34d399]double f = 10;[/color] → 10.0 / 내림 변환: [color=#34d399]int i = 3.14;[/color] → 3\n• [color=#34d399]f = 5 / 4;[/color] → 1.0 (정수 나눗셈 먼저!) / [color=#34d399]f = (double)5 / 4;[/color] → 1.25\n• 비트: [color=#34d399]0x9 & 0xA[/color] = 8, [color=#34d399]|[/color] = 11(0xB), [color=#34d399]^[/color] = 3, [color=#34d399]<< 1[/color]은 ×2, [color=#34d399]>> 1[/color]은 ÷2\n• 우선순위(높음 → 낮음): [b][color=#f8fafc]단항 > 산술 > 관계 > 논리 > 대입 > 콤마[/color][/b]\n• 헷갈리면 괄호! 괄호가 가장 높아요.",
+     "code": ""
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "wink",
+     "text": "비트 연산은 2진수로 바꿔서 한 자리씩 비교하면 끝! 실습 탭 추적기에서 증감 연산자 흐름도 확인해 봐 ♡",
+     "card_title": "4. 형변환 · 비트 연산 · 우선순위 [3주차]",
+     "card_body": "• 올림 변환: [color=#34d399]double f = 10;[/color] → 10.0 / 내림 변환: [color=#34d399]int i = 3.14;[/color] → 3\n• [color=#34d399]f = 5 / 4;[/color] → 1.0 (정수 나눗셈 먼저!) / [color=#34d399]f = (double)5 / 4;[/color] → 1.25\n• 비트: [color=#34d399]0x9 & 0xA[/color] = 8, [color=#34d399]|[/color] = 11(0xB), [color=#34d399]^[/color] = 3, [color=#34d399]<< 1[/color]은 ×2, [color=#34d399]>> 1[/color]은 ÷2\n• 우선순위(높음 → 낮음): [b][color=#f8fafc]단항 > 산술 > 관계 > 논리 > 대입 > 콤마[/color][/b]\n• 헷갈리면 괄호! 괄호가 가장 높아요.",
+     "code": ""
+    }
+   ],
+   "source": "참고: C익스프레스 · 강의자료 3주차"
+  },
+  {
+   "id": "c_m3",
+   "lang": "C",
+   "short": "Ch.3 조건문",
+   "title": "Ch.3 조건문 if · else · switch (4주차)",
+   "subtitle": "if-else 체인, dangling else, switch fall-through까지 조건문 함정을 모두 피해요.",
+   "tip": "else는 가장 가까운 if 짝! switch는 break 만날 때까지 쭉 내려간다!",
+   "simulators": [
+    {
+     "id": "c_trace_switch",
+     "title": "switch 월별 일수 추적",
+     "kind": "trace",
+     "desc": "month 값을 바꿔 가며 어느 case로 들어가는지 확인해요.",
+     "code": "int days;\nswitch (month) {\ncase 2:\n    days = 28;\n    break;\ncase 4: case 6: case 9: case 11:\n    days = 30;\n    break;\ndefault:\n    days = 31;\n}\nprintf(\"%d월은 %d일\\n\", month, days);",
+     "scenarios": [
+      {
+       "label": "month = 2",
+       "steps": [
+        {
+         "line": 1,
+         "vars": {
+          "month": "2",
+          "days": "?"
+         },
+         "out": "",
+         "note": "days는 아직 쓰레기값이에요."
+        },
+        {
+         "line": 2,
+         "vars": {
+          "month": "2",
+          "days": "?"
+         },
+         "out": "",
+         "note": "제어식 month = 2를 들고 case를 찾아요."
+        },
+        {
+         "line": 3,
+         "vars": {
+          "month": "2",
+          "days": "?"
+         },
+         "out": "",
+         "note": "case 2와 일치!"
+        },
+        {
+         "line": 4,
+         "vars": {
+          "month": "2",
+          "days": "28"
+         },
+         "out": "",
+         "note": "days = 28"
+        },
+        {
+         "line": 5,
+         "vars": {
+          "month": "2",
+          "days": "28"
+         },
+         "out": "",
+         "note": "break → switch를 빠져나가요."
+        },
+        {
+         "line": 13,
+         "vars": {
+          "month": "2",
+          "days": "28"
+         },
+         "out": "2월은 28일\n",
+         "note": "출력!"
+        }
+       ]
+      },
+      {
+       "label": "month = 4",
+       "steps": [
+        {
+         "line": 1,
+         "vars": {
+          "month": "4",
+          "days": "?"
+         },
+         "out": "",
+         "note": ""
+        },
+        {
+         "line": 2,
+         "vars": {
+          "month": "4",
+          "days": "?"
+         },
+         "out": "",
+         "note": "case 2와는 안 맞아요."
+        },
+        {
+         "line": 6,
+         "vars": {
+          "month": "4",
+          "days": "?"
+         },
+         "out": "",
+         "note": "case 4에 걸렸어요. 4·6·9·11이 같은 코드를 함께 써요 (fall-through 활용)."
+        },
+        {
+         "line": 7,
+         "vars": {
+          "month": "4",
+          "days": "30"
+         },
+         "out": "",
+         "note": "days = 30"
+        },
+        {
+         "line": 8,
+         "vars": {
+          "month": "4",
+          "days": "30"
+         },
+         "out": "",
+         "note": "break!"
+        },
+        {
+         "line": 13,
+         "vars": {
+          "month": "4",
+          "days": "30"
+         },
+         "out": "4월은 30일\n",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "label": "month = 7",
+       "steps": [
+        {
+         "line": 1,
+         "vars": {
+          "month": "7",
+          "days": "?"
+         },
+         "out": "",
+         "note": ""
+        },
+        {
+         "line": 2,
+         "vars": {
+          "month": "7",
+          "days": "?"
+         },
+         "out": "",
+         "note": "어떤 case와도 일치하지 않아요."
+        },
+        {
+         "line": 9,
+         "vars": {
+          "month": "7",
+          "days": "?"
+         },
+         "out": "",
+         "note": "그래서 default로!"
+        },
+        {
+         "line": 10,
+         "vars": {
+          "month": "7",
+          "days": "31"
+         },
+         "out": "",
+         "note": "days = 31"
+        },
+        {
+         "line": 13,
+         "vars": {
+          "month": "7",
+          "days": "31"
+         },
+         "out": "7월은 31일\n",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "title": "1. if · if-else · 복합문",
+     "badge": "4주차",
+     "warn": true,
+     "body_bbcode": "• [color=#34d399]if (조건) 문장;[/color] — 조건이 참(0이 아님)일 때만 실행\n• 실행할 문장이 2개 이상이면 반드시 [color=#34d399]{ }[/color]로 묶기 (복합문 = 블록)\n• [b][color=#fb7185]함정[/color][/b] [color=#34d399]if (x > 0);[/color] — 세미콜론 때문에 if가 빈 문장으로 끝나요.\n• [b][color=#fb7185]함정[/color][/b] [color=#34d399]if (x = 5)[/color] — 대입이라 x가 5가 되고 항상 참!\n• 간단한 if-else는 조건 연산자로: [color=#34d399]printf(x % 2 == 0 ? \"짝수\" : \"홀수\");[/color]",
+     "code": "",
+     "index": 0
+    },
+    {
+     "title": "2. 다중 if-else와 중첩 if",
+     "badge": "4주차",
+     "warn": false,
+     "body_bbcode": "• 학점 판정: 큰 값부터 차례로 검사\n• [color=#34d399]if (s >= 90) 'A'; else if (s >= 80) 'B'; else if ... else 'F';[/color]\n• 중첩 if에서 [b][color=#f8fafc]else는 가장 가까운 if[/color][/b]와 짝지어져요 (들여쓰기와 무관!)\n• 의도와 다르면 [color=#34d399]{ }[/color]로 범위를 확실히 정하기",
+     "code": "if (score >= 90)      grade = 'A';\nelse if (score >= 80) grade = 'B';\nelse if (score >= 70) grade = 'C';\nelse if (score >= 60) grade = 'D';\nelse                  grade = 'F';",
+     "index": 1
+    },
+    {
+     "title": "3. switch 문",
+     "badge": "단골 함정",
+     "warn": true,
+     "body_bbcode": "• 제어식은 [b][color=#f8fafc]정수(문자 포함)[/color][/b] 만 가능, case 뒤에는 [b][color=#f8fafc]상수[/color][/b]만\n• 일치하는 case부터 실행해서 [color=#34d399]break[/color]를 만날 때까지 [b][color=#f8fafc]계속 내려가요[/color][/b] (fall-through)\n• 일부러 break를 빼서 여러 case를 묶을 수도 있어요 (4·6·9·11월 → 30일)\n• 아무 case와도 안 맞으면 [color=#34d399]default[/color]",
+     "code": "",
+     "index": 2
+    },
+    {
+     "title": "4. 실습 단골 조건식",
+     "badge": "실습",
+     "warn": false,
+     "body_bbcode": "| 문제 | 조건식\n| 짝수/홀수 | [color=#34d399]x % 2 == 0[/color]\n| 윤년 | [color=#34d399](y % 4 == 0 && y % 100 != 0) || y % 400 == 0[/color]\n| 1사분면 | [color=#34d399]x > 0 && y > 0[/color]\n| 대문자 | [color=#34d399]c >= 'A' && c <= 'Z'[/color]\n| 숫자 문자 | [color=#34d399]c >= '0' && c <= '9'[/color]\n| 세 수의 최댓값 | [color=#34d399]m = (a > b) ? a : b; m = (m > c) ? m : c;[/color]",
+     "code": "",
+     "index": 3
+    }
+   ],
+   "quizzes": [
+    {
+     "id": "cm3_1",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "int n = 2;\nswitch (n) {\ncase 1: printf(\"A\");\ncase 2: printf(\"B\");\ncase 3: printf(\"C\"); break;\ndefault: printf(\"D\");\n}",
+     "choices": [
+      "B",
+      "BC",
+      "BCD",
+      "ABC"
+     ],
+     "answer_index": 1,
+     "answer_text": "BC",
+     "explanation": "n이 2라서 [color=#34d399]case 2[/color]부터 실행돼요. break가 없으니 [color=#34d399]case 3[/color]까지 내려가 C를 찍고, 그 뒤 break에서 멈춰요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm3_2",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은? (들여쓰기에 속지 말 것!)",
+     "code": "int x = 5, y = -1;\nif (x > 0)\n    if (y > 0) printf(\"A\");\nelse\n    printf(\"B\");",
+     "choices": [
+      "A",
+      "B",
+      "아무것도 출력 안 됨",
+      "AB"
+     ],
+     "answer_index": 1,
+     "answer_text": "B",
+     "explanation": "else는 들여쓰기와 상관없이 [b][color=#f8fafc]가장 가까운 if[/color][/b], 즉 [color=#34d399]if (y > 0)[/color]의 짝이에요. x>0은 참, y>0은 거짓이라 B가 출력돼요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm3_3",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "int x = 0;\nif (x = 5) printf(\"T%d\", x);\nelse printf(\"F%d\", x);",
+     "choices": [
+      "F0",
+      "T5",
+      "F5",
+      "T0"
+     ],
+     "answer_index": 1,
+     "answer_text": "T5",
+     "explanation": "[color=#34d399]x = 5[/color]는 비교가 아니라 [b][color=#f8fafc]대입[/color][/b]이에요. 식의 값이 5(참)라서 if가 실행되고, x는 이미 5가 됐어요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm3_4",
+     "type": "multiple_choice",
+     "question": "연도 y가 윤년인지 판별하는 올바른 조건식은?",
+     "code": "",
+     "choices": [
+      "y % 4 == 0 || y % 100 != 0",
+      "(y % 4 == 0 && y % 100 != 0) || y % 400 == 0",
+      "y % 4 == 0 && y % 400 == 0",
+      "(y % 100 == 0 && y % 4 != 0) || y % 400 == 0"
+     ],
+     "answer_index": 1,
+     "answer_text": "(y % 4 == 0 && y % 100 != 0) || y % 400 == 0",
+     "explanation": "4로 나누어떨어지되 100으로는 안 나누어떨어지는 해, 또는 400으로 나누어떨어지는 해가 윤년이에요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "soft_smile",
+     "text": "{name}, 오늘은 [b][color=#f8fafc]조건문[/color][/b]! 프로그램이 처음으로 '선택'을 하는 순간이야. 기본은 [color=#34d399]if (조건) 문장;[/color]",
+     "card_title": "1. if · if-else · 복합문 [4주차]",
+     "card_body": "• [color=#34d399]if (조건) 문장;[/color] — 조건이 참(0이 아님)일 때만 실행\n• 실행할 문장이 2개 이상이면 반드시 [color=#34d399]{ }[/color]로 묶기 (복합문 = 블록)\n• [b][color=#fb7185]함정[/color][/b] [color=#34d399]if (x > 0);[/color] — 세미콜론 때문에 if가 빈 문장으로 끝나요.\n• [b][color=#fb7185]함정[/color][/b] [color=#34d399]if (x = 5)[/color] — 대입이라 x가 5가 되고 항상 참!\n• 간단한 if-else는 조건 연산자로: [color=#34d399]printf(x % 2 == 0 ? \"짝수\" : \"홀수\");[/color]",
+     "code": ""
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "error",
+     "expr": "frustrated",
+     "text": "근데 여기 함정이 두 개 있어. [color=#34d399]if (x > 0);[/color]처럼 세미콜론을 붙이거나, [color=#34d399]==[/color] 대신 [color=#34d399]=[/color]를 쓰는 거!",
+     "card_title": "1. if · if-else · 복합문 [4주차]",
+     "card_body": "• [color=#34d399]if (조건) 문장;[/color] — 조건이 참(0이 아님)일 때만 실행\n• 실행할 문장이 2개 이상이면 반드시 [color=#34d399]{ }[/color]로 묶기 (복합문 = 블록)\n• [b][color=#fb7185]함정[/color][/b] [color=#34d399]if (x > 0);[/color] — 세미콜론 때문에 if가 빈 문장으로 끝나요.\n• [b][color=#fb7185]함정[/color][/b] [color=#34d399]if (x = 5)[/color] — 대입이라 x가 5가 되고 항상 참!\n• 간단한 if-else는 조건 연산자로: [color=#34d399]printf(x % 2 == 0 ? \"짝수\" : \"홀수\");[/color]",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "mischief",
+     "expr_correct": "laugh",
+     "expr_wrong": "teary",
+     "prompt": "이 코드, 뭐가 출력될까? 다음 코드의 출력은?",
+     "quiz_id": "cm3_3",
+     "code": "int x = 0;\nif (x = 5) printf(\"T%d\", x);\nelse printf(\"F%d\", x);",
+     "choices": [
+      "F0",
+      "T5",
+      "F5",
+      "T0"
+     ],
+     "answer_index": 1,
+     "explanation": "[color=#34d399]x = 5[/color]는 비교가 아니라 [b][color=#f8fafc]대입[/color][/b]이에요. 식의 값이 5(참)라서 if가 실행되고, x는 이미 5가 됐어요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "focus",
+     "text": "학점처럼 여러 구간을 나눌 땐 큰 값부터 [color=#34d399]else if[/color]로 내려가. 그리고 중첩 if의 else는 [b][color=#f8fafc]가장 가까운 if[/color][/b]랑 짝이야.",
+     "card_title": "2. 다중 if-else와 중첩 if [4주차]",
+     "card_body": "• 학점 판정: 큰 값부터 차례로 검사\n• [color=#34d399]if (s >= 90) 'A'; else if (s >= 80) 'B'; else if ... else 'F';[/color]\n• 중첩 if에서 [b][color=#f8fafc]else는 가장 가까운 if[/color][/b]와 짝지어져요 (들여쓰기와 무관!)\n• 의도와 다르면 [color=#34d399]{ }[/color]로 범위를 확실히 정하기",
+     "code": "if (score >= 90)      grade = 'A';\nelse if (score >= 80) grade = 'B';\nelse if (score >= 70) grade = 'C';\nelse if (score >= 60) grade = 'D';\nelse                  grade = 'F';"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "smug",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "들여쓰기 함정! 다음 코드의 출력은? (들여쓰기에 속지 말 것!)",
+     "quiz_id": "cm3_2",
+     "code": "int x = 5, y = -1;\nif (x > 0)\n    if (y > 0) printf(\"A\");\nelse\n    printf(\"B\");",
+     "choices": [
+      "A",
+      "B",
+      "아무것도 출력 안 됨",
+      "AB"
+     ],
+     "answer_index": 1,
+     "explanation": "else는 들여쓰기와 상관없이 [b][color=#f8fafc]가장 가까운 if[/color][/b], 즉 [color=#34d399]if (y > 0)[/color]의 짝이에요. x>0은 참, y>0은 거짓이라 B가 출력돼요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "thinking",
+     "text": "[color=#34d399]switch[/color]는 맞는 case부터 시작해서 [color=#34d399]break[/color]를 만날 때까지 쭉 내려가. 이걸 [b][color=#f8fafc]fall-through[/color][/b]라고 해.",
+     "card_title": "3. switch 문 [단골 함정]",
+     "card_body": "• 제어식은 [b][color=#f8fafc]정수(문자 포함)[/color][/b] 만 가능, case 뒤에는 [b][color=#f8fafc]상수[/color][/b]만\n• 일치하는 case부터 실행해서 [color=#34d399]break[/color]를 만날 때까지 [b][color=#f8fafc]계속 내려가요[/color][/b] (fall-through)\n• 일부러 break를 빼서 여러 case를 묶을 수도 있어요 (4·6·9·11월 → 30일)\n• 아무 case와도 안 맞으면 [color=#34d399]default[/color]",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "tease",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "그럼 이건? 다음 코드의 출력은?",
+     "quiz_id": "cm3_1",
+     "code": "int n = 2;\nswitch (n) {\ncase 1: printf(\"A\");\ncase 2: printf(\"B\");\ncase 3: printf(\"C\"); break;\ndefault: printf(\"D\");\n}",
+     "choices": [
+      "B",
+      "BC",
+      "BCD",
+      "ABC"
+     ],
+     "answer_index": 1,
+     "explanation": "n이 2라서 [color=#34d399]case 2[/color]부터 실행돼요. break가 없으니 [color=#34d399]case 3[/color]까지 내려가 C를 찍고, 그 뒤 break에서 멈춰요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "determined",
+     "text": "윤년, 사분면, 문자 분류처럼 실습에 나온 조건식은 카드에 모아 뒀어. 손코딩 전에 한 번씩 써 보기!",
+     "card_title": "4. 실습 단골 조건식 [실습]",
+     "card_body": "| 문제 | 조건식\n| 짝수/홀수 | [color=#34d399]x % 2 == 0[/color]\n| 윤년 | [color=#34d399](y % 4 == 0 && y % 100 != 0) || y % 400 == 0[/color]\n| 1사분면 | [color=#34d399]x > 0 && y > 0[/color]\n| 대문자 | [color=#34d399]c >= 'A' && c <= 'Z'[/color]\n| 숫자 문자 | [color=#34d399]c >= '0' && c <= '9'[/color]\n| 세 수의 최댓값 | [color=#34d399]m = (a > b) ? a : b; m = (m > c) ? m : c;[/color]",
+     "code": ""
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "wink",
+     "text": "실습 탭에서 switch 추적기를 돌려 봐. 2월, 4월, 7월이 각각 어느 case로 들어가는지 보이지? ♡",
+     "card_title": "",
+     "card_body": "",
+     "code": ""
+    }
+   ],
+   "source": "참고: C익스프레스 · 강의자료 4주차"
+  },
+  {
+   "id": "c_m4",
+   "lang": "C",
+   "short": "Ch.4 반복문",
+   "title": "Ch.4 반복문 while · do-while · for · break/continue (5주차)",
+   "subtitle": "for의 실행 순서, 중첩 루프, break/continue를 추적하고 실습 단골 반복 패턴을 손에 익혀요.",
+   "tip": "for 순서는 초기→조건→몸체→증감! break는 가장 안쪽 루프 하나만!",
+   "simulators": [
+    {
+     "id": "c_trace_for",
+     "title": "for 루프 팩토리얼 추적",
+     "kind": "trace",
+     "desc": "초기식 → 조건 → 몸체 → 증감 순서를 눈으로 따라가요.",
+     "code": "int fact = 1;\nint i;\nfor (i = 1; i <= 4; i++) {\n    fact = fact * i;\n}\nprintf(\"4! = %d\\n\", fact);",
+     "steps": [
+      {
+       "line": 1,
+       "vars": {
+        "fact": "1"
+       },
+       "out": "",
+       "note": "곱셈 누적 변수는 0이 아니라 1로 시작!"
+      },
+      {
+       "line": 2,
+       "vars": {
+        "fact": "1",
+        "i": "?"
+       },
+       "out": "",
+       "note": ""
+      },
+      {
+       "line": 3,
+       "vars": {
+        "fact": "1",
+        "i": "1"
+       },
+       "out": "",
+       "note": "초기식 i = 1 (딱 한 번) → 조건 1 <= 4 참"
+      },
+      {
+       "line": 4,
+       "vars": {
+        "fact": "1",
+        "i": "1"
+       },
+       "out": "",
+       "note": "fact = 1 × 1 = 1"
+      },
+      {
+       "line": 3,
+       "vars": {
+        "fact": "1",
+        "i": "2"
+       },
+       "out": "",
+       "note": "증감식 i++ → 조건 2 <= 4 참"
+      },
+      {
+       "line": 4,
+       "vars": {
+        "fact": "2",
+        "i": "2"
+       },
+       "out": "",
+       "note": "fact = 1 × 2 = 2"
+      },
+      {
+       "line": 3,
+       "vars": {
+        "fact": "2",
+        "i": "3"
+       },
+       "out": "",
+       "note": "증감식 i++ → 조건 3 <= 4 참"
+      },
+      {
+       "line": 4,
+       "vars": {
+        "fact": "6",
+        "i": "3"
+       },
+       "out": "",
+       "note": "fact = 2 × 3 = 6"
+      },
+      {
+       "line": 3,
+       "vars": {
+        "fact": "6",
+        "i": "4"
+       },
+       "out": "",
+       "note": "증감식 i++ → 조건 4 <= 4 참"
+      },
+      {
+       "line": 4,
+       "vars": {
+        "fact": "24",
+        "i": "4"
+       },
+       "out": "",
+       "note": "fact = 6 × 4 = 24"
+      },
+      {
+       "line": 3,
+       "vars": {
+        "fact": "24",
+        "i": "5"
+       },
+       "out": "",
+       "note": "i++ → 5, 조건 5 <= 4 거짓 → 루프 종료!"
+      },
+      {
+       "line": 6,
+       "vars": {
+        "fact": "24",
+        "i": "5"
+       },
+       "out": "4! = 24\n",
+       "note": "루프가 끝난 뒤 i에는 5가 남아 있어요."
+      }
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "title": "1. while · do-while",
+     "badge": "5주차",
+     "warn": false,
+     "body_bbcode": "• [color=#34d399]while (조건) { ... }[/color] — 조건이 참인 [b][color=#f8fafc]동안[/color][/b] 반복 (처음부터 거짓이면 0번)\n• [color=#34d399]do { ... } while (조건);[/color] — 몸체를 [b][color=#f8fafc]최소 1번[/color][/b] 실행 (끝의 [color=#34d399];[/color] 필수!)\n• 센티넬: 끝을 알리는 특수값(예: -1)이 들어올 때까지 입력받기\n• 무한 루프 [color=#34d399]while (1)[/color] + 조건 만족 시 [color=#34d399]break[/color] (메뉴 프로그램 단골)",
+     "code": "",
+     "index": 0
+    },
+    {
+     "title": "2. for 문의 실행 순서",
+     "badge": "5주차",
+     "warn": false,
+     "body_bbcode": "• [color=#34d399]for (초기식; 조건식; 증감식) 몸체[/color]\n• 순서: [b][color=#f8fafc]초기식(1번만)[/color][/b] → 조건 → 몸체 → 증감 → 조건 → 몸체 → … → 조건 거짓이면 종료\n• 루프가 끝난 뒤 변수에는 [b][color=#f8fafc]조건을 처음 깬 값[/color][/b]이 남아요 ([color=#34d399]i <= 10[/color]이면 i = 11)\n• 정해진 횟수 반복에는 for, 조건 반복에는 while이 편해요.",
+     "code": "int sum = 0;\nfor (int i = 1; i <= 10; i++)\n    sum += i;          // sum = 55",
+     "index": 1
+    },
+    {
+     "title": "3. 중첩 루프 · break · continue",
+     "badge": "단골 함정",
+     "warn": true,
+     "body_bbcode": "• 바깥 루프 1번에 안쪽 루프가 [b][color=#f8fafc]처음부터 끝까지[/color][/b] 돌아요.\n• 별 삼각형: y번째 줄에 y개 → [color=#34d399]for (x = 1; x <= y; x++)[/color]\n• [color=#34d399]break[/color]: [b][color=#f8fafc]가장 안쪽 루프 하나만[/color][/b] 탈출\n• [color=#34d399]continue[/color]: 아래 문장을 건너뛰고 [b][color=#f8fafc]다음 반복[/color][/b]으로 (for는 증감식으로 이동)",
+     "code": "",
+     "index": 2
+    },
+    {
+     "title": "4. 손코딩 단골 반복 패턴",
+     "badge": "실습",
+     "warn": false,
+     "body_bbcode": "| 문제 | 핵심\n| 1~n 합 / 팩토리얼 | [color=#34d399]sum += i;[/color] / [color=#34d399]fact *= i;[/color] (fact는 1로 시작!)\n| a~b 사이 k의 배수 합 | [color=#34d399]if (i % k == 0) sum += i;[/color] (1~100의 3의 배수 합 = 1683)\n| 최대공약수 (유클리드) | [color=#34d399]while (y != 0) { r = x % y; x = y; y = r; }[/color]\n| 카운트다운 타이머 | [color=#34d399]for (i = n; i >= 1; i--)[/color]\n| 숫자 맞히기 게임 | [color=#34d399]do { 입력, 비교 } while (guess != answer);[/color]",
+     "code": "",
+     "index": 3
+    }
+   ],
+   "quizzes": [
+    {
+     "id": "cm4_1",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "int i;\nfor (i = 0; i < 10; i += 3)\n    printf(\"%d \", i);\nprintf(\"| %d\", i);",
+     "choices": [
+      "0 3 6 9 | 9",
+      "0 3 6 9 | 12",
+      "0 3 6 9 12 | 12",
+      "3 6 9 | 12"
+     ],
+     "answer_index": 1,
+     "answer_text": "0 3 6 9 | 12",
+     "explanation": "i가 0, 3, 6, 9일 때 출력하고, 12가 되는 순간 조건(12 < 10)이 거짓이라 종료돼요. 루프 밖의 i에는 12가 남아요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm4_2",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "int i, j;\nfor (i = 1; i <= 3; i++) {\n    for (j = 1; j <= 3; j++) {\n        if (j == 2) break;\n        printf(\"%d%d \", i, j);\n    }\n}",
+     "choices": [
+      "11",
+      "11 21 31",
+      "11 12 13",
+      "11 12 21 22 31 32"
+     ],
+     "answer_index": 1,
+     "answer_text": "11 21 31",
+     "explanation": "[color=#34d399]break[/color]는 [b][color=#f8fafc]안쪽 for만[/color][/b] 빠져나가요. 그래서 j가 2가 될 때마다 안쪽만 끝나고, 바깥 i는 3까지 계속 돌아요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm4_3",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "for (int i = 0; i <= 10; i++) {\n    if (i % 3 == 0) continue;\n    printf(\"%d\", i);\n}",
+     "choices": [
+      "0369",
+      "12457810",
+      "1245781011",
+      "124578"
+     ],
+     "answer_index": 1,
+     "answer_text": "12457810",
+     "explanation": "3의 배수(0, 3, 6, 9)일 때는 [color=#34d399]continue[/color]로 printf를 건너뛰어요. 나머지 1,2,4,5,7,8,10만 출력돼요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm4_4",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "int n = 0;\ndo {\n    n++;\n} while (n < 0);\nprintf(\"%d\", n);",
+     "choices": [
+      "0",
+      "1",
+      "무한 루프",
+      "컴파일 오류"
+     ],
+     "answer_index": 1,
+     "answer_text": "1",
+     "explanation": "do-while은 조건을 [b][color=#f8fafc]나중에[/color][/b] 검사해서 몸체가 최소 1번 실행돼요. n이 1이 된 뒤 [color=#34d399]1 < 0[/color]이 거짓이라 종료.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm4_5",
+     "type": "multiple_choice",
+     "question": "1부터 100 사이 3의 배수의 합을 구하는 코드의 출력은?",
+     "code": "int sum = 0;\nfor (int i = 1; i <= 100; i++)\n    if (i % 3 == 0) sum += i;\nprintf(\"%d\", sum);",
+     "choices": [
+      "1683",
+      "1650",
+      "1717",
+      "5050"
+     ],
+     "answer_index": 0,
+     "answer_text": "1683",
+     "explanation": "3 + 6 + … + 99 = 3 × (1 + 2 + … + 33) = 3 × 561 = 1683. 실습 문제 그대로예요!",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "laugh",
+     "text": "반복문 들어간다! 사람은 반복을 싫어하지만 컴퓨터는 반복을 제일 잘하거든.",
+     "card_title": "1. while · do-while [5주차]",
+     "card_body": "• [color=#34d399]while (조건) { ... }[/color] — 조건이 참인 [b][color=#f8fafc]동안[/color][/b] 반복 (처음부터 거짓이면 0번)\n• [color=#34d399]do { ... } while (조건);[/color] — 몸체를 [b][color=#f8fafc]최소 1번[/color][/b] 실행 (끝의 [color=#34d399];[/color] 필수!)\n• 센티넬: 끝을 알리는 특수값(예: -1)이 들어올 때까지 입력받기\n• 무한 루프 [color=#34d399]while (1)[/color] + 조건 만족 시 [color=#34d399]break[/color] (메뉴 프로그램 단골)",
+     "code": ""
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "focus",
+     "text": "[color=#34d399]while[/color]은 조건부터 보고, [color=#34d399]do-while[/color]은 일단 한 번 실행하고 조건을 봐. 끝에 붙는 [color=#34d399];[/color]도 잊지 마!",
+     "card_title": "1. while · do-while [5주차]",
+     "card_body": "• [color=#34d399]while (조건) { ... }[/color] — 조건이 참인 [b][color=#f8fafc]동안[/color][/b] 반복 (처음부터 거짓이면 0번)\n• [color=#34d399]do { ... } while (조건);[/color] — 몸체를 [b][color=#f8fafc]최소 1번[/color][/b] 실행 (끝의 [color=#34d399];[/color] 필수!)\n• 센티넬: 끝을 알리는 특수값(예: -1)이 들어올 때까지 입력받기\n• 무한 루프 [color=#34d399]while (1)[/color] + 조건 만족 시 [color=#34d399]break[/color] (메뉴 프로그램 단골)",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "확인 문제! 다음 코드의 출력은?",
+     "quiz_id": "cm4_4",
+     "code": "int n = 0;\ndo {\n    n++;\n} while (n < 0);\nprintf(\"%d\", n);",
+     "choices": [
+      "0",
+      "1",
+      "무한 루프",
+      "컴파일 오류"
+     ],
+     "answer_index": 1,
+     "explanation": "do-while은 조건을 [b][color=#f8fafc]나중에[/color][/b] 검사해서 몸체가 최소 1번 실행돼요. n이 1이 된 뒤 [color=#34d399]1 < 0[/color]이 거짓이라 종료.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "thinking",
+     "text": "[color=#34d399]for[/color]는 [b][color=#f8fafc]초기식 → 조건 → 몸체 → 증감[/color][/b] 순서로 돌아. 루프가 끝나면 변수엔 조건을 처음 깬 값이 남아.",
+     "card_title": "2. for 문의 실행 순서 [5주차]",
+     "card_body": "• [color=#34d399]for (초기식; 조건식; 증감식) 몸체[/color]\n• 순서: [b][color=#f8fafc]초기식(1번만)[/color][/b] → 조건 → 몸체 → 증감 → 조건 → 몸체 → … → 조건 거짓이면 종료\n• 루프가 끝난 뒤 변수에는 [b][color=#f8fafc]조건을 처음 깬 값[/color][/b]이 남아요 ([color=#34d399]i <= 10[/color]이면 i = 11)\n• 정해진 횟수 반복에는 for, 조건 반복에는 while이 편해요.",
+     "code": "int sum = 0;\nfor (int i = 1; i <= 10; i++)\n    sum += i;          // sum = 55"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "puzzled",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "그럼 마지막에 i는 몇일까? 다음 코드의 출력은?",
+     "quiz_id": "cm4_1",
+     "code": "int i;\nfor (i = 0; i < 10; i += 3)\n    printf(\"%d \", i);\nprintf(\"| %d\", i);",
+     "choices": [
+      "0 3 6 9 | 9",
+      "0 3 6 9 | 12",
+      "0 3 6 9 12 | 12",
+      "3 6 9 | 12"
+     ],
+     "answer_index": 1,
+     "explanation": "i가 0, 3, 6, 9일 때 출력하고, 12가 되는 순간 조건(12 < 10)이 거짓이라 종료돼요. 루프 밖의 i에는 12가 남아요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "error",
+     "expr": "shocked",
+     "text": "중첩 루프에서 제일 많이 틀리는 게 [color=#34d399]break[/color]야. [b][color=#f8fafc]안쪽 루프 하나만[/color][/b] 빠져나가고 바깥은 계속 돌아!",
+     "card_title": "3. 중첩 루프 · break · continue [단골 함정]",
+     "card_body": "• 바깥 루프 1번에 안쪽 루프가 [b][color=#f8fafc]처음부터 끝까지[/color][/b] 돌아요.\n• 별 삼각형: y번째 줄에 y개 → [color=#34d399]for (x = 1; x <= y; x++)[/color]\n• [color=#34d399]break[/color]: [b][color=#f8fafc]가장 안쪽 루프 하나만[/color][/b] 탈출\n• [color=#34d399]continue[/color]: 아래 문장을 건너뛰고 [b][color=#f8fafc]다음 반복[/color][/b]으로 (for는 증감식으로 이동)",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "determined",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "이건 진짜 자주 나와! 다음 코드의 출력은?",
+     "quiz_id": "cm4_2",
+     "code": "int i, j;\nfor (i = 1; i <= 3; i++) {\n    for (j = 1; j <= 3; j++) {\n        if (j == 2) break;\n        printf(\"%d%d \", i, j);\n    }\n}",
+     "choices": [
+      "11",
+      "11 21 31",
+      "11 12 13",
+      "11 12 21 22 31 32"
+     ],
+     "answer_index": 1,
+     "explanation": "[color=#34d399]break[/color]는 [b][color=#f8fafc]안쪽 for만[/color][/b] 빠져나가요. 그래서 j가 2가 될 때마다 안쪽만 끝나고, 바깥 i는 3까지 계속 돌아요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "proud",
+     "text": "배수의 합, 최대공약수, 카운트다운, 숫자 맞히기는 실습에 나온 그대로 시험에도 나와. 카드 패턴을 통째로 외워 둬.",
+     "card_title": "4. 손코딩 단골 반복 패턴 [실습]",
+     "card_body": "| 문제 | 핵심\n| 1~n 합 / 팩토리얼 | [color=#34d399]sum += i;[/color] / [color=#34d399]fact *= i;[/color] (fact는 1로 시작!)\n| a~b 사이 k의 배수 합 | [color=#34d399]if (i % k == 0) sum += i;[/color] (1~100의 3의 배수 합 = 1683)\n| 최대공약수 (유클리드) | [color=#34d399]while (y != 0) { r = x % y; x = y; y = r; }[/color]\n| 카운트다운 타이머 | [color=#34d399]for (i = n; i >= 1; i--)[/color]\n| 숫자 맞히기 게임 | [color=#34d399]do { 입력, 비교 } while (guess != answer);[/color]",
+     "code": ""
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "soft_smile",
+     "text": "실습 탭에서 팩토리얼 루프를 한 줄씩 돌려 봐. i랑 fact가 같이 바뀌는 리듬이 느껴질 거야 ♡",
+     "card_title": "",
+     "card_body": "",
+     "code": ""
+    }
+   ],
+   "source": "참고: C익스프레스 · 강의자료 5주차"
+  },
+  {
+   "id": "c_m5",
+   "lang": "C",
+   "short": "Ch.5 함수(1)",
+   "title": "Ch.5 함수 정의 · 호출 · 원형 · 라이브러리 (6주차)",
+   "subtitle": "함수를 만들고 부르는 법, 함수 원형, 값에 의한 호출, 수학·난수 함수를 정리해요.",
+   "tip": "원형은 헤더 + 세미콜론! 값으로 넘기면 원본은 안 바뀐다!",
+   "simulators": [
+    {
+     "id": "c_trace_func",
+     "title": "함수 호출 · 반환 추적",
+     "kind": "trace",
+     "desc": "main → get_max → main으로 실행 흐름이 옮겨 가는 걸 따라가요.",
+     "code": "int get_max(int x, int y) {\n    if (x > y) return x;\n    return y;\n}\nint main(void) {\n    int a = 3, b = 7;\n    int m = get_max(a, b);\n    printf(\"max = %d\\n\", m);\n    return 0;\n}",
+     "steps": [
+      {
+       "line": 6,
+       "vars": {},
+       "out": "",
+       "note": "프로그램은 항상 main부터 시작해요."
+      },
+      {
+       "line": 7,
+       "vars": {
+        "a": "3",
+        "b": "7"
+       },
+       "out": "",
+       "note": "main의 지역 변수 a, b"
+      },
+      {
+       "line": 8,
+       "vars": {
+        "a": "3",
+        "b": "7"
+       },
+       "out": "",
+       "note": "get_max(a, b) 호출! a, b의 '값'이 복사돼 넘어가요."
+      },
+      {
+       "line": 1,
+       "vars": {
+        "a": "3",
+        "b": "7",
+        "x": "3",
+        "y": "7"
+       },
+       "out": "",
+       "note": "get_max의 매개변수 x = 3, y = 7 (복사본)"
+      },
+      {
+       "line": 2,
+       "vars": {
+        "a": "3",
+        "b": "7",
+        "x": "3",
+        "y": "7"
+       },
+       "out": "",
+       "note": "3 > 7은 거짓 → 다음 줄로"
+      },
+      {
+       "line": 3,
+       "vars": {
+        "a": "3",
+        "b": "7",
+        "x": "3",
+        "y": "7"
+       },
+       "out": "",
+       "note": "return y; → 7을 들고 호출한 곳으로 돌아가요. x, y는 사라져요."
+      },
+      {
+       "line": 8,
+       "vars": {
+        "a": "3",
+        "b": "7",
+        "m": "7"
+       },
+       "out": "",
+       "note": "반환값 7이 m에 저장"
+      },
+      {
+       "line": 9,
+       "vars": {
+        "a": "3",
+        "b": "7",
+        "m": "7"
+       },
+       "out": "max = 7\n",
+       "note": "출력!"
+      },
+      {
+       "line": 10,
+       "vars": {
+        "a": "3",
+        "b": "7",
+        "m": "7"
+       },
+       "out": "",
+       "note": "return 0; 정상 종료"
+      }
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "title": "1. 함수의 구조",
+     "badge": "6주차",
+     "warn": false,
+     "body_bbcode": "• [color=#34d399]반환형 함수이름(매개변수 목록) { 몸체; return 값; }[/color]\n• [b][color=#f8fafc]인수[/color][/b](argument): 호출할 때 넘기는 실제 값 / [b][color=#f8fafc]매개변수[/color][/b](parameter): 그 값을 받는 변수\n• 인수와 매개변수의 [b][color=#f8fafc]개수·순서[/color][/b]가 맞아야 해요.\n• 반환값은 [b][color=#f8fafc]하나만[/color][/b]. 돌려줄 값이 없으면 반환형 [color=#34d399]void[/color], 매개변수가 없으면 [color=#34d399](void)[/color]",
+     "code": "int get_max(int x, int y) {\n    if (x > y) return x;\n    return y;\n}",
+     "index": 0
+    },
+    {
+     "title": "2. 함수 원형 (prototype)",
+     "badge": "6주차",
+     "warn": false,
+     "body_bbcode": "• main [b][color=#f8fafc]아래[/color][/b]에 함수를 정의하면, main 위에 원형을 먼저 알려줘야 해요.\n• 원형 = 함수 헤더 + [color=#34d399];[/color] → [color=#34d399]int get_max(int x, int y);[/color]\n• 매개변수 이름은 생략 가능 → [color=#34d399]int get_max(int, int);[/color]\n• 원형이 없으면 컴파일러가 함수를 모른다고 경고/오류를 내요.",
+     "code": "",
+     "index": 1
+    },
+    {
+     "title": "3. 값에 의한 호출 (call by value)",
+     "badge": "단골 함정",
+     "warn": true,
+     "body_bbcode": "• 인수의 [b][color=#f8fafc]값이 복사[/color][/b]되어 매개변수에 들어가요.\n• 함수 안에서 매개변수를 바꿔도 [b][color=#f8fafc]원래 변수는 그대로![/color][/b]\n• 그래서 [color=#34d399]swap(a, b)[/color]를 값으로 넘기면 교환이 안 돼요 → 포인터(기말 범위)에서 해결",
+     "code": "void inc(int x) {\n    x = x + 1;        // 복사본만 증가\n}\nint a = 5;\ninc(a);               // a는 여전히 5",
+     "index": 2
+    },
+    {
+     "title": "4. 라이브러리 함수",
+     "badge": "6주차",
+     "warn": false,
+     "body_bbcode": "| 함수 | 헤더 | 설명\n| [color=#34d399]sqrt(x)[/color] / [color=#34d399]pow(x, y)[/color] | math.h | 제곱근 / x의 y제곱\n| [color=#34d399]fabs(x)[/color] | math.h | 실수 절댓값\n| [color=#34d399]ceil(x)[/color] / [color=#34d399]floor(x)[/color] | math.h | 올림 / 내림\n| [color=#34d399]rand()[/color] | stdlib.h | 0 ~ RAND_MAX 난수\n| [color=#34d399]srand(time(NULL))[/color] | stdlib.h, time.h | 실행마다 다른 난수\n• [color=#34d399]rand() % 45 + 1[/color] → 1~45 (로또), [color=#34d399]rand() % 6 + 1[/color] → 주사위",
+     "code": "",
+     "index": 3
+    }
+   ],
+   "quizzes": [
+    {
+     "id": "cm5_1",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "void inc(int x) { x = x + 1; }\n\nint main(void) {\n    int a = 5;\n    inc(a);\n    printf(\"%d\", a);\n}",
+     "choices": [
+      "6",
+      "5",
+      "0",
+      "쓰레기값"
+     ],
+     "answer_index": 1,
+     "answer_text": "5",
+     "explanation": "값에 의한 호출이라 [color=#34d399]x[/color]는 [color=#34d399]a[/color]의 [b][color=#f8fafc]복사본[/color][/b]이에요. 복사본을 바꿔도 main의 a는 5 그대로예요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm5_2",
+     "type": "multiple_choice",
+     "question": "[color=#34d399]rand() % 6 + 1[/color]이 만들 수 있는 값의 범위는?",
+     "code": "",
+     "choices": [
+      "0 ~ 5",
+      "1 ~ 6",
+      "0 ~ 6",
+      "1 ~ 7"
+     ],
+     "answer_index": 1,
+     "answer_text": "1 ~ 6",
+     "explanation": "[color=#34d399]rand() % 6[/color]은 0~5이고, 여기에 1을 더하면 1~6이에요. 주사위 시뮬레이션의 정석!",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm5_3",
+     "type": "multiple_choice",
+     "question": "main 아래에 정의된 함수 [color=#34d399]get_max[/color]의 올바른 함수 원형은?",
+     "code": "",
+     "choices": [
+      "int get_max(int x, int y)",
+      "int get_max(int x, int y);",
+      "get_max(int, int);",
+      "int get_max(x, y);"
+     ],
+     "answer_index": 1,
+     "answer_text": "int get_max(int x, int y);",
+     "explanation": "원형은 함수 헤더에 [b][color=#f8fafc]세미콜론[/color][/b]을 붙인 것이에요. 매개변수 이름은 생략해도 되지만 자료형은 꼭 필요해요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm5_4",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "int f(int n) { return n * n; }\n...\nprintf(\"%d\", f(f(2)));",
+     "choices": [
+      "8",
+      "16",
+      "4",
+      "256"
+     ],
+     "answer_index": 1,
+     "answer_text": "16",
+     "explanation": "안쪽부터 계산해요. [color=#34d399]f(2)[/color] = 4, 그다음 [color=#34d399]f(4)[/color] = 16.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm5_5",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은? (math.h 포함)",
+     "code": "printf(\"%.1f %.1f\", ceil(2.1), floor(-2.1));",
+     "choices": [
+      "2.0 -2.0",
+      "3.0 -3.0",
+      "3.0 -2.0",
+      "2.0 -3.0"
+     ],
+     "answer_index": 1,
+     "answer_text": "3.0 -3.0",
+     "explanation": "[color=#34d399]ceil[/color]은 올림이라 2.1 → 3.0, [color=#34d399]floor[/color]는 내림이라 -2.1 → -3.0이에요. 음수의 내림은 더 작은 쪽!",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "excited",
+     "text": "함수는 '이름 붙은 작업 묶음'이야. 같은 코드를 여러 번 쓰지 않고 이름 한 번 부르면 끝!",
+     "card_title": "1. 함수의 구조 [6주차]",
+     "card_body": "• [color=#34d399]반환형 함수이름(매개변수 목록) { 몸체; return 값; }[/color]\n• [b][color=#f8fafc]인수[/color][/b](argument): 호출할 때 넘기는 실제 값 / [b][color=#f8fafc]매개변수[/color][/b](parameter): 그 값을 받는 변수\n• 인수와 매개변수의 [b][color=#f8fafc]개수·순서[/color][/b]가 맞아야 해요.\n• 반환값은 [b][color=#f8fafc]하나만[/color][/b]. 돌려줄 값이 없으면 반환형 [color=#34d399]void[/color], 매개변수가 없으면 [color=#34d399](void)[/color]",
+     "code": "int get_max(int x, int y) {\n    if (x > y) return x;\n    return y;\n}"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "focus",
+     "text": "호출할 때 넘기는 값이 [b][color=#f8fafc]인수[/color][/b], 받는 쪽 변수가 [b][color=#f8fafc]매개변수[/color][/b]야. 시험에서 용어 구분 문제로도 나와.",
+     "card_title": "1. 함수의 구조 [6주차]",
+     "card_body": "• [color=#34d399]반환형 함수이름(매개변수 목록) { 몸체; return 값; }[/color]\n• [b][color=#f8fafc]인수[/color][/b](argument): 호출할 때 넘기는 실제 값 / [b][color=#f8fafc]매개변수[/color][/b](parameter): 그 값을 받는 변수\n• 인수와 매개변수의 [b][color=#f8fafc]개수·순서[/color][/b]가 맞아야 해요.\n• 반환값은 [b][color=#f8fafc]하나만[/color][/b]. 돌려줄 값이 없으면 반환형 [color=#34d399]void[/color], 매개변수가 없으면 [color=#34d399](void)[/color]",
+     "code": "int get_max(int x, int y) {\n    if (x > y) return x;\n    return y;\n}"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "thinking",
+     "text": "main 아래에 함수를 만들었으면 위에 [b][color=#f8fafc]원형[/color][/b]을 써 줘. 헤더 끝에 세미콜론만 붙이면 돼.",
+     "card_title": "2. 함수 원형 (prototype) [6주차]",
+     "card_body": "• main [b][color=#f8fafc]아래[/color][/b]에 함수를 정의하면, main 위에 원형을 먼저 알려줘야 해요.\n• 원형 = 함수 헤더 + [color=#34d399];[/color] → [color=#34d399]int get_max(int x, int y);[/color]\n• 매개변수 이름은 생략 가능 → [color=#34d399]int get_max(int, int);[/color]\n• 원형이 없으면 컴파일러가 함수를 모른다고 경고/오류를 내요.",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "determined",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "원형 확인! main 아래에 정의된 함수 [color=#34d399]get_max[/color]의 올바른 함수 원형은?",
+     "quiz_id": "cm5_3",
+     "code": "",
+     "choices": [
+      "int get_max(int x, int y)",
+      "int get_max(int x, int y);",
+      "get_max(int, int);",
+      "int get_max(x, y);"
+     ],
+     "answer_index": 1,
+     "explanation": "원형은 함수 헤더에 [b][color=#f8fafc]세미콜론[/color][/b]을 붙인 것이에요. 매개변수 이름은 생략해도 되지만 자료형은 꼭 필요해요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "error",
+     "expr": "shocked",
+     "text": "그리고 이번 단원의 핵심 함정! C는 [b][color=#f8fafc]값에 의한 호출[/color][/b]이라 함수에 넘긴 건 복사본이야. 원본은 안 바뀌어.",
+     "card_title": "3. 값에 의한 호출 (call by value) [단골 함정]",
+     "card_body": "• 인수의 [b][color=#f8fafc]값이 복사[/color][/b]되어 매개변수에 들어가요.\n• 함수 안에서 매개변수를 바꿔도 [b][color=#f8fafc]원래 변수는 그대로![/color][/b]\n• 그래서 [color=#34d399]swap(a, b)[/color]를 값으로 넘기면 교환이 안 돼요 → 포인터(기말 범위)에서 해결",
+     "code": "void inc(int x) {\n    x = x + 1;        // 복사본만 증가\n}\nint a = 5;\ninc(a);               // a는 여전히 5"
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "그럼 a는? 다음 코드의 출력은?",
+     "quiz_id": "cm5_1",
+     "code": "void inc(int x) { x = x + 1; }\n\nint main(void) {\n    int a = 5;\n    inc(a);\n    printf(\"%d\", a);\n}",
+     "choices": [
+      "6",
+      "5",
+      "0",
+      "쓰레기값"
+     ],
+     "answer_index": 1,
+     "explanation": "값에 의한 호출이라 [color=#34d399]x[/color]는 [color=#34d399]a[/color]의 [b][color=#f8fafc]복사본[/color][/b]이에요. 복사본을 바꿔도 main의 a는 5 그대로예요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "soft_smile",
+     "text": "라이브러리 함수도 정리해 뒀어. [color=#34d399]rand() % n + 1[/color] 범위 계산은 객관식 단골이야.",
+     "card_title": "4. 라이브러리 함수 [6주차]",
+     "card_body": "| 함수 | 헤더 | 설명\n| [color=#34d399]sqrt(x)[/color] / [color=#34d399]pow(x, y)[/color] | math.h | 제곱근 / x의 y제곱\n| [color=#34d399]fabs(x)[/color] | math.h | 실수 절댓값\n| [color=#34d399]ceil(x)[/color] / [color=#34d399]floor(x)[/color] | math.h | 올림 / 내림\n| [color=#34d399]rand()[/color] | stdlib.h | 0 ~ RAND_MAX 난수\n| [color=#34d399]srand(time(NULL))[/color] | stdlib.h, time.h | 실행마다 다른 난수\n• [color=#34d399]rand() % 45 + 1[/color] → 1~45 (로또), [color=#34d399]rand() % 6 + 1[/color] → 주사위",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "tease",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "주사위 문제! [color=#34d399]rand() % 6 + 1[/color]이 만들 수 있는 값의 범위는?",
+     "quiz_id": "cm5_2",
+     "code": "",
+     "choices": [
+      "0 ~ 5",
+      "1 ~ 6",
+      "0 ~ 6",
+      "1 ~ 7"
+     ],
+     "answer_index": 1,
+     "explanation": "[color=#34d399]rand() % 6[/color]은 0~5이고, 여기에 1을 더하면 1~6이에요. 주사위 시뮬레이션의 정석!",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "wink",
+     "text": "실습 탭에서 함수 호출 추적기를 돌려 봐. 인수가 매개변수로 복사되고 return으로 돌아오는 길이 보일 거야 ♡",
+     "card_title": "",
+     "card_body": "",
+     "code": ""
+    }
+   ],
+   "source": "참고: C익스프레스 · 강의자료 6주차"
+  },
+  {
+   "id": "c_m6",
+   "lang": "C",
+   "short": "Ch.6 함수(2) 범위·static·재귀",
+   "title": "Ch.6 변수의 범위 · 저장 유형(static) · 재귀 (7주차)",
+   "subtitle": "지역/전역 범위, static 지역 변수, 재귀 호출의 실행 순서까지 중간고사 마지막 단원을 끝내요.",
+   "tip": "static은 딱 한 번만 초기화! 재귀는 종료 조건부터 쓰기!",
+   "simulators": [
+    {
+     "id": "c_static",
+     "title": "static vs auto & 재귀 print_bin(9)"
+    }
+   ],
+   "cards": [
+    {
+     "title": "1. 변수의 범위 (scope)",
+     "badge": "7주차",
+     "warn": false,
+     "body_bbcode": "• [b][color=#f8fafc]지역 변수[/color][/b]: 블록 [color=#34d399]{ }[/color] 안에서 선언 → 그 블록 안에서만 사용\n• [b][color=#f8fafc]전역 변수[/color][/b]: 함수 밖에서 선언 → 파일 전체에서 사용, 자동으로 0 초기화\n• 이름이 같으면 [b][color=#f8fafc]안쪽(지역)이 바깥(전역)을 가려요[/color][/b].\n• 매개변수도 지역 변수의 일종 (호출 시 인수 값으로 초기화)\n• 여러 함수가 공통으로 쓰는 값만 전역으로, 나머지는 인수로 전달!",
+     "code": "",
+     "index": 0
+    },
+    {
+     "title": "2. 저장 유형: auto · static · register · extern",
+     "badge": "최빈출",
+     "warn": false,
+     "body_bbcode": "| 종류 | 생존 기간 | 초기값 | 특징\n| [color=#34d399]auto[/color] (일반 지역) | 블록 진입 ~ 종료 | [b][color=#f8fafc]쓰레기값[/color][/b] | 호출마다 새로 생성\n| [color=#34d399]static[/color] 지역 | [b][color=#f8fafc]프로그램 끝까지[/color][/b] | [b][color=#f8fafc]0 (최초 1회만 초기화)[/color][/b] | 이전 값 유지\n| 전역 변수 | 프로그램 끝까지 | 0 | 모든 함수가 공유\n| [color=#34d399]register[/color] | 블록 | 쓰레기값 | CPU 레지스터 요청 (주소 [color=#34d399]&[/color] 불가)\n| [color=#34d399]extern[/color] | — | — | 다른 파일의 전역 변수를 가져다 씀",
+     "code": "",
+     "index": 1
+    },
+    {
+     "title": "3. 재귀 함수의 원리",
+     "badge": "7주차",
+     "warn": false,
+     "body_bbcode": "• 함수가 [b][color=#f8fafc]자기 자신을 호출[/color][/b]하는 것\n• 반드시 [b][color=#f8fafc]종료 조건[/color][/b](base case)이 있어야 해요 → 없으면 스택이 넘쳐요.\n• 호출할 때마다 매개변수·지역 변수가 새로 만들어져 쌓여요 (스택).\n• 재귀 호출 [b][color=#f8fafc]앞[/color][/b]의 printf는 내려가면서 실행, [b][color=#f8fafc]뒤[/color][/b]의 printf는 돌아오면서 역순으로 실행!",
+     "code": "",
+     "index": 2
+    },
+    {
+     "title": "4. 핵심 재귀 3종",
+     "badge": "7주차",
+     "warn": false,
+     "body_bbcode": "• 팩토리얼: `n * fact(n - 1)`, 종료 조건 `n <= 1`\n• 최대공약수: `gcd(y, x % y)`, 종료 조건 `y == 0`\n• 2진수 출력: 재귀 호출 **뒤**에 printf → 역순 출력 (9 → 1001)",
+     "code": "int fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); } // 5! = 120\nint gcd(int x, int y) { return (y == 0) ? x : gcd(y, x % y); }   // gcd(30,20) = 10\nvoid print_bin(int x) {\n  if (x > 0) {\n    print_bin(x / 2);      // ① 먼저 끝까지 내려간 뒤\n    printf(\"%d\", x % 2);   // ② 올라오면서 역순 출력 → 9는 1001!\n  }\n}",
+     "index": 3
+    }
+   ],
+   "quizzes": [
+    {
+     "id": "q1_1",
+     "type": "multiple_choice",
+     "question": "다음 코드에서 [color=#34d399]sub()[/color]를 3번 호출했을 때 출력은?",
+     "code": "void sub(void) {\n  static int s = 0;\n  int a = 0;\n  printf(\"%d-%d \", s++, a++);\n}",
+     "choices": [
+      "0-0 0-0 0-0",
+      "0-0 1-0 2-0",
+      "1-1 2-1 3-1",
+      "0-0 1-1 2-2"
+     ],
+     "answer_index": 1,
+     "answer_text": "0-0 1-0 2-0",
+     "explanation": "static int s = 0은 최초 1회만 초기화되고 값이 유지(0→1→2)돼요! 반면 일반 지역변수 a는 호출마다 0으로 새로 태어나서 항상 0이 출력됩니다.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm6_2",
+     "type": "multiple_choice",
+     "question": "[color=#34d399]f(3)[/color]을 호출했을 때 출력은?",
+     "code": "void f(int n) {\n    if (n == 0) return;\n    printf(\"%d\", n);\n    f(n - 1);\n    printf(\"%d\", n);\n}",
+     "choices": [
+      "321",
+      "321123",
+      "123321",
+      "3210123"
+     ],
+     "answer_index": 1,
+     "answer_text": "321123",
+     "explanation": "재귀 호출 [b][color=#f8fafc]앞[/color][/b]의 printf는 내려가면서 3, 2, 1을 찍고, [b][color=#f8fafc]뒤[/color][/b]의 printf는 돌아오면서 1, 2, 3을 찍어요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm6_3",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "int x = 10;\nvoid f(void) {\n    int x = 20;\n    printf(\"%d \", x);\n}\nint main(void) {\n    f();\n    printf(\"%d\", x);\n}",
+     "choices": [
+      "10 10",
+      "20 20",
+      "20 10",
+      "10 20"
+     ],
+     "answer_index": 2,
+     "answer_text": "20 10",
+     "explanation": "f 안의 [color=#34d399]int x = 20;[/color]은 전역 x를 [b][color=#f8fafc]가리는[/color][/b] 지역 변수예요. f가 끝나면 사라지고, main에서는 전역 x(10)가 보여요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "q1_3",
+     "type": "multiple_choice",
+     "question": "[color=#34d399]print_bin(9)[/color]를 호출했을 때 출력은?",
+     "code": "void print_bin(int x) {\n  if (x > 0) { print_bin(x / 2); printf(\"%d\", x % 2); }\n}",
+     "choices": [
+      "1001",
+      "1010",
+      "0110",
+      "9421"
+     ],
+     "answer_index": 0,
+     "answer_text": "1001",
+     "explanation": "9→4→2→1→0 순으로 내려갔다가 복귀하면서 1%2(1) → 2%2(0) → 4%2(0) → 9%2(1) 순으로 출력되어 1001(9의 2진수)이 나와요!",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "id": "cm6_5",
+     "type": "multiple_choice",
+     "question": "다음 코드의 출력은?",
+     "code": "int sum(int n) {\n    if (n <= 0) return 0;\n    return n + sum(n - 1);\n}\n...\nprintf(\"%d\", sum(10));",
+     "choices": [
+      "45",
+      "55",
+      "10",
+      "무한 재귀"
+     ],
+     "answer_index": 1,
+     "answer_text": "55",
+     "explanation": "sum(10) = 10 + sum(9) = … = 10 + 9 + … + 1 + sum(0) = 55. 종료 조건 [color=#34d399]n <= 0[/color]에서 0을 반환해요.",
+     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    }
+   ],
+   "vn_nodes": [
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "determined",
+     "text": "중간고사 마지막 단원이야, {name}! 변수에도 '사는 곳'과 '사는 기간'이 있다는 얘기부터 할게.",
+     "card_title": "1. 변수의 범위 (scope) [7주차]",
+     "card_body": "• [b][color=#f8fafc]지역 변수[/color][/b]: 블록 [color=#34d399]{ }[/color] 안에서 선언 → 그 블록 안에서만 사용\n• [b][color=#f8fafc]전역 변수[/color][/b]: 함수 밖에서 선언 → 파일 전체에서 사용, 자동으로 0 초기화\n• 이름이 같으면 [b][color=#f8fafc]안쪽(지역)이 바깥(전역)을 가려요[/color][/b].\n• 매개변수도 지역 변수의 일종 (호출 시 인수 값으로 초기화)\n• 여러 함수가 공통으로 쓰는 값만 전역으로, 나머지는 인수로 전달!",
+     "code": ""
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "focus",
+     "text": "블록 안에서 만든 지역 변수는 블록 밖에선 안 보여. 이름이 같으면 안쪽이 바깥을 [b][color=#f8fafc]가려[/color][/b].",
+     "card_title": "1. 변수의 범위 (scope) [7주차]",
+     "card_body": "• [b][color=#f8fafc]지역 변수[/color][/b]: 블록 [color=#34d399]{ }[/color] 안에서 선언 → 그 블록 안에서만 사용\n• [b][color=#f8fafc]전역 변수[/color][/b]: 함수 밖에서 선언 → 파일 전체에서 사용, 자동으로 0 초기화\n• 이름이 같으면 [b][color=#f8fafc]안쪽(지역)이 바깥(전역)을 가려요[/color][/b].\n• 매개변수도 지역 변수의 일종 (호출 시 인수 값으로 초기화)\n• 여러 함수가 공통으로 쓰는 값만 전역으로, 나머지는 인수로 전달!",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "puzzled",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "그럼 이건? 다음 코드의 출력은?",
+     "quiz_id": "cm6_3",
+     "code": "int x = 10;\nvoid f(void) {\n    int x = 20;\n    printf(\"%d \", x);\n}\nint main(void) {\n    f();\n    printf(\"%d\", x);\n}",
+     "choices": [
+      "10 10",
+      "20 20",
+      "20 10",
+      "10 20"
+     ],
+     "answer_index": 2,
+     "explanation": "f 안의 [color=#34d399]int x = 20;[/color]은 전역 x를 [b][color=#f8fafc]가리는[/color][/b] 지역 변수예요. f가 끝나면 사라지고, main에서는 전역 x(10)가 보여요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "smug",
+     "text": "이제 교수님 최애! 함수 안의 [color=#34d399]static int s = 0;[/color]은 [b][color=#f8fafc]딱 한 번만[/color][/b] 초기화되고 값이 계속 살아남아.",
+     "card_title": "2. 저장 유형: auto · static · register · extern [최빈출]",
+     "card_body": "| 종류 | 생존 기간 | 초기값 | 특징\n| [color=#34d399]auto[/color] (일반 지역) | 블록 진입 ~ 종료 | [b][color=#f8fafc]쓰레기값[/color][/b] | 호출마다 새로 생성\n| [color=#34d399]static[/color] 지역 | [b][color=#f8fafc]프로그램 끝까지[/color][/b] | [b][color=#f8fafc]0 (최초 1회만 초기화)[/color][/b] | 이전 값 유지\n| 전역 변수 | 프로그램 끝까지 | 0 | 모든 함수가 공유\n| [color=#34d399]register[/color] | 블록 | 쓰레기값 | CPU 레지스터 요청 (주소 [color=#34d399]&[/color] 불가)\n| [color=#34d399]extern[/color] | — | — | 다른 파일의 전역 변수를 가져다 씀",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "바로 확인! 다음 코드에서 [color=#34d399]sub()[/color]를 3번 호출했을 때 출력은?",
+     "quiz_id": "q1_1",
+     "code": "void sub(void) {\n  static int s = 0;\n  int a = 0;\n  printf(\"%d-%d \", s++, a++);\n}",
+     "choices": [
+      "0-0 0-0 0-0",
+      "0-0 1-0 2-0",
+      "1-1 2-1 3-1",
+      "0-0 1-1 2-2"
+     ],
+     "answer_index": 1,
+     "explanation": "static int s = 0은 최초 1회만 초기화되고 값이 유지(0→1→2)돼요! 반면 일반 지역변수 a는 호출마다 0으로 새로 태어나서 항상 0이 출력됩니다.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "error",
+     "expr": "panic",
+     "text": "마지막은 [b][color=#f8fafc]재귀[/color][/b]. 자기 자신을 부르는 함수인데, 종료 조건이 없으면 끝없이 내려가다 터져 버려!",
+     "card_title": "3. 재귀 함수의 원리 [7주차]",
+     "card_body": "• 함수가 [b][color=#f8fafc]자기 자신을 호출[/color][/b]하는 것\n• 반드시 [b][color=#f8fafc]종료 조건[/color][/b](base case)이 있어야 해요 → 없으면 스택이 넘쳐요.\n• 호출할 때마다 매개변수·지역 변수가 새로 만들어져 쌓여요 (스택).\n• 재귀 호출 [b][color=#f8fafc]앞[/color][/b]의 printf는 내려가면서 실행, [b][color=#f8fafc]뒤[/color][/b]의 printf는 돌아오면서 역순으로 실행!",
+     "code": ""
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "thinking",
+     "text": "printf가 재귀 호출 [b][color=#f8fafc]앞[/color][/b]에 있으면 내려가면서, [b][color=#f8fafc]뒤[/color][/b]에 있으면 돌아오면서 출력돼. 이게 순서 문제의 전부야.",
+     "card_title": "3. 재귀 함수의 원리 [7주차]",
+     "card_body": "• 함수가 [b][color=#f8fafc]자기 자신을 호출[/color][/b]하는 것\n• 반드시 [b][color=#f8fafc]종료 조건[/color][/b](base case)이 있어야 해요 → 없으면 스택이 넘쳐요.\n• 호출할 때마다 매개변수·지역 변수가 새로 만들어져 쌓여요 (스택).\n• 재귀 호출 [b][color=#f8fafc]앞[/color][/b]의 printf는 내려가면서 실행, [b][color=#f8fafc]뒤[/color][/b]의 printf는 돌아오면서 역순으로 실행!",
+     "code": ""
+    },
+    {
+     "type": "choice_quiz",
+     "speaker": "C++ 예제쨩",
+     "mood": "explain",
+     "expr": "determined",
+     "expr_correct": "excited",
+     "expr_wrong": "teary",
+     "prompt": "마지막 문제! [color=#34d399]f(3)[/color]을 호출했을 때 출력은?",
+     "quiz_id": "cm6_2",
+     "code": "void f(int n) {\n    if (n == 0) return;\n    printf(\"%d\", n);\n    f(n - 1);\n    printf(\"%d\", n);\n}",
+     "choices": [
+      "321",
+      "321123",
+      "123321",
+      "3210123"
+     ],
+     "answer_index": 1,
+     "explanation": "재귀 호출 [b][color=#f8fafc]앞[/color][/b]의 printf는 내려가면서 3, 2, 1을 찍고, [b][color=#f8fafc]뒤[/color][/b]의 printf는 돌아오면서 1, 2, 3을 찍어요.",
+     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
+     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "C++ 예제쨩",
+     "mood": "happy",
+     "expr": "proud",
+     "text": "이걸로 중간고사 범위 끝! 실습 탭에서 static이랑 재귀 시뮬레이터 돌려 보고, 보스전으로 실력 확인하자 ♡",
+     "card_title": "4. 핵심 재귀 3종 [7주차]",
+     "card_body": "• 팩토리얼: `n * fact(n - 1)`, 종료 조건 `n <= 1`\n• 최대공약수: `gcd(y, x % y)`, 종료 조건 `y == 0`\n• 2진수 출력: 재귀 호출 **뒤**에 printf → 역순 출력 (9 → 1001)",
+     "code": "int fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); } // 5! = 120\nint gcd(int x, int y) { return (y == 0) ? x : gcd(y, x % y); }   // gcd(30,20) = 10\nvoid print_bin(int x) {\n  if (x > 0) {\n    print_bin(x / 2);      // ① 먼저 끝까지 내려간 뒤\n    printf(\"%d\", x % 2);   // ② 올라오면서 역순 출력 → 9는 1001!\n  }\n}"
+    }
+   ],
+   "source": "참고: C익스프레스 · 강의자료 7주차"
+  }
+ ]
 }

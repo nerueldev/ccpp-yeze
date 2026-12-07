@@ -12,7 +12,7 @@ const LINES_START := [
 ]
 const LINES_CORRECT := [
 	"정답! 보스한테 크리티컬 히트 들어갔어 ♡",
-	"역시 네루엘! 이 기세로 끝까지 가자!",
+	"역시 {name}! 이 기세로 끝까지 가자!",
 	"완벽해! 지금 콤보 끊기지 않게 조심해~",
 ]
 const LINES_WRONG := [
@@ -65,9 +65,9 @@ func _ready() -> void:
 
 
 func setup(kind: String) -> void:
-	_kind = kind if kind in ["c_boss", "cpp_boss"] else "cpp_boss"
+	_kind = kind if DataLoader.BOSSES.has(kind) else "cpp_boss"
 	_questions = DataLoader.get_boss_questions(_kind)
-	_boss_title_lbl.text = "★ C 최종 보스" if _kind == "c_boss" else "★ C++ 최종 보스"
+	_boss_title_lbl.text = "★ " + DataLoader.boss_name(_kind)
 	_start_run()
 
 
@@ -105,7 +105,7 @@ func _build_ui() -> void:
 	_result_panel.visible = false
 	_result_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_result_panel.add_theme_stylebox_override(
-		"panel", UiKit.make_style(Color(0.08, 0.10, 0.21, 0.96), UiKit.COL_GOLD, 18, 2, 22, 20)
+		"panel", UiKit.make_style(Color(0.055, 0.05, 0.095, 0.96), UiKit.COL_GOLD, 18, 2, 22, 20)
 	)
 	outer.add_child(_result_panel)
 
@@ -176,7 +176,7 @@ func _build_side_column() -> void:
 	# Yeje-chan card
 	var yeje_card := PanelContainer.new()
 	yeje_card.add_theme_stylebox_override(
-		"panel", UiKit.make_style(Color(0.09, 0.11, 0.22, 0.94), UiKit.COL_PURPLE, 18, 2, 14, 14)
+		"panel", UiKit.make_style(Color(0.055, 0.05, 0.095, 0.94), UiKit.COL_PURPLE, 18, 2, 14, 14)
 	)
 	_side_col.add_child(yeje_card)
 
@@ -185,17 +185,10 @@ func _build_side_column() -> void:
 	yeje_card.add_child(yv)
 	yv.add_child(UiKit.make_section_label("C++ 예제쨩 ♡ 서포트 중", 15, UiKit.COL_PURPLE_SOFT))
 
-	_yeje_frame = Control.new()
-	_yeje_frame.custom_minimum_size = Vector2(0, 220)
-	yv.add_child(_yeje_frame)
-
 	_yeje_img = TextureRect.new()
-	_yeje_img.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_yeje_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_yeje_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_yeje_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_yeje_img.texture = DataLoader.get_yeje_texture("explain")
-	_yeje_frame.add_child(_yeje_img)
+	_yeje_img.texture = DataLoader.get_yeje_sprite("determined")
+	_yeje_frame = UiKit.make_face_frame(_yeje_img, Vector2(140, 182))
+	yv.add_child(_yeje_frame)
 
 	var bubble := PanelContainer.new()
 	bubble.add_theme_stylebox_override("panel", UiKit.make_style(UiKit.COL_CODE_BG, UiKit.COL_BORDER, 12, 1, 12, 10))
@@ -214,7 +207,7 @@ func _build_main_column() -> void:
 
 	var q_card := PanelContainer.new()
 	q_card.add_theme_stylebox_override(
-		"panel", UiKit.make_style(Color(0.09, 0.11, 0.22, 0.95), UiKit.COL_BORDER, 16, 1, 16, 14)
+		"panel", UiKit.make_style(Color(0.055, 0.05, 0.095, 0.95), UiKit.COL_BORDER, 16, 1, 16, 14)
 	)
 	_main_col.add_child(q_card)
 
@@ -273,7 +266,7 @@ func _start_run() -> void:
 	_result_panel.visible = false
 	_hp_bar.value = 100
 	_progress_bar.max_value = maxi(1, _questions.size())
-	_set_yeje("explain", LINES_START[0])
+	_set_yeje("determined", LINES_START[0])
 	if _questions.is_empty():
 		_question_lbl.text = "보스전 문제 데이터를 불러오지 못했어요."
 		_choices_grid.visible = false
@@ -327,7 +320,7 @@ func _show_question() -> void:
 		_choice_btns.append(btn)
 
 	if _idx > 0:
-		_set_yeje("explain", LINES_START[_idx % LINES_START.size()])
+		_set_yeje(["focus", "determined", "smug", "thinking"][_idx % 4], LINES_START[_idx % LINES_START.size()])
 	_update_status()
 	_scroll.scroll_vertical = 0
 
@@ -363,8 +356,8 @@ func _on_choice(chosen: int) -> void:
 			line = LINES_CORRECT[_score % LINES_CORRECT.size()]
 		if _combo >= 3:
 			line = "%d 콤보!! " % _combo + line
-		_set_yeje("happy", line)
-		UiKit.animate_pop(_yeje_img)
+		_set_yeje(["excited", "triumph", "proud", "laugh"][_score % 4], line)
+		UiKit.react_face(_yeje_img, "excited")
 		_explain_title.text = "✓ 정답! 보스에게 데미지!"
 		_explain_title.add_theme_color_override("font_color", UiKit.COL_MINT)
 		_explain_panel.add_theme_stylebox_override(
@@ -378,8 +371,9 @@ func _on_choice(chosen: int) -> void:
 		var wline: String = str(q.get("npc_wrong", ""))
 		if wline == "":
 			wline = LINES_WRONG[_wrong_this_run % LINES_WRONG.size()]
-		_set_yeje("error", wline)
-		UiKit.animate_shake(_yeje_img)
+		var wex: String = ["teary", "welling", "pout", "surprised"][_wrong_this_run % 4]
+		_set_yeje(wex, wline)
+		UiKit.react_face(_yeje_img, "shocked" if wex == "surprised" else wex)
 		var ans_txt: String = str(q.get("answer_text", ""))
 		if ans_txt == "":
 			var choices: Array = q.get("choices", [])
@@ -432,8 +426,8 @@ func _update_status() -> void:
 
 
 func _set_yeje(mood: String, text: String) -> void:
-	_yeje_img.texture = DataLoader.get_yeje_texture(mood)
-	_bubble_lbl.text = text
+	_yeje_img.texture = DataLoader.get_yeje_sprite(mood)
+	_bubble_lbl.text = GameState.personalize(text)
 
 
 # ------------------------------------------------------------------ Result
@@ -475,26 +469,22 @@ func _show_result() -> void:
 		_:
 			rank_col = UiKit.COL_PINK
 
-	var mood := "happy" if rank in ["S", "A"] else ("explain" if rank == "B" else "error")
+	var mood := ("triumph" if rank == "S" else "proud") if rank in ["S", "A"] else ("relieved" if rank == "B" else "teary")
 	var top := BoxContainer.new()
 	top.vertical = ResponsiveManager.is_portrait
 	top.add_theme_constant_override("separation", 16)
 	_result_box.add_child(top)
 
 	var img := TextureRect.new()
-	img.custom_minimum_size = Vector2(200, 220)
-	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	img.texture = DataLoader.get_yeje_texture(mood)
-	top.add_child(img)
+	img.texture = DataLoader.get_yeje_sprite(mood)
+	top.add_child(UiKit.make_face_frame(img, Vector2(140, 182)))
 
 	var info := VBoxContainer.new()
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.add_theme_constant_override("separation", 8)
 	top.add_child(info)
 
-	var boss_name := "C 최종 보스전" if _kind == "c_boss" else "C++ 최종 보스전"
+	var boss_name := DataLoader.boss_name(_kind)
 	info.add_child(UiKit.make_section_label("%s 결과" % boss_name, 20, Color.WHITE))
 
 	var rank_lbl := Label.new()
@@ -522,7 +512,7 @@ func _show_result() -> void:
 	comment.add_theme_font_size_override("font_size", 14)
 	match rank:
 		"S":
-			comment.text = "완벽 그 자체! 이 실력이면 기말고사도 예외 없이 A+이야 ♡"
+			comment.text = "완벽 그 자체! 이 실력이면 시험도 예외 없이 A+이야 ♡"
 		"A":
 			comment.text = "대단해! 조금만 더 다듬으면 S랭크도 금방이야. 틀린 문제만 오답노트로 확인하자!"
 		"B":
@@ -536,7 +526,7 @@ func _show_result() -> void:
 		unlock_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		unlock_lbl.add_theme_font_size_override("font_size", 13)
 		unlock_lbl.add_theme_color_override("font_color", UiKit.COL_MINT)
-		var unlock_route := "C Part.2" if _kind == "c_boss" else "C++ Part.2"
+		var unlock_route := str(DataLoader.get_route(DataLoader.boss_route(_kind)).get("code", ""))
 		unlock_lbl.text = "★ 70%% 이상 달성! %s 루트 클리어 & 추억 CG 해금 조건 충족!" % unlock_route
 		info.add_child(unlock_lbl)
 
@@ -566,7 +556,7 @@ func _show_result() -> void:
 	var b_wrong := Button.new()
 	b_wrong.text = "◆ 오답노트 (%d)" % GameState.wrong_ids.size()
 	b_wrong.custom_minimum_size = Vector2(150, 46)
-	UiKit.style_accent_button(b_wrong, Color("#be185d"))
+	UiKit.style_accent_button(b_wrong, UiKit.COL_PURPLE_DEEP)
 	b_wrong.pressed.connect(func():
 		SoundManager.play_click()
 		open_wrong_note.emit()
@@ -595,7 +585,7 @@ func _show_result() -> void:
 func _apply_layout(is_portrait: bool, _vp: Vector2) -> void:
 	_battle_root.vertical = is_portrait
 	_side_col.custom_minimum_size = Vector2(0 if is_portrait else 300, 0)
-	_yeje_frame.custom_minimum_size = Vector2(0, 150 if is_portrait else 230)
+	_yeje_frame.custom_minimum_size = Vector2(108, 140) if is_portrait else Vector2(140, 182)
 	_choices_grid.columns = 1 if (is_portrait or ResponsiveManager.is_compact) else 2
 	for c in _result_box.get_children():
 		if c.get_class() == "BoxContainer":
