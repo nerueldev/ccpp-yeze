@@ -21,7 +21,12 @@ func _on_size_changed() -> void:
 	if win_sz.x <= 1.0 or win_sz.y <= 1.0:
 		win_sz = root.get_visible_rect().size
 	var portrait_now := win_sz.y > win_sz.x * 1.03
-	var target_scale := 2.25 if portrait_now else 1.0
+	# canvas_items stretch already fits 1280x720. In portrait that fit is
+	# width-bound and tiny, so zoom until the logical width is ~420px.
+	var target_scale := 1.0
+	if portrait_now:
+		var fit := minf(win_sz.x / 1280.0, win_sz.y / 720.0)
+		target_scale = clampf((win_sz.x / 420.0) / maxf(fit, 0.001), 1.0, 4.0)
 	if absf(root.content_scale_factor - target_scale) > 0.05:
 		root.content_scale_factor = target_scale
 		call_deferred("_emit_layout")

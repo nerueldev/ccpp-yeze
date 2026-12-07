@@ -75,7 +75,7 @@ func _build_ui() -> void:
 	# Top controls
 	var top_panel := PanelContainer.new()
 	top_panel.add_theme_stylebox_override(
-		"panel", UiKit.make_style(Color(0.08, 0.10, 0.20, 0.94), UiKit.COL_BORDER, 14, 1, 12, 10)
+		"panel", UiKit.make_style(Color(0.055, 0.05, 0.095, 0.94), UiKit.COL_BORDER, 14, 1, 12, 10)
 	)
 	root.add_child(top_panel)
 
@@ -147,7 +147,7 @@ func _build_ui() -> void:
 
 	_list_panel = PanelContainer.new()
 	_list_panel.add_theme_stylebox_override(
-		"panel", UiKit.make_style(Color(0.08, 0.10, 0.20, 0.94), UiKit.COL_BORDER, 14, 1, 8, 8)
+		"panel", UiKit.make_style(Color(0.055, 0.05, 0.095, 0.94), UiKit.COL_BORDER, 14, 1, 8, 8)
 	)
 	_split.add_child(_list_panel)
 
@@ -164,7 +164,7 @@ func _build_ui() -> void:
 	_detail_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_detail_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_detail_panel.add_theme_stylebox_override(
-		"panel", UiKit.make_style(Color(0.08, 0.10, 0.21, 0.96), UiKit.COL_PURPLE.darkened(0.3), 14, 1, 14, 12)
+		"panel", UiKit.make_style(Color(0.055, 0.05, 0.095, 0.96), UiKit.COL_PURPLE.darkened(0.3), 14, 1, 14, 12)
 	)
 	_split.add_child(_detail_panel)
 
@@ -377,7 +377,7 @@ func _add_header(item: Dictionary, accent: Color) -> void:
 	var summary: String = str(item.get("summary", ""))
 	if summary != "":
 		var sp := PanelContainer.new()
-		sp.add_theme_stylebox_override("panel", UiKit.make_style(Color("#1a1640"), accent.darkened(0.3), 10, 1, 12, 10))
+		sp.add_theme_stylebox_override("panel", UiKit.make_style(Color(0.08, 0.065, 0.14, 0.9), accent.darkened(0.3), 10, 1, 12, 10))
 		_detail_box.add_child(sp)
 		var sl := Label.new()
 		sl.text = "[TIP] " + summary
@@ -410,7 +410,7 @@ func _build_cpp_detail(item: Dictionary) -> void:
 	# Code view with line numbers + highlightable lines
 	_code_src = str(item.get("full_code", ""))
 	if _code_src.strip_edges() != "":
-		_add_section_title(" 전체 코드 (MSVC)", UiKit.COL_SKY)
+		_add_section_title(" 전체 코드 (MSVC)", UiKit.COL_PURPLE_SOFT)
 		var cv := UiKit.make_code_view(_code_src, 14)
 		_detail_box.add_child(cv)
 		if cv.get_child_count() > 0 and cv.get_child(0) is RichTextLabel:
@@ -451,7 +451,7 @@ func _build_cpp_detail(item: Dictionary) -> void:
 		_note_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_note_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		_note_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		_note_img.texture = DataLoader.get_yeje_texture("explain")
+		_note_img.texture = DataLoader.get_yeje_sprite("explain")
 		nh.add_child(_note_img)
 		var nv := VBoxContainer.new()
 		nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -472,12 +472,12 @@ func _build_cpp_detail(item: Dictionary) -> void:
 	# Expected output terminal
 	var out_txt: String = str(item.get("expected_output", ""))
 	if out_txt != "":
-		_add_section_title(" 실행 결과", UiKit.COL_MINT)
+		_add_section_title(" 실행 결과", UiKit.COL_PURPLE_SOFT)
 		_detail_box.add_child(_make_terminal(out_txt))
 
 	var usage: Array = item.get("usage_and_variations", [])
 	if not usage.is_empty():
-		_add_section_title(" 응용 & 변형 포인트", UiKit.COL_SKY)
+		_add_section_title(" 응용 & 변형 포인트", UiKit.COL_PURPLE_SOFT)
 		_add_bullets(usage, "•", UiKit.COL_TEXT)
 
 	var mistakes: Array = item.get("common_mistakes", [])
@@ -509,7 +509,7 @@ func _build_c_detail(item: Dictionary) -> void:
 
 	var code: String = str(item.get("code", ""))
 	if code.strip_edges() != "":
-		_add_section_title(" 예제 코드", UiKit.COL_SKY)
+		_add_section_title(" 예제 코드", UiKit.COL_PURPLE_SOFT)
 		_detail_box.add_child(UiKit.make_code_view(code, 14))
 
 	var tip: String = str(item.get("tip", item.get("expected_output", "")))
@@ -525,7 +525,7 @@ func _build_c_detail(item: Dictionary) -> void:
 		img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		img.texture = DataLoader.get_yeje_texture("happy")
+		img.texture = DataLoader.get_yeje_sprite("happy")
 		th.add_child(img)
 		var tv := VBoxContainer.new()
 		tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -561,7 +561,7 @@ func _build_openbook_detail() -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.custom_minimum_size = Vector2(0, 52)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		UiKit.style_accent_button(b, Color("#0f766e"))
+		UiKit.style_accent_button(b, UiKit.COL_PURPLE_DEEP)
 		b.disabled = url == ""
 		b.pressed.connect(func():
 			SoundManager.play_click()
@@ -585,7 +585,7 @@ func _style_note_card(b: Button, active: bool) -> void:
 		b.add_theme_color_override("font_color", Color.WHITE)
 	else:
 		b.add_theme_stylebox_override("normal", UiKit.make_style(UiKit.COL_SURFACE_ALT, UiKit.COL_BORDER, 10, 1, 12, 9))
-		b.add_theme_stylebox_override("hover", UiKit.make_style(Color("#2a315a"), UiKit.COL_PURPLE_SOFT, 10, 2, 12, 9))
+		b.add_theme_stylebox_override("hover", UiKit.make_style(Color(0.2, 0.15, 0.4, 0.6), UiKit.COL_PURPLE_SOFT, 10, 2, 12, 9))
 		b.add_theme_color_override("font_color", UiKit.COL_TEXT)
 
 
@@ -605,7 +605,7 @@ func _on_note_pressed(idx: int, nd: Dictionary) -> void:
 		_note_body.text = str(nd.get("explanation", ""))
 		var cmt: String = str(nd.get("npc_comment", ""))
 		_note_comment.text = "예제쨩: \"%s\"" % cmt if cmt != "" else "예제쨩: \"이 줄, 시험에 나올 수도 있어! 꼭 기억해 ♡\""
-		_note_img.texture = DataLoader.get_yeje_texture("explain" if idx % 2 == 0 else "happy")
+		_note_img.texture = DataLoader.get_yeje_sprite("explain" if idx % 2 == 0 else "happy")
 		UiKit.animate_pop(_note_panel)
 
 

@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796631019|2915127';
+const CACHE_VERSION = '1796633702|3077958';
 /** @type {string} */
 const CACHE_PREFIX = 'C/C++ Yeze-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;

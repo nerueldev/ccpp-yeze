@@ -49,7 +49,7 @@ func _build_ui() -> void:
 	# Header card
 	var head := PanelContainer.new()
 	head.add_theme_stylebox_override(
-		"panel", UiKit.make_style(Color(0.09, 0.11, 0.22, 0.95), UiKit.COL_PINK.darkened(0.2), 16, 2, 14, 12)
+		"panel", UiKit.make_style(Color(0.055, 0.05, 0.095, 0.95), UiKit.COL_PINK.darkened(0.2), 16, 2, 14, 12)
 	)
 	_content.add_child(head)
 
@@ -62,7 +62,7 @@ func _build_ui() -> void:
 	_header_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_header_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_header_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_header_img.texture = DataLoader.get_yeje_texture("explain")
+	_header_img.texture = DataLoader.get_yeje_sprite("explain")
 	hh.add_child(_header_img)
 
 	var hv := VBoxContainer.new()
@@ -73,7 +73,7 @@ func _build_ui() -> void:
 	var title_row := HBoxContainer.new()
 	title_row.add_theme_constant_override("separation", 8)
 	hv.add_child(title_row)
-	var title := UiKit.make_section_label("◆ 예제쨩의 오답 노트", 19, Color.WHITE)
+	var title := UiKit.make_section_label("예제쨩의 오답 노트", 19, Color.WHITE)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title_row.add_child(title)
 	_count_lbl = Label.new()
@@ -147,13 +147,13 @@ func _update_header() -> void:
 	var cnt := GameState.wrong_ids.size()
 	_count_lbl.text = "남은 오답 %d개" % cnt
 	if cnt == 0:
-		_header_img.texture = DataLoader.get_yeje_texture("happy")
+		_header_img.texture = DataLoader.get_yeje_sprite("happy")
 		_header_bubble.text = "오답노트가 텅 비었어! 네루엘, 진짜 대단해 ♡"
 	elif _solved_this_visit > 0:
-		_header_img.texture = DataLoader.get_yeje_texture("happy")
+		_header_img.texture = DataLoader.get_yeje_sprite("happy")
 		_header_bubble.text = "벌써 %d문제나 졸업시켰어! 남은 %d문제도 같이 정복하자 ♡" % [_solved_this_visit, cnt]
 	else:
-		_header_img.texture = DataLoader.get_yeje_texture("explain")
+		_header_img.texture = DataLoader.get_yeje_sprite("explain")
 		_header_bubble.text = "틀렸던 문제를 바로 여기서 다시 풀 수 있어. 맞히면 오답노트에서 졸업하고 EXP와 호감도도 올라가! (틀려도 호감도는 안 깎여 ♡)"
 
 
@@ -161,7 +161,7 @@ func _make_empty_card() -> PanelContainer:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.add_theme_stylebox_override(
-		"panel", UiKit.make_style(Color("#052e2b"), UiKit.COL_MINT, 18, 2, 20, 18)
+		"panel", UiKit.make_glass(0.86, 10, 24, 20)
 	)
 	var v := VBoxContainer.new()
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -173,7 +173,7 @@ func _make_empty_card() -> PanelContainer:
 	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	img.texture = DataLoader.get_yeje_texture("happy")
+	img.texture = DataLoader.get_yeje_sprite("happy")
 	v.add_child(img)
 
 	var t := UiKit.make_section_label("★ 오답 0개! 완벽 클리어!", 22, UiKit.COL_MINT)
@@ -191,7 +191,7 @@ func _make_empty_card() -> PanelContainer:
 	b.text = " 허브로 돌아가기"
 	b.custom_minimum_size = Vector2(220, 46)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	UiKit.style_accent_button(b, Color("#0f766e"))
+	UiKit.style_accent_button(b, UiKit.COL_PURPLE_DEEP)
 	b.pressed.connect(func():
 		SoundManager.play_click()
 		back_to_hub.emit()
@@ -232,7 +232,7 @@ func _make_quiz_card(n: int, qid: String, q: Dictionary) -> PanelContainer:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.add_theme_stylebox_override(
-		"panel", UiKit.make_style(Color(0.09, 0.11, 0.22, 0.95), UiKit.COL_BORDER, 16, 1, 16, 14)
+		"panel", UiKit.make_style(Color(0.055, 0.05, 0.095, 0.95), UiKit.COL_BORDER, 16, 1, 16, 14)
 	)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
@@ -276,7 +276,7 @@ func _make_quiz_card(n: int, qid: String, q: Dictionary) -> PanelContainer:
 	f_refresh.text = " 목록 새로고침"
 	f_refresh.visible = false
 	f_refresh.custom_minimum_size = Vector2(0, 42)
-	UiKit.style_accent_button(f_refresh, Color("#0f766e"))
+	UiKit.style_accent_button(f_refresh, UiKit.COL_PURPLE_DEEP)
 	f_refresh.pressed.connect(func():
 		SoundManager.play_click()
 		_rebuild()

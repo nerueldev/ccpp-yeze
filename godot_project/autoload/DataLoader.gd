@@ -135,3 +135,17 @@ func get_texture_cached(path: String) -> Texture2D:
 func get_yeje_texture(mood: String = "default") -> Texture2D:
 	var key := mood if YEJE_PATHS.has(mood) else "default"
 	return get_texture_cached(YEJE_PATHS[key])
+
+
+# Transparent standing sprites (VN stage). "default" has no standee pose, so it smiles.
+const SPRITE_PATHS := {
+	"default": "res://assets/characters/yeje/sprite_happy.png",
+	"happy": "res://assets/characters/yeje/sprite_happy.png",
+	"explain": "res://assets/characters/yeje/sprite_explain.png",
+	"error": "res://assets/characters/yeje/sprite_error.png",
+}
+
+
+func get_yeje_sprite(mood: String = "default") -> Texture2D:
+	var key := mood if SPRITE_PATHS.has(mood) else "default"
+	return get_texture_cached(SPRITE_PATHS[key])

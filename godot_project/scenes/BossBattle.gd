@@ -105,7 +105,7 @@ func _build_ui() -> void:
 	_result_panel.visible = false
 	_result_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_result_panel.add_theme_stylebox_override(
-		"panel", UiKit.make_style(Color(0.08, 0.10, 0.21, 0.96), UiKit.COL_GOLD, 18, 2, 22, 20)
+		"panel", UiKit.make_style(Color(0.055, 0.05, 0.095, 0.96), UiKit.COL_GOLD, 18, 2, 22, 20)
 	)
 	outer.add_child(_result_panel)
 
@@ -176,7 +176,7 @@ func _build_side_column() -> void:
 	# Yeje-chan card
 	var yeje_card := PanelContainer.new()
 	yeje_card.add_theme_stylebox_override(
-		"panel", UiKit.make_style(Color(0.09, 0.11, 0.22, 0.94), UiKit.COL_PURPLE, 18, 2, 14, 14)
+		"panel", UiKit.make_style(Color(0.055, 0.05, 0.095, 0.94), UiKit.COL_PURPLE, 18, 2, 14, 14)
 	)
 	_side_col.add_child(yeje_card)
 
@@ -194,7 +194,7 @@ func _build_side_column() -> void:
 	_yeje_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_yeje_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_yeje_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_yeje_img.texture = DataLoader.get_yeje_texture("explain")
+	_yeje_img.texture = DataLoader.get_yeje_sprite("explain")
 	_yeje_frame.add_child(_yeje_img)
 
 	var bubble := PanelContainer.new()
@@ -214,7 +214,7 @@ func _build_main_column() -> void:
 
 	var q_card := PanelContainer.new()
 	q_card.add_theme_stylebox_override(
-		"panel", UiKit.make_style(Color(0.09, 0.11, 0.22, 0.95), UiKit.COL_BORDER, 16, 1, 16, 14)
+		"panel", UiKit.make_style(Color(0.055, 0.05, 0.095, 0.95), UiKit.COL_BORDER, 16, 1, 16, 14)
 	)
 	_main_col.add_child(q_card)
 
@@ -432,7 +432,7 @@ func _update_status() -> void:
 
 
 func _set_yeje(mood: String, text: String) -> void:
-	_yeje_img.texture = DataLoader.get_yeje_texture(mood)
+	_yeje_img.texture = DataLoader.get_yeje_sprite(mood)
 	_bubble_lbl.text = text
 
 
@@ -486,7 +486,7 @@ func _show_result() -> void:
 	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	img.texture = DataLoader.get_yeje_texture(mood)
+	img.texture = DataLoader.get_yeje_sprite(mood)
 	top.add_child(img)
 
 	var info := VBoxContainer.new()
@@ -566,7 +566,7 @@ func _show_result() -> void:
 	var b_wrong := Button.new()
 	b_wrong.text = "◆ 오답노트 (%d)" % GameState.wrong_ids.size()
 	b_wrong.custom_minimum_size = Vector2(150, 46)
-	UiKit.style_accent_button(b_wrong, Color("#be185d"))
+	UiKit.style_accent_button(b_wrong, UiKit.COL_PURPLE_DEEP)
 	b_wrong.pressed.connect(func():
 		SoundManager.play_click()
 		open_wrong_note.emit()

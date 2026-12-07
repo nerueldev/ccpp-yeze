@@ -55,8 +55,29 @@ func _build_shell() -> void:
 
 	_bg_tint = ColorRect.new()
 	_bg_tint.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_bg_tint.color = Color(0.05, 0.06, 0.13, 0.42)
+	_bg_tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bg_tint.color = Color(0.035, 0.03, 0.07, 0.38)
 	add_child(_bg_tint)
+
+	# Soft vignette so UI text always has contrast at the edges
+	var vig := TextureRect.new()
+	vig.set_anchors_preset(Control.PRESET_FULL_RECT)
+	vig.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vig.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	vig.stretch_mode = TextureRect.STRETCH_SCALE
+	var g := Gradient.new()
+	g.set_color(0, Color(0.03, 0.025, 0.06, 0.0))
+	g.set_color(1, Color(0.03, 0.025, 0.06, 0.78))
+	g.set_offset(0, 0.45)
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill = GradientTexture2D.FILL_RADIAL
+	gt.fill_from = Vector2(0.5, 0.45)
+	gt.fill_to = Vector2(1.05, 1.05)
+	gt.width = 256
+	gt.height = 256
+	vig.texture = gt
+	add_child(vig)
 
 	_root_vbox = VBoxContainer.new()
 	_root_vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -65,27 +86,28 @@ func _build_shell() -> void:
 
 	# Top HUD
 	_hud_panel = PanelContainer.new()
-	_hud_panel.add_theme_stylebox_override(
-		"panel",
-		UiKit.make_style(Color(0.07, 0.09, 0.18, 0.94), UiKit.COL_PURPLE.darkened(0.2), 0, 1, 12, 7)
-	)
+	var hud_sb := UiKit.raw_style(Color(0.035, 0.03, 0.07, 0.62), Color(0, 0, 0, 0), 0, 0, 14, 8)
+	hud_sb.border_width_bottom = 1
+	hud_sb.border_color = Color(1, 1, 1, 0.06)
+	_hud_panel.add_theme_stylebox_override("panel", hud_sb)
 	_root_vbox.add_child(_hud_panel)
 
 	_hud_hbox = HBoxContainer.new()
-	_hud_hbox.add_theme_constant_override("separation", 8)
+	_hud_hbox.add_theme_constant_override("separation", 4)
 	_hud_hbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	_hud_panel.add_child(_hud_hbox)
 
 	_btn_home = Button.new()
-	_btn_home.text = "← 허브"
+	_btn_home.text = "‹  허브"
 	_btn_home.custom_minimum_size = Vector2(0, 36)
+	UiKit.style_text_button(_btn_home, 15, UiKit.COL_MUTED)
 	_btn_home.pressed.connect(func():
 		SoundManager.play_click()
 		show_hub()
 	)
 	_hud_hbox.add_child(_btn_home)
 
-	_hud_title_lbl = UiKit.make_section_label("C/C++ Yeze ♡", 15, UiKit.COL_PURPLE_SOFT)
+	_hud_title_lbl = UiKit.make_section_label("C/C++ Yeze", 15, UiKit.COL_TEXT)
 	_hud_title_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_hud_title_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_hud_title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -98,7 +120,7 @@ func _build_shell() -> void:
 
 	_hud_aff_lbl = Label.new()
 	_hud_aff_lbl.add_theme_font_override("font", UiKit.font_bold)
-	_hud_aff_lbl.add_theme_font_size_override("font_size", 13)
+	_hud_aff_lbl.add_theme_font_size_override("font_size", 14)
 	_hud_aff_lbl.add_theme_color_override("font_color", UiKit.COL_PINK)
 	aff_box.add_child(_hud_aff_lbl)
 
@@ -106,17 +128,19 @@ func _build_shell() -> void:
 	_hud_aff_bar.min_value = 0
 	_hud_aff_bar.max_value = 100
 	_hud_aff_bar.show_percentage = false
-	_hud_aff_bar.custom_minimum_size = Vector2(64, 10)
+	_hud_aff_bar.custom_minimum_size = Vector2(56, 4)
+	_hud_aff_bar.add_theme_stylebox_override("fill", UiKit.raw_style(UiKit.COL_PINK, Color(0, 0, 0, 0), 99, 0, 0, 0))
 	_hud_aff_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	aff_box.add_child(_hud_aff_bar)
 
 	_hud_rank_lbl = Label.new()
 	_hud_rank_lbl.add_theme_font_size_override("font_size", 12)
-	_hud_rank_lbl.add_theme_color_override("font_color", UiKit.COL_GOLD)
+	_hud_rank_lbl.add_theme_color_override("font_color", UiKit.COL_DIM)
 	_hud_hbox.add_child(_hud_rank_lbl)
 
 	_btn_wrong = Button.new()
 	_btn_wrong.custom_minimum_size = Vector2(0, 36)
+	UiKit.style_text_button(_btn_wrong, 14, UiKit.COL_MUTED)
 	_btn_wrong.pressed.connect(func():
 		SoundManager.play_click()
 		show_wrong_note()
@@ -126,6 +150,7 @@ func _build_shell() -> void:
 	_btn_codex = Button.new()
 	_btn_codex.text = "도감"
 	_btn_codex.custom_minimum_size = Vector2(0, 36)
+	UiKit.style_text_button(_btn_codex, 14, UiKit.COL_MUTED)
 	_btn_codex.pressed.connect(func():
 		SoundManager.play_click()
 		show_codex("cpp")
@@ -135,6 +160,7 @@ func _build_shell() -> void:
 	_btn_save = Button.new()
 	_btn_save.text = "저장"
 	_btn_save.custom_minimum_size = Vector2(0, 36)
+	UiKit.style_text_button(_btn_save, 14, UiKit.COL_MUTED)
 	_btn_save.pressed.connect(func():
 		SoundManager.play_click()
 		open_save_modal()
@@ -142,7 +168,8 @@ func _build_shell() -> void:
 	_hud_hbox.add_child(_btn_save)
 
 	_btn_sfx = Button.new()
-	_btn_sfx.custom_minimum_size = Vector2(58, 36)
+	_btn_sfx.custom_minimum_size = Vector2(44, 36)
+	UiKit.style_text_button(_btn_sfx, 14, UiKit.COL_MUTED)
 	_btn_sfx.pressed.connect(func():
 		GameState.toggle_sfx()
 		SoundManager.play_click()
@@ -163,7 +190,7 @@ func _build_shell() -> void:
 func _build_save_modal() -> void:
 	_save_overlay = ColorRect.new()
 	_save_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_save_overlay.color = Color(0.02, 0.03, 0.08, 0.78)
+	_save_overlay.color = Color(0.02, 0.018, 0.045, 0.82)
 	_save_overlay.visible = false
 	add_child(_save_overlay)
 
@@ -175,7 +202,7 @@ func _build_save_modal() -> void:
 	card.custom_minimum_size = Vector2(360, 0)
 	card.add_theme_stylebox_override(
 		"panel",
-		UiKit.make_style(UiKit.COL_SURFACE, UiKit.COL_PURPLE, 16, 2, 20, 18)
+		UiKit.make_glass(0.96, 10, 24, 22)
 	)
 	center.add_child(card)
 
@@ -185,11 +212,12 @@ func _build_save_modal() -> void:
 
 	var top := HBoxContainer.new()
 	vb.add_child(top)
-	var title := UiKit.make_section_label("세이브 · 로드 관리", 19, UiKit.COL_PURPLE_SOFT)
+	var title := UiKit.make_section_label("세이브 · 로드", 20, UiKit.COL_TEXT)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(title)
 	var btn_close := Button.new()
 	btn_close.text = "닫기"
+	UiKit.style_text_button(btn_close, 14)
 	btn_close.pressed.connect(func():
 		SoundManager.play_click()
 		_save_overlay.visible = false
@@ -212,7 +240,8 @@ func _build_save_modal() -> void:
 
 	var btn_reset := Button.new()
 	btn_reset.text = "진도 초기화 (주의)"
-	UiKit.style_accent_button(btn_reset, Color("#9f1239"))
+	UiKit.style_text_button(btn_reset, 13, UiKit.COL_DANGER)
+	btn_reset.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn_reset.pressed.connect(func():
 		SoundManager.play_bad()
 		GameState.reset_progress()
@@ -228,7 +257,7 @@ func _refresh_save_slots() -> void:
 	for slot in range(1, 4):
 		var s := GameState.get_slot_summary(slot)
 		var row := PanelContainer.new()
-		row.add_theme_stylebox_override("panel", UiKit.make_style(UiKit.COL_SURFACE_ALT, UiKit.COL_BORDER, 10, 1, 12, 10))
+		row.add_theme_stylebox_override("panel", UiKit.raw_style(Color(1, 1, 1, 0.04), Color(0, 0, 0, 0), 6, 0, 14, 10))
 		_save_slots_box.add_child(row)
 
 		var hb := HBoxContainer.new()
@@ -284,10 +313,10 @@ func _build_toast() -> void:
 	_toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_toast_panel.add_theme_stylebox_override(
 		"panel",
-		UiKit.make_style(Color(0.11, 0.08, 0.25, 0.96), UiKit.COL_PINK, 99, 2, 18, 9)
+		UiKit.raw_style(Color(0.07, 0.06, 0.12, 0.94), Color(0, 0, 0, 0), 99, 0, 20, 10)
 	)
 	_toast_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_toast_panel.offset_top = 60
+	_toast_panel.offset_top = 12
 	_toast_panel.offset_left = -190
 	_toast_panel.offset_right = 190
 	add_child(_toast_panel)
@@ -296,7 +325,7 @@ func _build_toast() -> void:
 	_toast_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast_lbl.add_theme_font_override("font", UiKit.font_bold)
 	_toast_lbl.add_theme_font_size_override("font_size", 14)
-	_toast_lbl.add_theme_color_override("font_color", Color.WHITE)
+	_toast_lbl.add_theme_color_override("font_color", UiKit.COL_PURPLE_SOFT)
 	_toast_panel.add_child(_toast_lbl)
 
 
@@ -326,8 +355,8 @@ func _refresh_hud() -> void:
 	_hud_aff_lbl.text = "♡ %d%%" % GameState.affection
 	_hud_aff_bar.value = GameState.affection
 	_hud_rank_lbl.text = "%s (%d EXP)" % [GameState.get_rank_title(), GameState.exp]
-	_btn_wrong.text = "오답(%d)" % GameState.wrong_ids.size()
-	_btn_sfx.text = "♪ ON" if GameState.sfx_enabled else "♪ OFF"
+	_btn_wrong.text = "오답노트 %d" % GameState.wrong_ids.size()
+	_btn_sfx.text = "♪" if GameState.sfx_enabled else "♪̸"
 
 
 func _on_layout_changed(is_portrait: bool, _sz: Vector2) -> void:
@@ -343,12 +372,13 @@ func set_background(bg_path: String) -> void:
 		_bg_rect.texture = tex
 
 
-func _swap_screen(node: Control, hud_visible: bool, title_text: String, home_label: String = "← 허브") -> void:
+func _swap_screen(node: Control, hud_visible: bool, title_text: String, home_label: String = "‹  허브") -> void:
 	if _current_screen != null and is_instance_valid(_current_screen):
 		_current_screen.queue_free()
 	_current_screen = node
 	node.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_stage_holder.add_child(node)
+	UiKit.fade_in(node, 0.22)
 	_hud_panel.visible = hud_visible
 	_hud_title_lbl.text = title_text
 	_btn_home.text = home_label
@@ -365,7 +395,7 @@ func show_title() -> void:
 			show_hub()
 	)
 	scr.open_gallery.connect(show_gallery)
-	_swap_screen(scr, false, "C/C++ Yeze ♡")
+	_swap_screen(scr, false, "C/C++ Yeze")
 
 
 func show_hub() -> void:
@@ -379,7 +409,7 @@ func show_hub() -> void:
 	scr.open_gallery.connect(show_gallery)
 	scr.open_save_modal.connect(open_save_modal)
 	scr.back_to_title.connect(show_title)
-	_swap_screen(scr, true, "C/C++ Yeze · 루트 선택 허브", "타이틀")
+	_swap_screen(scr, false, "C/C++ Yeze", "‹  타이틀")
 	_set_home_action(func():
 		SoundManager.play_click()
 		show_title()
@@ -403,7 +433,7 @@ func show_story(route_id: String, chapter_id: String = "", play_opening: bool = 
 	var route := DataLoader.get_route(route_id)
 	set_background(str(route.get("bg", "res://assets/bg/bg_studio_night.jpg")))
 	var scr: Control = StoryVNScript.new()
-	_swap_screen(scr, true, "%s — %s" % [str(route.get("code", "")), str(route.get("title", ""))])
+	_swap_screen(scr, false, "%s — %s" % [str(route.get("code", "")), str(route.get("title", ""))])
 	_restore_home_to_hub()
 	scr.back_to_hub.connect(show_hub)
 	scr.go_date_sim.connect(func(rid: String, cid: String): show_date(rid, cid, "sim"))

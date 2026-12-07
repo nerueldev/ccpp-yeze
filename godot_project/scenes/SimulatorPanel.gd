@@ -52,7 +52,7 @@ func load_simulator(sim_id: String) -> void:
 func _make_card(title: String, subtitle: String = "") -> VBoxContainer:
 	var pc := PanelContainer.new()
 	pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	pc.add_theme_stylebox_override("panel", UiKit.make_style(Color(0.08, 0.10, 0.21, 0.94), UiKit.COL_BORDER, 14, 1, 14, 12))
+	pc.add_theme_stylebox_override("panel", UiKit.make_style(Color(0.055, 0.05, 0.095, 0.94), UiKit.COL_BORDER, 14, 1, 14, 12))
 	_root_vb.add_child(pc)
 
 	var vb := VBoxContainer.new()
@@ -60,7 +60,7 @@ func _make_card(title: String, subtitle: String = "") -> VBoxContainer:
 	vb.add_theme_constant_override("separation", 10)
 	pc.add_child(vb)
 
-	vb.add_child(UiKit.make_section_label(title, 16, UiKit.COL_MINT))
+	vb.add_child(UiKit.make_section_label(title, 16, UiKit.COL_TEXT))
 	if subtitle != "":
 		var sub := Label.new()
 		sub.text = subtitle
@@ -137,7 +137,7 @@ func _add_btn(parent: Control, label: String, cb: Callable, accent: Color = Colo
 	b.text = label
 	b.custom_minimum_size = Vector2(0, 40)
 	if accent.a > 0.01:
-		UiKit.style_accent_button(b, accent)
+		UiKit.style_accent_button(b, UiKit.COL_PURPLE_DEEP)
 	b.pressed.connect(cb)
 	parent.add_child(b)
 	return b

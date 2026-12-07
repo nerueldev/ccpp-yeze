@@ -1,8 +1,19 @@
 extends Control
+## Visual-novel stage.
+##   layer 0  ending CG (full bleed)
+##   layer 1  Yeje standing sprite
+##   layer 2  tap-anywhere advance layer
+##   layer 3  study note (slides in from the right only when a line has one)
+##   layer 4  choices
+##   layer 5  top bar · nameplate · text box · quick menu
+##   layer 6  backlog
 
 signal back_to_hub
 signal go_date_sim(route_id: String, chapter_id: String)
 signal go_date_quiz(route_id: String, chapter_id: String)
+
+const PAGE_CHARS := 70
+const SPRITE_ASPECT := 768.0 / 748.0
 
 var _route_id: String = ""
 var _route_data: Dictionary = {}
@@ -14,45 +25,61 @@ var _is_ending_mode: bool = false
 
 var _typing_active: bool = false
 var _typing_elapsed: float = 0.0
-var _typing_chars_per_sec: float = 54.0
+var _typing_chars_per_sec: float = 48.0
 var _auto_timer: float = 0.0
 var _quiz_locked: bool = false
+var _quiz_answered: bool = false
 var _backlog: Array[String] = []
+var _time: float = 0.0
+
+var _note_has_content: bool = false
+var _note_user_hidden: bool = false
+var _note_showing: bool = false
+var _choices_showing: bool = false
+var _current_mood: String = ""
 
 # UI refs
-var _root_vb: VBoxContainer
-var _chap_strip: HBoxContainer
-var _stage_split: BoxContainer
-var _left_col: VBoxContainer
-var _right_col: VBoxContainer
-var _portrait_card: PanelContainer
-var _yeje_img: TextureRect
-var _mood_badge: Label
-var _card_title_lbl: Label
-var _card_body_rtl: RichTextLabel
-var _code_holder: VBoxContainer
-var _choice_box: VBoxContainer
-var _choice_feedback: RichTextLabel
-var _dlg_panel: PanelContainer
+var _cg_rect: TextureRect
+var _cg_shade: ColorRect
+var _sprite: TextureRect
+var _click_layer: Button
+var _note_panel: PanelContainer
+var _note_title: Label
+var _note_scroll: ScrollContainer
+var _note_box: VBoxContainer
+var _choice_wrap: VBoxContainer
+var _top_bar: HBoxContainer
+var _top_shade: TextureRect
+var _route_lbl: Label
+var _chapter_btn: Button
+var _chapter_menu: PopupMenu
+var _heart_btn: Button
+var _progress: ProgressBar
+var _nameplate: PanelContainer
 var _speaker_lbl: Label
-var _counter_lbl: Label
+var _textbox: PanelContainer
 var _dlg_rtl: RichTextLabel
+var _next_mark: Label
 var _btn_prev: Button
-var _btn_next: Button
 var _btn_auto: Button
+var _btn_note: Button
 var _btn_sim: Button
 var _btn_quiz: Button
+var _memory_lbl: Label
 var _backlog_overlay: ColorRect
 var _backlog_rtl: RichTextLabel
-var _cg_banner: PanelContainer
-var _cg_img: TextureRect
-var _cg_lbl: Label
+
+var _sprite_tween: Tween
+var _note_max_h: float = 400.0
 
 
 func _ready() -> void:
 	_build_ui()
-	ResponsiveManager.layout_changed.connect(_apply_layout)
-	_apply_layout(ResponsiveManager.is_portrait, ResponsiveManager.viewport_size)
+	resized.connect(_layout)
+	ResponsiveManager.layout_changed.connect(func(_p, _v): _layout())
+	GameState.state_changed.connect(_refresh_heart)
+	_refresh_heart()
+	call_deferred("_layout")
 
 
 func setup(route_id: String, chapter_id: String = "", play_opening: bool = false, play_ending_only: bool = false) -> void:
@@ -61,8 +88,7 @@ func setup(route_id: String, chapter_id: String = "", play_opening: bool = false
 	_chapters = _route_data.get("chapters", [])
 	_is_ending_mode = play_ending_only
 	_backlog.clear()
-
-	_rebuild_chapter_strip()
+	_route_lbl.text = "%s  ·  %s" % [str(_route_data.get("code", "")).to_upper(), str(_route_data.get("title", ""))]
 
 	if play_ending_only:
 		_load_ending_sequence()
@@ -74,370 +100,533 @@ func setup(route_id: String, chapter_id: String = "", play_opening: bool = false
 			if str(_chapters[i].get("id", "")) == chapter_id:
 				_chapter_idx = i
 				break
-
 	_load_chapter(_chapter_idx, play_opening and _chapter_idx == 0)
 
 
+# ─────────────────────────────────────────────────────────────
+#  Build
+# ─────────────────────────────────────────────────────────────
 func _build_ui() -> void:
-	_root_vb = VBoxContainer.new()
-	_root_vb.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_root_vb.add_theme_constant_override("separation", 8)
-	add_child(_root_vb)
+	# 0 · Ending CG
+	_cg_rect = TextureRect.new()
+	_cg_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_cg_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_cg_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_cg_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cg_rect.visible = false
+	add_child(_cg_rect)
 
-	# Top chapter strip (scrollable)
-	var strip_scroll := ScrollContainer.new()
-	strip_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	strip_scroll.custom_minimum_size = Vector2(0, 44)
-	_root_vb.add_child(strip_scroll)
+	_cg_shade = ColorRect.new()
+	_cg_shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_cg_shade.color = Color(0.03, 0.025, 0.06, 0.18)
+	_cg_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cg_shade.visible = false
+	add_child(_cg_shade)
 
-	var strip_margin := MarginContainer.new()
-	strip_margin.add_theme_constant_override("margin_left", 12)
-	strip_margin.add_theme_constant_override("margin_right", 12)
-	strip_margin.add_theme_constant_override("margin_top", 4)
-	strip_scroll.add_child(strip_margin)
+	# 1 · Sprite
+	_sprite = TextureRect.new()
+	_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sprite.texture = DataLoader.get_yeje_sprite("default")
+	add_child(_sprite)
 
-	_chap_strip = HBoxContainer.new()
-	_chap_strip.add_theme_constant_override("separation", 6)
-	strip_margin.add_child(_chap_strip)
+	# 2 · Tap anywhere to advance
+	_click_layer = Button.new()
+	_click_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_click_layer.flat = true
+	_click_layer.focus_mode = Control.FOCUS_NONE
+	for st in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
+		_click_layer.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	_click_layer.pressed.connect(_on_dialogue_tap)
+	add_child(_click_layer)
 
-	# Middle stage (Portrait + Concept/Code/Choice)
-	var mid_margin := MarginContainer.new()
-	mid_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	mid_margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	mid_margin.add_theme_constant_override("margin_left", 12)
-	mid_margin.add_theme_constant_override("margin_right", 12)
-	_root_vb.add_child(mid_margin)
+	# 3 · Study note
+	_note_panel = PanelContainer.new()
+	var note_sb := UiKit.raw_style(Color(0.05, 0.045, 0.09, 0.9), Color(1, 1, 1, 0.07), 10, 1, 22, 18)
+	note_sb.shadow_color = Color(0, 0, 0, 0.35)
+	note_sb.shadow_size = 18
+	_note_panel.add_theme_stylebox_override("panel", note_sb)
+	_note_panel.visible = false
+	add_child(_note_panel)
 
-	_stage_split = BoxContainer.new()
-	_stage_split.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_stage_split.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_stage_split.add_theme_constant_override("separation", 12)
-	mid_margin.add_child(_stage_split)
+	var nv := VBoxContainer.new()
+	nv.add_theme_constant_override("separation", 12)
+	_note_panel.add_child(nv)
 
-	# Left/Top: Portrait stage
-	_left_col = VBoxContainer.new()
-	_left_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_left_col.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_left_col.size_flags_stretch_ratio = 0.72
-	_stage_split.add_child(_left_col)
-
-	_portrait_card = PanelContainer.new()
-	_portrait_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_portrait_card.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_portrait_card.add_theme_stylebox_override(
-		"panel",
-		UiKit.make_style(Color(0.08, 0.10, 0.21, 0.84), UiKit.COL_PURPLE.darkened(0.15), 16, 2, 10, 10)
-	)
-	_left_col.add_child(_portrait_card)
-
-	var p_ov := VBoxContainer.new()
-	p_ov.add_theme_constant_override("separation", 6)
-	_portrait_card.add_child(p_ov)
-
-	var p_top := HBoxContainer.new()
-	p_ov.add_child(p_top)
-	_mood_badge = Label.new()
-	_mood_badge.text = "● 1:1 수업 진행 중"
-	_mood_badge.add_theme_font_override("font", UiKit.font_bold)
-	_mood_badge.add_theme_font_size_override("font_size", 12)
-	_mood_badge.add_theme_color_override("font_color", UiKit.COL_PURPLE_SOFT)
-	_mood_badge.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	p_top.add_child(_mood_badge)
-
-	var pet_hint := Label.new()
-	pet_hint.text = "▶ 탭해서 응원받기"
-	pet_hint.add_theme_font_size_override("font_size", 11)
-	pet_hint.add_theme_color_override("font_color", UiKit.COL_PINK)
-	p_top.add_child(pet_hint)
-
-	var p_btn := Button.new()
-	p_btn.flat = true
-	p_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	p_btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	p_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	p_btn.pressed.connect(_on_tap_yeje)
-	p_ov.add_child(p_btn)
-
-	_yeje_img = TextureRect.new()
-	_yeje_img.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_yeje_img.texture = DataLoader.get_yeje_texture("default")
-	_yeje_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_yeje_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	p_btn.add_child(_yeje_img)
-
-	# Right/Middle: Scrollable Concept Card + Code + Inline Choices
-	_right_col = VBoxContainer.new()
-	_right_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_right_col.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_right_col.size_flags_stretch_ratio = 1.28
-	_stage_split.add_child(_right_col)
-
-	var card_panel := PanelContainer.new()
-	card_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	card_panel.add_theme_stylebox_override(
-		"panel",
-		UiKit.make_style(Color(0.08, 0.10, 0.21, 0.92), UiKit.COL_BORDER, 16, 1, 14, 12)
-	)
-	_right_col.add_child(card_panel)
-
-	var card_scroll := ScrollContainer.new()
-	card_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	card_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	card_panel.add_child(card_scroll)
-
-	var cv := VBoxContainer.new()
-	cv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cv.add_theme_constant_override("separation", 10)
-	card_scroll.add_child(cv)
-
-	# CG reveal banner (shown during route ending)
-	_cg_banner = PanelContainer.new()
-	_cg_banner.visible = false
-	_cg_banner.add_theme_stylebox_override("panel", UiKit.make_style(UiKit.COL_CODE_BG, UiKit.COL_PINK, 14, 2, 8, 8))
-	cv.add_child(_cg_banner)
-
-	var cgv := VBoxContainer.new()
-	cgv.add_theme_constant_override("separation", 6)
-	_cg_banner.add_child(cgv)
-
-	_cg_img = TextureRect.new()
-	_cg_img.custom_minimum_size = Vector2(0, 180)
-	_cg_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_cg_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	cgv.add_child(_cg_img)
-
-	_cg_lbl = UiKit.make_section_label("★ 추억 CG 해금!", 15, UiKit.COL_PINK)
-	_cg_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	cgv.add_child(_cg_lbl)
-
-	_card_title_lbl = UiKit.make_section_label("", 17, UiKit.COL_MINT)
-	cv.add_child(_card_title_lbl)
-
-	_code_holder = VBoxContainer.new()
-	_code_holder.add_theme_constant_override("separation", 6)
-	cv.add_child(_code_holder)
-
-	_card_body_rtl = RichTextLabel.new()
-	_card_body_rtl.bbcode_enabled = true
-	_card_body_rtl.fit_content = true
-	_card_body_rtl.scroll_active = false
-	_card_body_rtl.add_theme_font_size_override("normal_font_size", 14)
-	cv.add_child(_card_body_rtl)
-
-	_choice_box = VBoxContainer.new()
-	_choice_box.add_theme_constant_override("separation", 8)
-	cv.add_child(_choice_box)
-
-	_choice_feedback = RichTextLabel.new()
-	_choice_feedback.bbcode_enabled = true
-	_choice_feedback.fit_content = true
-	_choice_feedback.scroll_active = false
-	_choice_feedback.visible = false
-	_choice_feedback.add_theme_font_size_override("normal_font_size", 14)
-	cv.add_child(_choice_feedback)
-
-	# Bottom VN Dialogue Box
-	var dlg_margin := MarginContainer.new()
-	dlg_margin.add_theme_constant_override("margin_left", 12)
-	dlg_margin.add_theme_constant_override("margin_right", 12)
-	dlg_margin.add_theme_constant_override("margin_bottom", 10)
-	_root_vb.add_child(dlg_margin)
-
-	_dlg_panel = PanelContainer.new()
-	_dlg_panel.add_theme_stylebox_override(
-		"panel",
-		UiKit.make_style(Color(0.07, 0.08, 0.17, 0.96), UiKit.COL_PURPLE, 18, 2, 16, 12)
-	)
-	dlg_margin.add_child(_dlg_panel)
-
-	var dv := VBoxContainer.new()
-	dv.add_theme_constant_override("separation", 8)
-	_dlg_panel.add_child(dv)
-
-	var d_top := HBoxContainer.new()
-	d_top.add_theme_constant_override("separation", 8)
-	dv.add_child(d_top)
-
-	_speaker_lbl = UiKit.make_section_label("♡ C++ 예제쨩", 15, UiKit.COL_PURPLE_SOFT)
-	_speaker_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	d_top.add_child(_speaker_lbl)
-
-	_counter_lbl = Label.new()
-	_counter_lbl.text = "1 / 1"
-	_counter_lbl.add_theme_font_size_override("font_size", 12)
-	_counter_lbl.add_theme_color_override("font_color", UiKit.COL_MUTED)
-	d_top.add_child(_counter_lbl)
-
-	var b_log := Button.new()
-	b_log.text = "로그"
-	b_log.custom_minimum_size = Vector2(54, 28)
-	b_log.pressed.connect(func():
+	var n_head := HBoxContainer.new()
+	n_head.add_theme_constant_override("separation", 10)
+	nv.add_child(n_head)
+	n_head.add_child(UiKit.make_caps_label("NOTE", 11, UiKit.COL_PURPLE))
+	var n_sp := Control.new()
+	n_sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	n_head.add_child(n_sp)
+	var n_close := Button.new()
+	n_close.text = "접기  ›"
+	n_close.focus_mode = Control.FOCUS_NONE
+	UiKit.style_text_button(n_close, 13, UiKit.COL_DIM)
+	n_close.pressed.connect(func():
 		SoundManager.play_click()
-		_open_backlog()
+		_note_user_hidden = true
+		_update_note_visibility(true)
 	)
-	d_top.add_child(b_log)
+	n_head.add_child(n_close)
 
-	_btn_auto = Button.new()
-	_btn_auto.text = "AUTO"
-	_btn_auto.toggle_mode = true
-	_btn_auto.custom_minimum_size = Vector2(62, 28)
-	_btn_auto.toggled.connect(func(on: bool):
-		GameState.auto_advance = on
-		_auto_timer = 0.0
+	_note_title = UiKit.make_section_label("", 19, UiKit.COL_TEXT)
+	nv.add_child(_note_title)
+
+	_note_scroll = ScrollContainer.new()
+	_note_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_note_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	nv.add_child(_note_scroll)
+
+	_note_box = VBoxContainer.new()
+	_note_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_note_box.add_theme_constant_override("separation", 14)
+	_note_scroll.add_child(_note_box)
+	_note_box.resized.connect(func(): _refit_note.call_deferred())
+
+	# 4 · Choices
+	_choice_wrap = VBoxContainer.new()
+	_choice_wrap.alignment = BoxContainer.ALIGNMENT_CENTER
+	_choice_wrap.add_theme_constant_override("separation", 10)
+	_choice_wrap.visible = false
+	add_child(_choice_wrap)
+
+	# 5a · Top bar (over a soft fade)
+	_top_shade = TextureRect.new()
+	_top_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_top_shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_top_shade.stretch_mode = TextureRect.STRETCH_SCALE
+	var g := Gradient.new()
+	g.set_color(0, Color(0.03, 0.025, 0.06, 0.75))
+	g.set_color(1, Color(0.03, 0.025, 0.06, 0.0))
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill_from = Vector2(0, 0)
+	gt.fill_to = Vector2(0, 1)
+	gt.width = 8
+	gt.height = 64
+	_top_shade.texture = gt
+	add_child(_top_shade)
+
+	_progress = ProgressBar.new()
+	_progress.show_percentage = false
+	_progress.custom_minimum_size = Vector2(0, 2)
+	_progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_progress.add_theme_stylebox_override("background", UiKit.raw_style(Color(1, 1, 1, 0.06), Color(0, 0, 0, 0), 0, 0, 0, 0))
+	_progress.add_theme_stylebox_override("fill", UiKit.raw_style(UiKit.COL_PURPLE, Color(0, 0, 0, 0), 0, 0, 0, 0))
+	add_child(_progress)
+
+	_top_bar = HBoxContainer.new()
+	_top_bar.add_theme_constant_override("separation", 2)
+	add_child(_top_bar)
+
+	var b_back := Button.new()
+	b_back.text = "‹"
+	b_back.focus_mode = Control.FOCUS_NONE
+	b_back.tooltip_text = "허브로"
+	UiKit.style_text_button(b_back, 26, UiKit.COL_MUTED)
+	b_back.pressed.connect(func():
+		SoundManager.play_click()
+		back_to_hub.emit()
 	)
-	d_top.add_child(_btn_auto)
+	_top_bar.add_child(b_back)
 
-	# Clickable dialogue text area
-	var dlg_click := Button.new()
-	dlg_click.flat = true
-	dlg_click.custom_minimum_size = Vector2(0, 74)
-	dlg_click.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	dlg_click.pressed.connect(_on_dialogue_tap)
-	dv.add_child(dlg_click)
+	var title_col := VBoxContainer.new()
+	title_col.add_theme_constant_override("separation", -2)
+	title_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_top_bar.add_child(title_col)
+	_route_lbl = UiKit.make_caps_label("", 10, UiKit.COL_DIM)
+	var rl_m := MarginContainer.new()
+	rl_m.add_theme_constant_override("margin_left", 8)
+	rl_m.add_child(_route_lbl)
+	title_col.add_child(rl_m)
+
+	_chapter_btn = Button.new()
+	_chapter_btn.focus_mode = Control.FOCUS_NONE
+	UiKit.style_text_button(_chapter_btn, 15, UiKit.COL_TEXT, UiKit.COL_PURPLE_SOFT)
+	_chapter_btn.add_theme_font_override("font", UiKit.font_bold)
+	_chapter_btn.pressed.connect(_open_chapter_menu)
+	title_col.add_child(_chapter_btn)
+
+	_chapter_menu = PopupMenu.new()
+	_chapter_menu.id_pressed.connect(func(id: int):
+		SoundManager.play_click()
+		_is_ending_mode = false
+		_load_chapter(id, false)
+	)
+	add_child(_chapter_menu)
+
+	var tsp := Control.new()
+	tsp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_top_bar.add_child(tsp)
+
+	_heart_btn = Button.new()
+	_heart_btn.focus_mode = Control.FOCUS_NONE
+	_heart_btn.tooltip_text = "예제쨩에게 응원받기"
+	UiKit.style_text_button(_heart_btn, 15, UiKit.COL_PINK, Color("#ffc2d6"))
+	_heart_btn.add_theme_font_override("font", UiKit.font_bold)
+	_heart_btn.pressed.connect(_on_tap_yeje)
+	_top_bar.add_child(_heart_btn)
+
+	# 5b · Text box
+	_textbox = PanelContainer.new()
+	var tb_sb := UiKit.raw_style(Color(0.045, 0.04, 0.085, 0.88), Color(0, 0, 0, 0), 12, 0, 30, 22)
+	tb_sb.border_width_top = 1
+	tb_sb.border_color = Color(UiKit.COL_PURPLE_SOFT, 0.22)
+	tb_sb.shadow_color = Color(0, 0, 0, 0.3)
+	tb_sb.shadow_size = 24
+	_textbox.add_theme_stylebox_override("panel", tb_sb)
+	_textbox.gui_input.connect(func(ev: InputEvent):
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+			_on_dialogue_tap()
+	)
+	add_child(_textbox)
+
+	var tv := VBoxContainer.new()
+	tv.add_theme_constant_override("separation", 6)
+	tv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_textbox.add_child(tv)
+
+	var tm := MarginContainer.new()
+	tm.add_theme_constant_override("margin_top", 8)
+	tm.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	tm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tv.add_child(tm)
 
 	_dlg_rtl = RichTextLabel.new()
-	_dlg_rtl.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_dlg_rtl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_dlg_rtl.bbcode_enabled = true
-	_dlg_rtl.scroll_active = true
-	_dlg_rtl.add_theme_font_size_override("normal_font_size", 16)
-	dlg_click.add_child(_dlg_rtl)
+	_dlg_rtl.scroll_active = false
+	_dlg_rtl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_dlg_rtl.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_dlg_rtl.add_theme_font_size_override("normal_font_size", 21)
+	_dlg_rtl.add_theme_font_size_override("bold_font_size", 21)
+	_dlg_rtl.add_theme_font_size_override("mono_font_size", 20)
+	_dlg_rtl.add_theme_constant_override("line_separation", 9)
+	_dlg_rtl.add_theme_color_override("default_color", Color("#f1eefb"))
+	tm.add_child(_dlg_rtl)
 
-	var ctrl_row := HBoxContainer.new()
-	ctrl_row.add_theme_constant_override("separation", 8)
-	dv.add_child(ctrl_row)
+	var qrow := HBoxContainer.new()
+	qrow.add_theme_constant_override("separation", 0)
+	qrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tv.add_child(qrow)
 
-	_btn_prev = Button.new()
-	_btn_prev.text = "◀ 이전"
-	_btn_prev.custom_minimum_size = Vector2(78, 42)
-	_btn_prev.pressed.connect(_prev_node)
-	ctrl_row.add_child(_btn_prev)
-
-	_btn_next = Button.new()
-	_btn_next.text = "다음 대사 ▶"
-	_btn_next.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_btn_next.custom_minimum_size = Vector2(0, 42)
-	UiKit.style_accent_button(_btn_next, UiKit.COL_PURPLE)
-	_btn_next.pressed.connect(_on_dialogue_tap)
-	ctrl_row.add_child(_btn_next)
-
-	_btn_sim = Button.new()
-	_btn_sim.text = "◈ 실습"
-	_btn_sim.custom_minimum_size = Vector2(76, 42)
-	_btn_sim.pressed.connect(func():
-		SoundManager.play_click()
-		var cid := _current_chapter_id()
-		go_date_sim.emit(_route_id, cid)
+	_btn_prev = _quick_button("이전", _prev_node)
+	qrow.add_child(_btn_prev)
+	qrow.add_child(_quick_button("로그", func(): _open_backlog()))
+	_btn_auto = _quick_button("오토", func():
+		GameState.auto_advance = not GameState.auto_advance
+		_auto_timer = 0.0
+		_refresh_auto()
 	)
-	ctrl_row.add_child(_btn_sim)
-
-	_btn_quiz = Button.new()
-	_btn_quiz.text = "◆ 퀴즈"
-	_btn_quiz.custom_minimum_size = Vector2(76, 42)
-	_btn_quiz.pressed.connect(func():
-		SoundManager.play_click()
-		var cid := _current_chapter_id()
-		go_date_quiz.emit(_route_id, cid)
+	qrow.add_child(_btn_auto)
+	_btn_note = _quick_button("노트", func():
+		_note_user_hidden = not _note_user_hidden
+		_update_note_visibility(true)
 	)
-	ctrl_row.add_child(_btn_quiz)
+	qrow.add_child(_btn_note)
 
-	# Backlog overlay
+	var qsp := Control.new()
+	qsp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	qsp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	qrow.add_child(qsp)
+
+	_btn_sim = _quick_button("실습하러 가기", func():
+		go_date_sim.emit(_route_id, _current_chapter_id())
+	)
+	qrow.add_child(_btn_sim)
+	_btn_quiz = _quick_button("퀴즈", func():
+		go_date_quiz.emit(_route_id, _current_chapter_id())
+	)
+	qrow.add_child(_btn_quiz)
+
+	_next_mark = Label.new()
+	_next_mark.text = "▼"
+	_next_mark.add_theme_font_size_override("font_size", 13)
+	_next_mark.add_theme_color_override("font_color", UiKit.COL_PURPLE_SOFT)
+	_next_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var nm := MarginContainer.new()
+	nm.add_theme_constant_override("margin_left", 10)
+	nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	nm.add_child(_next_mark)
+	qrow.add_child(nm)
+
+	# 5c · Nameplate (overlaps the text box edge)
+	_nameplate = PanelContainer.new()
+	_nameplate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_nameplate.add_theme_stylebox_override("panel", UiKit.raw_style(UiKit.COL_PURPLE_DEEP, Color(0, 0, 0, 0), 6, 0, 18, 6))
+	add_child(_nameplate)
+	_speaker_lbl = Label.new()
+	_speaker_lbl.add_theme_font_override("font", UiKit.font_bold)
+	_speaker_lbl.add_theme_font_size_override("font_size", 16)
+	_speaker_lbl.add_theme_color_override("font_color", Color.WHITE)
+	_nameplate.add_child(_speaker_lbl)
+
+	_memory_lbl = UiKit.make_caps_label("", 12, Color.WHITE)
+	_memory_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_memory_lbl.visible = false
+	add_child(_memory_lbl)
+
+	# 6 · Backlog
 	_backlog_overlay = ColorRect.new()
 	_backlog_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_backlog_overlay.color = Color(0.02, 0.03, 0.08, 0.84)
+	_backlog_overlay.color = Color(0.025, 0.02, 0.05, 0.92)
 	_backlog_overlay.visible = false
 	add_child(_backlog_overlay)
 
 	var bl_m := MarginContainer.new()
 	bl_m.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bl_m.add_theme_constant_override("margin_left", 24)
-	bl_m.add_theme_constant_override("margin_right", 24)
-	bl_m.add_theme_constant_override("margin_top", 24)
-	bl_m.add_theme_constant_override("margin_bottom", 24)
+	for side in ["left", "right"]:
+		bl_m.add_theme_constant_override("margin_" + side, 40)
+	bl_m.add_theme_constant_override("margin_top", 28)
+	bl_m.add_theme_constant_override("margin_bottom", 28)
 	_backlog_overlay.add_child(bl_m)
 
-	var bl_card := PanelContainer.new()
-	bl_card.add_theme_stylebox_override("panel", UiKit.make_style(UiKit.COL_SURFACE, UiKit.COL_PURPLE, 16, 2, 18, 16))
-	bl_m.add_child(bl_card)
-
 	var bl_v := VBoxContainer.new()
-	bl_v.add_theme_constant_override("separation", 10)
-	bl_card.add_child(bl_v)
-
+	bl_v.add_theme_constant_override("separation", 16)
+	bl_m.add_child(bl_v)
 	var bl_top := HBoxContainer.new()
 	bl_v.add_child(bl_top)
-	var bl_t := UiKit.make_section_label("대화 기록 (Backlog)", 18, UiKit.COL_PURPLE_SOFT)
+	var bl_t := UiKit.make_caps_label("BACKLOG", 13, UiKit.COL_PURPLE)
 	bl_t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bl_top.add_child(bl_t)
 	var bl_close := Button.new()
-	bl_close.text = "닫기"
+	bl_close.text = "닫기  ✕"
+	UiKit.style_text_button(bl_close, 14)
 	bl_close.pressed.connect(func(): _backlog_overlay.visible = false)
 	bl_top.add_child(bl_close)
 
 	_backlog_rtl = RichTextLabel.new()
 	_backlog_rtl.bbcode_enabled = true
 	_backlog_rtl.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_backlog_rtl.add_theme_font_size_override("normal_font_size", 14)
+	_backlog_rtl.scroll_following = true
+	_backlog_rtl.add_theme_font_size_override("normal_font_size", 17)
+	_backlog_rtl.add_theme_font_size_override("bold_font_size", 17)
+	_backlog_rtl.add_theme_constant_override("line_separation", 8)
 	bl_v.add_child(_backlog_rtl)
 
+	_refresh_auto()
 
+
+func _quick_button(label: String, cb: Callable) -> Button:
+	var b := Button.new()
+	b.text = label
+	b.focus_mode = Control.FOCUS_NONE
+	UiKit.style_text_button(b, 13, UiKit.COL_DIM, UiKit.COL_PURPLE_SOFT)
+	b.pressed.connect(func():
+		SoundManager.play_click()
+		cb.call()
+	)
+	return b
+
+
+# ─────────────────────────────────────────────────────────────
+#  Layout (absolute, recomputed on resize)
+# ─────────────────────────────────────────────────────────────
+func _layout() -> void:
+	var w := size.x
+	var h := size.y
+	if w < 10 or h < 10:
+		return
+	var portrait := h > w * 1.03
+	var m := 14.0 if portrait else 28.0
+
+	# Top
+	_top_shade.position = Vector2.ZERO
+	_top_shade.size = Vector2(w, 84)
+	_progress.position = Vector2(0, 0)
+	_progress.size = Vector2(w, 2)
+	_top_bar.position = Vector2(m - 8, 8)
+	_top_bar.size = Vector2(w - (m - 8) * 2, 48)
+
+	# Text box
+	var tb_h := clampf(h * 0.225, 150.0, 190.0) if not portrait else clampf(h * 0.25, 196.0, 250.0)
+	var tb_bottom := h - (12.0 if portrait else 18.0)
+	var tb_top := tb_bottom - tb_h
+	_textbox.position = Vector2(m, tb_top)
+	_textbox.size = Vector2(w - m * 2, tb_h)
+	var big := 19 if portrait else 21
+	_dlg_rtl.add_theme_font_size_override("normal_font_size", big)
+	_dlg_rtl.add_theme_font_size_override("bold_font_size", big)
+	_dlg_rtl.add_theme_font_size_override("mono_font_size", big - 1)
+	_btn_sim.text = "실습" if portrait else "실습하러 가기"
+
+	_nameplate.position = Vector2(m + 22, tb_top - 16)
+	_nameplate.reset_size()
+
+	# Stage area above the text box
+	var stage_top := 60.0
+	var stage_bottom := tb_top - 20.0
+	var note_on := _note_showing
+	var quiz_on := _choices_showing
+
+	# Sprite
+	var sp_h: float
+	var sp_cx: float
+	var sp_top: float
+	if portrait:
+		sp_h = h * 0.56
+		sp_cx = w * 0.5
+		sp_top = 54.0
+	else:
+		sp_h = h * 0.86
+		sp_cx = (w * 0.25) if (note_on or quiz_on) else (w * 0.5)
+		sp_top = h * 0.11
+	var sp_w := sp_h * SPRITE_ASPECT
+	_sprite.size = Vector2(sp_w, sp_h)
+	_sprite.pivot_offset = Vector2(sp_w * 0.5, sp_h)
+	var target_pos := Vector2(sp_cx - sp_w * 0.5, sp_top)
+	if _sprite_tween != null and _sprite_tween.is_valid():
+		_sprite_tween.kill()
+	if _sprite.position.distance_to(target_pos) > 2.0 and is_visible_in_tree() and _sprite.position != Vector2.ZERO:
+		_sprite_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_sprite_tween.tween_property(_sprite, "position", target_pos, 0.35)
+	else:
+		_sprite.position = target_pos
+
+	# Note
+	if portrait:
+		var n_top := 58.0 if quiz_on else h * 0.30
+		var n_bottom := stage_bottom
+		if quiz_on:
+			n_bottom = stage_bottom - _choice_wrap.get_combined_minimum_size().y - 20.0
+		_note_panel.position = Vector2(m, n_top)
+		_note_max_h = maxf(120.0, n_bottom - n_top)
+		_note_panel.size = Vector2(w - m * 2, _fit_note_height())
+	else:
+		var nx := w * 0.49
+		_note_panel.position = Vector2(nx, stage_top)
+		_note_max_h = stage_bottom - stage_top
+		if quiz_on:
+			_note_max_h = maxf(140.0, _note_max_h - _choice_wrap.get_combined_minimum_size().y - 16.0)
+		_note_panel.size = Vector2(w - m - nx, _fit_note_height())
+
+	# Choices
+	var c_left: float
+	var c_right: float
+	var c_top: float
+	var c_bottom: float
+	if portrait:
+		c_left = m
+		c_right = w - m
+		c_top = (_note_panel.position.y + _note_panel.size.y + 20.0) if note_on else h * 0.30
+		c_bottom = stage_bottom
+	else:
+		c_left = w * 0.49
+		c_right = w - m
+		c_top = (_note_panel.position.y + _note_panel.size.y + 16.0) if note_on else stage_top
+		c_bottom = stage_bottom
+	_choice_wrap.alignment = BoxContainer.ALIGNMENT_BEGIN if note_on else BoxContainer.ALIGNMENT_CENTER
+	_choice_wrap.position = Vector2(c_left, c_top)
+	_choice_wrap.size = Vector2(c_right - c_left, c_bottom - c_top)
+
+	_memory_lbl.position = Vector2(0, 64)
+	_memory_lbl.size = Vector2(w, 24)
+
+
+func _fit_note_height() -> float:
+	var content := maxf(_note_box.size.y, _note_box.get_combined_minimum_size().y)
+	var head := _note_title.size.y + 96.0
+	return clampf(content + head, 120.0, _note_max_h)
+
+
+func _refit_note() -> void:
+	_layout()
+
+
+# ─────────────────────────────────────────────────────────────
+#  Flow
+# ─────────────────────────────────────────────────────────────
 func _current_chapter_id() -> String:
 	if _chapters.is_empty():
 		return ""
 	return str(_chapters[clampi(_chapter_idx, 0, _chapters.size() - 1)].get("id", ""))
 
 
-func _rebuild_chapter_strip() -> void:
-	for c in _chap_strip.get_children():
-		c.queue_free()
+func _open_chapter_menu() -> void:
+	SoundManager.play_click()
+	_chapter_menu.clear()
 	for i in range(_chapters.size()):
 		var ch: Dictionary = _chapters[i]
-		var cid: String = str(ch.get("id", ""))
-		var b := Button.new()
-		var done := GameState.cleared_chapters.has(cid)
-		b.text = ("✓ " if done else "") + str(ch.get("short", cid))
-		b.custom_minimum_size = Vector2(0, 34)
-		if i == _chapter_idx and not _is_ending_mode:
-			UiKit.style_accent_button(b, UiKit.COL_PURPLE)
-		var idx := i
-		b.pressed.connect(func():
-			SoundManager.play_click()
-			_is_ending_mode = false
-			_load_chapter(idx, false)
-		)
-		_chap_strip.add_child(b)
+		var done := GameState.cleared_chapters.has(str(ch.get("id", "")))
+		var label := "%s%s — %s" % ["✓  " if done else "     ", str(ch.get("short", "")), str(ch.get("subtitle", ""))]
+		_chapter_menu.add_item(label, i)
+	var r := _chapter_btn.get_global_rect()
+	_chapter_menu.popup(Rect2i(Vector2i(int(r.position.x), int(r.end.y + 4)), Vector2i(0, 0)))
+
+
+# Expand long dialogue lines into short VN pages.
+func _expand_nodes(src: Array) -> Array:
+	var out: Array = []
+	for n in src:
+		var node: Dictionary = n
+		if str(node.get("type", "dialogue")) != "dialogue":
+			out.append(node)
+			continue
+		var pages := UiKit.paginate_bbcode(str(node.get("text", "")), PAGE_CHARS)
+		for pi in range(pages.size()):
+			var d := node.duplicate()
+			d["text"] = pages[pi]
+			d["_page"] = pi
+			out.append(d)
+	return out
 
 
 func _load_chapter(idx: int, include_opening: bool) -> void:
 	_chapter_idx = clampi(idx, 0, maxi(0, _chapters.size() - 1))
-	_cg_banner.visible = false
-	_nodes = []
+	_set_cg_mode(false)
+	var raw: Array = []
 	if include_opening:
 		for n in _route_data.get("opening", []):
-			_nodes.append(n)
+			raw.append(n)
 	if not _chapters.is_empty():
 		var ch: Dictionary = _chapters[_chapter_idx]
 		GameState.last_route_id = _route_id
 		GameState.last_chapter_id = str(ch.get("id", ""))
+		_chapter_btn.text = "%s  ▾" % str(ch.get("short", ""))
 		for n in ch.get("vn_nodes", []):
-			_nodes.append(n)
+			raw.append(n)
+	_nodes = _expand_nodes(raw)
 	_node_idx = 0
-	_rebuild_chapter_strip()
 	_render_current_node()
 
 
 func _load_ending_sequence() -> void:
 	_is_ending_mode = true
-	_nodes = _route_data.get("ending", []).duplicate(true)
+	_nodes = _expand_nodes(_route_data.get("ending", []).duplicate(true))
 	_node_idx = 0
 	GameState.mark_route_cleared(_route_id)
-	_cg_img.texture = DataLoader.get_texture_cached(str(_route_data.get("cg", "")))
-	_cg_lbl.text = "★ " + str(_route_data.get("cg_title", "추억 CG 해금!"))
-	_cg_banner.visible = true
-	_rebuild_chapter_strip()
+	_cg_rect.texture = DataLoader.get_texture_cached(str(_route_data.get("cg", "")))
+	_memory_lbl.text = "MEMORY  ·  " + str(_route_data.get("cg_title", ""))
+	_chapter_btn.text = "엔딩"
+	_set_cg_mode(true)
 	_render_current_node()
+
+
+func _set_cg_mode(on: bool) -> void:
+	if on:
+		UiKit.fade_in(_cg_rect, 0.8)
+		_cg_shade.visible = true
+		_memory_lbl.visible = true
+		_sprite.visible = false
+	else:
+		_cg_rect.visible = false
+		_cg_shade.visible = false
+		_memory_lbl.visible = false
+		_sprite.visible = true
+
+
+func _clear_note() -> void:
+	for c in _note_box.get_children():
+		c.queue_free()
+
+
+func _clear_choices() -> void:
+	for c in _choice_wrap.get_children():
+		c.queue_free()
+	_choices_showing = false
+	_choice_wrap.visible = false
 
 
 func _render_current_node() -> void:
@@ -445,128 +634,187 @@ func _render_current_node() -> void:
 		return
 	var node: Dictionary = _nodes[_node_idx]
 	var ntype: String = str(node.get("type", "dialogue"))
+	var prev_title := _note_title.text
 
-	for c in _code_holder.get_children():
-		c.queue_free()
-	for c in _choice_box.get_children():
-		c.queue_free()
-	_choice_feedback.visible = false
+	_clear_choices()
 	_quiz_locked = false
+	_quiz_answered = false
 
-	var mood: String = str(node.get("mood", "default"))
-	_set_yeje_mood(mood)
-	_speaker_lbl.text = "♡ " + str(node.get("speaker", "C++ 예제쨩"))
-	_counter_lbl.text = "%d / %d" % [_node_idx + 1, _nodes.size()]
+	_set_yeje_mood(str(node.get("mood", "default")))
+	_speaker_lbl.text = str(node.get("speaker", "C++ 예제쨩"))
+	_nameplate.reset_size()
+	_progress.max_value = maxi(1, _nodes.size())
+	_progress.value = _node_idx + 1
 	_btn_prev.disabled = (_node_idx <= 0)
 
-	var code_str: String = str(node.get("code", ""))
-	if code_str.strip_edges() != "":
-		_code_holder.add_child(UiKit.make_code_view(code_str, 13 if ResponsiveManager.is_portrait else 14))
+	var code_str: String = str(node.get("code", "")).strip_edges()
+	var portrait := ResponsiveManager.is_portrait
 
 	if ntype == "choice_quiz":
 		_quiz_locked = true
-		_btn_next.disabled = true
-		_btn_next.text = "선택지를 골라줘 ♡"
-		var prompt: String = str(node.get("prompt", ""))
-		_card_title_lbl.text = "◆ 스토리 선택지 퀴즈"
-		_card_body_rtl.text = "[color=#94a3b8]정답을 맞히면 호감도가 올라가고, 틀려도 차감 없이 오답노트에 자동 정리돼요![/color]"
-		_start_typing(prompt)
+		_start_typing(str(node.get("prompt", "")))
+		_clear_note()
+		if code_str != "":
+			_note_title.text = "이 코드를 보고 골라줘"
+			_note_box.add_child(UiKit.make_code_view(code_str, 14 if portrait else 15))
+			_note_has_content = true
+		else:
+			_note_title.text = ""
+			_note_has_content = false
 
 		var choices: Array = node.get("choices", [])
 		var ans_idx: int = int(node.get("answer_index", 0))
 		var qid: String = str(node.get("quiz_id", ""))
 		for i in range(choices.size()):
 			var btn := Button.new()
-			btn.text = "%d) %s" % [i + 1, str(choices[i])]
+			btn.text = str(choices[i])
 			btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			btn.custom_minimum_size = Vector2(0, 44)
+			btn.focus_mode = Control.FOCUS_NONE
+			btn.add_theme_font_size_override("font_size", 16 if portrait else 17)
+			UiKit.style_vn_choice(btn, "idle")
 			var chosen := i
-			btn.pressed.connect(func():
-				_answer_inline_quiz(node, qid, chosen, ans_idx)
-			)
-			_choice_box.add_child(btn)
+			btn.pressed.connect(func(): _answer_inline_quiz(node, qid, chosen, ans_idx))
+			_choice_wrap.add_child(btn)
+		_choices_showing = true
+		UiKit.fade_in(_choice_wrap, 0.25)
 	else:
-		_btn_next.disabled = false
-		if _node_idx >= _nodes.size() - 1:
-			if _is_ending_mode:
-				_btn_next.text = "허브로 돌아가기 ♡"
-			elif _chapter_idx < _chapters.size() - 1:
-				_btn_next.text = "다음 단원으로 ▶"
-			else:
-				_btn_next.text = "★ 루트 엔딩 보기 ♡"
-		else:
-			_btn_next.text = "다음 대사 ▶"
+		var title: String = str(node.get("card_title", ""))
+		var body: String = str(node.get("card_body", ""))
+		_note_has_content = title.strip_edges() != "" or body.strip_edges() != "" or code_str != ""
+		# Rebuild the note only when it actually changes (pages share one note).
+		if _note_has_content and (title != prev_title or _note_box.get_child_count() == 0 or int(node.get("_page", 0)) == 0):
+			_clear_note()
+			_note_title.text = title
+			if code_str != "":
+				_note_box.add_child(UiKit.make_code_view(code_str, 14 if portrait else 15))
+			if body.strip_edges() != "":
+				_note_box.add_child(UiKit.make_note_body(body, 15 if portrait else 16))
+			_note_scroll.scroll_vertical = 0
+		_start_typing(str(node.get("text", "")))
 
-		_card_title_lbl.text = str(node.get("card_title", ""))
-		_card_body_rtl.text = str(node.get("card_body", ""))
-		var txt: String = str(node.get("text", ""))
-		_start_typing(txt)
+	_update_note_visibility(false)
+	_update_next_label()
+	_refit_note.call_deferred()
+	get_tree().create_timer(0.05).timeout.connect(_refit_note)
+	get_tree().create_timer(0.25).timeout.connect(_refit_note)
+
+
+func _update_next_label() -> void:
+	_next_mark.text = "▼"
+	if _quiz_locked:
+		_next_mark.text = ""
+	elif _node_idx >= _nodes.size() - 1:
+		if _is_ending_mode:
+			_next_mark.text = "허브로  ▶"
+		elif _chapter_idx < _chapters.size() - 1:
+			_next_mark.text = "다음 단원  ▶"
+		else:
+			_next_mark.text = "엔딩  ♡"
+
+
+func _update_note_visibility(animate: bool) -> void:
+	var want := _note_has_content and not _note_user_hidden and not _cg_rect.visible
+	_btn_note.disabled = not _note_has_content
+	_btn_note.text = "노트 ●" if (_note_has_content and _note_user_hidden) else "노트"
+	if want == _note_showing and _note_panel.visible == want:
+		_layout()
+		return
+	_note_showing = want
+	_layout()
+	if want:
+		_note_panel.visible = true
+		_note_panel.modulate.a = 0.0
+		create_tween().tween_property(_note_panel, "modulate:a", 1.0, 0.3 if animate else 0.2)
+	else:
+		_note_panel.visible = false
 
 
 func _answer_inline_quiz(node: Dictionary, qid: String, chosen: int, ans_idx: int) -> void:
 	if not _quiz_locked:
 		return
 	_quiz_locked = false
+	_quiz_answered = true
 	var ok := (chosen == ans_idx)
 	GameState.record_quiz_answer(qid, chosen, ok)
 
-	var btns := _choice_box.get_children()
+	var btns := _choice_wrap.get_children()
 	for i in range(btns.size()):
 		var b: Button = btns[i]
 		b.disabled = true
 		if i == ans_idx:
-			UiKit.style_choice_button(b, "correct")
+			UiKit.style_vn_choice(b, "correct")
+			b.text = "✓  " + b.text
 		elif i == chosen:
-			UiKit.style_choice_button(b, "wrong")
+			UiKit.style_vn_choice(b, "wrong")
+			b.text = "✗  " + b.text
+		else:
+			UiKit.style_vn_choice(b, "dim")
 
+	var explanation := str(node.get("explanation", ""))
+	_clear_note()
 	if ok:
 		SoundManager.play_good()
 		_set_yeje_mood("happy")
 		_start_typing(str(node.get("react_correct", "정답이야!! ♡")))
-		_choice_feedback.text = "[b][color=#34d399][O] 정답![/color][/b] " + str(node.get("explanation", ""))
+		_note_title.text = "정답!  해설 한 줄 정리"
 	else:
 		SoundManager.play_bad()
 		_set_yeje_mood("error")
 		_start_typing(str(node.get("react_wrong", "괜찮아, 오답노트에 저장해 뒀어!")))
-		_choice_feedback.text = "[b][color=#fb7185][TIP] 오답 해설 (호감도 차감 없음!):[/color][/b] " + str(node.get("explanation", ""))
-
-	_choice_feedback.visible = true
-	_btn_next.disabled = false
-	_btn_next.text = "계속 진행 ▶"
+		_note_title.text = "아깝다!  오답노트에 저장했어"
+	var code_str: String = str(node.get("code", "")).strip_edges()
+	if code_str != "":
+		_note_box.add_child(UiKit.make_code_view(code_str, 14))
+	if explanation.strip_edges() != "":
+		_note_box.add_child(UiKit.make_note_body(explanation, 16))
+	if not ok:
+		_note_box.add_child(UiKit.make_label("틀려도 호감도는 깎이지 않아요.", 13, UiKit.COL_DIM))
+	_note_has_content = true
+	_note_user_hidden = false
+	_note_showing = false
+	_update_note_visibility(true)
+	_update_next_label()
+	get_tree().create_timer(0.05).timeout.connect(_refit_note)
 
 
 func _set_yeje_mood(mood: String) -> void:
-	_yeje_img.texture = DataLoader.get_yeje_texture(mood)
-	match mood:
-		"happy":
-			_mood_badge.text = "★ 최고야! 대성공 ♡"
-			UiKit.animate_pop(_yeje_img)
-		"error":
-			_mood_badge.text = "[!] 함정 주의 · 에러 경보!"
-			UiKit.animate_shake(_yeje_img)
-		"explain":
-			_mood_badge.text = "◈ 핵심 원리 설명 중"
-			UiKit.animate_pop(_yeje_img)
-		_:
-			_mood_badge.text = "● 1:1 코딩 수업 중"
-			UiKit.animate_pop(_yeje_img)
+	if mood == _current_mood:
+		return
+	_current_mood = mood
+	_sprite.texture = DataLoader.get_yeje_sprite(mood)
+	var tw := create_tween().set_parallel(true)
+	_sprite.modulate.a = 0.55
+	tw.tween_property(_sprite, "modulate:a", 1.0, 0.18)
+	if mood == "error":
+		UiKit.animate_shake(_sprite)
+	else:
+		var base_y := _sprite.position.y
+		var hop := create_tween().set_trans(Tween.TRANS_SINE)
+		hop.tween_property(_sprite, "position:y", base_y - 10.0, 0.11)
+		hop.tween_property(_sprite, "position:y", base_y, 0.16)
 
 
 func _start_typing(bbcode_text: String) -> void:
-	_dlg_rtl.text = bbcode_text
+	_dlg_rtl.text = UiKit.vn_format(bbcode_text)
 	_dlg_rtl.visible_characters = 0
 	_typing_active = true
 	_typing_elapsed = 0.0
 	_auto_timer = 0.0
+	_next_mark.modulate.a = 0.0
 	var clean := _dlg_rtl.get_parsed_text()
 	if clean != "":
-		_backlog.append("[b][color=#c4b5fd]C++ 예제쨩:[/color][/b] " + clean)
-		if _backlog.size() > 80:
+		_backlog.append("[color=#9d85f2][b]%s[/b][/color]\n%s" % [_speaker_lbl.text, UiKit.vn_format(bbcode_text)])
+		if _backlog.size() > 120:
 			_backlog.pop_front()
 
 
 func _process(delta: float) -> void:
+	_time += delta
+	# idle breathing
+	if _sprite.visible:
+		var s := 1.0 + 0.006 * sin(_time * 1.7)
+		_sprite.scale = Vector2(1.0, s)
 	if _typing_active:
 		_typing_elapsed += delta
 		var total := _dlg_rtl.get_total_character_count()
@@ -576,11 +824,13 @@ func _process(delta: float) -> void:
 			_typing_active = false
 		else:
 			_dlg_rtl.visible_characters = show_cnt
-	elif GameState.auto_advance and not _quiz_locked and not _backlog_overlay.visible:
-		_auto_timer += delta
-		if _auto_timer >= 2.2:
-			_auto_timer = 0.0
-			_advance_node()
+	else:
+		_next_mark.modulate.a = 0.45 + 0.55 * absf(sin(_time * 3.0))
+		if GameState.auto_advance and not _quiz_locked and not _backlog_overlay.visible:
+			_auto_timer += delta
+			if _auto_timer >= 2.4:
+				_auto_timer = 0.0
+				_advance_node()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -592,14 +842,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.keycode == KEY_SPACE or event.keycode == KEY_ENTER:
 			_on_dialogue_tap()
 			get_viewport().set_input_as_handled()
+		elif event.keycode == KEY_LEFT or event.keycode == KEY_BACKSPACE:
+			_prev_node()
+		elif event.keycode >= KEY_1 and event.keycode <= KEY_9 and _quiz_locked:
+			var idx: int = event.keycode - KEY_1
+			var btns := _choice_wrap.get_children()
+			if idx < btns.size():
+				(btns[idx] as Button).pressed.emit()
 
 
 func _on_dialogue_tap() -> void:
+	if _backlog_overlay.visible:
+		return
 	if _typing_active:
 		_dlg_rtl.visible_characters = -1
 		_typing_active = false
 		return
 	if _quiz_locked:
+		UiKit.animate_shake(_choice_wrap)
 		return
 	_advance_node()
 
@@ -607,7 +867,6 @@ func _on_dialogue_tap() -> void:
 func _prev_node() -> void:
 	if _node_idx <= 0:
 		return
-	SoundManager.play_click()
 	_node_idx -= 1
 	_render_current_node()
 
@@ -619,7 +878,6 @@ func _advance_node() -> void:
 		_render_current_node()
 		return
 
-	# End of sequence
 	if _is_ending_mode:
 		SoundManager.play_good()
 		back_to_hub.emit()
@@ -645,20 +903,16 @@ func _on_tap_yeje() -> void:
 	_start_typing(str(pick.get("text", "파이팅! ♡")))
 
 
+func _refresh_heart() -> void:
+	if _heart_btn != null:
+		_heart_btn.text = "♡  %d" % GameState.affection
+
+
+func _refresh_auto() -> void:
+	_btn_auto.add_theme_color_override("font_color", UiKit.COL_PURPLE_SOFT if GameState.auto_advance else UiKit.COL_DIM)
+	_btn_auto.text = "오토 ●" if GameState.auto_advance else "오토"
+
+
 func _open_backlog() -> void:
 	_backlog_rtl.text = "\n\n".join(_backlog) if not _backlog.is_empty() else "아직 대화 기록이 없어요."
 	_backlog_overlay.visible = true
-
-
-func _apply_layout(is_portrait: bool, vp: Vector2) -> void:
-	_stage_split.vertical = is_portrait
-	if is_portrait:
-		_left_col.size_flags_stretch_ratio = 0.52
-		_right_col.size_flags_stretch_ratio = 1.0
-		_portrait_card.custom_minimum_size = Vector2(0, clampf(vp.y * 0.22, 145.0, 220.0))
-		_dlg_rtl.add_theme_font_size_override("normal_font_size", 15)
-	else:
-		_left_col.size_flags_stretch_ratio = 0.68
-		_right_col.size_flags_stretch_ratio = 1.32
-		_portrait_card.custom_minimum_size = Vector2(240, 0)
-		_dlg_rtl.add_theme_font_size_override("normal_font_size", 16)

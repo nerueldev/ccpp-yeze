@@ -77,7 +77,7 @@ func _build_ui() -> void:
 	tab_m.add_child(tab_row)
 
 	_tab_sim_btn = Button.new()
-	_tab_sim_btn.text = "◈ 라이브 시뮬레이터"
+	_tab_sim_btn.text = "라이브 시뮬레이터"
 	_tab_sim_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_tab_sim_btn.custom_minimum_size = Vector2(0, 40)
 	_tab_sim_btn.pressed.connect(func():
@@ -88,7 +88,7 @@ func _build_ui() -> void:
 	tab_row.add_child(_tab_sim_btn)
 
 	_tab_quiz_btn = Button.new()
-	_tab_quiz_btn.text = "◆ 단원 연습 퀴즈"
+	_tab_quiz_btn.text = "단원 연습 퀴즈"
 	_tab_quiz_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_tab_quiz_btn.custom_minimum_size = Vector2(0, 40)
 	_tab_quiz_btn.pressed.connect(func():
@@ -99,8 +99,9 @@ func _build_ui() -> void:
 	tab_row.add_child(_tab_quiz_btn)
 
 	var b_story := Button.new()
-	b_story.text = "■ 스토리로"
+	b_story.text = "스토리로  ›"
 	b_story.custom_minimum_size = Vector2(96, 40)
+	UiKit.style_text_button(b_story, 14, UiKit.COL_MUTED)
 	b_story.pressed.connect(func():
 		SoundManager.play_click()
 		var cid := str(_chapters[_chap_idx].get("id", "")) if not _chapters.is_empty() else ""
@@ -127,7 +128,7 @@ func _build_ui() -> void:
 	_yeje_panel = PanelContainer.new()
 	_yeje_panel.custom_minimum_size = Vector2(240, 0)
 	_yeje_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	_yeje_panel.add_theme_stylebox_override("panel", UiKit.make_style(Color(0.08, 0.10, 0.21, 0.94), UiKit.COL_PURPLE, 16, 2, 12, 10))
+	_yeje_panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	_main_split.add_child(_yeje_panel)
 
 	var yv := BoxContainer.new()
@@ -137,22 +138,31 @@ func _build_ui() -> void:
 	_yeje_panel.add_child(yv)
 
 	_yeje_img = TextureRect.new()
-	_yeje_img.texture = DataLoader.get_yeje_texture("explain")
+	_yeje_img.texture = DataLoader.get_yeje_sprite("explain")
 	_yeje_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_yeje_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_yeje_img.custom_minimum_size = Vector2(180, 180)
+	_yeje_img.custom_minimum_size = Vector2(236, 236)
 	yv.add_child(_yeje_img)
 
+	var bpanel := PanelContainer.new()
+	var bsb := UiKit.raw_style(Color(0.045, 0.04, 0.085, 0.9), Color(0, 0, 0, 0), 10, 0, 16, 14)
+	bsb.border_width_top = 1
+	bsb.border_color = Color(UiKit.COL_PURPLE_SOFT, 0.22)
+	bpanel.add_theme_stylebox_override("panel", bsb)
+	bpanel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	yv.add_child(bpanel)
 	var bwrap := VBoxContainer.new()
 	bwrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bwrap.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	yv.add_child(bwrap)
-	bwrap.add_child(UiKit.make_section_label("C++ 예제쨩 ♡", 14, UiKit.COL_PURPLE_SOFT))
+	bwrap.add_theme_constant_override("separation", 6)
+	bpanel.add_child(bwrap)
+	var bname := UiKit.make_section_label("C++ 예제쨩", 13, UiKit.COL_PURPLE_SOFT)
+	bwrap.add_child(bname)
 
 	_yeje_bubble = Label.new()
 	_yeje_bubble.text = "직접 버튼을 눌러보면서 원리를 눈으로 확인해 봐! 백 번 외우는 것보다 훨씬 기억에 잘 남아 ♡"
 	_yeje_bubble.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_yeje_bubble.add_theme_font_size_override("font_size", 13)
+	_yeje_bubble.add_theme_font_size_override("font_size", 14)
+	_yeje_bubble.add_theme_color_override("font_color", Color("#f1eefb"))
 	bwrap.add_child(_yeje_bubble)
 
 	# Right scrollable area
@@ -169,7 +179,7 @@ func _build_ui() -> void:
 
 
 func _set_yeje(mood: String, msg: String) -> void:
-	_yeje_img.texture = DataLoader.get_yeje_texture(mood)
+	_yeje_img.texture = DataLoader.get_yeje_sprite(mood)
 	_yeje_bubble.text = msg
 	if mood == "error":
 		UiKit.animate_shake(_yeje_img)
@@ -184,9 +194,8 @@ func _rebuild_chapter_strip() -> void:
 		var ch: Dictionary = _chapters[i]
 		var b := Button.new()
 		b.text = str(ch.get("short", ch.get("id", "")))
-		b.custom_minimum_size = Vector2(0, 34)
-		if i == _chap_idx:
-			UiKit.style_accent_button(b, UiKit.COL_PURPLE)
+		b.custom_minimum_size = Vector2(0, 38)
+		UiKit.style_tab(b, i == _chap_idx, 14)
 		var idx := i
 		b.pressed.connect(func():
 			SoundManager.play_click()
@@ -203,8 +212,8 @@ func _render_content() -> void:
 	if _chapters.is_empty():
 		return
 
-	UiKit.style_accent_button(_tab_sim_btn, UiKit.COL_PURPLE if _active_tab == "sim" else UiKit.COL_SURFACE_ALT)
-	UiKit.style_accent_button(_tab_quiz_btn, UiKit.COL_PURPLE if _active_tab == "quiz" else UiKit.COL_SURFACE_ALT)
+	UiKit.style_tab(_tab_sim_btn, _active_tab == "sim", 16)
+	UiKit.style_tab(_tab_quiz_btn, _active_tab == "quiz", 16)
 
 	var ch: Dictionary = _chapters[_chap_idx]
 	_content_box.add_child(UiKit.make_section_label(str(ch.get("title", "")), 18, Color.WHITE))
@@ -266,7 +275,7 @@ func _render_quiz_list(ch: Dictionary) -> void:
 		shown += 1
 
 		var card := PanelContainer.new()
-		card.add_theme_stylebox_override("panel", UiKit.make_style(Color(0.08, 0.10, 0.21, 0.94), UiKit.COL_MINT if was_ok else UiKit.COL_BORDER, 14, 1, 14, 12))
+		card.add_theme_stylebox_override("panel", UiKit.make_style(Color(0.055, 0.05, 0.095, 0.94), UiKit.COL_MINT if was_ok else UiKit.COL_BORDER, 14, 1, 14, 12))
 		_content_box.add_child(card)
 
 		var vb := VBoxContainer.new()
@@ -353,5 +362,5 @@ func _apply_layout(is_portrait: bool, _vp: Vector2) -> void:
 	else:
 		_yeje_panel.custom_minimum_size = Vector2(236, 0)
 		_yeje_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		_yeje_img.custom_minimum_size = Vector2(180, 180)
+		_yeje_img.custom_minimum_size = Vector2(236, 236)
 		_yeje_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

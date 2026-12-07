@@ -61,7 +61,7 @@ func _build_ui() -> void:
 	root.add_child(UiKit.make_section_label("♡ C++ 예제쨩 표정 갤러리", 19, UiKit.COL_PURPLE_SOFT))
 
 	var showcase := PanelContainer.new()
-	showcase.add_theme_stylebox_override("panel", UiKit.make_style(Color(0.08, 0.10, 0.21, 0.94), UiKit.COL_PURPLE, 16, 2, 16, 14))
+	showcase.add_theme_stylebox_override("panel", UiKit.make_style(Color(0.055, 0.05, 0.095, 0.94), UiKit.COL_PURPLE, 16, 2, 16, 14))
 	root.add_child(showcase)
 
 	var sv := VBoxContainer.new()
@@ -174,7 +174,7 @@ func _populate() -> void:
 
 		var card := PanelContainer.new()
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		card.add_theme_stylebox_override("panel", UiKit.make_style(Color(0.09, 0.11, 0.22, 0.94), accent if unlocked else UiKit.COL_BORDER, 16, 2 if unlocked else 1, 12, 12))
+		card.add_theme_stylebox_override("panel", UiKit.make_style(Color(0.055, 0.05, 0.095, 0.94), accent if unlocked else UiKit.COL_BORDER, 16, 2 if unlocked else 1, 12, 12))
 		_cg_grid.add_child(card)
 
 		var vb := VBoxContainer.new()
