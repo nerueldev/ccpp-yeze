@@ -212,6 +212,8 @@ func _render_content() -> void:
 
 	var ch: Dictionary = _chapters[_chap_idx]
 	_content_box.add_child(UiKit.make_section_label(str(ch.get("title", "")), 18, Color.WHITE))
+	if str(ch.get("source", "")) != "":
+		_content_box.add_child(UiKit.make_label(str(ch["source"]), 12, UiKit.COL_DIM))
 
 	if _active_tab == "sim":
 		var sims: Array = ch.get("simulators", [])
@@ -225,7 +227,11 @@ func _render_content() -> void:
 		_sim_panel.npc_react.connect(_set_yeje)
 		_content_box.add_child(_sim_panel)
 		_sim_panel.load_simulator(str(sims[0].get("id", "")), sims[0])
-		_set_yeje("excited", "데이트 실습 모드! %s 버튼을 마음껏 눌러보며 움직임을 관찰해 봐 ♡" % str(sims[0].get("title", "")))
+		var sim_title := str(sims[0].get("title", ""))
+		if str(sims[0].get("kind", "")) == "trace":
+			_set_yeje("excited", "「%s」 같이 따라가 보자! 다음 ▶을 누를 때마다 변수 상자랑 출력이 어떻게 바뀌는지 봐 줘 ♡" % sim_title)
+		else:
+			_set_yeje("excited", "「%s」 버튼을 이것저것 눌러 보면서 결과가 어떻게 달라지는지 관찰해 봐 ♡" % sim_title)
 	else:
 		_render_quiz_list(ch)
 
@@ -325,17 +331,17 @@ func _render_quiz_list(ch: Dictionary) -> void:
 						UiKit.style_choice_button(btns[k], "idle")
 				if ok:
 					SoundManager.play_good()
-					fb.text = "[b][color=#34d399][O] 정답![/color][/b] " + str(q.get("explanation", ""))
+					fb.text = UiKit.vn_format("[b][color=#34d399]✓ 정답![/color][/b] " + str(q.get("explanation", "")))
 					_set_yeje(["excited", "proud", "laugh", "wink"][randi() % 4], str(q.get("npc_correct", "정답이야!! ♡")))
 				else:
 					SoundManager.play_bad()
-					fb.text = "[b][color=#fb7185][TIP] 오답 (오답노트에 저장됨):[/color][/b] " + str(q.get("explanation", ""))
+					fb.text = UiKit.vn_format("[b][color=#fb7185]오답 (오답노트에 저장됨)[/color][/b]  " + str(q.get("explanation", "")))
 					_set_yeje(["teary", "welling", "surprised", "pout"][randi() % 4], str(q.get("npc_wrong", "괜찮아, 해설 보고 한 번 더 잡자!")))
 				fb.visible = true
 			)
 
 		if has_ans:
-			fb.text = ("[b][color=#34d399][O] 정답![/color][/b] " if was_ok else "[b][color=#fb7185][TIP] 오답 해설:[/color][/b] ") + str(q.get("explanation", ""))
+			fb.text = UiKit.vn_format(("[b][color=#34d399]✓ 정답![/color][/b] " if was_ok else "[b][color=#fb7185]오답 해설[/color][/b]  ") + str(q.get("explanation", "")))
 		vb.add_child(fb)
 
 	if shown == 0:

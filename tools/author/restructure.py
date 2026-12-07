@@ -11,14 +11,14 @@ import re
 from vnlib import fmt, legacy, load, save
 
 C_FINAL = [  # id, short, title, (textbook, week)
-    ("c_ch2", "Ch.1 배열·정렬·탐색", "Ch.1 배열 · 2차원 배열 · 선택정렬 · 이진탐색", "C익스프레스 10장 · 9주차"),
-    ("c_ch3", "Ch.2 포인터(1) *p++", "Ch.2 포인터 기초 & *p++ 4종 완전 정복", "C익스프레스 11장 · 10주차"),
-    ("c_ch4", "Ch.3 포인터(2) 함수·**", "Ch.3 포인터 응용: swap · 배열=포인터 · 이중포인터", "C익스프레스 11·14장 · 10주차"),
-    ("c_ch5", "Ch.4 문자열", "Ch.4 문자열: 널문자 · char[] vs char* · string.h", "C익스프레스 12장 · 11주차"),
-    ("c_ch6", "Ch.5 구조체·union·enum", "Ch.5 구조체 · 공용체(union) · 열거형(enum) · typedef", "C익스프레스 13장 · 12주차"),
-    ("c_ch7", "Ch.6 텍스트 파일", "Ch.6 텍스트 파일 입출력: fopen 모드 · EOF · while(!feof) 함정", "C익스프레스 16장 · 13주차"),
-    ("c_ch8", "Ch.7 이진파일·fseek", "Ch.7 이진 파일(fread/fwrite) & 임의 접근(fseek/ftell/rewind)", "C익스프레스 16장 · 13주차"),
-    ("c_ch9", "Ch.8 동적할당·리스트", "Ch.8 동적 메모리 할당 & 2차원 동적배열 · 연결 리스트", "C익스프레스 17장 · 14주차"),
+    ("c_ch2", "Ch.1 배열·정렬·탐색", "Ch.1 배열 · 2차원 배열 · 선택정렬 · 이진탐색", "9주차"),
+    ("c_ch3", "Ch.2 포인터(1) *p++", "Ch.2 포인터 기초 & *p++ 4종 완전 정복", "10주차"),
+    ("c_ch4", "Ch.3 포인터(2) 함수·**", "Ch.3 포인터 응용: swap · 배열=포인터 · 이중포인터", "10주차"),
+    ("c_ch5", "Ch.4 문자열", "Ch.4 문자열: 널문자 · char[] vs char* · string.h", "11주차"),
+    ("c_ch6", "Ch.5 구조체·union·enum", "Ch.5 구조체 · 공용체(union) · 열거형(enum) · typedef", "12주차"),
+    ("c_ch7", "Ch.6 텍스트 파일", "Ch.6 텍스트 파일 입출력: fopen 모드 · EOF · while(!feof) 함정", "13주차"),
+    ("c_ch8", "Ch.7 이진파일·fseek", "Ch.7 이진 파일(fread/fwrite) & 임의 접근(fseek/ftell/rewind)", "13주차"),
+    ("c_ch9", "Ch.8 동적할당·리스트", "Ch.8 동적 메모리 할당 & 2차원 동적배열 · 연결 리스트", "14주차"),
 ]
 CPP_FINAL = [  # id, short, title, old chap no, new week label, textbook
     ("chap10", "Ch.1 상속", "Ch.1 상속", 10, "9주차", "명품 C++ 8장"),
@@ -102,7 +102,7 @@ def main():
     o = r["opening"][0]
     o["text"] = fmt("드디어 마지막 루트야. 상속, 가상 함수, 템플릿, 파일 스트림, 그리고 [b][color=#f472b6]예외 처리[/color][/b]까지… 기말고사는 **전 범위 온라인 코딩**이니까 끝까지 같이 달리자!")
     o["expr"] = "determined"
-    o["card_body"] = fmt("• Ch.1 상속 (8장)\n• Ch.2 가상 함수 · 추상 클래스 (9장)\n• Ch.3 템플릿 · STL (10장)\n• Ch.4 입출력 · 파일 (11~12장)\n• Ch.5 예외 처리 · extern \"C\" (13장)")
+    o["card_body"] = fmt("• Ch.1 상속 (9주차)\n• Ch.2 가상 함수 · 추상 클래스 (10주차)\n• Ch.3 템플릿 · STL (11주차)\n• Ch.4 입출력 · 파일 (12~13주차)\n• Ch.5 예외 처리 · extern \"C\" (14주차)")
     save("route_cpp_part2.json", r)
 
     # routes.json metadata

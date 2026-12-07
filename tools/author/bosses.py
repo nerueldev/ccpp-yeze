@@ -1,7 +1,7 @@
 """Midterm boss battles (c_mid, cpp_mid). The finals (c_boss, cpp_boss) are kept as they were.
 Run: python3 tools/author/bosses.py
 """
-from vnlib import quiz, verify, load, save
+from vnlib import strip_refs, quiz, verify, load, save
 
 CH = "#include <stdio.h>\n#include <math.h>\n"
 CPPH = "#include <iostream>\n#include <string>\nusing namespace std;\n"
@@ -119,5 +119,5 @@ if __name__ == "__main__":
     verify([{"quizzes": C_MID}, {"quizzes": CPP_MID}])
     d = load("boss_battles.json")
     d = {"c_mid": C_MID, "c_boss": d["c_boss"], "cpp_mid": CPP_MID, "cpp_boss": d["cpp_boss"]}
-    save("boss_battles.json", d)
+    save("boss_battles.json", strip_refs(d))
     print({k: len(v) for k, v in d.items()})

@@ -35,6 +35,7 @@ var font_display: FontVariation   # tight bold for big titles
 var app_theme: Theme
 
 var _re_code: RegEx
+var _re_literal_lb: RegEx
 var _re_color_open: RegEx
 
 const CPP_KEYWORDS := [
@@ -378,8 +379,17 @@ func make_code_view(code_text: String, font_size: int = 14) -> PanelContainer:
 # Map the authoring palette in the JSON onto the design tokens:
 #   mint  → inline code (mono)       white-bold → lilac emphasis
 #   rose  → warning                  gold → exam-point gold
+## Content only uses [b] and [color]; any other "[" is literal text such as
+## a[i] or s[j], which RichTextLabel would otherwise read as italic/strike tags.
+func escape_brackets(src: String) -> String:
+	if _re_literal_lb == null:
+		_re_literal_lb = RegEx.new()
+		_re_literal_lb.compile("\\[(?!/?b\\]|/?color[=\\]]|/?code\\]|lb\\]|rb\\])")
+	return _re_literal_lb.sub(src, "[lb]", true)
+
+
 func vn_format(src: String) -> String:
-	src = GameState.personalize(src)
+	src = escape_brackets(GameState.personalize(src))
 	var s := _re_code.sub(src, "[color=" + HEX_CODE + "][code]$1[/code][/color]", true)
 	s = s.replace("[color=#f8fafc]", "[color=" + HEX_EMPH + "]")
 	s = s.replace("[color=#c4b5fd]", "[color=" + HEX_EMPH + "]")
@@ -393,13 +403,14 @@ func vn_format(src: String) -> String:
 func strip_bbcode(src: String) -> String:
 	src = GameState.personalize(src)
 	var re := RegEx.new()
-	re.compile("\\[[^\\]]*\\]")
-	return re.sub(src, "", true)
+	re.compile("\\[(/?b|/?color[^\\]]*|/?code)\\]")
+	return re.sub(src, "", true).replace("[lb]", "[").replace("[rb]", "]")
 
 
 # Split a long bbcode line into short VN pages at sentence ends,
 # never inside a tag pair. Each page stays under `max_chars` visible.
 func paginate_bbcode(src: String, max_chars: int = 72) -> PackedStringArray:
+	src = escape_brackets(src)
 	var out := PackedStringArray()
 	if strip_bbcode(src).length() <= max_chars:
 		out.append(src)

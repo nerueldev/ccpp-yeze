@@ -878,7 +878,7 @@
   {
    "id": "cpp_boss_5_2",
    "tag": "13주차 CHAP13",
-   "question": "예제 11-11에서 Point 객체를 입력받는 >> 연산자의 friend 선언 빈칸에 들어갈 것은?",
+   "question": "Point 객체를 입력받는 >> 연산자의 friend 선언 빈칸에 들어갈 것은?",
    "code": "friend istream& operator >> (istream& ins, ______ a);",
    "choices": [
     "Point&",
@@ -908,7 +908,7 @@
   {
    "id": "cpp_boss_6_2",
    "tag": "14주차 CHAP14",
-   "question": "예제 13-8에서 0으로 나누는 예외 클래스 선언의 빈칸은?",
+   "question": "0으로 나누는 예외 클래스 선언의 빈칸은?",
    "code": "class DivideByZeroException : public ______ {\npublic:\n    DivideByZeroException(int lineNo, string func, string msg)\n        : MyException(lineNo, func, msg) { }\n};",
    "choices": [
     "MyException",

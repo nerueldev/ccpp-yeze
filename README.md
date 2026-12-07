@@ -31,7 +31,7 @@ PC 가로 화면은 물론 모바일(iPhone Safari 등) **가로·세로 반응�
 - 새 단원과 보스전은 `tools/author/`의 파이썬 스크립트로 작성합니다. 출력 예측 문제는 실제로 gcc/g++로 컴파일하고 실행해서 정답 보기와 일치하는지 검사해요.
   ```bash
   cd tools/author
-  python3 c_part1.py && python3 cpp_part1.py && python3 restructure.py && python3 bosses.py && python3 codex.py
+  python3 c_part1.py && python3 cpp_part1.py && python3 restructure.py && python3 polish.py && python3 bosses.py && python3 codex.py
   ```
 - 대사 마크업: `` `코드` ``, `**강조**`, `!!경고!!`, `{name}`(플레이어 이름). `expr` 필드로 표정을 직접 지정할 수 있어요.
 

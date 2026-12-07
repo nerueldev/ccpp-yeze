@@ -53,9 +53,9 @@
    "id": "c_ch2",
    "lang": "C",
    "short": "Ch.1 배열·정렬·탐색",
-   "title": "Ch.1 배열 · 2차원 배열 · 선택정렬 · 이진탐색 (C익스프레스 10장 · 9주차)",
-   "subtitle": "기말 범위의 첫 단원! 배열 초기화, 함수 전달, 선택정렬과 이진탐색 원리를 정복해요.",
-   "tip": "배열 인덱스는 0 ~ n-1! 2차원 배열 열 크기는 절대 생략 불가다냥!",
+   "title": "Ch.1 배열 · 2차원 배열 · 선택정렬 · 이진탐색 (9주차)",
+   "subtitle": "배열 초기화, 함수 전달, 선택정렬과 이진탐색까지 기말 첫 단원을 정리해요.",
+   "tip": "배열 인덱스는 0 ~ n-1! 2차원 배열의 열 크기는 생략 불가!",
    "simulators": [
     {
      "id": "c_bsearch",
@@ -66,9 +66,9 @@
     {
      "index": 0,
      "title": "1. 배열 초기화 & 필수 계산 공식 (생략 없는 손코딩 틀)",
-     "badge": "13강",
+     "badge": "9주차",
      "warn": false,
-     "body_bbcode": "int a[100], n, sum = 0;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {  // 절대 i <= n 금지!\n  scanf(\"%d\", &a[i]);\n  sum += a[i];\n}\nint max = a[0], min = a[0];    // 반드시 첫 원소로 초기화!\nfor (int i = 1; i < n; i++) {\n  if (a[i] > max) max = a[i];\n  if (a[i] < min) min = a[i];\n}",
+     "body_bbcode": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
      "code": "int a[100], n, sum = 0;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {  // 절대 i <= n 금지!\n  scanf(\"%d\", &a[i]);\n  sum += a[i];\n}\nint max = a[0], min = a[0];    // 반드시 첫 원소로 초기화!\nfor (int i = 1; i < n; i++) {\n  if (a[i] > max) max = a[i];\n  if (a[i] < min) min = a[i];\n}"
     },
     {
@@ -81,10 +81,10 @@
     },
     {
      "index": 2,
-     "title": "3. 선택정렬 & 이진탐색 완성 코드 (교안 14강)",
+     "title": "3. 선택정렬 & 이진탐색 완성 코드",
      "badge": "시험 빈출",
      "warn": false,
-     "body_bbcode": "// ① 선택정렬 (오름차순)\nfor (int i = 0; i < n - 1; i++) {\n  int least = i;\n  for (int j = i + 1; j < n; j++)\n    if (list[j] < list[least]) least = j;\n  int tmp = list[i]; list[i] = list[least]; list[least] = tmp;\n}\n// ② 이진탐색 (정렬된 배열 필수, 못 찾으면 -1)\nint binary_search(int list[], int n, int key) {\n  int low = 0, high = n - 1;\n  while (low <= high) {\n    int mid = (low + high) / 2;\n    if (key == list[mid]) return mid;\n    else if (key > list[mid]) low = mid + 1;\n    else high = mid - 1;\n  }\n  return -1;\n}",
+     "body_bbcode": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
      "code": "// ① 선택정렬 (오름차순)\nfor (int i = 0; i < n - 1; i++) {\n  int least = i;\n  for (int j = i + 1; j < n; j++)\n    if (list[j] < list[least]) least = j;\n  int tmp = list[i]; list[i] = list[least]; list[least] = tmp;\n}\n// ② 이진탐색 (정렬된 배열 필수, 못 찾으면 -1)\nint binary_search(int list[], int n, int key) {\n  int low = 0, high = n - 1;\n  while (low <= high) {\n    int mid = (low + high) / 2;\n    if (key == list[mid]) return mid;\n    else if (key > list[mid]) low = mid + 1;\n    else high = mid - 1;\n  }\n  return -1;\n}"
     },
     {
@@ -111,7 +111,7 @@
      "answer_index": 1,
      "answer_text": "0",
      "explanation": "일부라도 중괄호로 초기화하면 나머지 칸은 전부 0으로 자동 채워져요! ({10, 20, 0, 0, 0})",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -128,7 +128,7 @@
      "answer_index": 2,
      "answer_text": "int a[2][] = {{1,2},{3,4}};",
      "explanation": "2차원 배열은 행 크기는 생략할 수 있지만, 열 크기(한 행의 길이)는 메모리를 계산해야 하므로 절대 생략할 수 없어요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -145,7 +145,7 @@
      "answer_index": 0,
      "answer_text": "{1, 2, 9, 7, 3}",
      "explanation": "i=0에서 전체 최솟값 1(인덱스 4)을 찾아 맨 앞 3(인덱스 0)과 1:1 교환하므로 {1, 2, 9, 7, 3}이 됩니다!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     }
    ],
@@ -153,35 +153,38 @@
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
-     "mood": "default",
-     "text": "드디어 본격적인 [b][color=#f8fafc]기말 시험 범위[/color][/b] 첫 단원, [b][color=#f8fafc]배열(Array)[/color][/b]이에요! 배열은 같은 타입의 상자를 메모리에 [b][color=#f8fafc]일렬로 딱 붙여서[/color][/b] 여러 개 만드는 거예요.",
+     "mood": "happy",
+     "text": "기말 범위 첫 단원, [b][color=#f8fafc]배열[/color][/b]이야! 같은 타입 상자를 메모리에 일렬로 붙여서 여러 개 만드는 거야.",
      "card_title": "1. 배열 초기화 & 필수 계산 공식 (생략 없는 손코딩 틀)",
-     "card_body": "int a[100], n, sum = 0;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {  // 절대 i <= n 금지!\n  scanf(\"%d\", &a[i]);\n  sum += a[i];\n}\nint max = a[0], min = a[0];    // 반드시 첫 원소로 초기화!\nfor (int i = 1; i < n; i++) {\n  if (a[i] > max) max = a[i];\n  if (a[i] < min) min = a[i];\n}",
-     "code": "int a[100], n, sum = 0;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {  // 절대 i <= n 금지!\n  scanf(\"%d\", &a[i]);\n  sum += a[i];\n}\nint max = a[0], min = a[0];    // 반드시 첫 원소로 초기화!\nfor (int i = 1; i < n; i++) {\n  if (a[i] > max) max = a[i];\n  if (a[i] < min) min = a[i];\n}"
+     "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "int a[100], n, sum = 0;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {  // 절대 i <= n 금지!\n  scanf(\"%d\", &a[i]);\n  sum += a[i];\n}\nint max = a[0], min = a[0];    // 반드시 첫 원소로 초기화!\nfor (int i = 1; i < n; i++) {\n  if (a[i] > max) max = a[i];\n  if (a[i] < min) min = a[i];\n}",
+     "expr": "excited"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "error",
-     "text": "선배님 조심하세요!! [color=#34d399]int a[5];[/color]를 만들면 칸 번호는 [b][color=#f8fafc]0, 1, 2, 3, 4[/color][/b]까지예요! [color=#34d399]a[5] = 60;[/color]을 쓰면 컴파일은 되지만 남의 메모리를 밟아버리는 [b][color=#f8fafc]치명적 UB[/color][/b]랍니다!",
+     "text": "[b][color=#fb7185]주의[/color][/b] [color=#34d399]int a[5];[/color]의 칸 번호는 0부터 4까지야. [color=#34d399]a[5] = 60;[/color]은 컴파일은 되지만 남의 메모리를 덮어쓰는 위험한 코드야!",
      "card_title": "1. 배열 초기화 & 필수 계산 공식 (생략 없는 손코딩 틀)",
-     "card_body": "int a[100], n, sum = 0;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {  // 절대 i <= n 금지!\n  scanf(\"%d\", &a[i]);\n  sum += a[i];\n}\nint max = a[0], min = a[0];    // 반드시 첫 원소로 초기화!\nfor (int i = 1; i < n; i++) {\n  if (a[i] > max) max = a[i];\n  if (a[i] < min) min = a[i];\n}",
-     "code": "int a[100], n, sum = 0;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {  // 절대 i <= n 금지!\n  scanf(\"%d\", &a[i]);\n  sum += a[i];\n}\nint max = a[0], min = a[0];    // 반드시 첫 원소로 초기화!\nfor (int i = 1; i < n; i++) {\n  if (a[i] > max) max = a[i];\n  if (a[i] < min) min = a[i];\n}"
+     "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "int a[100], n, sum = 0;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {  // 절대 i <= n 금지!\n  scanf(\"%d\", &a[i]);\n  sum += a[i];\n}\nint max = a[0], min = a[0];    // 반드시 첫 원소로 초기화!\nfor (int i = 1; i < n; i++) {\n  if (a[i] > max) max = a[i];\n  if (a[i] < min) min = a[i];\n}",
+     "expr": "shocked"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "text": "초기화 꿀팁! [color=#34d399]int a[5] = {31, 63};[/color]처럼 앞부분만 채우면 나머지는 전부 자동으로 [b][color=#f8fafc]0[/color][/b]이 들어가요! 하지만 [color=#34d399]int a[5];[/color]처럼 아예 초기화 안 한 지역 배열은 [b][color=#f8fafc]쓰레기값[/color][/b]이 들어있어요.",
+     "text": "초기화 꿀팁! [color=#34d399]int a[5] = {31, 63};[/color]처럼 앞만 채우면 나머지는 0이 돼. 아예 초기화 안 한 지역 배열은 쓰레기값이고.",
      "card_title": "2. 배열 복사·비교·함수 전달 핵심 규칙",
      "card_body": "• [b][color=#f8fafc]부분 초기화[/color][/b]: [color=#34d399]int a[5] = {31, 63};[/color] → [color=#34d399]31 63 0 0 0[/color] / 전체 0: [color=#34d399]{0}[/color]\n\n          • [b][color=#f8fafc]원소 개수[/color][/b]: [color=#34d399]sizeof(a) / sizeof(a[0])[/color] (함수 매개변수 배열엔 불가!)\n\n          • [b][color=#f8fafc]원본 수정[/color][/b]: 배열을 함수에 넘기면 [b][color=#f8fafc]시작 주소가 전달[/color][/b]되어 함수 안 수정이 원본에 반영! 막으려면 [color=#34d399]const int a[][/color].\n\n          • [b][color=#f8fafc]2차원 배열[/color][/b]: [color=#34d399]int s[][3] = {1,2,3,4,5};[/color] → [color=#34d399]{{1,2,3},{4,5,0}}[/color] (열 생략 [color=#34d399]s[2][][/color] 오류!). 행렬곱은 누적 전 [b][color=#f8fafc][color=#34d399]c[i][j] = 0;[/color][/color][/b] 필수!",
-     "code": ""
+     "code": "",
+     "expr": "focus"
     },
     {
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "잠깐, 방금 배운 거 바로 확인해 볼까? int s[5] = {10, 20}; 으로 선언했을 때 s[4]의 값은?",
+     "prompt": "바로 확인해 보자! int s[5] = {10, 20}; 으로 선언했을 때 s[4]의 값은?",
      "quiz_id": "q2_1",
      "code": "",
      "choices": [
@@ -192,32 +195,37 @@
      ],
      "answer_index": 1,
      "explanation": "일부라도 중괄호로 초기화하면 나머지 칸은 전부 0으로 자동 채워져요! ({10, 20, 0, 0, 0})",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "error",
-     "text": "그리고 배열은 [color=#34d399]a = b;[/color](복사)도 [b][color=#f8fafc]컴파일 오류[/color][/b], [color=#34d399]a == b[/color](비교)도 값이 아니라 [b][color=#f8fafc]시작 주소 비교[/color][/b]라 항상 거짓! 무조건 [color=#34d399]for[/color]문으로 한 칸씩 다뤄야 해요! 2차원 배열 [color=#34d399]int m[][3][/color]은 [b][color=#f8fafc]열 크기 생략 절대 금지[/color][/b]!",
-     "card_title": "3. 선택정렬 & 이진탐색 완성 코드 (교안 14강)",
-     "card_body": "// ① 선택정렬 (오름차순)\nfor (int i = 0; i < n - 1; i++) {\n  int least = i;\n  for (int j = i + 1; j < n; j++)\n    if (list[j] < list[least]) least = j;\n  int tmp = list[i]; list[i] = list[least]; list[least] = tmp;\n}\n// ② 이진탐색 (정렬된 배열 필수, 못 찾으면 -1)\nint binary_search(int list[], int n, int key) {\n  int low = 0, high = n - 1;\n  while (low <= high) {\n    int mid = (low + high) / 2;\n    if (key == list[mid]) return mid;\n    else if (key > list[mid]) low = mid + 1;\n    else high = mid - 1;\n  }\n  return -1;\n}",
-     "code": "// ① 선택정렬 (오름차순)\nfor (int i = 0; i < n - 1; i++) {\n  int least = i;\n  for (int j = i + 1; j < n; j++)\n    if (list[j] < list[least]) least = j;\n  int tmp = list[i]; list[i] = list[least]; list[least] = tmp;\n}\n// ② 이진탐색 (정렬된 배열 필수, 못 찾으면 -1)\nint binary_search(int list[], int n, int key) {\n  int low = 0, high = n - 1;\n  while (low <= high) {\n    int mid = (low + high) / 2;\n    if (key == list[mid]) return mid;\n    else if (key > list[mid]) low = mid + 1;\n    else high = mid - 1;\n  }\n  return -1;\n}"
+     "text": "배열끼리 [color=#34d399]a = b;[/color] 대입은 컴파일 오류, [color=#34d399]a == b[/color]는 값이 아니라 주소 비교야. 꼭 for문으로 한 칸씩! 2차원 배열은 열 크기 생략 금지.",
+     "card_title": "3. 선택정렬 & 이진탐색 완성 코드",
+     "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "// ① 선택정렬 (오름차순)\nfor (int i = 0; i < n - 1; i++) {\n  int least = i;\n  for (int j = i + 1; j < n; j++)\n    if (list[j] < list[least]) least = j;\n  int tmp = list[i]; list[i] = list[least]; list[least] = tmp;\n}\n// ② 이진탐색 (정렬된 배열 필수, 못 찾으면 -1)\nint binary_search(int list[], int n, int key) {\n  int low = 0, high = n - 1;\n  while (low <= high) {\n    int mid = (low + high) / 2;\n    if (key == list[mid]) return mid;\n    else if (key > list[mid]) low = mid + 1;\n    else high = mid - 1;\n  }\n  return -1;\n}",
+     "expr": "frustrated"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "happy",
-     "text": "교안 14강 핵심 알고리즘 2대장 — [b][color=#f8fafc]선택정렬[/color][/b](최솟값 골라 맨 앞과 교환)과 [b][color=#f8fafc]이진탐색[/color][/b](정렬된 배열의 가운데 [color=#34d399]mid[/color]와 비교)! 지금 [b][color=#f8fafc][◈ 라이브 시뮬레이터][/color][/b]에서 스텝 버튼 눌러보면 10초 만에 머리에 박혀요 ♡",
+     "text": "정렬·탐색 2대장! [b][color=#f8fafc]선택정렬[/color][/b]은 최솟값을 골라 맨 앞과 교환, [b][color=#f8fafc]이진탐색[/color][/b]은 정렬된 배열의 가운데와 비교해. '실습하러 가기'에서 한 스텝씩 눌러 봐 ♡",
      "card_title": "4. 학생 실습(Project1~5) 단골 패턴 요약",
      "card_body": "• [b][color=#f8fafc]빈도수[/color][/b]: [color=#34d399]int freq[6]={0}; ++freq[rand()%6];[/color]\n\n          • [b][color=#f8fafc]전치 행렬[/color][/b]: [color=#34d399]b[j][i] = a[i][j];[/color] (행과 열을 맞바꿈!)\n\n          • [b][color=#f8fafc]6×6 중 3×3 최대 구역[/color][/b]: 시작점 [color=#34d399]i=0..3, j=0..3[/color], 내부 [color=#34d399]r=i..i+2, c=j..j+2[/color] 4중 루프!",
-     "code": ""
+     "code": "",
+     "expr": "proud"
     },
     {
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "마지막 확인 퀴즈 하나만 더 맞혀 봐! 다음 중 2차원 배열 선언·초기화로 컴파일 오류가 발생하는 것은?",
+     "prompt": "이건 어때? 다음 중 2차원 배열 선언·초기화로 컴파일 오류가 발생하는 것은?",
      "quiz_id": "q2_2",
      "code": "",
      "choices": [
@@ -228,18 +236,22 @@
      ],
      "answer_index": 2,
      "explanation": "2차원 배열은 행 크기는 생략할 수 있지만, 열 크기(한 행의 길이)는 메모리를 계산해야 하므로 절대 생략할 수 없어요!",
-     "react_correct": "우와, 단번에 맞혔어! 다음 단원도 이 기세로 가자 ♡",
-     "react_wrong": "아깝다! 그래도 지금 원리를 짚고 넘어가면 시험장에서는 절대 안 헷갈릴 거야."
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
     }
-   ]
+   ],
+   "source": "참고: C익스프레스 · 강의자료 9주차"
   },
   {
    "id": "c_ch3",
    "lang": "C",
    "short": "Ch.2 포인터(1) *p++",
-   "title": "Ch.2 포인터 기초 & *p++ 4종 완전 정복 (C익스프레스 11장 · 10주차)",
-   "subtitle": "필기시험 출력 추적 1위! 화살표(주소)와 상자 값(*p)을 눈으로 보면서 끝장내요.",
-   "tip": "후위 ++가 *보다 우선! *p++는 화살표 이동, (*p)++가 값 증가다냥!",
+   "title": "Ch.2 포인터 기초 & *p++ 4종 완전 정복 (10주차)",
+   "subtitle": "상자와 화살표 그림으로 포인터 기초와 *p++ 4형제를 끝내요.",
+   "tip": "*p++는 화살표 이동, (*p)++는 값 증가!",
    "simulators": [
     {
      "id": "c_ptr_ops",
@@ -250,7 +262,7 @@
     {
      "index": 0,
      "title": "1. 포인터 핵심 직관: 상자와 화살표",
-     "badge": "15강 기초",
+     "badge": "기초",
      "warn": false,
      "body_bbcode": "• [color=#34d399]int x = 10, *p = &x;[/color] → [color=#34d399]p[/color]는 [color=#34d399]x[/color]의 주소를 저장 ([color=#34d399]p[/color] → [color=#34d399][10][/color])\n\n          • [color=#34d399]*p = 30;[/color] → 화살표 끝의 [color=#34d399]x[/color] 값이 [b][color=#f8fafc]30[/color][/b]으로 변경!\n\n          • [color=#34d399]p = &y;[/color] → 화살표가 [color=#34d399]y[/color]를 가리키도록 방향 전환 ([color=#34d399]x[/color]는 30 유지)\n\n          • [b][color=#f8fafc]포인터 산술[/color][/b]: [color=#34d399]p + 1[/color]은 주소가 [b][color=#f8fafc]sizeof(*p)바이트[/color][/b] 증가 ([color=#34d399]char +1, int +4, double +8[/color]). 같은 배열에서 [color=#34d399]&a[3] - &a[1][/color]은 바이트(8)가 아니라 [b][color=#f8fafc]원소 개수 2[/color][/b]!",
      "code": ""
@@ -273,10 +285,10 @@
     },
     {
      "index": 3,
-     "title": "4. 리틀엔디언 (교안 15강) & 바이트 관찰",
-     "badge": "교안 필수",
+     "title": "4. 리틀엔디언 & 바이트 관찰",
+     "badge": "필수",
      "warn": false,
-     "body_bbcode": "int data = 0x0A0B0C0D;\nunsigned char *pc = (unsigned char *)&data;\nfor (int i = 0; i < 4; i++) printf(\"%02X \", (unsigned)pc[i]);\n// Windows(x86) 리틀엔디언 출력: 0D 0C 0B 0A (하위 바이트가 낮은 주소!)",
+     "body_bbcode": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
      "code": "int data = 0x0A0B0C0D;\nunsigned char *pc = (unsigned char *)&data;\nfor (int i = 0; i < 4; i++) printf(\"%02X \", (unsigned)pc[i]);\n// Windows(x86) 리틀엔디언 출력: 0D 0C 0B 0A (하위 바이트가 낮은 주소!)"
     }
    ],
@@ -295,7 +307,7 @@
      "answer_index": 0,
      "answer_text": "v = 10, *p = 20",
      "explanation": "*p++는 *(p++)! 현재 p(a[0])의 값 10을 v에 넣은 뒤, p가 다음 칸 a[1]로 이동하므로 이후 *p는 20이에요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -312,7 +324,7 @@
      "answer_index": 1,
      "answer_text": "3",
      "explanation": "같은 배열 포인터끼리의 뺄셈은 바이트 차이(12)가 아니라 \"원소 개수 차이(4 - 1 = 3)\"를 반환해요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -329,7 +341,7 @@
      "answer_index": 1,
      "answer_text": "10",
      "explanation": "*pi++는 i의 값을 올리는 게 아니라 포인터 pi의 주소만 +4바이트 이동시켜요! i는 10 그대로입니다. 값을 올리려면 (*pi)++!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     }
    ],
@@ -338,34 +350,37 @@
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "text": "후훗… 드디어 많은 선배님들이 포기하는 [b][color=#f8fafc]포인터(Pointer)[/color][/b] 단원이에요! 하지만 저 예제쨩이랑 [b][color=#f8fafc]상자(변수)와 화살표(포인터)[/color][/b]로만 생각하면 진짜 쉬워요!",
+     "text": "후훗, 드디어 [b][color=#f8fafc]포인터[/color][/b]! 어렵게 느껴지지만 '상자(변수)와 화살표(포인터)'로만 생각하면 금방이야.",
      "card_title": "1. 포인터 핵심 직관: 상자와 화살표",
      "card_body": "• [color=#34d399]int x = 10, *p = &x;[/color] → [color=#34d399]p[/color]는 [color=#34d399]x[/color]의 주소를 저장 ([color=#34d399]p[/color] → [color=#34d399][10][/color])\n\n          • [color=#34d399]*p = 30;[/color] → 화살표 끝의 [color=#34d399]x[/color] 값이 [b][color=#f8fafc]30[/color][/b]으로 변경!\n\n          • [color=#34d399]p = &y;[/color] → 화살표가 [color=#34d399]y[/color]를 가리키도록 방향 전환 ([color=#34d399]x[/color]는 30 유지)\n\n          • [b][color=#f8fafc]포인터 산술[/color][/b]: [color=#34d399]p + 1[/color]은 주소가 [b][color=#f8fafc]sizeof(*p)바이트[/color][/b] 증가 ([color=#34d399]char +1, int +4, double +8[/color]). 같은 배열에서 [color=#34d399]&a[3] - &a[1][/color]은 바이트(8)가 아니라 [b][color=#f8fafc]원소 개수 2[/color][/b]!",
-     "code": ""
+     "code": "",
+     "expr": "smug"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
-     "mood": "default",
-     "text": "딱 두 기호만 구분하세요! [b][color=#f8fafc][color=#34d399]&x[/color][/color][/b]는 \"x 상자의 집 주소\", [b][color=#f8fafc][color=#34d399]*p[/color][/color][/b]는 \"p 화살표가 가리키는 상자 안의 숫자\"! 그래서 [color=#34d399]p = &y;[/color]는 화살표 방향 바꾸기, [color=#34d399]*p = 30;[/color]은 상자 안 숫자 바꾸기예요!",
+     "mood": "explain",
+     "text": "기호 두 개만 구분해. [color=#34d399]&x[/color]는 x 상자의 주소, [color=#34d399]*p[/color]는 p가 가리키는 상자 안의 값. [color=#34d399]p = &y;[/color]는 화살표 바꾸기, [color=#34d399]*p = 30;[/color]은 값 바꾸기!",
      "card_title": "1. 포인터 핵심 직관: 상자와 화살표",
      "card_body": "• [color=#34d399]int x = 10, *p = &x;[/color] → [color=#34d399]p[/color]는 [color=#34d399]x[/color]의 주소를 저장 ([color=#34d399]p[/color] → [color=#34d399][10][/color])\n\n          • [color=#34d399]*p = 30;[/color] → 화살표 끝의 [color=#34d399]x[/color] 값이 [b][color=#f8fafc]30[/color][/b]으로 변경!\n\n          • [color=#34d399]p = &y;[/color] → 화살표가 [color=#34d399]y[/color]를 가리키도록 방향 전환 ([color=#34d399]x[/color]는 30 유지)\n\n          • [b][color=#f8fafc]포인터 산술[/color][/b]: [color=#34d399]p + 1[/color]은 주소가 [b][color=#f8fafc]sizeof(*p)바이트[/color][/b] 증가 ([color=#34d399]char +1, int +4, double +8[/color]). 같은 배열에서 [color=#34d399]&a[3] - &a[1][/color]은 바이트(8)가 아니라 [b][color=#f8fafc]원소 개수 2[/color][/b]!",
-     "code": ""
+     "code": "",
+     "expr": "focus"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "error",
-     "text": "[b][color=#fb7185]선언 함정 주의!![/color][/b] [color=#34d399]int *p1, p2;[/color]라고 쓰면 [color=#34d399]p1[/color]만 포인터고 [color=#34d399]p2[/color]는 그냥 일반 [color=#34d399]int[/color]예요! 포인터 여러 개 선언할 땐 꼭 [b][color=#f8fafc][color=#34d399]int *p1, *p2;[/color][/color][/b]처럼 별을 다 붙여주세요!",
+     "text": "[b][color=#fb7185]선언 함정[/color][/b] [color=#34d399]int *p1, p2;[/color]라고 쓰면 p2는 그냥 int야. 포인터 여러 개는 [color=#34d399]int *p1, *p2;[/color]처럼 별을 각각 붙여야 해.",
      "card_title": "2. 포인터 선언 & 안전 규칙 ([X] vs [O])",
      "card_body": "[b][color=#f8fafc][X] 치명적 실수[/color][/b]\n\n          • [color=#34d399]int *p1, p2;[/color] (p2는 일반 int!)\n\n          • [color=#34d399]int *p; *p = 10;[/color] (미초기화 UB)\n\n          • [color=#34d399]int *p = NULL; *p = 5;[/color] (NULL 역참조)\n\n          • [color=#34d399]p1 + p2[/color], [color=#34d399]p * 2[/color] (컴파일 오류)\n\n          [b][color=#f8fafc][O] 정석 패턴[/color][/b]\n\n          • [color=#34d399]int *p1, *p2;[/color]\n\n          • [color=#34d399]int *p = NULL;[/color] (대상 없을 때)\n\n          • [color=#34d399]printf(\"%p\", (void *)p);[/color]\n\n          • [color=#34d399]for(int *q=a+5; q>a;) printf(\"%d \",*--q);[/color]",
-     "code": ""
+     "code": "",
+     "expr": "surprised"
     },
     {
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "잠깐, 방금 배운 거 바로 확인해 볼까? int a[3] = {10, 20, 30}, *p = a; 일 때 v = *p++; 실행 직후 v와 *p의 값은?",
+     "prompt": "바로 확인해 보자! int a[3] = {10, 20, 30}, *p = a; 일 때 v = *p++; 실행 직후 v와 *p의 값은?",
      "quiz_id": "q3_1",
      "code": "int a[3] = {10, 20, 30}, *p = a;\nint v = *p++;",
      "choices": [
@@ -376,32 +391,37 @@
      ],
      "answer_index": 0,
      "explanation": "*p++는 *(p++)! 현재 p(a[0])의 값 10을 v에 넣은 뒤, p가 다음 칸 a[1]로 이동하므로 이후 *p는 20이에요!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "text": "자, 내일 시험 99% 출제 [b][color=#f8fafc][color=#34d399]*p++[/color] 4형제[/color][/b]! 후위 [color=#34d399]++[/color]가 [color=#34d399]*[/color]보다 힘이 세서 [color=#34d399]*p++[/color]는 [b][color=#f8fafc]화살표를 옆 칸으로 이동[/color][/b]해요! 상자 안 값을 +1 하려면 꼭 괄호를 씌워서 [b][color=#f8fafc][color=#34d399](*p)++[/color][/color][/b]!",
+     "text": "시험 단골 [b][color=#f8fafc][color=#34d399]*p++[/color] 4형제[/color][/b]! 후위 [color=#34d399]++[/color]가 [color=#34d399]*[/color]보다 먼저라 [color=#34d399]*p++[/color]는 화살표가 다음 칸으로 이동해. 값을 올리려면 [color=#34d399](*p)++[/color]!",
      "card_title": "3. *p++ 4형제 절대 비교표 (시험 1순위!)",
      "card_body": "| 수식 | 괄호 해석 | 읽히는 값(v) | p (화살표) | *p (상자 값)\n\n           | [color=#34d399]v = *p++[/color] | [color=#34d399]*(p++)[/color] | 현재 칸 값 | [b][color=#f8fafc]다음 칸 이동![/color][/b] | 그대로\n\n           | [color=#34d399]v = (*p)++[/color] | [color=#34d399](*p)++[/color] | 현재 칸 값 | 그대로 | [b][color=#f8fafc]값 +1 증가![/color][/b]\n\n           | [color=#34d399]v = *++p[/color] | [color=#34d399]*(++p)[/color] | [b][color=#f8fafc]다음 칸 값[/color][/b] | [b][color=#f8fafc]다음 칸 이동![/color][/b] | 그대로\n\n           | [color=#34d399]v = ++*p[/color] | [color=#34d399]++(*p)[/color] | [b][color=#f8fafc]+1된 값[/color][/b] | 그대로 | [b][color=#f8fafc]값 +1 증가![/color][/b]",
-     "code": ""
+     "code": "",
+     "expr": "determined"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "happy",
-     "text": "글로만 보면 헷갈리죠? 지금 바로 [b][color=#f8fafc][◈ 라이브 시뮬레이터][/color][/b] 탭을 열어보세요! 제가 만든 메모리 상자 위에서 버튼 4개를 직접 눌러보며 화살표가 움직이는 걸 보면 평생 안 까먹어요 ♡",
-     "card_title": "4. 리틀엔디언 (교안 15강) & 바이트 관찰",
-     "card_body": "int data = 0x0A0B0C0D;\nunsigned char *pc = (unsigned char *)&data;\nfor (int i = 0; i < 4; i++) printf(\"%02X \", (unsigned)pc[i]);\n// Windows(x86) 리틀엔디언 출력: 0D 0C 0B 0A (하위 바이트가 낮은 주소!)",
-     "code": "int data = 0x0A0B0C0D;\nunsigned char *pc = (unsigned char *)&data;\nfor (int i = 0; i < 4; i++) printf(\"%02X \", (unsigned)pc[i]);\n// Windows(x86) 리틀엔디언 출력: 0D 0C 0B 0A (하위 바이트가 낮은 주소!)"
+     "text": "글로만 보면 헷갈리지? '실습하러 가기'에서 버튼 4개를 눌러 화살표가 움직이는 걸 직접 봐 봐 ♡",
+     "card_title": "4. 리틀엔디언 & 바이트 관찰",
+     "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "int data = 0x0A0B0C0D;\nunsigned char *pc = (unsigned char *)&data;\nfor (int i = 0; i < 4; i++) printf(\"%02X \", (unsigned)pc[i]);\n// Windows(x86) 리틀엔디언 출력: 0D 0C 0B 0A (하위 바이트가 낮은 주소!)",
+     "expr": "wink"
     },
     {
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "마지막 확인 퀴즈 하나만 더 맞혀 봐! int a[5] = {0}; 일 때 (&a[4] - &a[1])의 결과는? (int는 4바이트)",
+     "prompt": "이건 어때? int a[5] = {0}; 일 때 (&a[4] - &a[1])의 결과는? (int는 4바이트)",
      "quiz_id": "q3_2",
      "code": "",
      "choices": [
@@ -412,18 +432,22 @@
      ],
      "answer_index": 1,
      "explanation": "같은 배열 포인터끼리의 뺄셈은 바이트 차이(12)가 아니라 \"원소 개수 차이(4 - 1 = 3)\"를 반환해요!",
-     "react_correct": "우와, 단번에 맞혔어! 다음 단원도 이 기세로 가자 ♡",
-     "react_wrong": "아깝다! 그래도 지금 원리를 짚고 넘어가면 시험장에서는 절대 안 헷갈릴 거야."
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
     }
-   ]
+   ],
+   "source": "참고: C익스프레스 · 강의자료 10주차"
   },
   {
    "id": "c_ch4",
    "lang": "C",
    "short": "Ch.3 포인터(2) 함수·**",
-   "title": "Ch.3 포인터 응용: swap · 배열=포인터 · 이중포인터 (C익스프레스 11·14장 · 10주차)",
-   "subtitle": "함수에서 원본 변수 바꾸기, 결과 2개 반환하기, 이중포인터(int **)까지 한 번에!",
-   "tip": "함수 안에서 원본 바꾸려면 매개변수는 int *px, 호출할 땐 &a다냥!",
+   "title": "Ch.3 포인터 응용: swap · 배열=포인터 · 이중포인터 (10주차)",
+   "subtitle": "주소 전달로 원본 바꾸기, 배열과 포인터의 관계, 이중 포인터까지 정리해요.",
+   "tip": "원본을 바꾸려면 매개변수는 int *px, 호출은 &a!",
    "simulators": [
     {
      "id": "c_swap_dptr",
@@ -434,10 +458,10 @@
     {
      "index": 0,
      "title": "1. 원본 바꾸는 swap & 결과 2개 반환 템플릿",
-     "badge": "16강 핵심",
+     "badge": "핵심",
      "warn": false,
-     "body_bbcode": "// ① swap (원형과 정의 모두 int* 일치 필수!)\nvoid swap(int *px, int *py) {\n  int tmp = *px;\n  *px = *py;\n  *py = tmp;\n} // 호출: swap(&a, &b);\n\n// ② 11/10 실습 #1 — 실수의 정수부·소수부 동시 반환\nvoid get_frac(double f, int *pi, double *pd) {\n  *pi = (int)f;\n  *pd = f - *pi;\n} // get_frac(3.14, &i, &d) → i=3, d=0.14",
-     "code": "// ① swap (원형과 정의 모두 int* 일치 필수!)\nvoid swap(int *px, int *py) {\n  int tmp = *px;\n  *px = *py;\n  *py = tmp;\n} // 호출: swap(&a, &b);\n\n// ② 11/10 실습 #1 — 실수의 정수부·소수부 동시 반환\nvoid get_frac(double f, int *pi, double *pd) {\n  *pi = (int)f;\n  *pd = f - *pi;\n} // get_frac(3.14, &i, &d) → i=3, d=0.14"
+     "body_bbcode": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "// ① swap (원형과 정의 모두 int* 일치 필수!)\nvoid swap(int *px, int *py) {\n  int tmp = *px;\n  *px = *py;\n  *py = tmp;\n} // 호출: swap(&a, &b);\n\n// ② 실수의 정수부·소수부 동시 반환\nvoid get_frac(double f, int *pi, double *pd) {\n  *pi = (int)f;\n  *pd = f - *pi;\n} // get_frac(3.14, &i, &d) → i=3, d=0.14"
     },
     {
      "index": 1,
@@ -450,9 +474,9 @@
     {
      "index": 2,
      "title": "3. 이중 포인터 (int **) 직관 3줄 요약",
-     "badge": "23강 연결",
+     "badge": "연결",
      "warn": false,
-     "body_bbcode": "int x = 10;\nint *p = &x;       // p는 x의 주소\nint **pp = &p;     // pp는 포인터 p의 주소!\n**pp = 99;         // *pp == p, **pp == x → x가 99로 변경!",
+     "body_bbcode": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
      "code": "int x = 10;\nint *p = &x;       // p는 x의 주소\nint **pp = &p;     // pp는 포인터 p의 주소!\n**pp = 99;         // *pp == p, **pp == x → x가 99로 변경!"
     }
    ],
@@ -471,7 +495,7 @@
      "answer_index": 1,
      "answer_text": "a=100, b=200",
      "explanation": "값 전달(Call by Value)은 복사본 x, y만 바꾸기 때문에 원본 a, b는 전혀 변하지 않아요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -488,7 +512,7 @@
      "answer_index": 2,
      "answer_text": "*p = 50;",
      "explanation": "const int *p는 \"p가 가리키는 값(*p)을 수정하지 마!\"라는 뜻이에요. 주소 p를 다른 곳(&y)으로 옮기는 건 가능하지만 *p = 50은 컴파일 오류!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -505,7 +529,7 @@
      "answer_index": 1,
      "answer_text": "77",
      "explanation": "p와 a는 똑같은 배열 메모리를 가리키고 있고, p[1]은 *(p+1) 즉 a[1]과 완전히 같은 칸이에요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     }
    ],
@@ -513,35 +537,38 @@
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
-     "mood": "default",
-     "text": "선배님, C언어 함수는 기본적으로 [b][color=#f8fafc]값의 복사본(Call by Value)[/color][/b]만 넘겨줘요. 그래서 [color=#34d399]swap(a, b)[/color]를 그냥 부르면 함수 안에서만 바뀌고 [color=#34d399]main[/color]의 [color=#34d399]a, b[/color]는 끄떡도 안 해요!",
+     "mood": "explain",
+     "text": "C 함수는 기본적으로 [b][color=#f8fafc]값의 복사본[/color][/b]을 받아. 그래서 [color=#34d399]swap(a, b)[/color]처럼 부르면 main의 a, b는 그대로야.",
      "card_title": "1. 원본 바꾸는 swap & 결과 2개 반환 템플릿",
-     "card_body": "// ① swap (원형과 정의 모두 int* 일치 필수!)\nvoid swap(int *px, int *py) {\n  int tmp = *px;\n  *px = *py;\n  *py = tmp;\n} // 호출: swap(&a, &b);\n\n// ② 11/10 실습 #1 — 실수의 정수부·소수부 동시 반환\nvoid get_frac(double f, int *pi, double *pd) {\n  *pi = (int)f;\n  *pd = f - *pi;\n} // get_frac(3.14, &i, &d) → i=3, d=0.14",
-     "code": "// ① swap (원형과 정의 모두 int* 일치 필수!)\nvoid swap(int *px, int *py) {\n  int tmp = *px;\n  *px = *py;\n  *py = tmp;\n} // 호출: swap(&a, &b);\n\n// ② 11/10 실습 #1 — 실수의 정수부·소수부 동시 반환\nvoid get_frac(double f, int *pi, double *pd) {\n  *pi = (int)f;\n  *pd = f - *pi;\n} // get_frac(3.14, &i, &d) → i=3, d=0.14"
+     "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "// ① swap (원형과 정의 모두 int* 일치 필수!)\nvoid swap(int *px, int *py) {\n  int tmp = *px;\n  *px = *py;\n  *py = tmp;\n} // 호출: swap(&a, &b);\n\n// ② 11/10 실습 #1 — 실수의 정수부·소수부 동시 반환\nvoid get_frac(double f, int *pi, double *pd) {\n  *pi = (int)f;\n  *pd = f - *pi;\n} // get_frac(3.14, &i, &d) → i=3, d=0.14",
+     "expr": "thinking"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "happy",
-     "text": "원본을 진짜로 바꾸거나 결과를 2개 이상 돌려주려면? 맞아요! [b][color=#f8fafc]주소를 넘겨주고([color=#34d399]&a, &b[/color])[/color][/b] 함수 안에서 [b][color=#f8fafc]포인터([color=#34d399]int *px, int *py[/color])[/color][/b]로 받아서 [color=#34d399]*px[/color]를 수정하면 돼요! 11/10 실습 #1 [color=#34d399]get_frac[/color]도 똑같은 원리죠!",
+     "text": "원본을 바꾸거나 결과를 2개 돌려주고 싶으면? 주소 [color=#34d399]&a[/color]를 넘기고 함수에서 [color=#34d399]int *px[/color]로 받아 [color=#34d399]*px[/color]를 바꾸면 돼!",
      "card_title": "1. 원본 바꾸는 swap & 결과 2개 반환 템플릿",
-     "card_body": "// ① swap (원형과 정의 모두 int* 일치 필수!)\nvoid swap(int *px, int *py) {\n  int tmp = *px;\n  *px = *py;\n  *py = tmp;\n} // 호출: swap(&a, &b);\n\n// ② 11/10 실습 #1 — 실수의 정수부·소수부 동시 반환\nvoid get_frac(double f, int *pi, double *pd) {\n  *pi = (int)f;\n  *pd = f - *pi;\n} // get_frac(3.14, &i, &d) → i=3, d=0.14",
-     "code": "// ① swap (원형과 정의 모두 int* 일치 필수!)\nvoid swap(int *px, int *py) {\n  int tmp = *px;\n  *px = *py;\n  *py = tmp;\n} // 호출: swap(&a, &b);\n\n// ② 11/10 실습 #1 — 실수의 정수부·소수부 동시 반환\nvoid get_frac(double f, int *pi, double *pd) {\n  *pi = (int)f;\n  *pd = f - *pi;\n} // get_frac(3.14, &i, &d) → i=3, d=0.14"
+     "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "// ① swap (원형과 정의 모두 int* 일치 필수!)\nvoid swap(int *px, int *py) {\n  int tmp = *px;\n  *px = *py;\n  *py = tmp;\n} // 호출: swap(&a, &b);\n\n// ② 11/10 실습 #1 — 실수의 정수부·소수부 동시 반환\nvoid get_frac(double f, int *pi, double *pd) {\n  *pi = (int)f;\n  *pd = f - *pi;\n} // get_frac(3.14, &i, &d) → i=3, d=0.14",
+     "expr": "laugh"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "text": "핵심 등가 공식! 배열 이름 [color=#34d399]a[/color]는 대부분 식에서 첫 원소 주소([color=#34d399]&a[0][/color])로 변해요. 그래서 [b][color=#f8fafc][color=#34d399]a[i] == *(a+i)[/color][/color][/b]이고, 포인터 [color=#34d399]p = a;[/color]를 해두면 [color=#34d399]p[i][/color]로 배열처럼 쓸 수 있어요!",
+     "text": "등가 공식! 배열 이름 a는 대부분의 식에서 첫 원소 주소로 바뀌어. 그래서 [color=#34d399]a[i] == *(a + i)[/color]이고, [color=#34d399]p = a;[/color]면 p도 배열처럼 쓸 수 있어.",
      "card_title": "2. 배열=포인터 & const 포인터 & 댕글링 함정",
      "card_body": "• [b][color=#f8fafc]등가 공식[/color][/b]: [color=#34d399]a[i] == *(a+i)[/color], [color=#34d399]p[i] == *(p+i)[/color]. 단, [color=#34d399]a = p;[/color]·[color=#34d399]a++;[/color]는 [b][color=#f8fafc]컴파일 오류[/color][/b]!\n\n          • [b][color=#f8fafc]const 포인터[/color][/b]: [color=#34d399]const int *p[/color]는 [b][color=#f8fafc]*p 수정 불가[/color][/b](읽기전용 매개변수), [color=#34d399]int *const p[/color]는 [b][color=#f8fafc]p 주소 변경 불가[/color][/b]!\n\n          • [b][color=#f8fafc]매개변수 sizeof[/color][/b]: [color=#34d399]void f(int b[])[/color] 안에서 [color=#34d399]sizeof(b)[/color]는 포인터 크기(64비트 8B / 32비트 4B)!\n\n          • [b][color=#f8fafc]지역변수 주소 반환 금지[/color][/b]: 함수 끝나면 지역변수 소멸 → 역참조 시 UB!",
-     "code": ""
+     "code": "",
+     "expr": "focus"
     },
     {
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "잠깐, 방금 배운 거 바로 확인해 볼까? void swapV(int x, int y){ int t=x; x=y; y=t; } 호출 후 a=100, b=200의 결과는?",
+     "prompt": "바로 확인해 보자! void swapV(int x, int y){ int t=x; x=y; y=t; } 호출 후 a=100, b=200의 결과는?",
      "quiz_id": "q4_1",
      "code": "",
      "choices": [
@@ -552,32 +579,37 @@
      ],
      "answer_index": 1,
      "explanation": "값 전달(Call by Value)은 복사본 x, y만 바꾸기 때문에 원본 a, b는 전혀 변하지 않아요!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "error",
-     "text": "[b][color=#fb7185]잠깐! 함정 두 개!![/color][/b] ① 함수 매개변수 [color=#34d399]void f(int b[])[/color] 안에서 [color=#34d399]sizeof(b)[/color]를 찍으면 배열 크기가 아니라 [b][color=#f8fafc]포인터 크기(8B 또는 4B)[/color][/b]가 나와요! ② [color=#34d399]int *add(){ int r=1; return &r; }[/color]처럼 [b][color=#f8fafc]지역변수 주소 반환[/color][/b]하면 함수 끝나고 사라져서 댕글링 UB!!",
+     "text": "함정 두 개! 매개변수 [color=#34d399]int b[][/color] 안의 [color=#34d399]sizeof(b)[/color]는 포인터 크기야. 그리고 지역 변수 주소를 return하면 함수가 끝나는 순간 사라져서 위험해!",
      "card_title": "2. 배열=포인터 & const 포인터 & 댕글링 함정",
      "card_body": "• [b][color=#f8fafc]등가 공식[/color][/b]: [color=#34d399]a[i] == *(a+i)[/color], [color=#34d399]p[i] == *(p+i)[/color]. 단, [color=#34d399]a = p;[/color]·[color=#34d399]a++;[/color]는 [b][color=#f8fafc]컴파일 오류[/color][/b]!\n\n          • [b][color=#f8fafc]const 포인터[/color][/b]: [color=#34d399]const int *p[/color]는 [b][color=#f8fafc]*p 수정 불가[/color][/b](읽기전용 매개변수), [color=#34d399]int *const p[/color]는 [b][color=#f8fafc]p 주소 변경 불가[/color][/b]!\n\n          • [b][color=#f8fafc]매개변수 sizeof[/color][/b]: [color=#34d399]void f(int b[])[/color] 안에서 [color=#34d399]sizeof(b)[/color]는 포인터 크기(64비트 8B / 32비트 4B)!\n\n          • [b][color=#f8fafc]지역변수 주소 반환 금지[/color][/b]: 함수 끝나면 지역변수 소멸 → 역참조 시 UB!",
-     "code": ""
+     "code": "",
+     "expr": "shocked"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
-     "mood": "default",
-     "text": "그리고 23강 2차원 동적배열을 위해 [b][color=#f8fafc]이중 포인터([color=#34d399]int **pp[/color])[/color][/b]도 살짝 보고 갈게요! [color=#34d399]pp → p → x[/color] 화살표 2단 점프! [b][color=#f8fafc][◈ 라이브 시뮬레이터][/color][/b]에서 [color=#34d399]swap[/color] 비교와 2단 화살표를 직접 눌러보세요 ♡",
+     "mood": "happy",
+     "text": "동적 2차원 배열에서 쓸 [b][color=#f8fafc]이중 포인터[/color][/b] [color=#34d399]int **pp[/color]도 살짝! pp → p → x로 화살표를 두 번 따라가면 돼. 실습에서 직접 눌러 봐 ♡",
      "card_title": "3. 이중 포인터 (int **) 직관 3줄 요약",
-     "card_body": "int x = 10;\nint *p = &x;       // p는 x의 주소\nint **pp = &p;     // pp는 포인터 p의 주소!\n**pp = 99;         // *pp == p, **pp == x → x가 99로 변경!",
-     "code": "int x = 10;\nint *p = &x;       // p는 x의 주소\nint **pp = &p;     // pp는 포인터 p의 주소!\n**pp = 99;         // *pp == p, **pp == x → x가 99로 변경!"
+     "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "int x = 10;\nint *p = &x;       // p는 x의 주소\nint **pp = &p;     // pp는 포인터 p의 주소!\n**pp = 99;         // *pp == p, **pp == x → x가 99로 변경!",
+     "expr": "soft_smile"
     },
     {
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "마지막 확인 퀴즈 하나만 더 맞혀 봐! const int *p = &x; 로 선언했을 때 컴파일 오류가 나는 문장은?",
+     "prompt": "이건 어때? const int *p = &x; 로 선언했을 때 컴파일 오류가 나는 문장은?",
      "quiz_id": "q4_2",
      "code": "",
      "choices": [
@@ -588,18 +620,22 @@
      ],
      "answer_index": 2,
      "explanation": "const int *p는 \"p가 가리키는 값(*p)을 수정하지 마!\"라는 뜻이에요. 주소 p를 다른 곳(&y)으로 옮기는 건 가능하지만 *p = 50은 컴파일 오류!",
-     "react_correct": "우와, 단번에 맞혔어! 다음 단원도 이 기세로 가자 ♡",
-     "react_wrong": "아깝다! 그래도 지금 원리를 짚고 넘어가면 시험장에서는 절대 안 헷갈릴 거야."
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
     }
-   ]
+   ],
+   "source": "참고: C익스프레스 · 강의자료 10주차"
   },
   {
    "id": "c_ch5",
    "lang": "C",
    "short": "Ch.4 문자열",
-   "title": "Ch.4 문자열: 널문자 · char[] vs char* · string.h (C익스프레스 12장 · 11주차)",
-   "subtitle": "선배님이 자주 놓치는 dst[j]='\\0'과 strcmp==0, strtok 함정을 확실히 잡아드려요!",
-   "tip": "문자열 끝엔 무조건 '\\0'! 같을 때 strcmp는 0을 돌려준다냥!",
+   "title": "Ch.4 문자열: 널문자 · char[] vs char* · string.h (11주차)",
+   "subtitle": "널문자, char[]와 char*의 차이, string.h 함수와 그 함정을 정리해요.",
+   "tip": "문자열 끝엔 '\\0'! 같으면 strcmp는 0!",
    "simulators": [
     {
      "id": "c_str_null",
@@ -610,7 +646,7 @@
     {
      "index": 0,
      "title": "1. char s[] vs char *p & sizeof vs strlen",
-     "badge": "17강 최빈출",
+     "badge": "최빈출",
      "warn": false,
      "body_bbcode": "| 구분 | [color=#34d399]char s[] = \"Hello\";[/color] | [color=#34d399]char *p = \"Hello\";[/color]\n\n           | 내용 수정 ([color=#34d399][0]='h'[/color]) | [b][color=#f8fafc][O] OK[/color][/b] (배열 복사본) | [b][color=#f8fafc][X] UB![/color][/b] (읽기전용 리터럴)\n\n           | 재지정 ([color=#34d399]=\"Bye\"[/color]) | [b][color=#f8fafc][X] 컴파일 오류[/color][/b] | [b][color=#f8fafc][O] OK[/color][/b] (포인터 방향만 변경)\n\n           | [color=#34d399]sizeof[/color] / [color=#34d399]strlen[/color] | [b][color=#f8fafc]6[/color][/b] / 5 ([color=#34d399]'\\0'[/color] 포함!) | 포인터크기(4/8) / 5\n\n        ※ [color=#34d399]char s[5] = \"Hello\";[/color]는 C에서 허용되지만 [b][color=#f8fafc][color=#34d399]'\\0'[/color]이 없어[/color][/b] [color=#34d399]strlen[/color]·[color=#34d399]%s[/color] 출력 시 UB!",
      "code": ""
@@ -618,25 +654,25 @@
     {
      "index": 1,
      "title": "2. 필수 라이브러리 함수 한눈에 보기",
-     "badge": "17~18강",
+     "badge": "11주차",
      "warn": false,
      "body_bbcode": "| 함수 (헤더) | 역할 & 함정\n\n           | [color=#34d399]scanf(\"%19s\", s)[/color] / [color=#34d399]gets_s(s, sz)[/color] | [color=#34d399]scanf[/color]는 공백에서 끊김 / [color=#34d399]gets_s[/color](MSVC)는 한 줄 전체!\n\n           | [color=#34d399]strlen(s)[/color] ([color=#34d399]<string.h>[/color]) | [color=#34d399]'\\0'[/color] 제외 문자 수\n\n           | [color=#34d399]strcpy(d, s)[/color] / [color=#34d399]strcat(d, s)[/color] | 복사 / 이어붙이기 (배열 [color=#34d399]d = s[/color] 불가!)\n\n           | [color=#34d399]strcmp(a, b)[/color] | 사전순: [color=#34d399]a<b[/color] 음수, [b][color=#f8fafc]같으면 0[/color][/b], [color=#34d399]a>b[/color] 양수!\n\n           | [color=#34d399]strchr(s, c)[/color] / [color=#34d399]strstr(s, t)[/color] | 찾은 위치 포인터(없으면 NULL) → 인덱스 [b][color=#f8fafc][color=#34d399]p - s[/color][/color][/b]\n\n           | [color=#34d399]strtok(s, sep)[/color] | 토큰 분리 (이후 [color=#34d399]NULL[/color] 전달, 원본 파괴!)\n\n           | [color=#34d399]atoi(s)[/color] / [color=#34d399]atof(s)[/color] ([color=#34d399]<stdlib.h>[/color]) | 문자열 → [color=#34d399]int[/color] / [color=#34d399]double[/color]\n\n           | [color=#34d399]tolower[/color]/[color=#34d399]toupper[/color]/[color=#34d399]isalpha[/color]/[color=#34d399]isdigit[/color] | [color=#34d399]<ctype.h>[/color] 문자 판별·변환",
      "code": ""
     },
     {
      "index": 2,
-     "title": "3. 11/10 실습 & 12주차 손코딩 핵심 3대 템플릿",
+     "title": "3. 실습 손코딩 핵심 3대 템플릿",
      "badge": "손코딩 대비",
      "warn": false,
-     "body_bbcode": "// ① 특정 문자 제거 (11/10 #6·#7) — dst[j] = '\\0' 절대 잊지 말기!\nint j = 0;\nfor (int i = 0; s[i] != '\\0'; i++)\n  if (s[i] != ch) dst[j++] = s[i];\ndst[j] = '\\0';\n\n// ② 12주차 Prob3 문자열 사전순 정렬 (strcmp + strcpy 3줄!)\nif (strcmp(str[j], str[j + 1]) > 0) {\n  strcpy(tmp, str[j]); strcpy(str[j], str[j + 1]); strcpy(str[j + 1], tmp);\n}",
-     "code": "// ① 특정 문자 제거 (11/10 #6·#7) — dst[j] = '\\0' 절대 잊지 말기!\nint j = 0;\nfor (int i = 0; s[i] != '\\0'; i++)\n  if (s[i] != ch) dst[j++] = s[i];\ndst[j] = '\\0';\n\n// ② 12주차 Prob3 문자열 사전순 정렬 (strcmp + strcpy 3줄!)\nif (strcmp(str[j], str[j + 1]) > 0) {\n  strcpy(tmp, str[j]); strcpy(str[j], str[j + 1]); strcpy(str[j + 1], tmp);\n}"
+     "body_bbcode": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "// ① 특정 문자 제거 — dst[j] = '\\0' 절대 잊지 말기!\nint j = 0;\nfor (int i = 0; s[i] != '\\0'; i++)\n  if (s[i] != ch) dst[j++] = s[i];\ndst[j] = '\\0';\n\n// ② 문자열 사전순 정렬 (strcmp + strcpy 3줄!)\nif (strcmp(str[j], str[j + 1]) > 0) {\n  strcpy(tmp, str[j]); strcpy(str[j], str[j + 1]); strcpy(str[j + 1], tmp);\n}"
     },
     {
      "index": 3,
-     "title": "4. 교안 함정: strchr/strstr & 시저 암호",
-     "badge": "18강",
+     "title": "4. 단골 함정: strchr/strstr & 시저 암호",
+     "badge": "11주차",
      "warn": false,
-     "body_bbcode": "• [color=#34d399]strchr(\"language\", 'g') - s[/color] = [b][color=#f8fafc]3[/color][/b] / [color=#34d399]strstr(\"A bird in hand\", \"bird\") - t[/color] = [b][color=#f8fafc]2[/color][/b]\n\n          • 시저 암호(+3): [color=#34d399]\"meet at midnight\"[/color] → [b][color=#f8fafc][color=#34d399]phhw dw plgqljkw[/color][/color][/b] (교안의 [color=#34d399]plgqjkw[/color]는 오타!)",
+     "body_bbcode": "• [color=#34d399]strchr(\"language\", 'g') - s[/color] = [b][color=#f8fafc]3[/color][/b] / [color=#34d399]strstr(\"A bird in hand\", \"bird\") - t[/color] = [b][color=#f8fafc]2[/color][/b]\n\n          • 시저 암호(+3): [color=#34d399]\"meet at midnight\"[/color] → [b][color=#f8fafc][color=#34d399]phhw dw plgqljkw[/color][/color][/b]",
      "code": ""
     }
    ],
@@ -655,7 +691,7 @@
      "answer_index": 1,
      "answer_text": "10, 2, 0",
      "explanation": "sizeof(s)는 배열 전체 크기 10, strlen(s)는 널문자 제외 길이 2, strcmp는 같을 때 0을 반환해요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -672,7 +708,7 @@
      "answer_index": 1,
      "answer_text": "dst[j] = '\\0';",
      "explanation": "새 문자열 끝에는 반드시 널문자 dst[j] = '\\0'; 를 넣어야 문자열로 정상 출력돼요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -689,7 +725,7 @@
      "answer_index": 2,
      "answer_text": "p[0] = 'h';",
      "explanation": "char *p = \"Hello\"는 읽기 전용 문자열 리터럴을 가리키므로 p[0] = 'h'로 내용을 수정하면 UB가 발생해요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     }
    ],
@@ -697,35 +733,38 @@
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
-     "mood": "default",
-     "text": "C언어엔 String 타입이 따로 없어요! 대신 [b][color=#f8fafc][color=#34d399]char[/color] 배열 맨 끝에 널문자 [color=#34d399]'\\0'[/color](숫자 0)[/color][/b]을 붙여서 \"여기까지가 문자열이야!\"라고 표시한답니다.",
+     "mood": "explain",
+     "text": "C엔 문자열 타입이 따로 없어. char 배열 끝에 널문자 [color=#34d399]'\\0'[/color]을 붙여서 '여기까지가 문자열'이라고 표시해.",
      "card_title": "1. char s[] vs char *p & sizeof vs strlen",
      "card_body": "| 구분 | [color=#34d399]char s[] = \"Hello\";[/color] | [color=#34d399]char *p = \"Hello\";[/color]\n\n           | 내용 수정 ([color=#34d399][0]='h'[/color]) | [b][color=#f8fafc][O] OK[/color][/b] (배열 복사본) | [b][color=#f8fafc][X] UB![/color][/b] (읽기전용 리터럴)\n\n           | 재지정 ([color=#34d399]=\"Bye\"[/color]) | [b][color=#f8fafc][X] 컴파일 오류[/color][/b] | [b][color=#f8fafc][O] OK[/color][/b] (포인터 방향만 변경)\n\n           | [color=#34d399]sizeof[/color] / [color=#34d399]strlen[/color] | [b][color=#f8fafc]6[/color][/b] / 5 ([color=#34d399]'\\0'[/color] 포함!) | 포인터크기(4/8) / 5\n\n        ※ [color=#34d399]char s[5] = \"Hello\";[/color]는 C에서 허용되지만 [b][color=#f8fafc][color=#34d399]'\\0'[/color]이 없어[/color][/b] [color=#34d399]strlen[/color]·[color=#34d399]%s[/color] 출력 시 UB!",
-     "code": ""
+     "code": "",
+     "expr": "focus"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "error",
-     "text": "[b][color=#fb7185]선배님 약점 저격!![/color][/b] 문자 제거·복사 반복문을 직접 짰을 때 맨 마지막에 [b][color=#f8fafc][color=#34d399]dst[j] = '\\0';[/color][/color][/b]을 빼먹으면? [color=#34d399]printf(\"%s\", dst)[/color]가 끝을 못 찾아서 뒤쪽 쓰레기 문자를 마구 쏟아내요!!",
+     "text": "[b][color=#fb7185]약점 경보[/color][/b] 문자를 골라 복사하는 반복문 끝에 [color=#34d399]dst[j] = '\\0';[/color]을 빼먹으면 printf가 끝을 못 찾고 쓰레기 문자를 쏟아내!",
      "card_title": "1. char s[] vs char *p & sizeof vs strlen",
      "card_body": "| 구분 | [color=#34d399]char s[] = \"Hello\";[/color] | [color=#34d399]char *p = \"Hello\";[/color]\n\n           | 내용 수정 ([color=#34d399][0]='h'[/color]) | [b][color=#f8fafc][O] OK[/color][/b] (배열 복사본) | [b][color=#f8fafc][X] UB![/color][/b] (읽기전용 리터럴)\n\n           | 재지정 ([color=#34d399]=\"Bye\"[/color]) | [b][color=#f8fafc][X] 컴파일 오류[/color][/b] | [b][color=#f8fafc][O] OK[/color][/b] (포인터 방향만 변경)\n\n           | [color=#34d399]sizeof[/color] / [color=#34d399]strlen[/color] | [b][color=#f8fafc]6[/color][/b] / 5 ([color=#34d399]'\\0'[/color] 포함!) | 포인터크기(4/8) / 5\n\n        ※ [color=#34d399]char s[5] = \"Hello\";[/color]는 C에서 허용되지만 [b][color=#f8fafc][color=#34d399]'\\0'[/color]이 없어[/color][/b] [color=#34d399]strlen[/color]·[color=#34d399]%s[/color] 출력 시 UB!",
-     "code": ""
+     "code": "",
+     "expr": "angry"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "text": "시험 단골 비교! [b][color=#f8fafc][color=#34d399]char s[] = \"Hello\";[/color][/color][/b]는 내 배열에 복사해서 [b][color=#f8fafc]수정 가능([color=#34d399]s[0]='h'[/color] OK)[/color][/b]하지만 [color=#34d399]s = \"Bye\"[/color]는 불가! 반면 [b][color=#f8fafc][color=#34d399]char *p = \"Hello\";[/color][/color][/b]는 읽기 전용 리터럴이라 [color=#34d399]p[0]='h'[/color] 하면 [b][color=#f8fafc]UB(크래시)[/color][/b], 대신 [color=#34d399]p = \"Bye\"[/color]는 OK!",
+     "text": "[color=#34d399]char s[] = \"Hello\";[/color]는 내 배열에 복사라 [color=#34d399]s[0] = 'h'[/color] 가능, [color=#34d399]s = \"Bye\"[/color]는 불가. [color=#34d399]char *p = \"Hello\";[/color]는 반대로 내용 수정이 위험하고 [color=#34d399]p = \"Bye\"[/color]는 OK!",
      "card_title": "2. 필수 라이브러리 함수 한눈에 보기",
      "card_body": "| 함수 (헤더) | 역할 & 함정\n\n           | [color=#34d399]scanf(\"%19s\", s)[/color] / [color=#34d399]gets_s(s, sz)[/color] | [color=#34d399]scanf[/color]는 공백에서 끊김 / [color=#34d399]gets_s[/color](MSVC)는 한 줄 전체!\n\n           | [color=#34d399]strlen(s)[/color] ([color=#34d399]<string.h>[/color]) | [color=#34d399]'\\0'[/color] 제외 문자 수\n\n           | [color=#34d399]strcpy(d, s)[/color] / [color=#34d399]strcat(d, s)[/color] | 복사 / 이어붙이기 (배열 [color=#34d399]d = s[/color] 불가!)\n\n           | [color=#34d399]strcmp(a, b)[/color] | 사전순: [color=#34d399]a<b[/color] 음수, [b][color=#f8fafc]같으면 0[/color][/b], [color=#34d399]a>b[/color] 양수!\n\n           | [color=#34d399]strchr(s, c)[/color] / [color=#34d399]strstr(s, t)[/color] | 찾은 위치 포인터(없으면 NULL) → 인덱스 [b][color=#f8fafc][color=#34d399]p - s[/color][/color][/b]\n\n           | [color=#34d399]strtok(s, sep)[/color] | 토큰 분리 (이후 [color=#34d399]NULL[/color] 전달, 원본 파괴!)\n\n           | [color=#34d399]atoi(s)[/color] / [color=#34d399]atof(s)[/color] ([color=#34d399]<stdlib.h>[/color]) | 문자열 → [color=#34d399]int[/color] / [color=#34d399]double[/color]\n\n           | [color=#34d399]tolower[/color]/[color=#34d399]toupper[/color]/[color=#34d399]isalpha[/color]/[color=#34d399]isdigit[/color] | [color=#34d399]<ctype.h>[/color] 문자 판별·변환",
-     "code": ""
+     "code": "",
+     "expr": "thinking"
     },
     {
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "잠깐, 방금 배운 거 바로 확인해 볼까? char s[10] = \"Hi\"; 일 때 sizeof(s), strlen(s), strcmp(s, \"Hi\")의 결과는?",
+     "prompt": "바로 확인해 보자! char s[10] = \"Hi\"; 일 때 sizeof(s), strlen(s), strcmp(s, \"Hi\")의 결과는?",
      "quiz_id": "q5_1",
      "code": "",
      "choices": [
@@ -736,32 +775,37 @@
      ],
      "answer_index": 1,
      "explanation": "sizeof(s)는 배열 전체 크기 10, strlen(s)는 널문자 제외 길이 2, strcmp는 같을 때 0을 반환해요!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "error",
-     "text": "그리고 [b][color=#f8fafc][color=#34d399]strcmp(a, b)[/color][/color][/b]!! 두 문자열이 [b][color=#f8fafc]똑같을 때 [color=#34d399]0[/color](거짓)[/color][/b]을 반환해요! 그래서 [color=#34d399]if (strcmp(a, b))[/color]라고 쓰면 [b][color=#f8fafc]다를 때 참[/color][/b]이 되는 대참사! 같을 땐 꼭 [b][color=#f8fafc][color=#34d399]strcmp(a, b) == 0[/color][/color][/b]!!",
-     "card_title": "3. 11/10 실습 & 12주차 손코딩 핵심 3대 템플릿",
-     "card_body": "// ① 특정 문자 제거 (11/10 #6·#7) — dst[j] = '\\0' 절대 잊지 말기!\nint j = 0;\nfor (int i = 0; s[i] != '\\0'; i++)\n  if (s[i] != ch) dst[j++] = s[i];\ndst[j] = '\\0';\n\n// ② 12주차 Prob3 문자열 사전순 정렬 (strcmp + strcpy 3줄!)\nif (strcmp(str[j], str[j + 1]) > 0) {\n  strcpy(tmp, str[j]); strcpy(str[j], str[j + 1]); strcpy(str[j + 1], tmp);\n}",
-     "code": "// ① 특정 문자 제거 (11/10 #6·#7) — dst[j] = '\\0' 절대 잊지 말기!\nint j = 0;\nfor (int i = 0; s[i] != '\\0'; i++)\n  if (s[i] != ch) dst[j++] = s[i];\ndst[j] = '\\0';\n\n// ② 12주차 Prob3 문자열 사전순 정렬 (strcmp + strcpy 3줄!)\nif (strcmp(str[j], str[j + 1]) > 0) {\n  strcpy(tmp, str[j]); strcpy(str[j], str[j + 1]); strcpy(str[j + 1], tmp);\n}"
+     "text": "[color=#34d399]strcmp(a, b)[/color]는 같을 때 [b][color=#f8fafc]0[/color][/b]을 돌려줘. 그래서 같은지 볼 땐 꼭 [color=#34d399]strcmp(a, b) == 0[/color]!",
+     "card_title": "3. 실습 손코딩 핵심 3대 템플릿",
+     "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "// ① 특정 문자 제거 (11/10 #6·#7) — dst[j] = '\\0' 절대 잊지 말기!\nint j = 0;\nfor (int i = 0; s[i] != '\\0'; i++)\n  if (s[i] != ch) dst[j++] = s[i];\ndst[j] = '\\0';\n\n// ② 12주차 Prob3 문자열 사전순 정렬 (strcmp + strcpy 3줄!)\nif (strcmp(str[j], str[j + 1]) > 0) {\n  strcpy(tmp, str[j]); strcpy(str[j], str[j + 1]); strcpy(str[j + 1], tmp);\n}",
+     "expr": "frustrated"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "happy",
-     "text": "또 [color=#34d399]strtok(s, \" ,\")[/color]는 첫 호출엔 [color=#34d399]s[/color], 그다음부턴 [color=#34d399]NULL[/color]을 넣고 [b][color=#f8fafc]원본 문자열의 구분자를 [color=#34d399]'\\0'[/color]으로 덮어써요[/color][/b]! [b][color=#f8fafc][◈ 라이브 시뮬레이터][/color][/b]에서 문자 제거와 [color=#34d399]'\\0'[/color] 누락 시 쓰레기값 폭발을 직접 실험해 봐요 ♡",
-     "card_title": "4. 교안 함정: strchr/strstr & 시저 암호",
-     "card_body": "• [color=#34d399]strchr(\"language\", 'g') - s[/color] = [b][color=#f8fafc]3[/color][/b] / [color=#34d399]strstr(\"A bird in hand\", \"bird\") - t[/color] = [b][color=#f8fafc]2[/color][/b]\n\n          • 시저 암호(+3): [color=#34d399]\"meet at midnight\"[/color] → [b][color=#f8fafc][color=#34d399]phhw dw plgqljkw[/color][/color][/b] (교안의 [color=#34d399]plgqjkw[/color]는 오타!)",
-     "code": ""
+     "text": "[color=#34d399]strtok[/color]은 첫 호출에만 문자열을 넣고 다음부턴 [color=#34d399]NULL[/color]을 넣어. 원본의 구분자를 [color=#34d399]'\\0'[/color]으로 바꿔 버리는 것도 기억해 ♡",
+     "card_title": "4. 단골 함정: strchr/strstr & 시저 암호",
+     "card_body": "• [color=#34d399]strchr(\"language\", 'g') - s[/color] = [b][color=#f8fafc]3[/color][/b] / [color=#34d399]strstr(\"A bird in hand\", \"bird\") - t[/color] = [b][color=#f8fafc]2[/color][/b]\n\n          • 시저 암호(+3): [color=#34d399]\"meet at midnight\"[/color] → [b][color=#f8fafc][color=#34d399]phhw dw plgqljkw[/color][/color][/b]",
+     "code": "",
+     "expr": "wink"
     },
     {
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "마지막 확인 퀴즈 하나만 더 맞혀 봐! 문자열에서 공백을 제거해 dst에 복사하는 루프 종료 후 반드시 넣어야 하는 문장은?",
+     "prompt": "이건 어때? 문자열에서 공백을 제거해 dst에 복사하는 루프 종료 후 반드시 넣어야 하는 문장은?",
      "quiz_id": "q5_2",
      "code": "",
      "choices": [
@@ -772,18 +816,22 @@
      ],
      "answer_index": 1,
      "explanation": "새 문자열 끝에는 반드시 널문자 dst[j] = '\\0'; 를 넣어야 문자열로 정상 출력돼요!",
-     "react_correct": "우와, 단번에 맞혔어! 다음 단원도 이 기세로 가자 ♡",
-     "react_wrong": "아깝다! 그래도 지금 원리를 짚고 넘어가면 시험장에서는 절대 안 헷갈릴 거야."
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
     }
-   ]
+   ],
+   "source": "참고: C익스프레스 · 강의자료 11주차"
   },
   {
    "id": "c_ch6",
    "lang": "C",
    "short": "Ch.5 구조체·union·enum",
-   "title": "Ch.5 구조체 · 공용체(union) · 열거형(enum) · typedef (C익스프레스 13장 · 12주차)",
-   "subtitle": "점(.) vs 화살표(->) 헷갈림 완전 종결! 구조체 배열·함수·블랙잭까지 정리해요.",
-   "tip": "일반 구조체는 s.id, 구조체 포인터는 p->id (== (*p).id)! 정의 끝 세미콜론 ; 잊지 말라냥!",
+   "title": "Ch.5 구조체 · 공용체(union) · 열거형(enum) · typedef (12주차)",
+   "subtitle": "점(.)과 화살표(->)의 구분, 구조체 배열과 함수 전달, union·enum·typedef까지.",
+   "tip": "구조체는 s.id, 구조체 포인터는 p->id! 정의 끝 세미콜론!",
    "simulators": [
     {
      "id": "c_union_bj",
@@ -794,7 +842,7 @@
     {
      "index": 0,
      "title": "1. 구조체 핵심 규칙 & . vs -> 완벽 구분",
-     "badge": "19강",
+     "badge": "12주차",
      "warn": true,
      "body_bbcode": "[b][color=#f8fafc][X] 단골 실수[/color][/b]\n\n          • [color=#34d399]struct S { int id; }[/color] ([color=#34d399];[/color] 빠짐)\n\n          • [color=#34d399]*p.id = 10;[/color] ([color=#34d399].[/color]이 [color=#34d399]*[/color]보다 먼저!)\n\n          • [color=#34d399]if (s1 == s2)[/color] (컴파일 오류!)\n\n          • [color=#34d399]scanf(\"%s\", &s.name);[/color] (배열에 & X)\n\n          [b][color=#f8fafc][O] 정답 문법[/color][/b]\n\n          • [color=#34d399]typedef struct { int id; char name[20]; } S;[/color]\n\n          • [color=#34d399]p->id = 10;[/color] ≡ [color=#34d399](*p).id = 10;[/color]\n\n          • [color=#34d399]s2 = s1;[/color] (대입은 내부 배열까지 복사!)\n\n          • [color=#34d399]scanf(\"%d %19s\", &s.id, s.name);[/color]",
      "code": ""
@@ -802,15 +850,15 @@
     {
      "index": 1,
      "title": "2. 구조체 배열 & 함수 전달 3대 패턴",
-     "badge": "20강",
+     "badge": "12주차",
      "warn": false,
-     "body_bbcode": "typedef struct { int id; char name[20]; double grade; } Student;\nStudent list[3];\nfor (int i = 0; i < 3; i++)\n  scanf(\"%d %19s %lf\", &list[i].id, list[i].name, &list[i].grade);\n\nvoid f(Student s)  { s.id = 2; }   // 복사본 수정 → 원본 불변!\nvoid g(Student *p) { p->id = 3; }  // 포인터 전달 → 원본 변경!",
+     "body_bbcode": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
      "code": "typedef struct { int id; char name[20]; double grade; } Student;\nStudent list[3];\nfor (int i = 0; i < 3; i++)\n  scanf(\"%d %19s %lf\", &list[i].id, list[i].name, &list[i].grade);\n\nvoid f(Student s)  { s.id = 2; }   // 복사본 수정 → 원본 불변!\nvoid g(Student *p) { p->id = 3; }  // 포인터 전달 → 원본 변경!"
     },
     {
      "index": 2,
      "title": "3. union · enum · typedef 핵심 요약",
-     "badge": "20강",
+     "badge": "12주차",
      "warn": false,
      "body_bbcode": "• [b][color=#f8fafc][color=#34d399]union[/color] (공용체)[/color][/b]: 멤버들이 메모리 공유(크기 = 가장 큰 멤버 이상). 타입 필드([color=#34d399]int type[/color])와 함께 [color=#34d399]struct[/color]로 묶어 [color=#34d399]switch[/color] 분기!\n\n          • [b][color=#f8fafc][color=#34d399]enum[/color] (열거형)[/color][/b]: [color=#34d399]enum E { A, B = 5, C, D = 5, F };[/color] → [b][color=#f8fafc][color=#34d399]0 5 6 5 6[/color][/color][/b]! (첫 생략 0, 이후 바로 앞+1)\n\n          • [b][color=#f8fafc][color=#34d399]typedef[/color][/color][/b]: 별명 붙이기 ([color=#34d399]typedef float VECTOR[2];[/color]처럼 배열도 가능!).",
      "code": ""
@@ -839,7 +887,7 @@
      "answer_index": 3,
      "answer_text": "*p.id",
      "explanation": "점(.) 연산자가 간접참조(*)보다 우선순위가 높아서 *p.id는 *(p.id)로 해석되어 컴파일 오류예요! 반드시 (*p).id 또는 p->id!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -856,7 +904,7 @@
      "answer_index": 0,
      "answer_text": "0, 6, 6",
      "explanation": "enum은 첫 생략값이 0, 지정 후 생략값은 바로 앞 값+1이며 같은 값 중복도 허용돼요! A=0, B=5, C=6, D=5, F=6!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -873,7 +921,7 @@
      "answer_index": 1,
      "answer_text": "Kim Lim",
      "explanation": "배열 단독은 대입이 안 되지만, 구조체 대입(b = a)은 내부 char 배열 멤버까지 통째로 독립 복사돼요! 그래서 a는 Kim, b는 Lim!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     }
    ],
@@ -881,35 +929,38 @@
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
-     "mood": "default",
-     "text": "배열은 같은 타입만 묶었지만, [b][color=#f8fafc]구조체([color=#34d399]struct[/color])[/color][/b]는 학번([color=#34d399]int[/color])+이름([color=#34d399]char[][/color])+성적([color=#34d399]double[/color])처럼 [b][color=#f8fafc]서로 다른 타입을 한 세트[/color][/b]로 묶어주는 거예요!",
+     "mood": "happy",
+     "text": "배열은 같은 타입만 묶었지? [b][color=#f8fafc]구조체[/color][/b]는 학번(int), 이름(char[]), 성적(double)처럼 다른 타입을 한 세트로 묶어.",
      "card_title": "1. 구조체 핵심 규칙 & . vs -> 완벽 구분",
      "card_body": "[b][color=#f8fafc][X] 단골 실수[/color][/b]\n\n          • [color=#34d399]struct S { int id; }[/color] ([color=#34d399];[/color] 빠짐)\n\n          • [color=#34d399]*p.id = 10;[/color] ([color=#34d399].[/color]이 [color=#34d399]*[/color]보다 먼저!)\n\n          • [color=#34d399]if (s1 == s2)[/color] (컴파일 오류!)\n\n          • [color=#34d399]scanf(\"%s\", &s.name);[/color] (배열에 & X)\n\n          [b][color=#f8fafc][O] 정답 문법[/color][/b]\n\n          • [color=#34d399]typedef struct { int id; char name[20]; } S;[/color]\n\n          • [color=#34d399]p->id = 10;[/color] ≡ [color=#34d399](*p).id = 10;[/color]\n\n          • [color=#34d399]s2 = s1;[/color] (대입은 내부 배열까지 복사!)\n\n          • [color=#34d399]scanf(\"%d %19s\", &s.id, s.name);[/color]",
-     "code": ""
+     "code": "",
+     "expr": "soft_smile"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "error",
-     "text": "[b][color=#fb7185]선배님 주의 포인트 3연타!![/color][/b] ① 구조체 정의 끝엔 꼭 [b][color=#f8fafc]세미콜론 [color=#34d399]};[/color][/color][/b]! ② 포인터로 멤버 접근할 때 [color=#34d399]*p.id[/color]는 [b][color=#f8fafc]오류[/color][/b](점 [color=#34d399].[/color]이 [color=#34d399]*[/color]보다 우선!) → 꼭 [b][color=#f8fafc][color=#34d399]p->id[/color][/color][/b] 또는 [b][color=#f8fafc][color=#34d399](*p).id[/color][/color][/b]! ③ [color=#34d399]s2 = s1[/color](대입)은 되지만 [b][color=#f8fafc][color=#34d399]s1 == s2[/color](비교)는 컴파일 오류[/color][/b]!",
+     "text": "주의 3연타! ① 정의 끝 [color=#34d399]};[/color] ② 포인터로는 [color=#34d399]p->id[/color] 또는 [color=#34d399](*p).id[/color] ([color=#34d399]*p.id[/color]는 오류) ③ 대입 [color=#34d399]s2 = s1[/color]은 되지만 비교 [color=#34d399]s1 == s2[/color]는 오류!",
      "card_title": "1. 구조체 핵심 규칙 & . vs -> 완벽 구분",
      "card_body": "[b][color=#f8fafc][X] 단골 실수[/color][/b]\n\n          • [color=#34d399]struct S { int id; }[/color] ([color=#34d399];[/color] 빠짐)\n\n          • [color=#34d399]*p.id = 10;[/color] ([color=#34d399].[/color]이 [color=#34d399]*[/color]보다 먼저!)\n\n          • [color=#34d399]if (s1 == s2)[/color] (컴파일 오류!)\n\n          • [color=#34d399]scanf(\"%s\", &s.name);[/color] (배열에 & X)\n\n          [b][color=#f8fafc][O] 정답 문법[/color][/b]\n\n          • [color=#34d399]typedef struct { int id; char name[20]; } S;[/color]\n\n          • [color=#34d399]p->id = 10;[/color] ≡ [color=#34d399](*p).id = 10;[/color]\n\n          • [color=#34d399]s2 = s1;[/color] (대입은 내부 배열까지 복사!)\n\n          • [color=#34d399]scanf(\"%d %19s\", &s.id, s.name);[/color]",
-     "code": ""
+     "code": "",
+     "expr": "shocked"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "text": "구조체도 함수에 그냥 넘기면 [b][color=#f8fafc]값 복사[/color][/b]라서 원본이 안 바뀌어요! 원본을 바꾸려면 [color=#34d399]void edit(Student *p)[/color]로 포인터를 받고 [color=#34d399]edit(&s)[/color]로 호출, 읽기만 할 땐 [color=#34d399]const Student *p[/color]가 깔끔해요!",
+     "text": "구조체도 그냥 넘기면 값 복사라 원본이 안 바뀌어. 바꾸려면 [color=#34d399]Student *p[/color]로 받고 [color=#34d399]&s[/color]로 호출해.",
      "card_title": "2. 구조체 배열 & 함수 전달 3대 패턴",
-     "card_body": "typedef struct { int id; char name[20]; double grade; } Student;\nStudent list[3];\nfor (int i = 0; i < 3; i++)\n  scanf(\"%d %19s %lf\", &list[i].id, list[i].name, &list[i].grade);\n\nvoid f(Student s)  { s.id = 2; }   // 복사본 수정 → 원본 불변!\nvoid g(Student *p) { p->id = 3; }  // 포인터 전달 → 원본 변경!",
-     "code": "typedef struct { int id; char name[20]; double grade; } Student;\nStudent list[3];\nfor (int i = 0; i < 3; i++)\n  scanf(\"%d %19s %lf\", &list[i].id, list[i].name, &list[i].grade);\n\nvoid f(Student s)  { s.id = 2; }   // 복사본 수정 → 원본 불변!\nvoid g(Student *p) { p->id = 3; }  // 포인터 전달 → 원본 변경!"
+     "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "typedef struct { int id; char name[20]; double grade; } Student;\nStudent list[3];\nfor (int i = 0; i < 3; i++)\n  scanf(\"%d %19s %lf\", &list[i].id, list[i].name, &list[i].grade);\n\nvoid f(Student s)  { s.id = 2; }   // 복사본 수정 → 원본 불변!\nvoid g(Student *p) { p->id = 3; }  // 포인터 전달 → 원본 변경!",
+     "expr": "focus"
     },
     {
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "잠깐, 방금 배운 거 바로 확인해 볼까? Student *p = &s; 일 때 s의 멤버 id에 접근하는 올바른 방법이 아닌 것은?",
+     "prompt": "바로 확인해 보자! Student *p = &s; 일 때 s의 멤버 id에 접근하는 올바른 방법이 아닌 것은?",
      "quiz_id": "q6_1",
      "code": "",
      "choices": [
@@ -920,32 +971,37 @@
      ],
      "answer_index": 3,
      "explanation": "점(.) 연산자가 간접참조(*)보다 우선순위가 높아서 *p.id는 *(p.id)로 해석되어 컴파일 오류예요! 반드시 (*p).id 또는 p->id!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
-     "mood": "default",
-     "text": "20강 세트 메뉴 3개! [b][color=#f8fafc][color=#34d399]union[/color][/color][/b]은 멤버들이 [b][color=#f8fafc]같은 메모리 칸을 공유[/color][/b]해서 하나에 쓰면 나머지가 덮어씌워져요. [b][color=#f8fafc][color=#34d399]enum[/color][/color][/b]은 첫 생략값이 [b][color=#f8fafc]0[/color][/b], 다음 생략값은 [b][color=#f8fafc]바로 앞 값 + 1[/color][/b]! [b][color=#f8fafc][color=#34d399]typedef[/color][/color][/b]는 자료형 별명 붙이기!",
+     "mood": "explain",
+     "text": "[b][color=#f8fafc]union[/color][/b]은 멤버들이 같은 메모리를 공유해서 하나에 쓰면 나머지가 덮어써져. [b][color=#f8fafc]enum[/color][/b]은 생략하면 0부터, 그다음은 앞 값 + 1. [b][color=#f8fafc]typedef[/color][/b]는 별명!",
      "card_title": "3. union · enum · typedef 핵심 요약",
      "card_body": "• [b][color=#f8fafc][color=#34d399]union[/color] (공용체)[/color][/b]: 멤버들이 메모리 공유(크기 = 가장 큰 멤버 이상). 타입 필드([color=#34d399]int type[/color])와 함께 [color=#34d399]struct[/color]로 묶어 [color=#34d399]switch[/color] 분기!\n\n          • [b][color=#f8fafc][color=#34d399]enum[/color] (열거형)[/color][/b]: [color=#34d399]enum E { A, B = 5, C, D = 5, F };[/color] → [b][color=#f8fafc][color=#34d399]0 5 6 5 6[/color][/color][/b]! (첫 생략 0, 이후 바로 앞+1)\n\n          • [b][color=#f8fafc][color=#34d399]typedef[/color][/color][/b]: 별명 붙이기 ([color=#34d399]typedef float VECTOR[2];[/color]처럼 배열도 가능!).",
-     "code": ""
+     "code": "",
+     "expr": "thinking"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "happy",
-     "text": "12주차 실습에 나온 [b][color=#f8fafc]복소수 사칙연산[/color][/b]과 [b][color=#f8fafc]블랙잭 52장 카드[/color][/b]도 구조체 대표 문제예요! [b][color=#f8fafc][◈ 라이브 시뮬레이터][/color][/b]에서 [color=#34d399].[/color] vs [color=#34d399]->[/color], [color=#34d399]union[/color] 덮어쓰기, 블랙잭 점수 계산을 직접 돌려보세요 ♡",
+     "text": "실습에 나온 복소수 계산과 블랙잭 카드도 구조체 대표 문제야. '실습하러 가기'에서 직접 돌려 봐 ♡",
      "card_title": "4. 12주차 실습 핵심 (복소수 · 블랙잭)",
      "card_body": "• [b][color=#f8fafc]복소수 곱[/color][/b]: [color=#34d399](a+bi)(c+di) = (ac-bd) + (ad+bc)i[/color]\n\n          • [b][color=#f8fafc]블랙잭 2장 점수[/color][/b]: J/Q/K→10점, A(1)→11점, 합>21이고 A 있으면 -10점! (A+A=[b][color=#f8fafc]12[/color][/b], A+K=[b][color=#f8fafc]21[/color][/b])",
-     "code": ""
+     "code": "",
+     "expr": "wink"
     },
     {
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "마지막 확인 퀴즈 하나만 더 맞혀 봐! enum E { A, B = 5, C, D = 5, F }; 일 때 A, C, F의 값은?",
+     "prompt": "이건 어때? enum E { A, B = 5, C, D = 5, F }; 일 때 A, C, F의 값은?",
      "quiz_id": "q6_2",
      "code": "",
      "choices": [
@@ -956,18 +1012,22 @@
      ],
      "answer_index": 0,
      "explanation": "enum은 첫 생략값이 0, 지정 후 생략값은 바로 앞 값+1이며 같은 값 중복도 허용돼요! A=0, B=5, C=6, D=5, F=6!",
-     "react_correct": "우와, 단번에 맞혔어! 다음 단원도 이 기세로 가자 ♡",
-     "react_wrong": "아깝다! 그래도 지금 원리를 짚고 넘어가면 시험장에서는 절대 안 헷갈릴 거야."
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
     }
-   ]
+   ],
+   "source": "참고: C익스프레스 · 강의자료 12주차"
   },
   {
    "id": "c_ch7",
    "lang": "C",
    "short": "Ch.6 텍스트 파일",
-   "title": "Ch.6 텍스트 파일 입출력: fopen 모드 · EOF · while(!feof) 함정 (C익스프레스 16장 · 13주차)",
-   "subtitle": "열기→NULL검사→읽기/쓰기→닫기 4단계 공식과 가장 악명 높은 !feof 함정을 끝내요!",
-   "tip": "while(!feof(fp)) 쓰면 마지막 줄이 2번 나온다냥! fgetc는 반드시 int다냥!",
+   "title": "Ch.6 텍스트 파일 입출력: fopen 모드 · EOF · while(!feof) 함정 (13주차)",
+   "subtitle": "열기 → NULL 검사 → 읽기/쓰기 → 닫기 공식과 악명 높은 !feof 함정을 끝내요.",
+   "tip": "while(!feof(fp))는 마지막 값이 두 번! fgetc는 int로!",
    "simulators": [
     {
      "id": "c_feof",
@@ -978,7 +1038,7 @@
     {
      "index": 0,
      "title": "1. fopen 모드표 & 4단계 필수 공식",
-     "badge": "21강",
+     "badge": "13주차",
      "warn": false,
      "body_bbcode": "| 모드 | 기능 | 파일 있을 때 | 파일 없을 때\n\n           | [color=#34d399]\"r\"[/color] / [color=#34d399]\"r+\"[/color] | 읽기 / 읽기·쓰기 | 보존 | [b][color=#f8fafc]열기 실패 (NULL)[/color][/b]\n\n           | [color=#34d399]\"w\"[/color] / [color=#34d399]\"w+\"[/color] | 쓰기 / 읽기·쓰기 | [b][color=#f8fafc]기존 삭제(0B)[/color][/b] | 새 파일 생성\n\n           | [color=#34d399]\"a\"[/color] / [color=#34d399]\"a+\"[/color] | 추가 / 읽기·추가 | 보존, [b][color=#f8fafc]항상 끝 쓰기[/color][/b] | 새 파일 생성",
      "code": ""
@@ -988,7 +1048,7 @@
      "title": "2. 끝까지 읽기 3대 만점 정석 템플릿",
      "badge": "손코딩 핵심",
      "warn": false,
-     "body_bbcode": "// [A] 문자 단위 (반드시 int c!)\nint c;\nwhile ((c = fgetc(fp)) != EOF) putchar(c);\n\n// [B] 한 줄 단위 (복사 & 단어 검색, 최대 n-1자 + '\\0', '\\n' 보존!)\nchar buf[256];\nwhile (fgets(buf, sizeof(buf), fp) != NULL) fputs(buf, out);\n\n// [C] 서식 단위 (성적 집계 — 반환값 == 읽을 항목 개수!)\nwhile (fscanf(fp, \"%d %19s %lf\", &id, name, &score) == 3) { sum += score; cnt++; }",
+     "body_bbcode": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
      "code": "// [A] 문자 단위 (반드시 int c!)\nint c;\nwhile ((c = fgetc(fp)) != EOF) putchar(c);\n\n// [B] 한 줄 단위 (복사 & 단어 검색, 최대 n-1자 + '\\0', '\\n' 보존!)\nchar buf[256];\nwhile (fgets(buf, sizeof(buf), fp) != NULL) fputs(buf, out);\n\n// [C] 서식 단위 (성적 집계 — 반환값 == 읽을 항목 개수!)\nwhile (fscanf(fp, \"%d %19s %lf\", &id, name, &score) == 3) { sum += score; cnt++; }"
     },
     {
@@ -1015,7 +1075,7 @@
      "answer_index": 1,
      "answer_text": "[ABC][D\\n][E]",
      "explanation": "fgets(b, 4, fp)는 널문자 자리 1칸을 빼고 최대 3자만 읽으며, 줄바꿈(\\n)을 만나면 포함하고 멈춰요! 그래서 [ABC] → [D\\n] → [E]!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -1032,7 +1092,7 @@
      "answer_index": 1,
      "answer_text": "int",
      "explanation": "정상 바이트(0~255)와 음수 상수 EOF(-1)를 구분하려면 반드시 int형 변수에 받아야 해요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -1049,7 +1109,7 @@
      "answer_index": 2,
      "answer_text": "ABX",
      "explanation": "추가 모드(\"a\", \"a+\")에서는 fseek으로 커서를 앞으로 옮겨도 모든 쓰기 연산은 무조건 파일 맨 끝에 덧붙여져요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     }
    ],
@@ -1057,35 +1117,38 @@
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
-     "mood": "default",
-     "text": "파일 입출력은 딱 [b][color=#f8fafc]4단계 공식[/color][/b]만 외우면 80% 끝나요! ① [color=#34d399]fopen[/color]으로 열고 → ② [color=#34d399]if (fp == NULL) return 1;[/color] 검사하고 → ③ 읽고/쓰고 → ④ [color=#34d399]fclose(fp)[/color]로 닫기!",
+     "mood": "explain",
+     "text": "파일 입출력은 4단계 공식! ① [color=#34d399]fopen[/color] ② [color=#34d399]if (fp == NULL)[/color] 검사 ③ 읽기/쓰기 ④ [color=#34d399]fclose[/color]. 이것만으로 반은 끝이야.",
      "card_title": "1. fopen 모드표 & 4단계 필수 공식",
      "card_body": "| 모드 | 기능 | 파일 있을 때 | 파일 없을 때\n\n           | [color=#34d399]\"r\"[/color] / [color=#34d399]\"r+\"[/color] | 읽기 / 읽기·쓰기 | 보존 | [b][color=#f8fafc]열기 실패 (NULL)[/color][/b]\n\n           | [color=#34d399]\"w\"[/color] / [color=#34d399]\"w+\"[/color] | 쓰기 / 읽기·쓰기 | [b][color=#f8fafc]기존 삭제(0B)[/color][/b] | 새 파일 생성\n\n           | [color=#34d399]\"a\"[/color] / [color=#34d399]\"a+\"[/color] | 추가 / 읽기·추가 | 보존, [b][color=#f8fafc]항상 끝 쓰기[/color][/b] | 새 파일 생성",
-     "code": ""
+     "code": "",
+     "expr": "determined"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "text": "모드 3형제! [color=#34d399]\"r\"[/color]은 읽기(파일 없으면 [b][color=#f8fafc]NULL 실패[/color][/b]), [color=#34d399]\"w\"[/color]는 새로 쓰기(기존 내용 [b][color=#f8fafc]0바이트 삭제![/color][/b]), [color=#34d399]\"a\"[/color]는 뒤에 덧붙이기([color=#34d399]fseek[/color]해도 쓰기는 [b][color=#f8fafc]무조건 끝[/color][/b]!).",
+     "text": "모드 3형제! [color=#34d399]\"r\"[/color]은 읽기(없으면 NULL), [color=#34d399]\"w\"[/color]는 새로 쓰기(기존 내용 삭제!), [color=#34d399]\"a\"[/color]는 뒤에 덧붙이기.",
      "card_title": "1. fopen 모드표 & 4단계 필수 공식",
      "card_body": "| 모드 | 기능 | 파일 있을 때 | 파일 없을 때\n\n           | [color=#34d399]\"r\"[/color] / [color=#34d399]\"r+\"[/color] | 읽기 / 읽기·쓰기 | 보존 | [b][color=#f8fafc]열기 실패 (NULL)[/color][/b]\n\n           | [color=#34d399]\"w\"[/color] / [color=#34d399]\"w+\"[/color] | 쓰기 / 읽기·쓰기 | [b][color=#f8fafc]기존 삭제(0B)[/color][/b] | 새 파일 생성\n\n           | [color=#34d399]\"a\"[/color] / [color=#34d399]\"a+\"[/color] | 추가 / 읽기·추가 | 보존, [b][color=#f8fafc]항상 끝 쓰기[/color][/b] | 새 파일 생성",
-     "code": ""
+     "code": "",
+     "expr": "focus"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "error",
-     "text": "[b][color=#fb7185]파일 단원 초특급 함정 2개!![/color][/b] ① [color=#34d399]fgetc(fp)[/color] 반환값은 반드시 [b][color=#f8fafc][color=#34d399]int c[/color][/color][/b]로 받기([color=#34d399]char[/color]면 0xFF랑 EOF(-1)가 충돌!). ② [b][color=#f8fafc][color=#34d399]while (!feof(fp))[/color] 절대 쓰지 마세요!![/color][/b]",
+     "text": "초특급 함정 둘! ① [color=#34d399]fgetc[/color] 반환값은 꼭 [b][color=#f8fafc]int[/color][/b]로 받기 ② [color=#34d399]while (!feof(fp))[/color]는 쓰지 말기!",
      "card_title": "2. 끝까지 읽기 3대 만점 정석 템플릿",
-     "card_body": "// [A] 문자 단위 (반드시 int c!)\nint c;\nwhile ((c = fgetc(fp)) != EOF) putchar(c);\n\n// [B] 한 줄 단위 (복사 & 단어 검색, 최대 n-1자 + '\\0', '\\n' 보존!)\nchar buf[256];\nwhile (fgets(buf, sizeof(buf), fp) != NULL) fputs(buf, out);\n\n// [C] 서식 단위 (성적 집계 — 반환값 == 읽을 항목 개수!)\nwhile (fscanf(fp, \"%d %19s %lf\", &id, name, &score) == 3) { sum += score; cnt++; }",
-     "code": "// [A] 문자 단위 (반드시 int c!)\nint c;\nwhile ((c = fgetc(fp)) != EOF) putchar(c);\n\n// [B] 한 줄 단위 (복사 & 단어 검색, 최대 n-1자 + '\\0', '\\n' 보존!)\nchar buf[256];\nwhile (fgets(buf, sizeof(buf), fp) != NULL) fputs(buf, out);\n\n// [C] 서식 단위 (성적 집계 — 반환값 == 읽을 항목 개수!)\nwhile (fscanf(fp, \"%d %19s %lf\", &id, name, &score) == 3) { sum += score; cnt++; }"
+     "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "// [A] 문자 단위 (반드시 int c!)\nint c;\nwhile ((c = fgetc(fp)) != EOF) putchar(c);\n\n// [B] 한 줄 단위 (복사 & 단어 검색, 최대 n-1자 + '\\0', '\\n' 보존!)\nchar buf[256];\nwhile (fgets(buf, sizeof(buf), fp) != NULL) fputs(buf, out);\n\n// [C] 서식 단위 (성적 집계 — 반환값 == 읽을 항목 개수!)\nwhile (fscanf(fp, \"%d %19s %lf\", &id, name, &score) == 3) { sum += score; cnt++; }",
+     "expr": "panic"
     },
     {
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "잠깐, 방금 배운 거 바로 확인해 볼까? 파일 내용이 \"ABCD\\nE\"일 때 char b[4]; while(fgets(b, 4, fp)) printf(\"[%s]\", b); 의 출력은?",
+     "prompt": "바로 확인해 보자! 파일 내용이 \"ABCD\\nE\"일 때 char b[4]; while(fgets(b, 4, fp)) printf(\"[%s]\", b); 의 출력은?",
      "quiz_id": "q7_1",
      "code": "",
      "choices": [
@@ -1096,32 +1159,37 @@
      ],
      "answer_index": 1,
      "explanation": "fgets(b, 4, fp)는 널문자 자리 1칸을 빼고 최대 3자만 읽으며, 줄바꿈(\\n)을 만나면 포함하고 멈춰요! 그래서 [ABC] → [D\\n] → [E]!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "error",
-     "text": "왜냐고요? 파일 끝이 [color=#34d399]10 30\\n[/color]처럼 개행으로 끝나면, 30을 읽은 직후엔 아직 EOF가 안 켜져서 루프에 [b][color=#f8fafc]한 번 더 들어가 30을 2번 출력[/color][/b]해 버려요! 대신 [b][color=#f8fafc][color=#34d399]while (fscanf(...) == 3)[/color][/color][/b]이나 [b][color=#f8fafc][color=#34d399]while (fgets(...) != NULL)[/color][/color][/b]이 만점 정석!",
+     "text": "왜냐면, 파일이 [color=#34d399]10 30\\n[/color]처럼 줄바꿈으로 끝나면 30을 읽은 직후엔 아직 EOF가 아니라서 한 번 더 돌고 30을 두 번 찍어. 읽기 함수의 반환값으로 검사하는 게 정석이야.",
      "card_title": "3. fgets 분할 & while(!feof) 함정 요약",
      "card_body": "• [b][color=#f8fafc]fgets(b, 4, fp)[/color][/b]에 [color=#34d399]ABCD\\nE[/color] 입력 → 최대 3자씩 읽어서 [color=#34d399][ABC][D\\n][E][/color]!\n\n          • [b][color=#f8fafc]while(!feof(fp))[/color][/b]에 [color=#34d399]10 30\\n[/color] 입력 → [color=#34d399]10 30 30[/color] (30 중복 출력! 끝 개행 없으면 [color=#34d399]10 30[/color])\n\n          • [b][color=#f8fafc]\"a+\" + fseek(0, SEEK_SET)[/color][/b] 후 쓰기 → 추가 모드라 무시하고 [b][color=#f8fafc]파일 끝[/color][/b]에 기록!",
-     "code": ""
+     "code": "",
+     "expr": "puzzled"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "happy",
-     "text": "백문이 불여일견! [b][color=#f8fafc][◈ 라이브 시뮬레이터][/color][/b]에서 [color=#34d399]fgets(b, 4, fp)[/color] 분할과 [color=#34d399]while(!feof)[/color] 중복 출력 버그를 실시간으로 실행해 보세요 ♡",
+     "text": "'실습하러 가기'에서 fgets가 3글자씩 끊어 읽는 모습이랑 feof 중복 출력 버그를 직접 실행해 봐 ♡",
      "card_title": "3. fgets 분할 & while(!feof) 함정 요약",
      "card_body": "• [b][color=#f8fafc]fgets(b, 4, fp)[/color][/b]에 [color=#34d399]ABCD\\nE[/color] 입력 → 최대 3자씩 읽어서 [color=#34d399][ABC][D\\n][E][/color]!\n\n          • [b][color=#f8fafc]while(!feof(fp))[/color][/b]에 [color=#34d399]10 30\\n[/color] 입력 → [color=#34d399]10 30 30[/color] (30 중복 출력! 끝 개행 없으면 [color=#34d399]10 30[/color])\n\n          • [b][color=#f8fafc]\"a+\" + fseek(0, SEEK_SET)[/color][/b] 후 쓰기 → 추가 모드라 무시하고 [b][color=#f8fafc]파일 끝[/color][/b]에 기록!",
-     "code": ""
+     "code": "",
+     "expr": "wink"
     },
     {
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "마지막 확인 퀴즈 하나만 더 맞혀 봐! fgetc(fp)의 반환값을 저장할 변수 타입으로 올바른 것은?",
+     "prompt": "이건 어때? fgetc(fp)의 반환값을 저장할 변수 타입으로 올바른 것은?",
      "quiz_id": "q7_2",
      "code": "",
      "choices": [
@@ -1132,18 +1200,22 @@
      ],
      "answer_index": 1,
      "explanation": "정상 바이트(0~255)와 음수 상수 EOF(-1)를 구분하려면 반드시 int형 변수에 받아야 해요!",
-     "react_correct": "우와, 단번에 맞혔어! 다음 단원도 이 기세로 가자 ♡",
-     "react_wrong": "아깝다! 그래도 지금 원리를 짚고 넘어가면 시험장에서는 절대 안 헷갈릴 거야."
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
     }
-   ]
+   ],
+   "source": "참고: C익스프레스 · 강의자료 13주차"
   },
   {
    "id": "c_ch8",
    "lang": "C",
    "short": "Ch.7 이진파일·fseek",
-   "title": "Ch.7 이진 파일(fread/fwrite) & 임의 접근(fseek/ftell/rewind) (C익스프레스 16장 · 13주차)",
-   "subtitle": "초보자가 제일 낯선 이진 파일! 인자 순서와 커서 이동만 익히면 오히려 텍스트보다 쉬워요.",
-   "tip": "fread(어디에, 1개크기, 몇개, fp) — fp가 맨 끝이고 반환값은 항목 수다냥!",
+   "title": "Ch.7 이진 파일(fread/fwrite) & 임의 접근(fseek/ftell/rewind) (13주차)",
+   "subtitle": "fread/fwrite 인자 순서와 반환값, fseek/ftell/rewind로 커서 다루기.",
+   "tip": "fread(어디에, 크기, 개수, fp)! 반환값은 항목 수!",
    "simulators": [
     {
      "id": "c_fseek",
@@ -1154,7 +1226,7 @@
     {
      "index": 0,
      "title": "1. fread / fwrite / fseek / ftell / rewind 핵심표",
-     "badge": "22강",
+     "badge": "13주차",
      "warn": false,
      "body_bbcode": "| 함수 | 핵심 포인트\n\n           | [color=#34d399]fread(buf, sz, cnt, fp)[/color] | 읽은 [b][color=#f8fafc]완전한 항목 수[/color][/b] 반환 ([color=#34d399]sz==1[/color]일 때만 바이트 수)\n\n           | [color=#34d399]fwrite(buf, sz, cnt, fp)[/color] | 쓴 항목 수 반환 (이미지 복사 시 마지막 조각 [color=#34d399]n[/color]만 쓰기!)\n\n           | [color=#34d399]fseek(fp, off, origin)[/color] | 성공 [b][color=#f8fafc]0[/color][/b]. [color=#34d399]SEEK_SET[/color](처음)/[color=#34d399]SEEK_CUR[/color](현재)/[color=#34d399]SEEK_END[/color](끝)\n\n           | [color=#34d399]ftell(fp)[/color] / [color=#34d399]rewind(fp)[/color] | 현재 바이트 위치(실패 -1L) / 처음으로 이동 + EOF·오류 리셋",
      "code": ""
@@ -1164,13 +1236,13 @@
      "title": "2. 이진 저장·읽기·이미지 복사·레코드 수정 완성 코드",
      "badge": "손코딩 핵심",
      "warn": false,
-     "body_bbcode": "// ① 구조체 1개씩 끝까지 읽기 (\"rb\")\nStudent s;\nwhile (fread(&s, sizeof(s), 1, fp) == 1) printf(\"%d %s\\n\", s.id, s.name);\n\n// ② 이미지(바이너리) 복사 — 마지막 조각 n바이트만 쓰기!\nwhile ((n = fread(buf, 1, sizeof(buf), in)) > 0) fwrite(buf, 1, n, out);\n\n// ③ i번째 레코드 제자리 수정 (\"r+b\", 0-based!)\nfseek(fp, (long)(i * sizeof(Student)), SEEK_SET);\nfwrite(&updated, sizeof(Student), 1, fp);",
+     "body_bbcode": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
      "code": "// ① 구조체 1개씩 끝까지 읽기 (\"rb\")\nStudent s;\nwhile (fread(&s, sizeof(s), 1, fp) == 1) printf(\"%d %s\\n\", s.id, s.name);\n\n// ② 이미지(바이너리) 복사 — 마지막 조각 n바이트만 쓰기!\nwhile ((n = fread(buf, 1, sizeof(buf), in)) > 0) fwrite(buf, 1, n, out);\n\n// ③ i번째 레코드 제자리 수정 (\"r+b\", 0-based!)\nfseek(fp, (long)(i * sizeof(Student)), SEEK_SET);\nfwrite(&updated, sizeof(Student), 1, fp);"
     },
     {
      "index": 2,
-     "title": "3. 교안 특수 예제: RLE 압축 & XOR 암호화",
-     "badge": "22강",
+     "title": "3. 응용 예제: RLE 압축 & XOR 암호화",
+     "badge": "13주차",
      "warn": false,
      "body_bbcode": "• [b][color=#f8fafc]파일 크기 구하기[/color][/b]: [color=#34d399]fseek(fp, 0, SEEK_END); long sz = ftell(fp); rewind(fp);[/color]\n\n          • [b][color=#f8fafc]RLE 압축[/color][/b]: [color=#34d399]aaaaaacccccyxx[/color] → [b][color=#f8fafc][color=#34d399]6a5c1y2x[/color][/color][/b] (문자 바뀔 때 + EOF에 마지막 묶음 출력!)\n\n          • [b][color=#f8fafc]XOR 암호화[/color][/b]: [color=#34d399]buf[i] ^= key[i % 10];[/color] (같은 키로 2번 실행 시 복호화)",
      "code": ""
@@ -1191,7 +1263,7 @@
      "answer_index": 2,
      "answer_text": "1",
      "explanation": "4바이트 단위 항목을 2개 요청했지만 6바이트에는 완전한 4바이트 항목이 1개뿐이라 반환값은 1이에요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -1208,7 +1280,7 @@
      "answer_index": 0,
      "answer_text": "'Y', 25",
      "explanation": "길이 26에서 끝-2는 인덱스 24('Y')! fgetc로 'Y'를 읽으면 커서가 1칸 전진해 ftell은 25가 됩니다!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -1225,7 +1297,7 @@
      "answer_index": 2,
      "answer_text": "\"r+b\"",
      "explanation": "\"w+b\"는 기존 파일을 0바이트로 지워버리고, \"a+b\"는 끝에만 추가돼요! 제자리 수정은 반드시 \"r+b\"!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     }
    ],
@@ -1233,35 +1305,38 @@
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
-     "mood": "default",
-     "text": "선배님이 조금 낯설어 하시는 [b][color=#f8fafc]이진 파일(Binary File)[/color][/b]! 텍스트는 숫자를 글자로 바꿔 저장하지만, 이진 파일은 [b][color=#f8fafc]메모리 바이트 그대로[/color][/b] 통째로 꽂아 넣는 거예요. 모드에 꼭 [b][color=#f8fafc][color=#34d399]b[/color][/color][/b]([color=#34d399]\"wb\",\"rb\",\"r+b\"[/color])를 붙이세요!",
+     "mood": "explain",
+     "text": "[b][color=#f8fafc]이진 파일[/color][/b]은 숫자를 글자로 바꾸지 않고 메모리 바이트 그대로 저장해. 모드에 [color=#34d399]b[/color]를 붙여서 [color=#34d399]\"wb\"[/color], [color=#34d399]\"rb\"[/color], [color=#34d399]\"r+b\"[/color]!",
      "card_title": "1. fread / fwrite / fseek / ftell / rewind 핵심표",
      "card_body": "| 함수 | 핵심 포인트\n\n           | [color=#34d399]fread(buf, sz, cnt, fp)[/color] | 읽은 [b][color=#f8fafc]완전한 항목 수[/color][/b] 반환 ([color=#34d399]sz==1[/color]일 때만 바이트 수)\n\n           | [color=#34d399]fwrite(buf, sz, cnt, fp)[/color] | 쓴 항목 수 반환 (이미지 복사 시 마지막 조각 [color=#34d399]n[/color]만 쓰기!)\n\n           | [color=#34d399]fseek(fp, off, origin)[/color] | 성공 [b][color=#f8fafc]0[/color][/b]. [color=#34d399]SEEK_SET[/color](처음)/[color=#34d399]SEEK_CUR[/color](현재)/[color=#34d399]SEEK_END[/color](끝)\n\n           | [color=#34d399]ftell(fp)[/color] / [color=#34d399]rewind(fp)[/color] | 현재 바이트 위치(실패 -1L) / 처음으로 이동 + EOF·오류 리셋",
-     "code": ""
+     "code": "",
+     "expr": "soft_smile"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "text": "인자 순서 절대 암기 공식! [b][color=#f8fafc][color=#34d399]fread(어디에, 1개크기, 몇개, fp)[/color][/color][/b] — 파일 포인터 [color=#34d399]fp[/color]가 [b][color=#f8fafc]맨 마지막[/color][/b]이에요! 그리고 반환값은 바이트 수가 아니라 [b][color=#f8fafc]\"완전히 읽은 항목 개수\"[/color][/b]!",
+     "text": "인자 순서 공식! [color=#34d399]fread(어디에, 한 개 크기, 몇 개, fp)[/color] — fp가 맨 끝이야. 반환값은 바이트 수가 아니라 [b][color=#f8fafc]완전히 읽은 항목 수[/color][/b]!",
      "card_title": "2. 이진 저장·읽기·이미지 복사·레코드 수정 완성 코드",
-     "card_body": "// ① 구조체 1개씩 끝까지 읽기 (\"rb\")\nStudent s;\nwhile (fread(&s, sizeof(s), 1, fp) == 1) printf(\"%d %s\\n\", s.id, s.name);\n\n// ② 이미지(바이너리) 복사 — 마지막 조각 n바이트만 쓰기!\nwhile ((n = fread(buf, 1, sizeof(buf), in)) > 0) fwrite(buf, 1, n, out);\n\n// ③ i번째 레코드 제자리 수정 (\"r+b\", 0-based!)\nfseek(fp, (long)(i * sizeof(Student)), SEEK_SET);\nfwrite(&updated, sizeof(Student), 1, fp);",
-     "code": "// ① 구조체 1개씩 끝까지 읽기 (\"rb\")\nStudent s;\nwhile (fread(&s, sizeof(s), 1, fp) == 1) printf(\"%d %s\\n\", s.id, s.name);\n\n// ② 이미지(바이너리) 복사 — 마지막 조각 n바이트만 쓰기!\nwhile ((n = fread(buf, 1, sizeof(buf), in)) > 0) fwrite(buf, 1, n, out);\n\n// ③ i번째 레코드 제자리 수정 (\"r+b\", 0-based!)\nfseek(fp, (long)(i * sizeof(Student)), SEEK_SET);\nfwrite(&updated, sizeof(Student), 1, fp);"
+     "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "// ① 구조체 1개씩 끝까지 읽기 (\"rb\")\nStudent s;\nwhile (fread(&s, sizeof(s), 1, fp) == 1) printf(\"%d %s\\n\", s.id, s.name);\n\n// ② 이미지(바이너리) 복사 — 마지막 조각 n바이트만 쓰기!\nwhile ((n = fread(buf, 1, sizeof(buf), in)) > 0) fwrite(buf, 1, n, out);\n\n// ③ i번째 레코드 제자리 수정 (\"r+b\", 0-based!)\nfseek(fp, (long)(i * sizeof(Student)), SEEK_SET);\nfwrite(&updated, sizeof(Student), 1, fp);",
+     "expr": "focus"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "error",
-     "text": "[b][color=#fb7185]여기서 낚이면 안 돼요!![/color][/b] 파일 크기가 [b][color=#f8fafc]6바이트[/color][/b]인데 [color=#34d399]fread(b, 4, 2, fp)[/color](4바이트짜리 2개 요청)를 부르면? 4B 1개는 완전하고 남은 2B는 미완성이라 반환값은 [b][color=#f8fafc][color=#34d399]1[/color][/color][/b]!! 반면 [color=#34d399]fread(b, 1, 8, fp)[/color]는 [b][color=#f8fafc][color=#34d399]6[/color][/color][/b]!",
+     "text": "6바이트 파일에 [color=#34d399]fread(b, 4, 2, fp)[/color]를 부르면? 4바이트짜리 항목은 1개만 완전하니까 반환값은 1이야. [color=#34d399]fread(b, 1, 8, fp)[/color]라면 6!",
      "card_title": "2. 이진 저장·읽기·이미지 복사·레코드 수정 완성 코드",
-     "card_body": "// ① 구조체 1개씩 끝까지 읽기 (\"rb\")\nStudent s;\nwhile (fread(&s, sizeof(s), 1, fp) == 1) printf(\"%d %s\\n\", s.id, s.name);\n\n// ② 이미지(바이너리) 복사 — 마지막 조각 n바이트만 쓰기!\nwhile ((n = fread(buf, 1, sizeof(buf), in)) > 0) fwrite(buf, 1, n, out);\n\n// ③ i번째 레코드 제자리 수정 (\"r+b\", 0-based!)\nfseek(fp, (long)(i * sizeof(Student)), SEEK_SET);\nfwrite(&updated, sizeof(Student), 1, fp);",
-     "code": "// ① 구조체 1개씩 끝까지 읽기 (\"rb\")\nStudent s;\nwhile (fread(&s, sizeof(s), 1, fp) == 1) printf(\"%d %s\\n\", s.id, s.name);\n\n// ② 이미지(바이너리) 복사 — 마지막 조각 n바이트만 쓰기!\nwhile ((n = fread(buf, 1, sizeof(buf), in)) > 0) fwrite(buf, 1, n, out);\n\n// ③ i번째 레코드 제자리 수정 (\"r+b\", 0-based!)\nfseek(fp, (long)(i * sizeof(Student)), SEEK_SET);\nfwrite(&updated, sizeof(Student), 1, fp);"
+     "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "// ① 구조체 1개씩 끝까지 읽기 (\"rb\")\nStudent s;\nwhile (fread(&s, sizeof(s), 1, fp) == 1) printf(\"%d %s\\n\", s.id, s.name);\n\n// ② 이미지(바이너리) 복사 — 마지막 조각 n바이트만 쓰기!\nwhile ((n = fread(buf, 1, sizeof(buf), in)) > 0) fwrite(buf, 1, n, out);\n\n// ③ i번째 레코드 제자리 수정 (\"r+b\", 0-based!)\nfseek(fp, (long)(i * sizeof(Student)), SEEK_SET);\nfwrite(&updated, sizeof(Student), 1, fp);",
+     "expr": "shocked"
     },
     {
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "잠깐, 방금 배운 거 바로 확인해 볼까? 파일 크기가 6바이트일 때 unsigned char b[8]; size_t n = fread(b, 4, 2, fp); 의 반환값 n은?",
+     "prompt": "바로 확인해 보자! 파일 크기가 6바이트일 때 unsigned char b[8]; size_t n = fread(b, 4, 2, fp); 의 반환값 n은?",
      "quiz_id": "q8_1",
      "code": "",
      "choices": [
@@ -1272,32 +1347,37 @@
      ],
      "answer_index": 2,
      "explanation": "4바이트 단위 항목을 2개 요청했지만 6바이트에는 완전한 4바이트 항목이 1개뿐이라 반환값은 1이에요!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
-     "mood": "default",
-     "text": "[b][color=#f8fafc][color=#34d399]fseek(fp, 오프셋, 기준)[/color][/color][/b]은 파일 커서를 원하는 위치로 점프시켜요! 기준 3개: [color=#34d399]SEEK_SET[/color](처음, 0번=첫 글자), [color=#34d399]SEEK_CUR[/color](현재), [color=#34d399]SEEK_END[/color](끝, -1=마지막 글자)! [color=#34d399]rewind(fp)[/color]는 0번으로 이동 + [color=#34d399]feof[/color] 플래그도 리셋!",
-     "card_title": "3. 교안 특수 예제: RLE 압축 & XOR 암호화",
+     "mood": "explain",
+     "text": "[color=#34d399]fseek(fp, 오프셋, 기준)[/color]은 커서를 점프시켜. 기준은 [color=#34d399]SEEK_SET[/color](처음), [color=#34d399]SEEK_CUR[/color](현재), [color=#34d399]SEEK_END[/color](끝). [color=#34d399]rewind[/color]는 처음으로 돌아가!",
+     "card_title": "3. 응용 예제: RLE 압축 & XOR 암호화",
      "card_body": "• [b][color=#f8fafc]파일 크기 구하기[/color][/b]: [color=#34d399]fseek(fp, 0, SEEK_END); long sz = ftell(fp); rewind(fp);[/color]\n\n          • [b][color=#f8fafc]RLE 압축[/color][/b]: [color=#34d399]aaaaaacccccyxx[/color] → [b][color=#f8fafc][color=#34d399]6a5c1y2x[/color][/color][/b] (문자 바뀔 때 + EOF에 마지막 묶음 출력!)\n\n          • [b][color=#f8fafc]XOR 암호화[/color][/b]: [color=#34d399]buf[i] ^= key[i % 10];[/color] (같은 키로 2번 실행 시 복호화)",
-     "code": ""
+     "code": "",
+     "expr": "thinking"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "happy",
-     "text": "[b][color=#f8fafc][◈ 라이브 시뮬레이터][/color][/b]에서 [color=#34d399]A~Z[/color] 알파벳 파일 위에 커서를 직접 점프시켜 보세요! [color=#34d399]fseek[/color]랑 [color=#34d399]ftell[/color]이 한 방에 이해될 거예요 ♡",
-     "card_title": "3. 교안 특수 예제: RLE 압축 & XOR 암호화",
+     "text": "'실습하러 가기'에서 A~Z 파일 위로 커서를 직접 움직여 봐. fseek이랑 ftell이 한 번에 이해될 거야 ♡",
+     "card_title": "3. 응용 예제: RLE 압축 & XOR 암호화",
      "card_body": "• [b][color=#f8fafc]파일 크기 구하기[/color][/b]: [color=#34d399]fseek(fp, 0, SEEK_END); long sz = ftell(fp); rewind(fp);[/color]\n\n          • [b][color=#f8fafc]RLE 압축[/color][/b]: [color=#34d399]aaaaaacccccyxx[/color] → [b][color=#f8fafc][color=#34d399]6a5c1y2x[/color][/color][/b] (문자 바뀔 때 + EOF에 마지막 묶음 출력!)\n\n          • [b][color=#f8fafc]XOR 암호화[/color][/b]: [color=#34d399]buf[i] ^= key[i % 10];[/color] (같은 키로 2번 실행 시 복호화)",
-     "code": ""
+     "code": "",
+     "expr": "wink"
     },
     {
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "마지막 확인 퀴즈 하나만 더 맞혀 봐! 내용이 \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"인 이진 파일에서 fseek(fp, -2, SEEK_END); int c = fgetc(fp); 후 c와 ftell(fp)는?",
+     "prompt": "이건 어때? 내용이 \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"인 이진 파일에서 fseek(fp, -2, SEEK_END); int c = fgetc(fp); 후 c와 ftell(fp)는?",
      "quiz_id": "q8_2",
      "code": "",
      "choices": [
@@ -1308,18 +1388,22 @@
      ],
      "answer_index": 0,
      "explanation": "길이 26에서 끝-2는 인덱스 24('Y')! fgetc로 'Y'를 읽으면 커서가 1칸 전진해 ftell은 25가 됩니다!",
-     "react_correct": "우와, 단번에 맞혔어! 다음 단원도 이 기세로 가자 ♡",
-     "react_wrong": "아깝다! 그래도 지금 원리를 짚고 넘어가면 시험장에서는 절대 안 헷갈릴 거야."
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
     }
-   ]
+   ],
+   "source": "참고: C익스프레스 · 강의자료 13주차"
   },
   {
    "id": "c_ch9",
    "lang": "C",
    "short": "Ch.8 동적할당·리스트",
-   "title": "Ch.8 동적 메모리 할당 & 2차원 동적배열 · 연결 리스트 (C익스프레스 17장 · 14주차)",
-   "subtitle": "기말 최종 보스 단원! malloc→입력→free 흐름과 연결 리스트 링크 순서를 눈으로 완전히 익혀요.",
-   "tip": "malloc 뒤엔 NULL검사 + 입력 + free! 연결리스트 삽입은 n->link=a->link 먼저다냥!",
+   "title": "Ch.8 동적 메모리 할당 & 2차원 동적배열 · 연결 리스트 (14주차)",
+   "subtitle": "malloc/calloc/realloc/free 흐름과 연결 리스트 링크 순서를 익혀요.",
+   "tip": "malloc 뒤엔 NULL 검사와 free! 삽입은 n->link = a->link 먼저!",
    "simulators": [
     {
      "id": "c_linked_list",
@@ -1330,7 +1414,7 @@
     {
      "index": 0,
      "title": "1. 메모리 4영역 & <stdlib.h> 4대 함수",
-     "badge": "23강",
+     "badge": "14주차",
      "warn": false,
      "body_bbcode": "[b][color=#f8fafc]메모리 4영역[/color][/b]: 코드(명령어) | 데이터(전역·static) | [b][color=#f8fafc]힙(malloc~free)[/color][/b] | 스택(지역·매개변수)\n\n           | 함수 | 초기화 | 핵심 주의\n\n           | [color=#34d399]malloc(n * sizeof(T))[/color] | [b][color=#f8fafc]쓰레기값[/color][/b] | 할당 후 [b][color=#f8fafc]NULL 검사 + 입력[/color][/b] 필수!\n\n           | [color=#34d399]calloc(n, sizeof(T))[/color] | [b][color=#f8fafc]전 비트 0[/color][/b] | 인자 2개(개수, 항목 크기)\n\n           | [color=#34d399]realloc(p, new_sz)[/color] | 기존 유지 | 임시포인터 [color=#34d399]q[/color]로 검사 후 [color=#34d399]p = q[/color]!\n\n           | [color=#34d399]free(p)[/color] | - | [color=#34d399]free(NULL)[/color] 안전, 해제 후 [color=#34d399]p = NULL;[/color]",
      "code": ""
@@ -1340,15 +1424,15 @@
      "title": "2. 동적 구조체 배열 & 2차원 동적 배열 완성 코드",
      "badge": "손코딩 핵심",
      "warn": false,
-     "body_bbcode": "// ① 동적 구조체 배열 (8단계: 정의→n입력→malloc→NULL→입력→처리→출력→free)\nStudent *a = (Student *)malloc((size_t)n * sizeof(Student));\nif (a == NULL) return 1;\nfor (int i = 0; i < n; i++) scanf(\"%d %19s %lf\", &a[i].id, a[i].name, &a[i].score);\nfree(a); a = NULL;\n\n// ② 2차원 동적 배열 역순 해제 (행 먼저 → img 나중!)\nfor (int i = 0; i < rows; i++) free(img[i]);\nfree(img);",
+     "body_bbcode": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
      "code": "// ① 동적 구조체 배열 (8단계: 정의→n입력→malloc→NULL→입력→처리→출력→free)\nStudent *a = (Student *)malloc((size_t)n * sizeof(Student));\nif (a == NULL) return 1;\nfor (int i = 0; i < n; i++) scanf(\"%d %19s %lf\", &a[i].id, a[i].name, &a[i].score);\nfree(a); a = NULL;\n\n// ② 2차원 동적 배열 역순 해제 (행 먼저 → img 나중!)\nfor (int i = 0; i < rows; i++) free(img[i]);\nfree(img);"
     },
     {
      "index": 2,
-     "title": "3. 24강 연결 리스트 핵심 4조각 (순서 절대 엄수!)",
-     "badge": "24강 심화",
+     "title": "3. 연결 리스트 핵심 4조각 (순서 절대 엄수!)",
+     "badge": "심화",
      "warn": true,
-     "body_bbcode": "typedef struct NODE { int data; struct NODE *link; } NODE;\n// ① 노드 a 뒤에 n 삽입 (순서 고정!)\nn->link = a->link;\na->link = n;\n// ② 노드 a 다음 삭제\nif (a && a->link) { NODE *d = a->link; a->link = d->link; free(d); }\n// ③ 전체 순회 & 전체 해제 (next 백업 필수!)\nfor (NODE *p = head; p != NULL; p = p->link) printf(\"%d \", p->data);\nwhile (head != NULL) { NODE *next = head->link; free(head); head = next; }",
+     "body_bbcode": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
      "code": "typedef struct NODE { int data; struct NODE *link; } NODE;\n// ① 노드 a 뒤에 n 삽입 (순서 고정!)\nn->link = a->link;\na->link = n;\n// ② 노드 a 다음 삭제\nif (a && a->link) { NODE *d = a->link; a->link = d->link; free(d); }\n// ③ 전체 순회 & 전체 해제 (next 백업 필수!)\nfor (NODE *p = head; p != NULL; p = p->link) printf(\"%d \", p->data);\nwhile (head != NULL) { NODE *next = head->link; free(head); head = next; }"
     }
    ],
@@ -1367,7 +1451,7 @@
      "answer_index": 1,
      "answer_text": "int *q = realloc(p, sz); if(q) p = q;",
      "explanation": "p = realloc(p, sz)는 실패해 NULL이 오면 기존 p 주소를 덮어써 메모리 누수가 생겨요! 반드시 임시 포인터 q로 받아 검사 후 대입!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -1384,7 +1468,7 @@
      "answer_index": 1,
      "answer_text": "n->link = a->link; a->link = n;",
      "explanation": "먼저 n->link = a->link로 15가 20을 가리키게 보존한 뒤, a->link = n으로 10이 15를 가리키게 연결해야 해요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -1401,7 +1485,7 @@
      "answer_index": 1,
      "answer_text": "각 free(img[i]) 후 마지막에 free(img)",
      "explanation": "free(img)를 먼저 해버리면 img[i] 주소들에 접근할 수 없어요(UB + 누수)! 반드시 각 행을 먼저 해제하고 마지막에 free(img)!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     }
    ],
@@ -1409,35 +1493,38 @@
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
-     "mood": "default",
-     "text": "마지막 대단원 [b][color=#f8fafc]동적 메모리 할당(23~24강)[/color][/b]이에요! 프로그램 실행 중에 [color=#34d399]scanf(\"%d\", &n)[/color]으로 개수를 입력받아 [b][color=#f8fafc]힙(Heap) 영역[/color][/b]에 딱 필요한 만큼 메모리를 빌려 쓰고 [color=#34d399]free[/color]로 반납하는 기술이죠!",
+     "mood": "explain",
+     "text": "C 마지막 단원, [b][color=#f8fafc]동적 메모리 할당[/color][/b]! 실행 중에 필요한 개수를 입력받아 힙에서 메모리를 빌리고 [color=#34d399]free[/color]로 돌려주는 기술이야.",
      "card_title": "1. 메모리 4영역 & <stdlib.h> 4대 함수",
      "card_body": "[b][color=#f8fafc]메모리 4영역[/color][/b]: 코드(명령어) | 데이터(전역·static) | [b][color=#f8fafc]힙(malloc~free)[/color][/b] | 스택(지역·매개변수)\n\n           | 함수 | 초기화 | 핵심 주의\n\n           | [color=#34d399]malloc(n * sizeof(T))[/color] | [b][color=#f8fafc]쓰레기값[/color][/b] | 할당 후 [b][color=#f8fafc]NULL 검사 + 입력[/color][/b] 필수!\n\n           | [color=#34d399]calloc(n, sizeof(T))[/color] | [b][color=#f8fafc]전 비트 0[/color][/b] | 인자 2개(개수, 항목 크기)\n\n           | [color=#34d399]realloc(p, new_sz)[/color] | 기존 유지 | 임시포인터 [color=#34d399]q[/color]로 검사 후 [color=#34d399]p = q[/color]!\n\n           | [color=#34d399]free(p)[/color] | - | [color=#34d399]free(NULL)[/color] 안전, 해제 후 [color=#34d399]p = NULL;[/color]",
-     "code": ""
+     "code": "",
+     "expr": "determined"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "error",
-     "text": "[b][color=#fb7185]선배님 실수 포인트 2개 집중 체크!![/color][/b] ① [color=#34d399]malloc[/color]으로 방만 빌리고 [b][color=#f8fafc]입력([color=#34d399]scanf[/color]) 없이 바로 쓰면 쓰레기값[/color][/b]이에요! (0으로 채우려면 [color=#34d399]calloc[/color]!) ② [color=#34d399]p = realloc(p, sz)[/color]처럼 바로 덮어쓰면 실패(NULL)할 때 [b][color=#f8fafc]원래 주소가 영영 사라져 메모리 누수[/color][/b]!! 꼭 임시 포인터 [color=#34d399]q[/color]로 받으세요!",
+     "text": "실수 두 개! ① [color=#34d399]malloc[/color]으로 받은 메모리는 쓰레기값이야(0이 필요하면 [color=#34d399]calloc[/color]). ② [color=#34d399]p = realloc(p, sz)[/color]는 실패하면 원래 주소를 잃어. 임시 포인터로 받자!",
      "card_title": "1. 메모리 4영역 & <stdlib.h> 4대 함수",
      "card_body": "[b][color=#f8fafc]메모리 4영역[/color][/b]: 코드(명령어) | 데이터(전역·static) | [b][color=#f8fafc]힙(malloc~free)[/color][/b] | 스택(지역·매개변수)\n\n           | 함수 | 초기화 | 핵심 주의\n\n           | [color=#34d399]malloc(n * sizeof(T))[/color] | [b][color=#f8fafc]쓰레기값[/color][/b] | 할당 후 [b][color=#f8fafc]NULL 검사 + 입력[/color][/b] 필수!\n\n           | [color=#34d399]calloc(n, sizeof(T))[/color] | [b][color=#f8fafc]전 비트 0[/color][/b] | 인자 2개(개수, 항목 크기)\n\n           | [color=#34d399]realloc(p, new_sz)[/color] | 기존 유지 | 임시포인터 [color=#34d399]q[/color]로 검사 후 [color=#34d399]p = q[/color]!\n\n           | [color=#34d399]free(p)[/color] | - | [color=#34d399]free(NULL)[/color] 안전, 해제 후 [color=#34d399]p = NULL;[/color]",
-     "code": ""
+     "code": "",
+     "expr": "frustrated"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "text": "[b][color=#f8fafc]2차원 동적 배열([color=#34d399]int **img[/color])[/color][/b]! ① 행 포인터 배열([color=#34d399]rows * sizeof(int*)[/color]) 할당 → ② 각 행([color=#34d399]cols * sizeof(int)[/color]) 할당! 해제할 땐 [b][color=#f8fafc]무조건 역순[/color][/b] — 각 행 [color=#34d399]free(img[i])[/color] 먼저 하고 마지막에 [color=#34d399]free(img)[/color]!!",
+     "text": "2차원 동적 배열은 행 포인터 배열을 먼저, 그다음 각 행을 할당해. 해제는 [b][color=#f8fafc]역순[/color][/b]: 각 행 먼저, [color=#34d399]img[/color]는 마지막!",
      "card_title": "2. 동적 구조체 배열 & 2차원 동적 배열 완성 코드",
-     "card_body": "// ① 동적 구조체 배열 (8단계: 정의→n입력→malloc→NULL→입력→처리→출력→free)\nStudent *a = (Student *)malloc((size_t)n * sizeof(Student));\nif (a == NULL) return 1;\nfor (int i = 0; i < n; i++) scanf(\"%d %19s %lf\", &a[i].id, a[i].name, &a[i].score);\nfree(a); a = NULL;\n\n// ② 2차원 동적 배열 역순 해제 (행 먼저 → img 나중!)\nfor (int i = 0; i < rows; i++) free(img[i]);\nfree(img);",
-     "code": "// ① 동적 구조체 배열 (8단계: 정의→n입력→malloc→NULL→입력→처리→출력→free)\nStudent *a = (Student *)malloc((size_t)n * sizeof(Student));\nif (a == NULL) return 1;\nfor (int i = 0; i < n; i++) scanf(\"%d %19s %lf\", &a[i].id, a[i].name, &a[i].score);\nfree(a); a = NULL;\n\n// ② 2차원 동적 배열 역순 해제 (행 먼저 → img 나중!)\nfor (int i = 0; i < rows; i++) free(img[i]);\nfree(img);"
+     "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "// ① 동적 구조체 배열 (8단계: 정의→n입력→malloc→NULL→입력→처리→출력→free)\nStudent *a = (Student *)malloc((size_t)n * sizeof(Student));\nif (a == NULL) return 1;\nfor (int i = 0; i < n; i++) scanf(\"%d %19s %lf\", &a[i].id, a[i].name, &a[i].score);\nfree(a); a = NULL;\n\n// ② 2차원 동적 배열 역순 해제 (행 먼저 → img 나중!)\nfor (int i = 0; i < rows; i++) free(img[i]);\nfree(img);",
+     "expr": "focus"
     },
     {
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "잠깐, 방금 배운 거 바로 확인해 볼까? realloc 사용 시 실패하더라도 기존 메모리 주소를 잃지 않는 안전한 패턴은?",
+     "prompt": "바로 확인해 보자! realloc 사용 시 실패하더라도 기존 메모리 주소를 잃지 않는 안전한 패턴은?",
      "quiz_id": "q9_1",
      "code": "",
      "choices": [
@@ -1448,32 +1535,37 @@
      ],
      "answer_index": 1,
      "explanation": "p = realloc(p, sz)는 실패해 NULL이 오면 기존 p 주소를 덮어써 메모리 누수가 생겨요! 반드시 임시 포인터 q로 받아 검사 후 대입!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "expr": "thinking",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "error",
-     "text": "그리고 24강 [b][color=#f8fafc]연결 리스트(Linked List)[/color][/b]! 노드 [color=#34d399]a[/color] 뒤에 새 노드 [color=#34d399]n[/color]을 끼워 넣을 때 절대 공식: [b][color=#f8fafc]① [color=#34d399]n->link = a->link;[/color] 먼저 → ② [color=#34d399]a->link = n;[/color] 나중![/color][/b] 순서 바꾸면 자기 자신을 가리키는 무한루프 폭발이에요!!",
-     "card_title": "3. 24강 연결 리스트 핵심 4조각 (순서 절대 엄수!)",
-     "card_body": "typedef struct NODE { int data; struct NODE *link; } NODE;\n// ① 노드 a 뒤에 n 삽입 (순서 고정!)\nn->link = a->link;\na->link = n;\n// ② 노드 a 다음 삭제\nif (a && a->link) { NODE *d = a->link; a->link = d->link; free(d); }\n// ③ 전체 순회 & 전체 해제 (next 백업 필수!)\nfor (NODE *p = head; p != NULL; p = p->link) printf(\"%d \", p->data);\nwhile (head != NULL) { NODE *next = head->link; free(head); head = next; }",
-     "code": "typedef struct NODE { int data; struct NODE *link; } NODE;\n// ① 노드 a 뒤에 n 삽입 (순서 고정!)\nn->link = a->link;\na->link = n;\n// ② 노드 a 다음 삭제\nif (a && a->link) { NODE *d = a->link; a->link = d->link; free(d); }\n// ③ 전체 순회 & 전체 해제 (next 백업 필수!)\nfor (NODE *p = head; p != NULL; p = p->link) printf(\"%d \", p->data);\nwhile (head != NULL) { NODE *next = head->link; free(head); head = next; }"
+     "text": "[b][color=#f8fafc]연결 리스트[/color][/b] 삽입 공식! 노드 a 뒤에 n을 넣으려면 ① [color=#34d399]n->link = a->link;[/color] 먼저 ② [color=#34d399]a->link = n;[/color] 나중. 순서를 바꾸면 뒤쪽 노드를 잃어버려!",
+     "card_title": "3. 연결 리스트 핵심 4조각 (순서 절대 엄수!)",
+     "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "typedef struct NODE { int data; struct NODE *link; } NODE;\n// ① 노드 a 뒤에 n 삽입 (순서 고정!)\nn->link = a->link;\na->link = n;\n// ② 노드 a 다음 삭제\nif (a && a->link) { NODE *d = a->link; a->link = d->link; free(d); }\n// ③ 전체 순회 & 전체 해제 (next 백업 필수!)\nfor (NODE *p = head; p != NULL; p = p->link) printf(\"%d \", p->data);\nwhile (head != NULL) { NODE *next = head->link; free(head); head = next; }",
+     "expr": "shocked"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "happy",
-     "text": "전체 해제할 때도 [color=#34d399]free(p)[/color] 하기 전에 [b][color=#f8fafc][color=#34d399]next = p->link;[/color] 백업 필수[/color][/b]! [b][color=#f8fafc][◈ 라이브 시뮬레이터][/color][/b]에서 올바른 삽입 vs 틀린 삽입(폭발!)을 직접 클릭해서 구경해 보세요 ♡",
-     "card_title": "3. 24강 연결 리스트 핵심 4조각 (순서 절대 엄수!)",
-     "card_body": "typedef struct NODE { int data; struct NODE *link; } NODE;\n// ① 노드 a 뒤에 n 삽입 (순서 고정!)\nn->link = a->link;\na->link = n;\n// ② 노드 a 다음 삭제\nif (a && a->link) { NODE *d = a->link; a->link = d->link; free(d); }\n// ③ 전체 순회 & 전체 해제 (next 백업 필수!)\nfor (NODE *p = head; p != NULL; p = p->link) printf(\"%d \", p->data);\nwhile (head != NULL) { NODE *next = head->link; free(head); head = next; }",
-     "code": "typedef struct NODE { int data; struct NODE *link; } NODE;\n// ① 노드 a 뒤에 n 삽입 (순서 고정!)\nn->link = a->link;\na->link = n;\n// ② 노드 a 다음 삭제\nif (a && a->link) { NODE *d = a->link; a->link = d->link; free(d); }\n// ③ 전체 순회 & 전체 해제 (next 백업 필수!)\nfor (NODE *p = head; p != NULL; p = p->link) printf(\"%d \", p->data);\nwhile (head != NULL) { NODE *next = head->link; free(head); head = next; }"
+     "text": "전체 해제할 땐 [color=#34d399]free[/color] 전에 다음 노드 주소를 꼭 백업해. 실습에서 올바른 삽입과 틀린 삽입을 비교해 봐 ♡",
+     "card_title": "3. 연결 리스트 핵심 4조각 (순서 절대 엄수!)",
+     "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
+     "code": "typedef struct NODE { int data; struct NODE *link; } NODE;\n// ① 노드 a 뒤에 n 삽입 (순서 고정!)\nn->link = a->link;\na->link = n;\n// ② 노드 a 다음 삭제\nif (a && a->link) { NODE *d = a->link; a->link = d->link; free(d); }\n// ③ 전체 순회 & 전체 해제 (next 백업 필수!)\nfor (NODE *p = head; p != NULL; p = p->link) printf(\"%d \", p->data);\nwhile (head != NULL) { NODE *next = head->link; free(head); head = next; }",
+     "expr": "wink"
     },
     {
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "마지막 확인 퀴즈 하나만 더 맞혀 봐! 연결 리스트 10(a) -> 20 -> NULL 에서 노드 a 뒤에 새 노드 15(n)를 삽입할 때 올바른 순서는?",
+     "prompt": "이건 어때? 연결 리스트 10(a) -> 20 -> NULL 에서 노드 a 뒤에 새 노드 15(n)를 삽입할 때 올바른 순서는?",
      "quiz_id": "q9_2",
      "code": "",
      "choices": [
@@ -1484,10 +1576,14 @@
      ],
      "answer_index": 1,
      "explanation": "먼저 n->link = a->link로 15가 20을 가리키게 보존한 뒤, a->link = n으로 10이 15를 가리키게 연결해야 해요!",
-     "react_correct": "우와, 단번에 맞혔어! 다음 단원도 이 기세로 가자 ♡",
-     "react_wrong": "아깝다! 그래도 지금 원리를 짚고 넘어가면 시험장에서는 절대 안 헷갈릴 거야."
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
+     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "expr": "mischief",
+     "expr_correct": "excited",
+     "expr_wrong": "teary"
     }
-   ]
+   ],
+   "source": "참고: C익스프레스 · 강의자료 14주차"
   }
  ]
 }

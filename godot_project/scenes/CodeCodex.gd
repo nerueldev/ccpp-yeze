@@ -500,7 +500,7 @@ func _build_c_detail(item: Dictionary) -> void:
 		rtl.selection_enabled = true
 		rtl.add_theme_font_size_override("normal_font_size", 14)
 		rtl.add_theme_font_size_override("bold_font_size", 14)
-		rtl.text = _clean_body(body)
+		rtl.text = UiKit.vn_format(_clean_body(body))
 		bp.add_child(rtl)
 
 	var code: String = str(item.get("code", ""))

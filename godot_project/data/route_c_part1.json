@@ -16,7 +16,7 @@
    "expr": "excited",
    "text": "안녕, {name}! 난 [b][color=#f8fafc]C++ 예제쨩[/color][/b]이야. 오늘부터 시험 끝날 때까지 1:1 전담 코딩 파트너가 되어줄게 ♡",
    "card_title": "C Part.1 — 첫 만남",
-   "card_body": "C언어 [b][color=#f8fafc]중간고사 범위[/color][/b](1~7주차)를 처음부터 차근차근 다져요.\n• 교재: C익스프레스 1~9장",
+   "card_body": "C언어 [b][color=#f8fafc]중간고사 범위[/color][/b](1~7주차)를 처음부터 차근차근 다져요.\n• 참고: C익스프레스, 강의자료",
    "code": ""
   },
   {
@@ -47,7 +47,7 @@
    "id": "c_m1",
    "lang": "C",
    "short": "Ch.1 C 시작·자료형",
-   "title": "Ch.1 C 프로그램 구조 · 변수와 자료형 (C익스프레스 1~4장 · 1~2주차)",
+   "title": "Ch.1 C 프로그램 구조 · 변수와 자료형 (1~2주차)",
    "subtitle": "main의 구조, 자료형 크기, 서식 지정자, 진법과 오버플로우까지 기초 체력을 다져요.",
    "tip": "double 입력은 %lf, 일반 변수엔 &! short 32767+1은 -32768!",
    "simulators": [
@@ -369,13 +369,14 @@
      "card_body": "",
      "code": ""
     }
-   ]
+   ],
+   "source": "참고: C익스프레스 · 강의자료 1~2주차"
   },
   {
    "id": "c_m2",
    "lang": "C",
    "short": "Ch.2 수식과 연산자",
-   "title": "Ch.2 수식과 연산자 · 형변환 · 비트 연산 (C익스프레스 5장 · 3주차)",
+   "title": "Ch.2 수식과 연산자 · 형변환 · 비트 연산 (3주차)",
    "subtitle": "정수 나눗셈, 증감 연산자, 단축 계산, 형변환처럼 출력 예측 문제의 단골을 정리해요.",
    "tip": "5/4는 1! x++는 쓰고 나서 증가! &&는 왼쪽이 거짓이면 오른쪽을 안 봐!",
    "simulators": [
@@ -488,7 +489,7 @@
     },
     {
      "title": "4. 형변환 · 비트 연산 · 우선순위",
-     "badge": "5장",
+     "badge": "3주차",
      "warn": false,
      "body_bbcode": "• 올림 변환: [color=#34d399]double f = 10;[/color] → 10.0 / 내림 변환: [color=#34d399]int i = 3.14;[/color] → 3\n• [color=#34d399]f = 5 / 4;[/color] → 1.0 (정수 나눗셈 먼저!) / [color=#34d399]f = (double)5 / 4;[/color] → 1.25\n• 비트: [color=#34d399]0x9 & 0xA[/color] = 8, [color=#34d399]|[/color] = 11(0xB), [color=#34d399]^[/color] = 3, [color=#34d399]<< 1[/color]은 ×2, [color=#34d399]>> 1[/color]은 ÷2\n• 우선순위(높음 → 낮음): [b][color=#f8fafc]단항 > 산술 > 관계 > 논리 > 대입 > 콤마[/color][/b]\n• 헷갈리면 괄호! 괄호가 가장 높아요.",
      "code": "",
@@ -544,7 +545,7 @@
      "answer_index": 0,
      "answer_text": "r1 = 0, x = 1",
      "explanation": "&&의 단축계산(Short-circuit)! 왼쪽 (2 > 3)이 이미 거짓(0)이므로 오른쪽 (++x < 5)은 아예 실행되지 않아 x는 1 그대로예요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -683,7 +684,7 @@
      ],
      "answer_index": 0,
      "explanation": "&&의 단축계산(Short-circuit)! 왼쪽 (2 > 3)이 이미 거짓(0)이므로 오른쪽 (++x < 5)은 아예 실행되지 않아 x는 1 그대로예요!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 선배 최고야! ♡",
+     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     },
     {
@@ -692,7 +693,7 @@
      "mood": "explain",
      "expr": "puzzled",
      "text": "형변환은 '계산이 먼저, 저장은 나중'이야. [color=#34d399]double f = 5 / 4;[/color]는 이미 1로 잘린 뒤에 저장돼서 1.0이 돼.",
-     "card_title": "4. 형변환 · 비트 연산 · 우선순위 [5장]",
+     "card_title": "4. 형변환 · 비트 연산 · 우선순위 [3주차]",
      "card_body": "• 올림 변환: [color=#34d399]double f = 10;[/color] → 10.0 / 내림 변환: [color=#34d399]int i = 3.14;[/color] → 3\n• [color=#34d399]f = 5 / 4;[/color] → 1.0 (정수 나눗셈 먼저!) / [color=#34d399]f = (double)5 / 4;[/color] → 1.25\n• 비트: [color=#34d399]0x9 & 0xA[/color] = 8, [color=#34d399]|[/color] = 11(0xB), [color=#34d399]^[/color] = 3, [color=#34d399]<< 1[/color]은 ×2, [color=#34d399]>> 1[/color]은 ÷2\n• 우선순위(높음 → 낮음): [b][color=#f8fafc]단항 > 산술 > 관계 > 논리 > 대입 > 콤마[/color][/b]\n• 헷갈리면 괄호! 괄호가 가장 높아요.",
      "code": ""
     },
@@ -702,17 +703,18 @@
      "mood": "happy",
      "expr": "wink",
      "text": "비트 연산은 2진수로 바꿔서 한 자리씩 비교하면 끝! 실습 탭 추적기에서 증감 연산자 흐름도 확인해 봐 ♡",
-     "card_title": "4. 형변환 · 비트 연산 · 우선순위 [5장]",
+     "card_title": "4. 형변환 · 비트 연산 · 우선순위 [3주차]",
      "card_body": "• 올림 변환: [color=#34d399]double f = 10;[/color] → 10.0 / 내림 변환: [color=#34d399]int i = 3.14;[/color] → 3\n• [color=#34d399]f = 5 / 4;[/color] → 1.0 (정수 나눗셈 먼저!) / [color=#34d399]f = (double)5 / 4;[/color] → 1.25\n• 비트: [color=#34d399]0x9 & 0xA[/color] = 8, [color=#34d399]|[/color] = 11(0xB), [color=#34d399]^[/color] = 3, [color=#34d399]<< 1[/color]은 ×2, [color=#34d399]>> 1[/color]은 ÷2\n• 우선순위(높음 → 낮음): [b][color=#f8fafc]단항 > 산술 > 관계 > 논리 > 대입 > 콤마[/color][/b]\n• 헷갈리면 괄호! 괄호가 가장 높아요.",
      "code": ""
     }
-   ]
+   ],
+   "source": "참고: C익스프레스 · 강의자료 3주차"
   },
   {
    "id": "c_m3",
    "lang": "C",
    "short": "Ch.3 조건문",
-   "title": "Ch.3 조건문 if · else · switch (C익스프레스 6장 · 4주차)",
+   "title": "Ch.3 조건문 if · else · switch (4주차)",
    "subtitle": "if-else 체인, dangling else, switch fall-through까지 조건문 함정을 모두 피해요.",
    "tip": "else는 가장 가까운 if 짝! switch는 break 만날 때까지 쭉 내려간다!",
    "simulators": [
@@ -905,7 +907,7 @@
     },
     {
      "title": "2. 다중 if-else와 중첩 if",
-     "badge": "6장",
+     "badge": "4주차",
      "warn": false,
      "body_bbcode": "• 학점 판정: 큰 값부터 차례로 검사\n• [color=#34d399]if (s >= 90) 'A'; else if (s >= 80) 'B'; else if ... else 'F';[/color]\n• 중첩 if에서 [b][color=#f8fafc]else는 가장 가까운 if[/color][/b]와 짝지어져요 (들여쓰기와 무관!)\n• 의도와 다르면 [color=#34d399]{ }[/color]로 범위를 확실히 정하기",
      "code": "if (score >= 90)      grade = 'A';\nelse if (score >= 80) grade = 'B';\nelse if (score >= 70) grade = 'C';\nelse if (score >= 60) grade = 'D';\nelse                  grade = 'F';",
@@ -1046,7 +1048,7 @@
      "mood": "explain",
      "expr": "focus",
      "text": "학점처럼 여러 구간을 나눌 땐 큰 값부터 [color=#34d399]else if[/color]로 내려가. 그리고 중첩 if의 else는 [b][color=#f8fafc]가장 가까운 if[/color][/b]랑 짝이야.",
-     "card_title": "2. 다중 if-else와 중첩 if [6장]",
+     "card_title": "2. 다중 if-else와 중첩 if [4주차]",
      "card_body": "• 학점 판정: 큰 값부터 차례로 검사\n• [color=#34d399]if (s >= 90) 'A'; else if (s >= 80) 'B'; else if ... else 'F';[/color]\n• 중첩 if에서 [b][color=#f8fafc]else는 가장 가까운 if[/color][/b]와 짝지어져요 (들여쓰기와 무관!)\n• 의도와 다르면 [color=#34d399]{ }[/color]로 범위를 확실히 정하기",
      "code": "if (score >= 90)      grade = 'A';\nelse if (score >= 80) grade = 'B';\nelse if (score >= 70) grade = 'C';\nelse if (score >= 60) grade = 'D';\nelse                  grade = 'F';"
     },
@@ -1122,13 +1124,14 @@
      "card_body": "",
      "code": ""
     }
-   ]
+   ],
+   "source": "참고: C익스프레스 · 강의자료 4주차"
   },
   {
    "id": "c_m4",
    "lang": "C",
    "short": "Ch.4 반복문",
-   "title": "Ch.4 반복문 while · do-while · for · break/continue (C익스프레스 7장 · 5주차)",
+   "title": "Ch.4 반복문 while · do-while · for · break/continue (5주차)",
    "subtitle": "for의 실행 순서, 중첩 루프, break/continue를 추적하고 실습 단골 반복 패턴을 손에 익혀요.",
    "tip": "for 순서는 초기→조건→몸체→증감! break는 가장 안쪽 루프 하나만!",
    "simulators": [
@@ -1260,7 +1263,7 @@
     },
     {
      "title": "2. for 문의 실행 순서",
-     "badge": "7장",
+     "badge": "5주차",
      "warn": false,
      "body_bbcode": "• [color=#34d399]for (초기식; 조건식; 증감식) 몸체[/color]\n• 순서: [b][color=#f8fafc]초기식(1번만)[/color][/b] → 조건 → 몸체 → 증감 → 조건 → 몸체 → … → 조건 거짓이면 종료\n• 루프가 끝난 뒤 변수에는 [b][color=#f8fafc]조건을 처음 깬 값[/color][/b]이 남아요 ([color=#34d399]i <= 10[/color]이면 i = 11)\n• 정해진 횟수 반복에는 for, 조건 반복에는 while이 편해요.",
      "code": "int sum = 0;\nfor (int i = 1; i <= 10; i++)\n    sum += i;          // sum = 55",
@@ -1418,7 +1421,7 @@
      "mood": "explain",
      "expr": "thinking",
      "text": "[color=#34d399]for[/color]는 [b][color=#f8fafc]초기식 → 조건 → 몸체 → 증감[/color][/b] 순서로 돌아. 루프가 끝나면 변수엔 조건을 처음 깬 값이 남아.",
-     "card_title": "2. for 문의 실행 순서 [7장]",
+     "card_title": "2. for 문의 실행 순서 [5주차]",
      "card_body": "• [color=#34d399]for (초기식; 조건식; 증감식) 몸체[/color]\n• 순서: [b][color=#f8fafc]초기식(1번만)[/color][/b] → 조건 → 몸체 → 증감 → 조건 → 몸체 → … → 조건 거짓이면 종료\n• 루프가 끝난 뒤 변수에는 [b][color=#f8fafc]조건을 처음 깬 값[/color][/b]이 남아요 ([color=#34d399]i <= 10[/color]이면 i = 11)\n• 정해진 횟수 반복에는 for, 조건 반복에는 while이 편해요.",
      "code": "int sum = 0;\nfor (int i = 1; i <= 10; i++)\n    sum += i;          // sum = 55"
     },
@@ -1494,13 +1497,14 @@
      "card_body": "",
      "code": ""
     }
-   ]
+   ],
+   "source": "참고: C익스프레스 · 강의자료 5주차"
   },
   {
    "id": "c_m5",
    "lang": "C",
    "short": "Ch.5 함수(1)",
-   "title": "Ch.5 함수 정의 · 호출 · 원형 · 라이브러리 (C익스프레스 8장 · 6주차)",
+   "title": "Ch.5 함수 정의 · 호출 · 원형 · 라이브러리 (6주차)",
    "subtitle": "함수를 만들고 부르는 법, 함수 원형, 값에 의한 호출, 수학·난수 함수를 정리해요.",
    "tip": "원형은 헤더 + 세미콜론! 값으로 넘기면 원본은 안 바뀐다!",
    "simulators": [
@@ -1612,7 +1616,7 @@
     },
     {
      "title": "2. 함수 원형 (prototype)",
-     "badge": "8장",
+     "badge": "6주차",
      "warn": false,
      "body_bbcode": "• main [b][color=#f8fafc]아래[/color][/b]에 함수를 정의하면, main 위에 원형을 먼저 알려줘야 해요.\n• 원형 = 함수 헤더 + [color=#34d399];[/color] → [color=#34d399]int get_max(int x, int y);[/color]\n• 매개변수 이름은 생략 가능 → [color=#34d399]int get_max(int, int);[/color]\n• 원형이 없으면 컴파일러가 함수를 모른다고 경고/오류를 내요.",
      "code": "",
@@ -1628,7 +1632,7 @@
     },
     {
      "title": "4. 라이브러리 함수",
-     "badge": "8장",
+     "badge": "6주차",
      "warn": false,
      "body_bbcode": "| 함수 | 헤더 | 설명\n| [color=#34d399]sqrt(x)[/color] / [color=#34d399]pow(x, y)[/color] | math.h | 제곱근 / x의 y제곱\n| [color=#34d399]fabs(x)[/color] | math.h | 실수 절댓값\n| [color=#34d399]ceil(x)[/color] / [color=#34d399]floor(x)[/color] | math.h | 올림 / 내림\n| [color=#34d399]rand()[/color] | stdlib.h | 0 ~ RAND_MAX 난수\n| [color=#34d399]srand(time(NULL))[/color] | stdlib.h, time.h | 실행마다 다른 난수\n• [color=#34d399]rand() % 45 + 1[/color] → 1~45 (로또), [color=#34d399]rand() % 6 + 1[/color] → 주사위",
      "code": "",
@@ -1749,7 +1753,7 @@
      "mood": "explain",
      "expr": "thinking",
      "text": "main 아래에 함수를 만들었으면 위에 [b][color=#f8fafc]원형[/color][/b]을 써 줘. 헤더 끝에 세미콜론만 붙이면 돼.",
-     "card_title": "2. 함수 원형 (prototype) [8장]",
+     "card_title": "2. 함수 원형 (prototype) [6주차]",
      "card_body": "• main [b][color=#f8fafc]아래[/color][/b]에 함수를 정의하면, main 위에 원형을 먼저 알려줘야 해요.\n• 원형 = 함수 헤더 + [color=#34d399];[/color] → [color=#34d399]int get_max(int x, int y);[/color]\n• 매개변수 이름은 생략 가능 → [color=#34d399]int get_max(int, int);[/color]\n• 원형이 없으면 컴파일러가 함수를 모른다고 경고/오류를 내요.",
      "code": ""
     },
@@ -1811,7 +1815,7 @@
      "mood": "explain",
      "expr": "soft_smile",
      "text": "라이브러리 함수도 정리해 뒀어. [color=#34d399]rand() % n + 1[/color] 범위 계산은 객관식 단골이야.",
-     "card_title": "4. 라이브러리 함수 [8장]",
+     "card_title": "4. 라이브러리 함수 [6주차]",
      "card_body": "| 함수 | 헤더 | 설명\n| [color=#34d399]sqrt(x)[/color] / [color=#34d399]pow(x, y)[/color] | math.h | 제곱근 / x의 y제곱\n| [color=#34d399]fabs(x)[/color] | math.h | 실수 절댓값\n| [color=#34d399]ceil(x)[/color] / [color=#34d399]floor(x)[/color] | math.h | 올림 / 내림\n| [color=#34d399]rand()[/color] | stdlib.h | 0 ~ RAND_MAX 난수\n| [color=#34d399]srand(time(NULL))[/color] | stdlib.h, time.h | 실행마다 다른 난수\n• [color=#34d399]rand() % 45 + 1[/color] → 1~45 (로또), [color=#34d399]rand() % 6 + 1[/color] → 주사위",
      "code": ""
     },
@@ -1846,13 +1850,14 @@
      "card_body": "",
      "code": ""
     }
-   ]
+   ],
+   "source": "참고: C익스프레스 · 강의자료 6주차"
   },
   {
    "id": "c_m6",
    "lang": "C",
    "short": "Ch.6 함수(2) 범위·static·재귀",
-   "title": "Ch.6 변수의 범위 · 저장 유형(static) · 재귀 (C익스프레스 9장 · 7주차)",
+   "title": "Ch.6 변수의 범위 · 저장 유형(static) · 재귀 (7주차)",
    "subtitle": "지역/전역 범위, static 지역 변수, 재귀 호출의 실행 순서까지 중간고사 마지막 단원을 끝내요.",
    "tip": "static은 딱 한 번만 초기화! 재귀는 종료 조건부터 쓰기!",
    "simulators": [
@@ -1880,15 +1885,15 @@
     },
     {
      "title": "3. 재귀 함수의 원리",
-     "badge": "9장",
+     "badge": "7주차",
      "warn": false,
      "body_bbcode": "• 함수가 [b][color=#f8fafc]자기 자신을 호출[/color][/b]하는 것\n• 반드시 [b][color=#f8fafc]종료 조건[/color][/b](base case)이 있어야 해요 → 없으면 스택이 넘쳐요.\n• 호출할 때마다 매개변수·지역 변수가 새로 만들어져 쌓여요 (스택).\n• 재귀 호출 [b][color=#f8fafc]앞[/color][/b]의 printf는 내려가면서 실행, [b][color=#f8fafc]뒤[/color][/b]의 printf는 돌아오면서 역순으로 실행!",
      "code": "",
      "index": 2
     },
     {
-     "title": "4. 교안 핵심 재귀 3종",
-     "badge": "9장",
+     "title": "4. 핵심 재귀 3종",
+     "badge": "7주차",
      "warn": false,
      "body_bbcode": "• 팩토리얼: `n * fact(n - 1)`, 종료 조건 `n <= 1`\n• 최대공약수: `gcd(y, x % y)`, 종료 조건 `y == 0`\n• 2진수 출력: 재귀 호출 **뒤**에 printf → 역순 출력 (9 → 1001)",
      "code": "int fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); } // 5! = 120\nint gcd(int x, int y) { return (y == 0) ? x : gcd(y, x % y); }   // gcd(30,20) = 10\nvoid print_bin(int x) {\n  if (x > 0) {\n    print_bin(x / 2);      // ① 먼저 끝까지 내려간 뒤\n    printf(\"%d\", x % 2);   // ② 올라오면서 역순 출력 → 9는 1001!\n  }\n}",
@@ -2061,7 +2066,7 @@
      "mood": "error",
      "expr": "panic",
      "text": "마지막은 [b][color=#f8fafc]재귀[/color][/b]. 자기 자신을 부르는 함수인데, 종료 조건이 없으면 끝없이 내려가다 터져 버려!",
-     "card_title": "3. 재귀 함수의 원리 [9장]",
+     "card_title": "3. 재귀 함수의 원리 [7주차]",
      "card_body": "• 함수가 [b][color=#f8fafc]자기 자신을 호출[/color][/b]하는 것\n• 반드시 [b][color=#f8fafc]종료 조건[/color][/b](base case)이 있어야 해요 → 없으면 스택이 넘쳐요.\n• 호출할 때마다 매개변수·지역 변수가 새로 만들어져 쌓여요 (스택).\n• 재귀 호출 [b][color=#f8fafc]앞[/color][/b]의 printf는 내려가면서 실행, [b][color=#f8fafc]뒤[/color][/b]의 printf는 돌아오면서 역순으로 실행!",
      "code": ""
     },
@@ -2071,7 +2076,7 @@
      "mood": "explain",
      "expr": "thinking",
      "text": "printf가 재귀 호출 [b][color=#f8fafc]앞[/color][/b]에 있으면 내려가면서, [b][color=#f8fafc]뒤[/color][/b]에 있으면 돌아오면서 출력돼. 이게 순서 문제의 전부야.",
-     "card_title": "3. 재귀 함수의 원리 [9장]",
+     "card_title": "3. 재귀 함수의 원리 [7주차]",
      "card_body": "• 함수가 [b][color=#f8fafc]자기 자신을 호출[/color][/b]하는 것\n• 반드시 [b][color=#f8fafc]종료 조건[/color][/b](base case)이 있어야 해요 → 없으면 스택이 넘쳐요.\n• 호출할 때마다 매개변수·지역 변수가 새로 만들어져 쌓여요 (스택).\n• 재귀 호출 [b][color=#f8fafc]앞[/color][/b]의 printf는 내려가면서 실행, [b][color=#f8fafc]뒤[/color][/b]의 printf는 돌아오면서 역순으로 실행!",
      "code": ""
     },
@@ -2102,11 +2107,12 @@
      "mood": "happy",
      "expr": "proud",
      "text": "이걸로 중간고사 범위 끝! 실습 탭에서 static이랑 재귀 시뮬레이터 돌려 보고, 보스전으로 실력 확인하자 ♡",
-     "card_title": "4. 교안 핵심 재귀 3종 [9장]",
+     "card_title": "4. 핵심 재귀 3종 [7주차]",
      "card_body": "• 팩토리얼: `n * fact(n - 1)`, 종료 조건 `n <= 1`\n• 최대공약수: `gcd(y, x % y)`, 종료 조건 `y == 0`\n• 2진수 출력: 재귀 호출 **뒤**에 printf → 역순 출력 (9 → 1001)",
      "code": "int fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); } // 5! = 120\nint gcd(int x, int y) { return (y == 0) ? x : gcd(y, x % y); }   // gcd(30,20) = 10\nvoid print_bin(int x) {\n  if (x > 0) {\n    print_bin(x / 2);      // ① 먼저 끝까지 내려간 뒤\n    printf(\"%d\", x % 2);   // ② 올라오면서 역순 출력 → 9는 1001!\n  }\n}"
     }
-   ]
+   ],
+   "source": "참고: C익스프레스 · 강의자료 7주차"
   }
  ]
 }

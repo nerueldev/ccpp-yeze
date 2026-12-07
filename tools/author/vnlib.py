@@ -128,3 +128,50 @@ LEGACY = os.path.join(os.path.dirname(__file__), "legacy")
 def legacy(name):
     """Pre-restructure route files (kept so scripts can be re-run)."""
     return json.load(open(os.path.join(LEGACY, name)))
+
+
+# Textbook example numbers ("예제 13-4") follow the book's chapter numbering, which
+# no longer matches the course weeks. The story names the source instead.
+_REF_FIXED = [
+    ("예제 13-4에서 합 12, 인원수 -3을 입력했을 때 출력되는 것은?",
+     "인원수 n이 0 이하이면 throw n 하는 평균 계산 코드에 합 12, 인원수 -3을 입력하면 출력은?"),
+    ("예제 12-6 핵심을", "라인 단위 읽기 핵심을"), ("예제 12-4에서도 썼지", "파일 복사 예제에서도 썼지"),
+    ("실습 9-1의", "앞 실습의"), (" (슬라이드 실행 결과와 달라짐)", ""),
+    ("예제 13-1  →", "① 대처 없음 버전  →"), ("예제 13-2  →", "② 리턴값 -1 버전  →"),
+    ("예제 13-3  →", "③ bool 리턴 버전  →"), ("예제 13-5  →", "④ 예외 처리 버전  →"),
+]
+_REF_RE = [
+    (re.compile(r"(필수|지정) 예제 (?:Prac)?\d{1,2}-\d{1,2}"), r"\1 예제"),
+    (re.compile(r"\s*\(\d{1,2}-\d → \d{1,2}-\d\)"), ""),
+    (re.compile(r"\s*\(예제 \d{1,2}-\d{1,2}\)"), ""),
+    (re.compile(r"\s*→\s*예제 \d{1,2}-\d{1,2}"), ""),
+    (re.compile(r"예제 \d{1,2}-\d{1,2}에서 "), ""),
+]
+_AVG_CODE = """try {
+    if (n <= 0) throw n;
+    else average = sum / n;
+}
+catch (int x) {
+    cout << "예외 발생!! " << x << "으로 나눌 수 없음" << endl;
+    continue;
+}
+cout << "평균 = " << average << endl;"""
+_REF_SKIP = {"id", "quiz_id", "sim_id", "example_ids", "code", "prog", "full_code"}
+
+
+def strip_refs(o, key=""):
+    """Remove textbook example numbers from player-facing text (ids and code are kept)."""
+    if isinstance(o, dict):
+        o = {k: (v if k in _REF_SKIP else strip_refs(v, k)) for k, v in o.items()}
+        if o.get("question", "").startswith("인원수 n이 0 이하이면 throw n") and not o.get("code"):
+            o["code"] = _AVG_CODE
+        return o
+    if isinstance(o, list):
+        return [strip_refs(v, key) for v in o]
+    if isinstance(o, str):
+        for a, b in _REF_FIXED:
+            o = o.replace(a, b)
+        for rx, rep in _REF_RE:
+            o = rx.sub(rep, o)
+        return o
+    return o
