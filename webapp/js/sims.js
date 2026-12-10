@@ -160,26 +160,33 @@ function c_ptr_ops(root, react) {
       return cell(isP ? `▼ p (a+${i})` : `0x${1000 + i * 4}`, String(v), `a[${i}]`,
         isP ? C.mint : isC ? C.gold : C.border, isP ? C.mintBg : isC ? C.goldBg : C.alt, 86);
     }),
+    cell(st.p === 5 ? '▼ p (a+5)' : '0x1014', 'END', '끝 다음(역참조X)',
+      st.p === 5 ? C.danger : C.offBorder, st.p === 5 ? C.dangerBg : C.offBg, 94),
     cell('결과 변수', String(st.v), 'int v', C.gold, '#1e1b4b', 86),
   ]);
   const run = (op) => {
     const a = st.a, p = st.p;
     st.changed = -1;
     if (op === 1) {
-      if (p >= 4) { play('bad'); react('error', '잠깐!! a[4] 끝이라 더 이동하면 배열 밖(UB)으로 나가! 리셋해 줘!'); return; }
+      if (p >= 5) { play('bad'); react('error', '잠깐!! p가 끝 다음 위치(a+5)에 있어! a+5를 가리키는 것까진 유효하지만 *p 역참조는 UB야. 리셋해 줘!'); return; }
       st.v = a[p]; st.p = p + 1; play('next');
-      l.set(`실행: v = *p++;\n① 현재 *p(${st.v})를 v에 대입 → ② 화살표 p가 a[${st.p}]로 이동! (배열 값 변화 없음)`);
-      react('explain', `v = *p++! 값 ${st.v}를 먼저 꺼내고, 화살표 p가 다음 칸 a[${st.p}]로 이동했어!`);
+      const endNote = st.p === 5 ? ' (a+5 끝 다음 위치! 가리키기만 유효, 역참조 금지)' : '';
+      l.set(`실행: v = *p++;\n① 현재 *p(${st.v})를 v에 대입 → ② 화살표 p가 ${st.p === 5 ? 'a+5(END)' : `a[${st.p}]`}로 이동!${endNote}`);
+      react('explain', st.p === 5
+        ? `v = *p++! 마지막 값 ${st.v}를 읽고 p가 끝 다음(a+5)으로 이동했어. C 표준에서 a+5까진 유효하지만 여기서 *p 하면 UB야!`
+        : `v = *p++! 값 ${st.v}를 먼저 꺼내고, 화살표 p가 다음 칸 a[${st.p}]로 이동했어!`);
     } else if (op === 2) {
+      if (p >= 5) { play('bad'); react('error', '잠깐!! p가 끝 다음(a+5)이라 (*p)++ 역참조는 UB야! 리셋해 줘!'); return; }
       st.v = a[p]; a[p]++; st.changed = p; play('good');
       l.set(`실행: v = (*p)++;\n① 현재 *p(${st.v})를 v에 대입 → ② p는 그대로! a[${p}] 값만 ${a[p]}(+1)로 증가!`);
       react('happy', `v = (*p)++! 괄호 덕분에 화살표는 가만히 있고 상자 속 값만 ${a[p]}로 +1 됐어!`);
     } else if (op === 3) {
-      if (p >= 4) { play('bad'); react('error', '잠깐!! 배열 끝이라 더 오른쪽으로 못 가! 리셋해 줘!'); return; }
+      if (p >= 4) { play('bad'); react('error', '잠깐!! *++p는 p를 먼저 a+5(배열 밖)로 옮긴 뒤 역참조해서 UB야! 리셋해 줘!'); return; }
       st.p = p + 1; st.v = a[st.p]; play('next');
       l.set(`실행: v = *++p;\n① 화살표 p를 먼저 a[${st.p}]로 이동 → ② 이동한 칸의 값(${st.v})을 v에 대입!`);
       react('default', `v = *++p! 전위 ++p가 먼저 화살표를 a[${st.p}]로 옮긴 뒤 ${st.v}를 읽었어!`);
     } else {
+      if (p >= 5) { play('bad'); react('error', '잠깐!! p가 끝 다음(a+5)이라 ++*p 역참조는 UB야! 리셋해 줘!'); return; }
       a[p]++; st.v = a[p]; st.changed = p; play('good');
       l.set(`실행: v = ++*p;\n① 현재 칸 a[${p}] 값을 먼저 ${a[p]}(+1)로 증가 → ② 증가된 값(${a[p]})을 v에 대입! (p 그대로)`);
       react('happy', `v = ++*p! 상자 값을 먼저 ${a[p]}로 올린 뒤 v에 넣었어! 화살표는 그대로지? ♡`);
@@ -259,10 +266,15 @@ function c_union_bj(root, react) {
   draw(0);
   btn(r1, "u.c = 'A' (65) 저장", () => {
     play('next');
-    bytes = ["41('A')", '00', '00', '00'];
+    const hadInt = bytes[1] !== '00' || bytes[2] !== '00' || bytes[3] !== '00';
+    bytes[0] = "41('A')";
     draw(1);
-    l1.set("u.c = 'A'(0x41) 저장 → byte 0에 0x41 기록! printf(\"%c\", u.c) → 'A'");
-    react('default', "공용체 u.c = 'A'를 넣었어! 이제 u.i = 10000 버튼을 눌러보면 어떻게 될까?");
+    l1.set(hadInt
+      ? `u.c = 'A'(0x41) 저장 → 1바이트(byte 0)만 0x41로 덮어씀! 나머지 byte 1~3(${bytes.slice(1).join(' ')})은 그대로 남아요.`
+      : "u.c = 'A'(0x41) 저장 → byte 0에 0x41 기록! printf(\"%c\", u.c) → 'A'");
+    react('default', hadInt
+      ? "u.c는 1바이트 char라서 byte 0만 0x41로 바뀌고, byte 1~3에 남아 있던 기존 값(27 00 00)은 그대로야!"
+      : "공용체 u.c = 'A'를 넣었어! 이제 u.i = 10000 버튼을 눌러보면 어떻게 될까?");
   }, 'purple');
   btn(r1, 'u.i = 10000 저장 (덮어씀!)', () => {
     play('bad');

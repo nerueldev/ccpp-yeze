@@ -1,13 +1,18 @@
-// The site used to be a Godot export whose service worker cached the old
-// page. This file replaces that worker at the same address: it clears the
-// old caches, removes itself and reloads open tabs onto the web version.
+// Replaces the old Godot export's service worker ONLY for this app's scope.
+// Cleans only Yeze/Godot-owned caches so sibling apps on the same GitHub Pages
+// origin (e.g. nerueldev.github.io/other-app) are never disrupted.
+const OWNED_CACHE_RE = /(yeze|godot|ccpp-yeze)/i;
+
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.map((k) => caches.delete(k)));
+    await Promise.all(keys.filter((k) => OWNED_CACHE_RE.test(k)).map((k) => caches.delete(k)));
     await self.registration.unregister();
     const tabs = await self.clients.matchAll({ type: 'window' });
-    tabs.forEach((c) => c.navigate(c.url).catch(() => {}));
+    const scope = self.registration.scope;
+    tabs.forEach((c) => {
+      if (c.url.startsWith(scope)) c.navigate(c.url).catch(() => {});
+    });
   })());
 });

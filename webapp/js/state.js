@@ -1,5 +1,5 @@
-// Player progress, rewards and saves (localStorage). Same rules as the
-// Godot version: affection never goes down, first correct answer rewards.
+// Player progress, rewards, checkpoints, audio settings and saves (localStorage).
+// Rules: affection never goes down, first-ever correct answer rewards ONCE.
 const AUTO_KEY = 'yeze_save_v1';
 const SLOT_KEY = (n) => `yeze_slot_${n}`;
 const listeners = new Set();
@@ -10,24 +10,36 @@ const fresh = () => ({
   cleared_chapters: [],
   cleared_routes: [],
   unlocked_cgs: [],
-  answered_quizzes: {},
+  answered_quizzes: {}, // qid -> { chosen, correct, rewarded }
   wrong_ids: [],
   boss_best: { c_mid: 0, c_boss: 0, cpp_mid: 0, cpp_boss: 0 },
+  seen_exprs: ['neutral', 'soft_smile'],
+  has_started: false,
   last_route_id: 'c_part1',
   last_chapter_id: 'c_m1',
+  last_node_idx: 0,
   sfx_enabled: true,
+  bgm_enabled: true,
+  blip_enabled: true,
+  sfx_volume: 0.75,
+  bgm_volume: 0.35,
   auto_advance: false,
   player_name: '',
 });
 
 export const state = fresh();
-let routeLookup = () => null; // set by data.js: route id → route data
+let routeLookup = () => null; // set by data.js: route id -> route data
+let saveWarned = false;
 
 export function setRouteLookup(fn) { routeLookup = fn; }
 export function onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 const emit = (ev = {}) => listeners.forEach((fn) => fn(ev));
 
 const strArr = (v) => (Array.isArray(v) ? [...new Set(v.map(String).filter(Boolean))] : []);
+const clamp01 = (v, fb) => {
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : fb;
+};
 
 export function fromDict(d) {
   const f = fresh();
@@ -36,13 +48,28 @@ export function fromDict(d) {
   state.cleared_chapters = strArr(d.cleared_chapters);
   state.cleared_routes = strArr(d.cleared_routes);
   state.unlocked_cgs = strArr(d.unlocked_cgs);
-  state.answered_quizzes = d.answered_quizzes && typeof d.answered_quizzes === 'object' ? d.answered_quizzes : {};
+  const rawAq = d.answered_quizzes && typeof d.answered_quizzes === 'object' ? d.answered_quizzes : {};
+  state.answered_quizzes = {};
+  for (const [qid, rec] of Object.entries(rawAq)) {
+    if (!rec || typeof rec !== 'object') continue;
+    const correct = !!rec.correct;
+    // Backfill `rewarded` for legacy saves where `correct` implied already rewarded.
+    const rewarded = rec.rewarded !== undefined ? !!rec.rewarded : correct;
+    state.answered_quizzes[qid] = { chosen: rec.chosen, correct, rewarded };
+  }
   state.wrong_ids = strArr(d.wrong_ids);
   state.boss_best = { ...f.boss_best };
   for (const k of Object.keys(state.boss_best)) state.boss_best[k] = parseInt(d.boss_best?.[k] ?? 0, 10) || 0;
+  state.seen_exprs = strArr([...(f.seen_exprs), ...(Array.isArray(d.seen_exprs) ? d.seen_exprs : [])]);
+  state.has_started = !!d.has_started || state.cleared_chapters.length > 0 || state.exp > 0;
   state.last_route_id = String(d.last_route_id || f.last_route_id);
   state.last_chapter_id = String(d.last_chapter_id || f.last_chapter_id);
+  state.last_node_idx = Math.max(0, parseInt(d.last_node_idx ?? 0, 10) || 0);
   state.sfx_enabled = d.sfx_enabled !== false;
+  state.bgm_enabled = d.bgm_enabled !== false;
+  state.blip_enabled = d.blip_enabled !== false;
+  state.sfx_volume = clamp01(d.sfx_volume, f.sfx_volume);
+  state.bgm_volume = clamp01(d.bgm_volume, f.bgm_volume);
   state.auto_advance = !!d.auto_advance;
   state.player_name = String(d.player_name ?? '');
   emit();
@@ -57,7 +84,17 @@ export function toDict() {
 }
 
 export function saveAuto() {
-  try { localStorage.setItem(AUTO_KEY, JSON.stringify(toDict())); } catch (e) { /* private mode */ }
+  try {
+    localStorage.setItem(AUTO_KEY, JSON.stringify(toDict()));
+    saveWarned = false;
+    return true;
+  } catch (e) {
+    if (!saveWarned) {
+      saveWarned = true;
+      emit({ saveError: true });
+    }
+    return false;
+  }
 }
 
 export function loadAuto() {
@@ -92,9 +129,9 @@ export function slotSummary(n) {
 
 /**
  * The Godot build kept its save in the browser's IndexedDB (same site).
- * On the first visit here, bring that progress over so nothing is lost.
+ * Imports auto-save if absent, AND also imports any unmigrated manual slots.
  */
-export async function importGodotSave() {
+export async function importGodotSave(hasWebAuto = false) {
   if (!('indexedDB' in window)) return false;
   try {
     const db = await new Promise((res, rej) => {
@@ -120,16 +157,18 @@ export async function importGodotSave() {
     });
     db.close();
     const dec = (bytes) => JSON.parse(new TextDecoder().decode(new Uint8Array(bytes.buffer || bytes)));
+    let migratedAny = false;
     for (const [k, v] of Object.entries(found)) {
       if (k.startsWith('yeze_slot_') && !localStorage.getItem(k)) {
-        try { localStorage.setItem(k, JSON.stringify(dec(v))); } catch (e) { /* ignore */ }
+        try { localStorage.setItem(k, JSON.stringify(dec(v))); migratedAny = true; } catch (e) { /* ignore */ }
       }
     }
-    if (found.yeze_save_v1) {
+    if (!hasWebAuto && found.yeze_save_v1) {
       fromDict(dec(found.yeze_save_v1));
       saveAuto();
       return true;
     }
+    return migratedAny;
   } catch (e) { /* no Godot save */ }
   return false;
 }
@@ -143,24 +182,46 @@ export function setName(n) {
 export function setFlag(key, val) {
   state[key] = val;
   saveAuto();
-  emit();
+  emit({ flag: key });
+}
+
+export function setAudioPref(patch) {
+  if ('sfx_enabled' in patch) state.sfx_enabled = !!patch.sfx_enabled;
+  if ('bgm_enabled' in patch) state.bgm_enabled = !!patch.bgm_enabled;
+  if ('blip_enabled' in patch) state.blip_enabled = !!patch.blip_enabled;
+  if ('sfx_volume' in patch) state.sfx_volume = clamp01(patch.sfx_volume, state.sfx_volume);
+  if ('bgm_volume' in patch) state.bgm_volume = clamp01(patch.bgm_volume, state.bgm_volume);
+  saveAuto();
+  emit({ audio: true });
+}
+
+export function markExprSeen(expr) {
+  if (!expr || state.seen_exprs.includes(expr)) return false;
+  state.seen_exprs.push(expr);
+  saveAuto();
+  return true;
 }
 
 export function addReward(exp, aff) {
+  const prevRank = rankTitle();
   state.exp += Math.max(0, exp);
   const gain = Math.max(0, aff); // never penalize affection
   if (gain > 0) state.affection = Math.min(100, state.affection + gain);
+  const nextRank = rankTitle();
+  const rankUp = nextRank !== prevRank ? nextRank : null;
   saveAuto();
-  emit({ affection: gain });
+  emit({ affection: gain, rankUp });
 }
 
 export function recordQuiz(qid, chosen, ok) {
   if (!qid) return;
-  const wasCorrect = !!state.answered_quizzes[qid]?.correct;
-  state.answered_quizzes[qid] = { chosen, correct: ok };
+  const prev = state.answered_quizzes[qid];
+  const alreadyRewarded = !!prev?.rewarded;
+  state.answered_quizzes[qid] = { chosen, correct: ok, rewarded: alreadyRewarded || ok };
+  state.has_started = true;
   if (ok) {
     state.wrong_ids = state.wrong_ids.filter((x) => x !== qid);
-    if (!wasCorrect) return addReward(15, 3);
+    if (!alreadyRewarded) return addReward(15, 3);
   } else if (!state.wrong_ids.includes(qid)) {
     state.wrong_ids.push(qid);
   }
@@ -168,22 +229,37 @@ export function recordQuiz(qid, chosen, ok) {
   emit();
 }
 
+export function canUnlockRoute(rid) {
+  if (!rid) return false;
+  if (state.cleared_routes.includes(rid) || state.unlocked_cgs.includes(rid)) return true;
+  const route = routeLookup(rid);
+  const chs = route?.chapters || [];
+  return chs.length > 0 && chs.every((ch) => state.cleared_chapters.includes(ch.id));
+}
+
+export function firstUnclearedChapter(rid) {
+  const route = routeLookup(rid);
+  const chs = route?.chapters || [];
+  return chs.find((ch) => !state.cleared_chapters.includes(ch.id)) || null;
+}
+
 export function markChapterCleared(cid, rid) {
+  state.has_started = true;
   if (cid && !state.cleared_chapters.includes(cid)) {
     state.cleared_chapters.push(cid);
     addReward(20, 4);
   }
   state.last_route_id = rid;
   state.last_chapter_id = cid;
-  const route = routeLookup(rid);
-  const allDone = (route?.chapters || []).every((ch) => state.cleared_chapters.includes(ch.id));
-  if (allDone && rid) markRouteCleared(rid);
+  state.last_node_idx = 0;
+  if (rid && canUnlockRoute(rid)) markRouteCleared(rid, true);
   else { saveAuto(); emit(); }
 }
 
-/** Returns true if the CG was newly unlocked. */
-export function markRouteCleared(rid) {
+/** Returns true if the CG was newly unlocked. Guarded by canUnlockRoute unless forced (e.g. boss >= 70%). */
+export function markRouteCleared(rid, force = false) {
   if (!rid) return false;
+  if (!force && !canUnlockRoute(rid)) return false;
   let fresh_ = false;
   if (!state.cleared_routes.includes(rid)) state.cleared_routes.push(rid);
   if (!state.unlocked_cgs.includes(rid)) {
@@ -197,8 +273,17 @@ export function markRouteCleared(rid) {
 }
 
 export function setLast(rid, cid) {
+  state.has_started = true;
   state.last_route_id = rid;
   state.last_chapter_id = cid;
+  saveAuto();
+}
+
+export function setCheckpoint(rid, cid, nodeIdx) {
+  state.has_started = true;
+  state.last_route_id = rid;
+  state.last_chapter_id = cid;
+  state.last_node_idx = Math.max(0, parseInt(nodeIdx, 10) || 0);
   saveAuto();
 }
 
@@ -219,9 +304,10 @@ export function rankTitle() {
 }
 
 export function recordBossScore(kind, score, total, routeId) {
+  state.has_started = true;
   if (score > (state.boss_best[kind] || 0)) state.boss_best[kind] = score;
   let fresh_ = false;
-  if (total > 0 && score / total >= 0.7 && routeId) fresh_ = markRouteCleared(routeId);
+  if (total > 0 && score / total >= 0.7 && routeId) fresh_ = markRouteCleared(routeId, true);
   addReward(score * 8, Math.min(10, Math.floor(score / 2)));
   return fresh_;
 }
