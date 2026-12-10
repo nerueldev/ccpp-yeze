@@ -1,10 +1,11 @@
 // App shell: screens (title, hub, story, album), modals, toasts, routing.
-import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr } from './data.js?v=dcecc0ecb7';
-import { state, onChange, loadAuto, importGodotSave, setName, setFlag, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle } from './state.js?v=dcecc0ecb7';
-import { esc, strip, personalize, displayName } from './text.js?v=dcecc0ecb7';
-import { play } from './sound.js?v=dcecc0ecb7';
-import { openStory } from './story.js?v=dcecc0ecb7';
-import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=dcecc0ecb7';
+import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=1f613f397f';
+import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=1f613f397f';
+import { esc, strip, personalize } from './text.js?v=1f613f397f';
+import { setBgm, play, playBlip } from './sound.js?v=1f613f397f';
+import { burstHearts, vibrate, screenFlash } from './fx.js?v=1f613f397f';
+import { openStory } from './story.js?v=1f613f397f';
+import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=1f613f397f';
 
 let app = document.getElementById('app');
 const BASE = ''; // site root (openbook/, legacy/)
@@ -22,7 +23,11 @@ export function toast(msg, cls = '') {
   setTimeout(() => t.classList.add('out'), 2600);
   setTimeout(() => t.remove(), 3100);
 }
-onChange((ev) => { if (ev.affection) toast(`♡ +${ev.affection}`, 'heart'); });
+onChange((ev) => {
+  if (ev.affection) toast('♡ +' + ev.affection, 'heart');
+  if (ev.rankUp) { play('rankup'); screenFlash('rankup'); toast('★ 승급! ' + ev.rankUp, 'rank'); }
+  if (ev.saveError) toast('저장 공간에 쓸 수 없어요 (개인정보 보호 모드 확인)', 'warn');
+});
 
 const nav = {
   hub: () => go('#/hub'),
@@ -86,21 +91,66 @@ function saveModal() {
     m.addEventListener('click', (e) => {
       const s = e.target.closest('[data-save]');
       const l = e.target.closest('[data-load]');
-      if (s) { saveSlot(+s.dataset.save); play('good'); toast(`슬롯 ${s.dataset.save}에 저장했어`); m.querySelector('.slots').innerHTML = render(); }
+      if (s) {
+        if (saveSlot(+s.dataset.save)) { play('good'); toast(`슬롯 ${s.dataset.save}에 저장했어`); m.querySelector('.slots').innerHTML = render(); }
+        else { play('bad'); toast('저장에 실패했어요 (브라우저 저장소 확인)', 'warn'); }
+      }
       if (l) { if (loadSlot(+l.dataset.load)) { play('good'); toast(`슬롯 ${l.dataset.load}을 불러왔어`); close(); route_(); } }
+    });
+  });
+}
+
+function audioModal() {
+  const pct = (v) => Math.round((v ?? 0) * 100);
+  const row = (key, label, hint, volKey) => `<div class="vol-row">
+      <label class="vol-toggle"><input type="checkbox" data-pref="${key}" ${state[key] ? 'checked' : ''}><span class="vt-sw" aria-hidden="true"></span>
+        <span class="vt-t"><b>${label}</b><small>${hint}</small></span></label>
+      ${volKey ? `<input class="vol-range" type="range" min="0" max="100" step="5" value="${pct(state[volKey])}" data-vol="${volKey}" aria-label="${label} 볼륨" ${state[key] ? '' : 'disabled'}>
+      <output class="vol-val">${pct(state[volKey])}%</output>` : ''}
+    </div>`;
+  modal(`<div class="caps">SOUND</div><h2>사운드 설정</h2>
+    <p class="muted small">브라우저에서 바로 만들어지는 소리라 데이터를 쓰지 않아요.</p>
+    <div class="vol-list">
+      ${row('bgm_enabled', '배경 음악', '타이틀 · 일상 · 보스 · 엔딩 테마', 'bgm_volume')}
+      ${row('sfx_enabled', '효과음', '버튼 · 정답 · 승급 효과음', 'sfx_volume')}
+      ${row('blip_enabled', '대사 타이핑 소리', '예제쨩 표정에 맞춘 목소리 톤', '')}
+    </div>
+    <div class="mrow"><button type="button" class="btn ghost" data-preview>미리 듣기 ♪</button><button class="btn primary" data-close>닫기</button></div>`, (m) => {
+    m.addEventListener('change', (e) => {
+      const t = e.target;
+      if (t.dataset.pref) {
+        setAudioPref({ [t.dataset.pref]: t.checked });
+        const range = t.closest('.vol-row').querySelector('.vol-range');
+        if (range) range.disabled = !t.checked;
+        play('click');
+      }
+    });
+    m.addEventListener('input', (e) => {
+      const t = e.target;
+      if (!t.dataset.vol) return;
+      t.closest('.vol-row').querySelector('.vol-val').textContent = `${t.value}%`;
+      setAudioPref({ [t.dataset.vol]: +t.value / 100 });
+    });
+    // the SFX slider previews its level once the thumb is released
+    m.addEventListener('change', (e) => { if (e.target.dataset.vol === 'sfx_volume') play('click'); });
+    m.querySelector('[data-preview]').addEventListener('click', () => {
+      play('good');
+      [0, 90, 180, 270].forEach((d) => setTimeout(() => playBlip('excited'), 380 + d));
     });
   });
 }
 
 // ── Title ────────────────────────────────────────────────────
 function titleScreen() {
+  setBgm('title');
   const total = data.routes.reduce((a, r) => a + (r.chapter_count || 0), 0);
-  const progressed = state.cleared_chapters.length > 0;
+  const progressed = state.has_started || state.cleared_chapters.length > 0;
   const last = chapter(state.last_route_id, state.last_chapter_id);
   const items = [];
   if (progressed) items.push(['continue', '이어하기', `${last?.short || '지난 단원'}부터`, true]);
   items.push(['start', progressed ? '루트 선택' : '시작하기', 'C · C++ 중간/기말 4루트', !progressed]);
-  items.push(['album', '추억 앨범', `CG ${state.unlocked_cgs.length} / 4`, false]);
+  items.push(['album', '추억 앨범', `CG ${state.unlocked_cgs.length} / 4  ·  표정 ${state.seen_exprs.length} / ${EXPRESSIONS.length}`, false]);
+  items.push(['sound', '사운드 설정', '배경 음악 · 효과음 · 목소리', false]);
   if (state.player_name.trim()) items.push(['rename', '이름 바꾸기', state.player_name, false]);
   app.className = 'scr title';
   app.innerHTML = `
@@ -123,6 +173,7 @@ function titleScreen() {
       if (!state.player_name.trim()) nameModal(true, () => go('#/hub'));
       else go('#/hub');
     } else if (k === 'album') { play('click'); go('#/album'); }
+    else if (k === 'sound') { play('click'); audioModal(); }
     else if (k === 'rename') { play('click'); nameModal(false, () => route_()); }
   });
 }
@@ -170,6 +221,7 @@ function routeCard(r, i) {
 }
 
 function hubScreen() {
+  setBgm('daily');
   selected = selected || defaultRoute();
   app.className = 'scr hub';
   const books = data.meta.openbooks || [];
@@ -182,7 +234,7 @@ function hubScreen() {
       <button class="tbtn" data-title>‹ 타이틀</button><span class="sp"></span>
       <span class="h-heart">♡ ${state.affection}</span>
       <button class="tbtn" data-save>저장</button>
-      <button class="tbtn" data-sfx>${state.sfx_enabled ? '소리 켬' : '소리 끔'}</button>
+      <button class="tbtn" data-sound>사운드</button>
     </header>
     <div class="h-scroll">
       <div class="h-stage"></div>
@@ -219,7 +271,7 @@ function hubScreen() {
     if (!t) return;
     if (t.dataset.title !== undefined) { play('click'); go('#/'); }
     else if (t.dataset.save !== undefined) { play('click'); saveModal(); }
-    else if (t.dataset.sfx !== undefined) { setFlag('sfx_enabled', !state.sfx_enabled); t.textContent = state.sfx_enabled ? '소리 켬' : '소리 끔'; play('click'); }
+    else if (t.dataset.sound !== undefined) { play('click'); audioModal(); }
     else if (t.dataset.sel) {
       play('click');
       selected = selected === t.dataset.sel ? null : t.dataset.sel;
@@ -236,6 +288,9 @@ function hubScreen() {
       const lines = data.meta.pet_lines || [];
       const pick = lines[petIdx++ % lines.length];
       play('pet');
+      burstHearts(bubble, 5);
+      vibrate(10);
+      if (!pick) return;
       bubble.querySelector('img').src = face(resolveExpr(pick));
       bubble.querySelector('.bl').textContent = strip(pick.text);
       bubble.classList.remove('pop');
@@ -243,32 +298,133 @@ function hubScreen() {
       bubble.classList.add('pop');
     }
   });
+  const heart = app.querySelector('.h-heart');
+  return onChange(() => { heart.textContent = `♡ ${state.affection}`; });
 }
 
 // ── Album ────────────────────────────────────────────────────
+// 32 expressions: friendly name + a signature line for the gallery.
+const EXPR_INFO = {
+  neutral: ['기본', '안녕! 오늘도 같이 코딩하자.'],
+  soft_smile: ['살짝 미소', '천천히 해도 괜찮아. 내가 옆에 있을게 ♡'],
+  smug: ['의기양양', '후훗, 이 정도 포인터쯤이야 식은 죽 먹기지.'],
+  tease: ['장난기', '어라~? 세미콜론 또 빼먹은 거 아니야?'],
+  laugh: ['웃음', '아하하! 버그가 이렇게 귀여울 줄이야!'],
+  excited: ['신남', '정답이야!! 역시 내 파트너 ♡'],
+  wink: ['윙크', '이건 시험에 나온다? 우리끼리 비밀 ♡'],
+  lovestruck: ['두근두근', '너랑 같이 디버깅하는 시간이 제일 좋아…♡'],
+  shy: ['수줍음', '그, 그렇게 빤히 보면 컴파일이 안 되잖아…'],
+  bashful: ['부끄럼', '칭찬은… 조금만 더 해줘도 돼.'],
+  thinking: ['생각 중', '음… 이 변수는 지금 어디를 가리키고 있을까?'],
+  focus: ['집중', '여기서부터 한 줄씩 트레이스해 보자.'],
+  determined: ['결의', '이번 시험, 반드시 A+ 받자!'],
+  proud: ['뿌듯함', '봐봐, 결국 해냈잖아! 정말 자랑스러워.'],
+  surprised: ['놀람', '엇, 출력이 이렇게 나온다고?'],
+  shocked: ['충격', '세그멘테이션 폴트?! 말도 안 돼!'],
+  confused: ['혼란', '잠깐, 참조랑 포인터가 헷갈려…'],
+  puzzled: ['갸웃', '왜 여기서 소멸자가 두 번 불리지?'],
+  pout: ['뿌루퉁', '흥, 오늘 복습 안 하면 삐질 거야.'],
+  sulk: ['토라짐', '…나만 열심히 하는 것 같잖아.'],
+  frustrated: ['답답함', '으으, 링커 에러는 정말 싫어!'],
+  angry: ['화남', 'delete 안 하고 new만 하면 혼난다!'],
+  panic: ['패닉', '컴파일 에러 100개?! 침착해, 침착해!'],
+  teary: ['글썽', '틀려도 괜찮아… 오답노트에 저장해 뒀어.'],
+  crying: ['울음', '흑… 그래도 포기하지 않을 거지?'],
+  welling: ['울컥', '끝까지 같이 해줘서… 고마워.'],
+  sleepy: ['졸림', '새벽 세 시 코딩은… 조금 졸려…'],
+  dozing: ['꾸벅꾸벅', 'zzz… while(true) { sleep(); } …'],
+  relieved: ['안도', '휴, 드디어 빌드 성공이다!'],
+  blank: ['멍', '…방금 무슨 코드를 쓴 거였지?'],
+  mischief: ['꿍꿍이', '후후, 이번 퀴즈엔 함정이 숨어 있지~'],
+  triumph: ['승리', '보스 격파! 우리가 이겼어!!'],
+};
+
+let albumTab = 'cg';
+
 function albumScreen() {
+  setBgm('ending');
+  const seen = new Set(state.seen_exprs);
+  const seenCount = EXPRESSIONS.filter((e) => seen.has(e)).length;
+  const firstSeen = EXPRESSIONS.find((e) => seen.has(e)) || 'neutral';
   app.className = 'scr album';
   app.innerHTML = `
     <header class="h-top solid"><button class="tbtn" data-back>‹ 돌아가기</button><span class="sp"></span><span class="caps">MEMORY ALBUM</span></header>
-    <div class="al-scroll"><h2>추억 앨범</h2><p class="muted">루트를 끝까지 보거나 보스전에서 70점 이상을 받으면 CG가 열려요.</p>
-    <div class="al-grid">${data.routes.map((r) => {
-      const on = state.unlocked_cgs.includes(r.id);
-      return `<button class="cgcard ${on ? '' : 'locked'}" data-cg="${on ? r.id : ''}">
-        <span class="cgimg">${on ? `<img src="${esc(asset(r.cg))}" alt="" loading="lazy">` : '<span class="lock">🔒</span>'}</span>
-        <span class="cgt"><small class="caps">${esc(r.code)}</small><b>${on ? esc(r.cg_title || '') : '아직 잠겨 있어요'}</b></span></button>`;
-    }).join('')}</div></div>
+    <div class="al-scroll"><h2>추억 앨범</h2>
+    <div class="al-tabs" role="tablist">
+      <button role="tab" data-tab="cg">추억 CG · 엔딩</button>
+      <button role="tab" data-tab="expr">표정 도감 (${seenCount} / ${EXPRESSIONS.length})</button>
+    </div>
+    <section class="al-pane" data-pane="cg">
+      <p class="muted">루트를 끝까지 보거나 보스전에서 70점 이상을 받으면 CG가 열려요.</p>
+      <div class="al-grid">${data.routes.map((r) => {
+        const on = state.unlocked_cgs.includes(r.id);
+        const chs = route(r.id)?.chapters || [];
+        const lastCh = chs[chs.length - 1]?.id || '';
+        return `<article class="cgcard ${on ? '' : 'locked'}">
+          <button class="cgimg" data-cg="${on ? r.id : ''}" ${on ? 'aria-label="크게 보기"' : 'data-locked'}>${on ? `<img src="${esc(asset(r.cg))}" alt="" loading="lazy">` : '<span class="lock">🔒</span>'}</button>
+          <span class="cgt"><small class="caps">${esc(r.code)}</small><b>${on ? esc(r.cg_title || '') : '아직 잠겨 있어요'}</b></span>
+          ${on ? `<span class="cg-actions">
+            <button class="sbtn" data-cg="${r.id}">크게 보기</button>
+            <button class="sbtn a-pink" data-replay="${r.id}/${lastCh}">엔딩 회상 ▶</button>
+          </span>` : ''}</article>`;
+      }).join('')}</div>
+    </section>
+    <section class="al-pane" data-pane="expr">
+      <div class="expr-preview">
+        <div class="ep-face"><img alt=""></div>
+        <div class="ep-t"><small class="caps ep-id"></small><b class="ep-name"></b><p class="ep-quote"></p>
+          <span class="muted small">발견 ${seenCount} / ${EXPRESSIONS.length}  ·  스토리와 퀴즈에서 새 표정을 만날 수 있어요</span></div>
+      </div>
+      <div class="expr-grid">${EXPRESSIONS.map((ex) => {
+        const on = seen.has(ex);
+        return `<button class="expr-card ${on ? 'seen' : ''}" data-ex="${ex}" aria-label="${esc((EXPR_INFO[ex] || [ex])[0])}">
+          <img src="${face(ex)}" alt="" loading="lazy"><span class="ec-n">${esc((EXPR_INFO[ex] || [ex])[0])}</span>${on ? '<span class="ec-badge">발견 ✓</span>' : ''}</button>`;
+      }).join('')}</div>
+    </section></div>
     <div class="viewer" hidden><img alt=""><button class="tbtn" data-close-v>닫기 ✕</button></div>`;
   const viewer = app.querySelector('.viewer');
+  const preview = app.querySelector('.expr-preview');
+
+  const showTab = (tab) => {
+    albumTab = tab;
+    app.querySelectorAll('.al-tabs [data-tab]').forEach((b) => {
+      b.classList.toggle('on', b.dataset.tab === tab);
+      b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+    });
+    app.querySelectorAll('.al-pane').forEach((p) => { p.hidden = p.dataset.pane !== tab; });
+  };
+  const showExpr = (ex) => {
+    const [name, quote] = EXPR_INFO[ex] || [ex, ''];
+    preview.querySelector('img').src = face(ex);
+    preview.querySelector('.ep-id').textContent = ex.replace('_', ' ').toUpperCase();
+    preview.querySelector('.ep-name').textContent = name + (seen.has(ex) ? '' : '  (미발견)');
+    preview.querySelector('.ep-quote').textContent = `"${quote}"`;
+    app.querySelectorAll('.expr-card').forEach((c) => c.classList.toggle('on', c.dataset.ex === ex));
+  };
+  showExpr(firstSeen);
+  showTab(albumTab);
+
   app.addEventListener('click', (e) => {
-    const t = e.target.closest('button');
     if (e.target.closest('.viewer')) { viewer.hidden = true; return; }
+    const t = e.target.closest('button');
     if (!t) return;
     if (t.dataset.back !== undefined) { play('click'); history.length > 1 ? history.back() : go('#/'); }
+    else if (t.dataset.tab) { play('click'); showTab(t.dataset.tab); }
+    else if (t.dataset.replay) { play('next'); go('#/story/' + t.dataset.replay + '/ending'); }
     else if (t.dataset.cg) {
       play('pet');
       viewer.querySelector('img').src = asset(route(t.dataset.cg).meta.cg);
       viewer.hidden = false;
-    } else if (t.classList.contains('locked')) toast('루트를 클리어하면 열려요!');
+    } else if (t.dataset.ex) {
+      const ex = t.dataset.ex;
+      showExpr(ex);
+      playBlip(ex);
+      burstHearts(preview.querySelector('.ep-face'), 4);
+      const f = preview.querySelector('.ep-face');
+      f.classList.remove('pop');
+      void f.offsetWidth;
+      f.classList.add('pop');
+    } else if (t.dataset.locked !== undefined) toast('루트를 클리어하면 열려요!');
   });
 }
 
@@ -287,7 +443,7 @@ function route_() {
   app = fresh;
   window.scrollTo(0, 0);
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  if (parts[0] === 'hub') hubScreen();
+  if (parts[0] === 'hub') cleanup = hubScreen();
   else if (parts[0] === 'album') albumScreen();
   else if (parts[0] === 'story' && route(parts[1])) {
     cleanup = openStory(app, { routeId: parts[1], chapterId: parts[2], opening: parts[3] === 'opening', endingOnly: parts[3] === 'ending' }, nav);
@@ -309,13 +465,16 @@ function asyncScreen(open, opts) {
 }
 
 async function boot() {
-  // Drop the old Godot build's offline worker if this browser still has it.
-  navigator.serviceWorker?.getRegistrations?.().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
+  // Drop the old Godot build's offline worker, but only ours: never sibling apps on the same origin.
+  const appDir = location.origin + location.pathname.replace(/[^/]*$/, '');
+  navigator.serviceWorker?.getRegistrations?.().then((rs) => rs.forEach((r) => {
+    if (r.scope === appDir || r.scope.startsWith(appDir) || r.scope.includes('/ccpp-yeze/')) r.unregister();
+  })).catch(() => {});
   const boot = document.getElementById('boot');
   try {
-    if (!loadAuto()) {
-      if (await importGodotSave()) setTimeout(() => toast('기존 버전의 진행 기록을 가져왔어 ♡'), 600);
-    }
+    const hasAuto = loadAuto();
+    // Always look for unmigrated Godot slots; only adopt its auto-save when there is no web save.
+    if (await importGodotSave(hasAuto) && !hasAuto) setTimeout(() => toast('기존 버전의 진행 기록을 가져왔어 ♡'), 600);
     await loadData();
     await document.fonts?.ready;
   } catch (e) {

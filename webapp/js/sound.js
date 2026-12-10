@@ -87,13 +87,17 @@ function unlockOnce() {
 }
 ['pointerdown', 'keydown'].forEach((ev) => window.addEventListener(ev, unlockOnce, { passive: true }));
 
-function syncBgmGain() {
+function applyBgmGain() {
   if (!ctx || !bgmMaster) return;
   const target = state.bgm_enabled ? state.bgm_volume : 0;
   try {
     bgmMaster.gain.cancelScheduledValues(ctx.currentTime);
     bgmMaster.gain.setTargetAtTime(target, ctx.currentTime, 0.08);
   } catch (e) { /* ignore */ }
+}
+
+function syncBgmGain() {
+  applyBgmGain();
   if (state.bgm_enabled && currentTrack && unlocked && !bgmTimer) startBgmLoop();
   if (!state.bgm_enabled && bgmTimer) { clearInterval(bgmTimer); bgmTimer = 0; }
 }
@@ -120,11 +124,11 @@ function playBgmNote(midi, durSec, wave, gainAmt) {
 }
 
 function startBgmLoop() {
-  if (bgmTimer) clearInterval(bgmTimer);
+  if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = 0; }
   const tr = TRACKS[currentTrack];
   if (!tr || !state.bgm_enabled) return;
   if (!ctx) ensureCtx();
-  syncBgmGain();
+  applyBgmGain();
   const tick = () => {
     if (!state.bgm_enabled || !ctx || ctx.state !== 'running' || document.hidden) return;
     const t = TRACKS[currentTrack];
@@ -134,8 +138,8 @@ function startBgmLoop() {
     playBgmNote(t.notes[i], dur, t.wave, t.gain);
     if (t.bass[i]) playBgmNote(t.bass[i], dur * 2.1, 'sine', t.gain * 0.85);
   };
-  tick();
   bgmTimer = setInterval(tick, tr.tempoMs);
+  tick();
 }
 
 export function setBgm(track) {

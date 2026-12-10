@@ -1,10 +1,11 @@
 // Study screens: practice (simulators + chapter quizzes), boss battle,
 // wrong-answer note and code codex. Same rules as the Godot build.
-import { data, route, face, resolveExpr, BOSSES, loadBoss, loadCodex, quizzes, EXPRESSIONS } from './data.js?v=dcecc0ecb7';
-import { state, recordQuiz, recordBossScore, dropWrong } from './state.js?v=dcecc0ecb7';
-import { fmt, strip, esc, personalize, codeBlock, codeLine, noteBody } from './text.js?v=dcecc0ecb7';
-import { play } from './sound.js?v=dcecc0ecb7';
-import { buildSim } from './sims.js?v=dcecc0ecb7';
+import { data, route, face, resolveExpr, BOSSES, loadBoss, loadCodex, quizzes, EXPRESSIONS } from './data.js?v=1f613f397f';
+import { state, recordQuiz, recordBossScore, dropWrong, markExprSeen } from './state.js?v=1f613f397f';
+import { fmt, strip, esc, personalize, codeBlock, codeLine, noteBody } from './text.js?v=1f613f397f';
+import { play, setBgm } from './sound.js?v=1f613f397f';
+import { burstHearts, vibrate } from './fx.js?v=1f613f397f';
+import { buildSim } from './sims.js?v=1f613f397f';
 
 const EXPR = new Set(EXPRESSIONS);
 const pickOf = (a) => a[Math.floor(Math.random() * a.length)];
@@ -18,6 +19,17 @@ function header(title, kicker, backLabel = '‹ 허브') {
   </header>`;
 }
 
+/** Keep the header heart in sync with affection. Returns the unsubscribe function. */
+function liveHeart(app, nav) {
+  return nav.onState(() => {
+    const h = app.querySelector('.h-heart');
+    if (h) h.textContent = `♡ ${state.affection}`;
+  });
+}
+
+const juiceGood = (btn) => { burstHearts(btn, 7); vibrate(15); };
+const juiceBad = () => vibrate([20, 30, 20]);
+
 /** Yeje's reaction box. `dock` on wide screens, a bar on phones. */
 function yeje(root, sel, initialExpr, initialText) {
   const box = root.querySelector(sel);
@@ -26,6 +38,7 @@ function yeje(root, sel, initialExpr, initialText) {
   const p = box.querySelector('p');
   const set = (mood, text, animate = true) => {
     const ex = EXPR.has(mood) ? mood : resolveExpr({ mood, text });
+    markExprSeen(ex);
     img.src = face(ex);
     p.textContent = strip(text);
     if (!animate) return;
@@ -53,6 +66,7 @@ export function openPractice(app, { routeId, chapterId, tab }, nav) {
   let active = tab === 'quiz' ? 'quiz' : 'sim';
   let wrongOnly = false;
   let simCleanup = null;
+  setBgm('daily');
   app.className = 'scr sub practice';
   app.innerHTML = `${header('실습 · 퀴즈', `${r.meta.code} · ${r.meta.title}`)}
     <div class="pr-head">
@@ -141,8 +155,8 @@ export function openPractice(app, { routeId, chapterId, tab }, nav) {
         mark(k);
         feedback(good);
         card.classList.toggle('solved', good);
-        if (good) { play('good'); say(pickOf(['excited', 'proud', 'laugh', 'wink']), q.npc_correct || '정답이야!! ♡'); }
-        else { play('bad'); say(pickOf(['teary', 'welling', 'surprised', 'pout']), q.npc_wrong || '괜찮아, 해설 보고 한 번 더 잡자!'); }
+        if (good) { play('good'); juiceGood(b); say(pickOf(['excited', 'proud', 'laugh', 'wink']), q.npc_correct || '정답이야!! ♡'); }
+        else { play('bad'); juiceBad(); say(pickOf(['teary', 'welling', 'surprised', 'pout']), q.npc_wrong || '괜찮아, 해설 보고 한 번 더 잡자!'); }
         const s = qs.filter((x) => state.answered_quizzes[x.id]?.correct).length;
         content.querySelector('.ql-top .ok').textContent = `단원 퀴즈 정답 ${s} / ${qs.length}`;
       }));
@@ -162,7 +176,8 @@ export function openPractice(app, { routeId, chapterId, tab }, nav) {
   });
   drawChips();
   render();
-  return () => simCleanup?.();
+  const offHeart = liveHeart(app, nav);
+  return () => { simCleanup?.(); offHeart(); };
 }
 
 // ── Boss battle ──────────────────────────────────────────────
@@ -174,6 +189,7 @@ export async function openBoss(app, { kind }, nav) {
   const boss = BOSSES[kind] || BOSSES.cpp_boss;
   const qs = (await loadBoss())[kind] || [];
   let idx = 0, score = 0, combo = 0, maxCombo = 0, wrongRun = 0, answered = false, recorded = false;
+  setBgm('boss');
   app.className = 'scr sub bossfight';
   app.innerHTML = `${header(boss.name, `${qs.length}문제 · 70점 이상이면 루트 클리어`)}
     <div class="sub-scroll"><div class="bt-wrap">
@@ -245,9 +261,15 @@ export async function openBoss(app, { kind }, nav) {
       $('.hp').classList.remove('hit');
       void $('.hp').offsetWidth;
       $('.hp').classList.add('hit');
+      const card = $('.bosscard');
+      card.classList.remove('hit');
+      void card.offsetWidth;
+      card.classList.add('hit');
+      juiceGood(app.querySelector(`.bchoices [data-i="${chosen}"]`));
     } else {
       combo = 0; wrongRun++;
       play('bad');
+      juiceBad();
       say(['teary', 'welling', 'pout', 'surprised'][wrongRun % 4], q.npc_wrong || LINES_WRONG[wrongRun % LINES_WRONG.length]);
       const at = q.answer_text || q.choices?.[ans] || '';
       $('.ex-t').textContent = `✗ 오답… 정답은 ${strip(String(at))} (오답노트에 저장됨)`;
@@ -319,13 +341,15 @@ export async function openBoss(app, { kind }, nav) {
   };
   document.addEventListener('keydown', onKey);
   start();
-  return () => document.removeEventListener('keydown', onKey);
+  const offHeart = liveHeart(app, nav);
+  return () => { document.removeEventListener('keydown', onKey); offHeart(); };
 }
 
 // ── Wrong-answer note ────────────────────────────────────────
 export async function openWrong(app, _opts, nav) {
   const idx = await quizzes();
   let solvedVisit = 0;
+  setBgm('daily');
   app.className = 'scr sub wrong';
   app.innerHTML = `${header('오답노트', 'WRONG NOTE')}
     <div class="sub-scroll"><div class="wn-wrap">
@@ -372,6 +396,7 @@ export async function openWrong(app, _opts, nav) {
           solvedVisit++;
           recordQuiz(qid, k, true);
           play('good');
+          juiceGood(b);
           fb.hidden = false;
           fb.className = 'qfb good';
           fb.innerHTML = `<b>★ 정답! 오답노트 졸업 축하해 ♡</b><p>예제쨩: "${esc(personalize(strip(q.npc_correct || '역시 {name}! 이제 이 문제는 완전히 네 거야 ♡')))}"</p>${q.explanation ? `<p>[TIP] ${fmt(q.explanation)}</p>` : ''}<button class="sbtn" data-refresh>목록 새로고침</button>`;
@@ -382,6 +407,7 @@ export async function openWrong(app, _opts, nav) {
           b.classList.add('wrong');
           recordQuiz(qid, k, false);
           play('bad');
+          juiceBad();
           fb.hidden = false;
           fb.className = 'qfb bad';
           fb.innerHTML = `<b>✗ 아직이야! 다른 보기를 골라 봐</b><p>예제쨩: "${esc(personalize(strip(q.npc_wrong || '괜찮아, 틀려도 호감도는 안 깎여! 코드를 한 줄씩 다시 따라가 보자 ♡')))}"</p>`;
@@ -399,6 +425,7 @@ export async function openWrong(app, _opts, nav) {
     else if (t.dataset.drop) { dropWrong(t.dataset.drop); rebuild(); }
   });
   rebuild();
+  return liveHeart(app, nav);
 }
 
 // ── Code codex ───────────────────────────────────────────────
@@ -432,6 +459,7 @@ export async function openCodex(app, { tab }, nav) {
   let query = '';
   let examOnly = false;
   let selected = null;
+  setBgm('daily');
   app.className = 'scr sub codex';
   app.innerHTML = `${header('코드 도감', 'CODE CODEX')}
     <div class="cx-head">
@@ -561,4 +589,5 @@ export async function openCodex(app, { tab }, nav) {
   input.addEventListener('input', () => { query = input.value.trim().toLowerCase(); refresh(); });
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') input.blur(); });
   refresh();
+  return liveHeart(app, nav);
 }

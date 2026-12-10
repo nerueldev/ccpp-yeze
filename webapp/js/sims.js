@@ -157,7 +157,8 @@ function c_ptr_ops(root, react) {
   const draw = () => fill(mem, [
     ...st.a.map((v, i) => {
       const isP = i === st.p, isC = i === st.changed;
-      return cell(isP ? `▼ p (a+${i})` : `0x${1000 + i * 4}`, String(v), `a[${i}]`,
+      const addr = `0x${(0x1000 + i * 4).toString(16).toUpperCase()}`;
+      return cell(isP ? `▼ p (a+${i})` : addr, String(v), `a[${i}]`,
         isP ? C.mint : isC ? C.gold : C.border, isP ? C.mintBg : isC ? C.goldBg : C.alt, 86);
     }),
     cell(st.p === 5 ? '▼ p (a+5)' : '0x1014', 'END', '끝 다음(역참조X)',

@@ -1,9 +1,10 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
-import { data, route, face, resolveExpr, asset } from './data.js?v=dcecc0ecb7';
-import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast } from './state.js?v=dcecc0ecb7';
-import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=dcecc0ecb7';
-import { play } from './sound.js?v=dcecc0ecb7';
+import { data, route, face, resolveExpr, asset } from './data.js?v=1f613f397f';
+import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=1f613f397f';
+import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=1f613f397f';
+import { play, playBlip, setBgm } from './sound.js?v=1f613f397f';
+import { burstHearts, vibrate } from './fx.js?v=1f613f397f';
 
 const PAGE_CHARS = 70;
 const PAGE_CHARS_PORTRAIT = 52;
@@ -13,6 +14,8 @@ const SHAKE = ['panic', 'shocked', 'angry', 'frustrated'];
 
 const mqPortrait = matchMedia('(max-aspect-ratio: 100/103)');
 const mqCompact = matchMedia('(orientation: landscape) and (max-height: 560px)');
+const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
+const PET_MS = 2600;
 
 export function openStory(root, opts, nav) {
   const rid = opts.routeId;
@@ -29,7 +32,11 @@ export function openStory(root, opts, nav) {
   let noteHidden = false;
   let noteBig = false;
   let noteTitle = null;
-  let typing = null; // {spans, start, shown}
+  let typing = null; // {spans, start, shown, blips}
+  let offset = 0; // expanded opening nodes placed before the chapter's own nodes
+  let petTimer = 0;
+  let petPrev = '';
+  let petExpr = '';
   let autoTimer = 0;
   let raf = 0;
 
@@ -74,7 +81,7 @@ export function openStory(root, opts, nav) {
           <span class="sp"></span>
           <button class="q q-sim">실습</button>
           <button class="q q-quiz">퀴즈</button>
-          <span class="next">▼</span>
+          <button type="button" class="next" aria-label="다음 대사">▼</button>
         </div>
       </div>
     </footer>
@@ -109,28 +116,42 @@ export function openStory(root, opts, nav) {
     return out;
   }
 
-  function loadChapter(i, withOpening) {
+  function loadChapter(i, withOpening, restoreIdx = false) {
     ending = false;
     root.classList.remove('cg-on');
+    setBgm('daily');
     chapterIdx = Math.min(Math.max(0, i), Math.max(0, chapters.length - 1));
-    const raw = withOpening ? [...(rdata.opening || [])] : [];
+    const opening = withOpening ? expand(rdata.opening || []) : [];
     const ch = chapters[chapterIdx];
+    // Read the scene checkpoint before setLast() records this chapter.
+    const resume = restoreIdx && !withOpening && state.last_route_id === rid && state.last_chapter_id === ch?.id;
+    const resumeIdx = state.last_node_idx;
     if (ch) {
       setLast(rid, ch.id);
       el.chap.innerHTML = `${esc(ch.short || '')} <span class="caret">▾</span>`;
-      raw.push(...(ch.vn_nodes || []));
     }
-    nodes = expand(raw);
-    idx = 0;
+    offset = opening.length;
+    nodes = [...opening, ...expand(ch?.vn_nodes || [])];
+    idx = resume ? Math.min(resumeIdx, Math.max(0, nodes.length - 1)) : 0;
     noteTitle = null;
     render();
   }
 
-  function loadEnding() {
+  /** `freshCg`: the CG was just unlocked by markChapterCleared() right before this call. */
+  function loadEnding(freshCg = false) {
+    if (!canUnlockRoute(rid)) {
+      nav.toast('앞 단원을 먼저 모두 완료하면 엔딩과 추억 CG가 열려요 ♡');
+      const first = firstUnclearedChapter(rid);
+      const i = first ? chapters.findIndex((c) => c.id === first.id) : -1;
+      if (i >= 0) loadChapter(i, false);
+      else nav.hub();
+      return;
+    }
     ending = true;
+    setBgm('ending');
     nodes = expand(rdata.ending || []);
     idx = 0;
-    if (markRouteCleared(rid)) nav.toast('추억 CG 해금! 앨범에서 다시 볼 수 있어 ♡');
+    if (markRouteCleared(rid) || freshCg) nav.toast('추억 CG 해금! 앨범에서 다시 볼 수 있어 ♡');
     el.cg.src = asset(rdata.meta.cg);
     const cgt = rdata.meta.cg_title || '';
     el.memory.textContent = /^memory/i.test(cgt) ? cgt : 'MEMORY  ·  ' + cgt;
@@ -142,6 +163,7 @@ export function openStory(root, opts, nav) {
   function setMood(m, animate = true) {
     if (m === mood) return;
     mood = m;
+    markExprSeen(m);
     el.faceImg.src = face(m);
     if (!animate) return;
     el.face.classList.remove('pop', 'shake');
@@ -161,8 +183,11 @@ export function openStory(root, opts, nav) {
     const node = nodes[idx];
     const type = node.type || 'dialogue';
     quizLocked = false;
+    if (petTimer) hidePet(false);
     el.choices.innerHTML = '';
-    root.classList.remove('quiz');
+    root.classList.remove('quiz', 'answered');
+    const curCh = chapters[chapterIdx];
+    if (!ending && curCh) setCheckpoint(rid, curCh.id, Math.max(0, idx - offset));
     setMood(resolveExpr(node));
     el.nameplate.textContent = node.speaker || 'C++ 예제쨩';
     el.prog.style.width = `${((idx + 1) / Math.max(1, nodes.length)) * 100}%`;
@@ -210,6 +235,7 @@ export function openStory(root, opts, nav) {
     });
     root.classList.add('answered');
     play(ok ? 'good' : 'bad');
+    if (ok) { burstHearts(btn, 8); vibrate(15); } else vibrate([25, 35, 25]);
     setMood(ok ? (node.expr_correct || 'excited') : (node.expr_wrong || 'teary'));
     say(ok ? (node.react_correct || '정답이야!! ♡') : (node.react_wrong || '괜찮아, 오답노트에 저장해 뒀어!'));
     const code = String(node.code || '').trim();
@@ -223,7 +249,7 @@ export function openStory(root, opts, nav) {
     updateNext();
     if (!btn.isConnected) return;
     // keep the explanation in view on a short phone
-    requestAnimationFrame(() => el.note.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+    requestAnimationFrame(() => el.note.scrollIntoView({ block: 'nearest', behavior: mqReduce.matches ? 'auto' : 'smooth' }));
   }
 
   function updateNext() {
@@ -257,14 +283,15 @@ export function openStory(root, opts, nav) {
     }
     if (ending) { play('good'); nav.hub(); return; }
     const ch = chapters[chapterIdx];
+    const hadCg = state.unlocked_cgs.includes(rid);
     if (ch) markChapterCleared(ch.id, rid);
     if (chapterIdx < chapters.length - 1) {
       play('good');
       nav.toast(`${ch.short} 클리어! 다음 단원으로 ♡`);
       loadChapter(chapterIdx + 1, false);
     } else {
-      play('unlock');
-      loadEnding();
+      play(canUnlockRoute(rid) ? 'unlock' : 'good');
+      loadEnding(!hadCg && state.unlocked_cgs.includes(rid));
     }
   }
 
@@ -295,7 +322,7 @@ export function openStory(root, opts, nav) {
       tn.replaceWith(frag);
     }
     fitFont();
-    typing = { spans, start: performance.now(), shown: 0 };
+    typing = { spans, start: performance.now(), shown: 0, blips: 0 };
     autoTimer = 0;
     root.classList.add('typing');
     const plain = strip(text);
@@ -303,6 +330,7 @@ export function openStory(root, opts, nav) {
       backlog.push(`<div class="bl-item"><b>${esc(el.nameplate.textContent)}</b><p>${html}</p></div>`);
       if (backlog.length > 120) backlog.shift();
     }
+    if (mqReduce.matches) finishTyping(); // reduced motion: show the whole line at once
     loop();
   }
 
@@ -330,7 +358,11 @@ export function openStory(root, opts, nav) {
     raf = requestAnimationFrame(function tick(now) {
       if (typing) {
         const n = Math.max(0, Math.min(typing.spans.length, Math.floor(((now - typing.start) / 1000) * CPS)));
-        for (let i = typing.shown; i < n; i++) typing.spans[i].classList.add('on');
+        for (let i = typing.shown; i < n; i++) {
+          const s = typing.spans[i];
+          s.classList.add('on');
+          if (s.textContent.trim() && ++typing.blips % 3 === 0) playBlip(mood);
+        }
         typing.shown = n;
         if (n >= typing.spans.length) finishTyping();
       } else if (state.auto_advance && !quizLocked && el.backlog.hidden && autoTimer && now - autoTimer >= AUTO_DELAY) {
@@ -368,6 +400,13 @@ export function openStory(root, opts, nav) {
   });
   el.face.addEventListener('click', pet);
   el.heart.addEventListener('click', pet);
+  el.next.addEventListener('click', (e) => { e.stopPropagation(); onTap(); });
+  const petPop = document.createElement('div');
+  petPop.className = 'pet-pop';
+  petPop.setAttribute('role', 'status');
+  petPop.hidden = true;
+  $('.dlg').appendChild(petPop);
+  petPop.addEventListener('click', (e) => { e.stopPropagation(); hidePet(); });
   $('.back').addEventListener('click', () => { play('click'); nav.hub(); });
   el.prev.addEventListener('click', () => { play('click'); prev(); });
   $('.q-log').addEventListener('click', () => {
@@ -414,9 +453,30 @@ export function openStory(root, opts, nav) {
     const lines = data.meta.pet_lines || [];
     if (!lines.length) return;
     const pick = lines[Math.floor(Math.random() * lines.length)];
+    // Floating cheer pill near the face; the dialogue / quiz prompt stays intact.
     play('pet');
-    setMood(resolveExpr(pick));
-    say(pick.text || '파이팅! ♡');
+    burstHearts(el.face, 6);
+    vibrate(10);
+    if (!petTimer) petPrev = mood;
+    petExpr = resolveExpr(pick);
+    setMood(petExpr);
+    petPop.textContent = strip(pick.text || '파이팅! ♡');
+    petPop.hidden = false;
+    petPop.classList.remove('in');
+    void petPop.offsetWidth;
+    petPop.classList.add('in');
+    clearTimeout(petTimer);
+    petTimer = setTimeout(() => hidePet(), PET_MS);
+  }
+
+  function hidePet(restore = true) {
+    clearTimeout(petTimer);
+    petTimer = 0;
+    petPop.hidden = true;
+    petPop.classList.remove('in');
+    if (restore && petPrev && mood === petExpr) setMood(petPrev, false);
+    petPrev = '';
+    petExpr = '';
   }
 
   function refreshAuto() {
@@ -426,9 +486,14 @@ export function openStory(root, opts, nav) {
   function refreshHeart() { el.heart.textContent = `♡ ${state.affection}`; }
 
   function onKey(e) {
-    if (e.target.closest && e.target.closest('input, textarea')) return;
+    if (e.target.closest && e.target.closest('input, textarea, select')) return;
     if (!el.backlog.hidden) { if (e.key === 'Escape') el.backlog.hidden = true; return; }
-    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); onTap(); }
+    if (e.key === ' ' || e.key === 'Enter') {
+      // keyboard-focused buttons / links activate natively
+      if (e.target.closest && e.target.closest('button, a, input, textarea, select')) return;
+      e.preventDefault();
+      onTap();
+    }
     else if (e.key === 'ArrowLeft' || e.key === 'Backspace') prev();
     else if (quizLocked && /^[1-9]$/.test(e.key)) el.choices.children[+e.key - 1]?.click();
   }
@@ -445,10 +510,11 @@ export function openStory(root, opts, nav) {
   setMood('neutral', false);
 
   if (opts.endingOnly) loadEnding();
-  else loadChapter(chapterIdx, !!opts.opening);
+  else loadChapter(chapterIdx, !!opts.opening, !opts.opening);
 
   return () => {
     cancelAnimationFrame(raf);
+    clearTimeout(petTimer);
     document.removeEventListener('keydown', onKey);
     window.removeEventListener('resize', onResize);
     offState();
