@@ -1,6 +1,6 @@
 # C/C++ Yeze ♡
 
-[출시 후보 v1.0.0-rc.2](https://github.com/nerueldev/ccpp-yeze/releases/tag/v1.0.0-rc.2) · [변경 이력](guide/RELEASE.md)
+[출시 후보 v1.0.0-rc.3](https://github.com/nerueldev/ccpp-yeze/releases/tag/v1.0.0-rc.3) · [변경 이력](guide/RELEASE.md)
 
 > 컴파일은 실패해도, 우리의 사랑은 예외 처리되지 않아.
 

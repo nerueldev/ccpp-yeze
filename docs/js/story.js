@@ -1,12 +1,12 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
-import { drawPortrait, speak } from './portrait.js?v=53e02a0fa4';
-import { data, route, face, resolveExpr, asset } from './data.js?v=53e02a0fa4';
-import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=53e02a0fa4';
-import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=53e02a0fa4';
-import { play, playBlip, setBgm } from './sound.js?v=53e02a0fa4';
-import { burstHearts, vibrate } from './fx.js?v=53e02a0fa4';
-import { epilogues } from './epilogues.js?v=53e02a0fa4';
+import { drawPortrait, speak } from './portrait.js?v=63929ef5e7';
+import { data, route, face, resolveExpr, asset } from './data.js?v=63929ef5e7';
+import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=63929ef5e7';
+import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=63929ef5e7';
+import { play, playBlip, setBgm } from './sound.js?v=63929ef5e7';
+import { burstHearts, vibrate } from './fx.js?v=63929ef5e7';
+import { epilogues } from './epilogues.js?v=63929ef5e7';
 
 // Save slots store a scene and page number. Keep sentence boundaries stable
 // across rotation, reload and changing the player's displayed name.
