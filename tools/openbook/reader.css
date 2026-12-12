@@ -1,0 +1,98 @@
+#reader, #finder, .jump-top { display:none }
+@media screen {
+  html { scroll-behavior:auto; scroll-padding-top:76px }
+  body { margin:0; padding:0; background:#f0eff7; color:#201f30; font-family:Pretendard,"Malgun Gothic",sans-serif }
+  #reader, #finder, .jump-top { font:15px/1.5 Pretendard,"Malgun Gothic",sans-serif; box-sizing:border-box }
+  #reader { position:sticky; z-index:60; top:0; display:flex; align-items:center; gap:8px; padding:8px max(12px,calc((100vw - 1030px)/2)); background:#211b36; color:white; box-shadow:0 3px 16px #20183522 }
+  #reader b { flex:1; white-space:nowrap; font-size:16px }
+  #reader b::before { content:"✦"; margin-right:8px; color:#f6a6d3 }
+  #reader button, #finder button, #finder select, .jump-top { font:inherit; font-weight:600; min-height:44px; border-radius:10px; border:0; cursor:pointer; padding:8px 13px; color:#392958; background:#efeafa }
+  #reader button { color:white; background:#40375b }
+  #reader [data-find] { background:#d8c9ff; color:#291b43 }
+  #reader button:focus-visible, #finder :focus-visible, .jump-top:focus-visible { outline:3px solid #e38d33; outline-offset:-3px }
+  #finder[open] { display:flex; flex-direction:column; gap:12px; position:fixed; inset:0; margin:auto; width:min(680px,96vw); height:85vh; height:90dvh; max-height:94vh; max-height:94dvh; padding:18px; border:0; border-radius:18px; color:#221936; background:#fff }
+  #finder::backdrop { background:#130f28ae }
+  #finder header, #finder .options { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap }
+  #finder header b { font-size:20px }
+  #finder input { width:100%; box-sizing:border-box; background:#f7f6fc; padding:12px; border:1px solid #a99dc3; font:16px sans-serif; border-radius:10px; color:#211b36 }
+  #finder .results { overflow:auto; min-height:60px; flex:1; overscroll-behavior:contain }
+  #finder .results button { display:block; width:100%; text-align:left; background:#fff; border-radius:0; padding:13px 7px; border-top:1px solid #e6e3ee; overflow-wrap:anywhere }
+  #finder .results button:hover { background:#f3f0ff }
+  #finder small { font-size:13px; font-weight:400; color:#625878; display:block; margin-top:4px }
+  #finder mark { background:#ffe59b; color:#261634 }
+  #finder .options > * { font-size:13px; padding:6px 9px }
+  #finder [role=status] { font-size:13px; color:#625878 }
+  .jump-top { position:fixed; display:block; bottom:calc(12px + env(safe-area-inset-bottom)); right:12px; z-index:30; border-radius:50%; background:#30234c; color:white; width:44px; box-shadow:0 3px 9px #24164444 }
+  .jump-top[hidden] {display:none}
+  .found-block { outline:3px solid #8252c8; outline-offset:2px }
+  .table-hint {font-size:13px;color:#62469a;margin-top:8px}
+  .page .guide-title {flex-wrap:wrap;gap:6px}
+  .book-table { max-width:100%; overflow:auto; margin:8px 0 }
+  .book-table table { margin:0 }
+  .page { width:min(1100px,96%); height:auto; overflow:visible; padding:22px; margin:16px auto; border-radius:14px; box-shadow:0 3px 14px #211b3610; font-size:15px; line-height:1.6 }
+  .page :is(.guide,.guide-title,.steps-line,.bbody,.trap-body,.titem,.ox-good,.ox-bad,.out,li,p,td,th,pre,.sub-h,.note-strip,.psub,.bt,.bhead,.trap-head) {font-size:inherit!important;line-height:1.55!important}
+  .page :is(.bbody,.trap-body,.ox-good,.ox-bad) {padding:10px}
+  .page .bhead,.page .trap-head {padding:9px 12px;gap:8px;flex-wrap:wrap}
+  .page .box {border-radius:9px;overflow-wrap:anywhere}
+  .page :is(.grid2,.grid2-w,.col,.pbody) {gap:14px;min-width:0}
+  .page pre {font-size:14px!important;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;tab-size:4}
+  .page code {overflow-wrap:anywhere;font-size:.95em!important;white-space:normal}
+  .page pre code {white-space:pre-wrap}
+  .page table {font-size:14px;min-width:100%;table-layout:auto}
+  .page td code {overflow-wrap:normal;word-break:normal}
+  .page .bhead .bt {flex:1 1 180px;word-break:keep-all}
+  .page td,.page th {padding:6px;word-break:keep-all}
+  .page .ptitle {font-size:21px;line-height:1.4}
+  .page .psub {color:#51576c}
+  .page .phead {flex-wrap:wrap;gap:12px}
+  .page .ptitle-wrap {flex:1 1 235px;min-width:0}
+  .page .pfoot {margin-top:18px}
+  .wrap :is(.cover,.part,.quiz,.ex,.fcard) {overflow-wrap:anywhere}
+  .wrap pre {white-space:pre-wrap;overflow-wrap:anywhere}
+  .wrap .ex {overflow:visible}
+  .wrap .ex-head {border-radius:10px 10px 0 0}
+  .wrap .t.idx {min-width:650px}
+  @media(max-width:880px){
+    .page :is(.grid2,.grid2-w,.ox-grid),.wrap .fgrid {grid-template-columns:minmax(0,1fr)!important}
+    .page,.wrap {padding:10px}
+    .page .ptag,.page .minimap {display:none}
+    .page .pnum {font-size:18px;min-width:46px}
+    .page .ptitle {font-size:18px}
+    .page .psub {font-size:13px!important}
+    .wrap :is(.cover,section.part,.ex-head,.ex-body) {padding:12px}
+    .wrap .cover h1 {font-size:23px}
+    .wrap .infobox th {width:74px}
+    .wrap .ex .t :is(tbody,tr,td) {display:block;width:auto!important;text-align:left;white-space:normal}
+    .wrap .ex .t thead {display:none}
+    .wrap .ex td.ln {background:#eeeafb;color:#4e308d;font-weight:700}
+    .wrap .ex td.ln::before {content:"코드 줄 "}
+    .wrap .ex td {border:0}
+    .wrap .ex .t {display:block}
+    .wrap .ex .t tbody {width:100%}
+    .wrap .ex .t tr {margin-bottom:12px}
+    .wrap pre.code.numbered .l {padding-left:2.5em}
+    .wrap pre.code.numbered .l:before {width:1.8em}
+    .wrap pre.code {padding:8px 5px;font-size:14px}
+  }
+  @media(max-width:520px){
+    #reader {gap:5px;padding:6px 8px}
+    #reader button {font-size:14px;padding:7px 9px}
+    #reader b {font-size:14px}
+    #finder[open] {padding:12px;gap:8px}
+    .page .phead {display:block}
+    .page .pnum {display:inline-flex;margin-bottom:8px}
+  }
+  @media(max-height:420px){
+    #finder[open] {height:96dvh;max-height:96dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:auto auto auto 1fr;gap:6px;padding:10px}
+    #finder .results {grid-row:1/5;grid-column:2}
+    #finder header b {font-size:16px}
+    #finder .options > * {padding:4px}
+  }
+}
+@media print { .table-hint {display:none} .book-table {display:contents} }
+@media screen and (max-height:500px) {
+  #finder[open] {padding:8px;gap:4px}
+  #finder header {position:absolute;right:8px;top:8px}
+  #finder header b {display:none}
+  #finder input {width:calc(100% - 86px)}
+}

@@ -25,7 +25,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 | 웹판만 갱신 | `python tools/build_webapp.py` | `docs/`의 관리 대상 재생성 |
 | 빌드 결과 대조 | `python tools/check_content.py --built` | 원본과 빌드 JSON 대조, 이미지 경로 확인 |
 | 빠른 회귀 검사 | `python tools/verify.py --quick` | 원본 검사, JS 구문과 Node 테스트, 빌드 및 결과 대조 |
-| 브라우저까지 검사 | `python tools/verify.py` | 위 절차와 Chromium 검사 7종 |
+| 브라우저까지 검사 | `python tools/verify.py` | 위 절차와 Chromium 검사 8종 |
 | 예제까지 검사 | `python tools/verify.py --examples` | 위 절차와 C++17 예제 컴파일·실행 |
 | 예제 구문만 검사 | `python tools/check_examples.py` | C++17 구문 검사. 링크와 실행은 생략 |
 
@@ -52,6 +52,14 @@ Windows에서는 Visual Studio의 C++ 개발자 셸에서 실행하세요. 다�
 ### 저장 호환성
 
 자동 저장 키는 `yeze_save_v1`, 수동 슬롯은 `yeze_slot_1`부터 `yeze_slot_3`까지입니다. 새 필드를 추가할 때는 예전 데이터에 필드가 없어도 로드되는지 확인하세요. 다른 슬롯을 열었을 때 이전 슬롯의 `activity`, `exam_history`, `ending_replies`, `bond_choices`가 남지 않아야 합니다. 정답 보상과 오답 기록은 `state.js`에서 처리합니다.
+
+## 오픈북 수정과 검사
+
+`docs/openbook/*.html`은 각각 오프라인으로 열 수 있는 독립 문서입니다. 공통 화면은 `tools/openbook/reader.css`와 `reader.js`, 버튼과 검색창은 `tools/openbook/sync.py`에서 수정합니다. HTML의 `reader:` 주석 사이를 직접 편집하면 동기화할 때 덮어씁니다.
+
+1. C 본문과 인쇄 스타일은 각 HTML에서 편집합니다. C++ 예제 제목·코드·출력·줄별 해설은 `godot_project/data/codex.json`, 퀴즈 질문·코드·정답·해설은 `route_cpp_part*.json`에서 수정합니다. 색인·선택지·변형 예제 등은 HTML에서 별도로 맞춥니다.
+2. `python tools/openbook/sync.py`로 갱신하고 HTML 변경분도 함께 커밋합니다. 신규 예제나 문항은 해당 ID의 HTML 블록이 필요합니다.
+3. `python tools/openbook/sync.py --check`로 차이를 검사합니다. `python tools/test_openbook.py`는 Chromium에서 로컬 파일을 오프라인으로 열어 화면 폭, 검색 이동, C++ 예제와 정답 토글, C 자료의 A4 쪽 수를 확인합니다.
 
 ## 빌드 시 주의할 점
 

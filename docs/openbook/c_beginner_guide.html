@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="UTF-8">
 <title>C언어 기말고사 초보자 맞춤형 10페이지 실전 공략집</title>
 <style>
@@ -431,8 +432,121 @@
     font-weight: 800;
   }
 </style>
+
+<!-- reader:style -->
+<style>
+#reader, #finder, .jump-top { display:none }
+@media screen {
+  html { scroll-behavior:auto; scroll-padding-top:76px }
+  body { margin:0; padding:0; background:#f0eff7; color:#201f30; font-family:Pretendard,"Malgun Gothic",sans-serif }
+  #reader, #finder, .jump-top { font:15px/1.5 Pretendard,"Malgun Gothic",sans-serif; box-sizing:border-box }
+  #reader { position:sticky; z-index:60; top:0; display:flex; align-items:center; gap:8px; padding:8px max(12px,calc((100vw - 1030px)/2)); background:#211b36; color:white; box-shadow:0 3px 16px #20183522 }
+  #reader b { flex:1; white-space:nowrap; font-size:16px }
+  #reader b::before { content:"✦"; margin-right:8px; color:#f6a6d3 }
+  #reader button, #finder button, #finder select, .jump-top { font:inherit; font-weight:600; min-height:44px; border-radius:10px; border:0; cursor:pointer; padding:8px 13px; color:#392958; background:#efeafa }
+  #reader button { color:white; background:#40375b }
+  #reader [data-find] { background:#d8c9ff; color:#291b43 }
+  #reader button:focus-visible, #finder :focus-visible, .jump-top:focus-visible { outline:3px solid #e38d33; outline-offset:-3px }
+  #finder[open] { display:flex; flex-direction:column; gap:12px; position:fixed; inset:0; margin:auto; width:min(680px,96vw); height:85vh; height:90dvh; max-height:94vh; max-height:94dvh; padding:18px; border:0; border-radius:18px; color:#221936; background:#fff }
+  #finder::backdrop { background:#130f28ae }
+  #finder header, #finder .options { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap }
+  #finder header b { font-size:20px }
+  #finder input { width:100%; box-sizing:border-box; background:#f7f6fc; padding:12px; border:1px solid #a99dc3; font:16px sans-serif; border-radius:10px; color:#211b36 }
+  #finder .results { overflow:auto; min-height:60px; flex:1; overscroll-behavior:contain }
+  #finder .results button { display:block; width:100%; text-align:left; background:#fff; border-radius:0; padding:13px 7px; border-top:1px solid #e6e3ee; overflow-wrap:anywhere }
+  #finder .results button:hover { background:#f3f0ff }
+  #finder small { font-size:13px; font-weight:400; color:#625878; display:block; margin-top:4px }
+  #finder mark { background:#ffe59b; color:#261634 }
+  #finder .options > * { font-size:13px; padding:6px 9px }
+  #finder [role=status] { font-size:13px; color:#625878 }
+  .jump-top { position:fixed; display:block; bottom:calc(12px + env(safe-area-inset-bottom)); right:12px; z-index:30; border-radius:50%; background:#30234c; color:white; width:44px; box-shadow:0 3px 9px #24164444 }
+  .jump-top[hidden] {display:none}
+  .found-block { outline:3px solid #8252c8; outline-offset:2px }
+  .table-hint {font-size:13px;color:#62469a;margin-top:8px}
+  .page .guide-title {flex-wrap:wrap;gap:6px}
+  .book-table { max-width:100%; overflow:auto; margin:8px 0 }
+  .book-table table { margin:0 }
+  .page { width:min(1100px,96%); height:auto; overflow:visible; padding:22px; margin:16px auto; border-radius:14px; box-shadow:0 3px 14px #211b3610; font-size:15px; line-height:1.6 }
+  .page :is(.guide,.guide-title,.steps-line,.bbody,.trap-body,.titem,.ox-good,.ox-bad,.out,li,p,td,th,pre,.sub-h,.note-strip,.psub,.bt,.bhead,.trap-head) {font-size:inherit!important;line-height:1.55!important}
+  .page :is(.bbody,.trap-body,.ox-good,.ox-bad) {padding:10px}
+  .page .bhead,.page .trap-head {padding:9px 12px;gap:8px;flex-wrap:wrap}
+  .page .box {border-radius:9px;overflow-wrap:anywhere}
+  .page :is(.grid2,.grid2-w,.col,.pbody) {gap:14px;min-width:0}
+  .page pre {font-size:14px!important;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;tab-size:4}
+  .page code {overflow-wrap:anywhere;font-size:.95em!important;white-space:normal}
+  .page pre code {white-space:pre-wrap}
+  .page table {font-size:14px;min-width:100%;table-layout:auto}
+  .page td code {overflow-wrap:normal;word-break:normal}
+  .page .bhead .bt {flex:1 1 180px;word-break:keep-all}
+  .page td,.page th {padding:6px;word-break:keep-all}
+  .page .ptitle {font-size:21px;line-height:1.4}
+  .page .psub {color:#51576c}
+  .page .phead {flex-wrap:wrap;gap:12px}
+  .page .ptitle-wrap {flex:1 1 235px;min-width:0}
+  .page .pfoot {margin-top:18px}
+  .wrap :is(.cover,.part,.quiz,.ex,.fcard) {overflow-wrap:anywhere}
+  .wrap pre {white-space:pre-wrap;overflow-wrap:anywhere}
+  .wrap .ex {overflow:visible}
+  .wrap .ex-head {border-radius:10px 10px 0 0}
+  .wrap .t.idx {min-width:650px}
+  @media(max-width:880px){
+    .page :is(.grid2,.grid2-w,.ox-grid),.wrap .fgrid {grid-template-columns:minmax(0,1fr)!important}
+    .page,.wrap {padding:10px}
+    .page .ptag,.page .minimap {display:none}
+    .page .pnum {font-size:18px;min-width:46px}
+    .page .ptitle {font-size:18px}
+    .page .psub {font-size:13px!important}
+    .wrap :is(.cover,section.part,.ex-head,.ex-body) {padding:12px}
+    .wrap .cover h1 {font-size:23px}
+    .wrap .infobox th {width:74px}
+    .wrap .ex .t :is(tbody,tr,td) {display:block;width:auto!important;text-align:left;white-space:normal}
+    .wrap .ex .t thead {display:none}
+    .wrap .ex td.ln {background:#eeeafb;color:#4e308d;font-weight:700}
+    .wrap .ex td.ln::before {content:"코드 줄 "}
+    .wrap .ex td {border:0}
+    .wrap .ex .t {display:block}
+    .wrap .ex .t tbody {width:100%}
+    .wrap .ex .t tr {margin-bottom:12px}
+    .wrap pre.code.numbered .l {padding-left:2.5em}
+    .wrap pre.code.numbered .l:before {width:1.8em}
+    .wrap pre.code {padding:8px 5px;font-size:14px}
+  }
+  @media(max-width:520px){
+    #reader {gap:5px;padding:6px 8px}
+    #reader button {font-size:14px;padding:7px 9px}
+    #reader b {font-size:14px}
+    #finder[open] {padding:12px;gap:8px}
+    .page .phead {display:block}
+    .page .pnum {display:inline-flex;margin-bottom:8px}
+  }
+  @media(max-height:420px){
+    #finder[open] {height:96dvh;max-height:96dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:auto auto auto 1fr;gap:6px;padding:10px}
+    #finder .results {grid-row:1/5;grid-column:2}
+    #finder header b {font-size:16px}
+    #finder .options > * {padding:4px}
+  }
+}
+@media print { .table-hint {display:none} .book-table {display:contents} }
+@media screen and (max-height:500px) {
+  #finder[open] {padding:8px;gap:4px}
+  #finder header {position:absolute;right:8px;top:8px}
+  #finder header b {display:none}
+  #finder input {width:calc(100% - 86px)}
+}
+</style>
+<!-- /reader:style -->
 </head>
 <body>
+<!-- reader:controls -->
+<div id="reader"><b>C 입문 가이드</b><button data-find>목차 · 검색</button><button id="prt">인쇄</button></div>
+<dialog id="finder" aria-label="목차와 검색">
+<header><b>목차와 검색</b><button data-dismiss>닫기 ✕</button></header>
+<input id="q" type="search" aria-label="자료 검색" placeholder="포인터, scanf, 구조체" autocomplete="off">
+<div class="options"><button id="clr">초기화</button></div>
+<div id="cnt" role="status"></div><div class="results"></div>
+</dialog><button class="jump-top" aria-label="맨 위로" hidden>↑</button>
+<!-- /reader:controls -->
+
 
 <!-- ==================== PAGE 1 ==================== -->
 <section class="page">
@@ -440,7 +554,7 @@
     <div class="pnum">P01<span>1장 앞면</span></div>
     <div class="ptitle-wrap">
       <div class="ptitle">선수 문법 · 입출력 · 연산자 · 제어문 · 함수 · 기억부류 · 재귀 (1~12강)</div>
-      <div class="psub">2026.12.08(화) 09:00 · 70분 필기 오픈북 (A4 5장 양면) · 손코딩 기초 실수 차단 &amp; 실행 추적 기초</div>
+      <div class="psub">원본 일정: 2026.12.08(화) 09:00 · 70분 필기 오픈북 (A4 5장 양면) · 손코딩 기초 실수 차단 &amp; 실행 추적 기초</div>
     </div>
     <div class="ptag">1~12강 기초</div>
   </div>
@@ -1242,7 +1356,7 @@ for (int i = 0; i &lt; n - 1; i++) {
                 • <code>struct S { int id; };</code> (<code>;</code> 필수)<br>
                 • <code>p-&gt;id = 10;</code> 또는 <code>(*p).id = 10;</code><br>
                 • <code>scanf("%d %19s %lf", &amp;s.id, s.name, &amp;s.grade);</code><br>
-                • <code>s1.id==s2.id &amp;&amp; !strcmp(s1.name,s2.name) &amp;&amp; s1.grade==s2.grade</code>
+                • <code>s1.id==s2.id &amp;&amp; !strcmp(s1.name,s2.name) &amp;&amp; fabs(s1.grade-s2.grade)&lt;0.0001</code>
               </div>
             </div>
           </div>
@@ -1905,7 +2019,7 @@ int main(void) {
               <tr><td><code>printf("%d %d", f(), f());</code></td><td class="t-c"><strong>미지정</strong></td><td>인자 평가 순서 미지정(<code>x=f();y=f();</code>)</td></tr>
             </table>
             <div class="note-strip">
-              <strong>순서 보장 지점</strong>: <code>&amp;&amp;</code>, <code>||</code>, <code>,</code>, <code>?:</code>, 문장 끝 <code>;</code> 뿐! <code>+ - *</code> 피연산자·함수 인자 순서는 미지정.
+              <strong>순서 보장 예</strong>: <code>&amp;&amp;</code>, <code>||</code>, <code>,</code>, <code>?:</code>, 문장 끝 <code>;</code> 등. <code>+ - *</code> 피연산자·함수 인자 순서는 미지정.
             </div>
           </div>
         </div>
@@ -1915,7 +2029,7 @@ int main(void) {
           <div class="bbody">
             <ul class="tight">
               <li><strong>실전 루틴 (70분)</strong>: <code>0~5분</code> 전체 훑기 → <code>5~30분</code> 객관식/단답/OX/빈칸 확보 → <code>30~60분</code> 추적(표 작성) &amp; 손코딩(위 대응표→헤더·초기화→루프) → <code>60~70분</code> 보강+검산!</li>
-              <li><strong>헤더 색인</strong>: <code>&lt;stdio.h&gt;</code> 입출력·파일·EOF·NULL | <code>&lt;stdlib.h&gt;</code> malloc·calloc·realloc·free·rand·srand·atoi·atof·exit | <code>&lt;string.h&gt;</code> strlen·strcpy·strcat·strcmp·strchr·strstr·strtok | <code>&lt;ctype.h&gt;</code> isalpha·isdigit·tolower·toupper | <code>&lt;math.h&gt;</code> sqrt·pow·fabs | <code>&lt;time.h&gt;</code> time(NULL)</li>
+              <li><strong>헤더 색인</strong>: <code>&lt;stdio.h&gt;</code> 입출력·파일·EOF·NULL | <code>&lt;stdlib.h&gt;</code> malloc·calloc·realloc·free·rand·srand·atoi·atof·exit | <code>&lt;string.h&gt;</code> strlen·strcpy·strcat·strcmp·strchr·strstr·strtok | <code>&lt;ctype.h&gt;</code> isalpha·isdigit·tolower·toupper | <code>&lt;math.h&gt;</code> sqrt·pow·fabs | <code>&lt;time.h&gt;</code> time(NULL) | <code>&lt;limits.h&gt;</code> INT_MAX·SHRT_MAX | <code>&lt;conio.h&gt;</code> _getch(MSVC)</li>
               <li><span class="pill blk">1</span> <code>scanf</code>: 일반·<code>s.id</code> <code>&amp;</code> <span class="bo">O</span> / 배열·<code>s.name</code> <code>&amp;</code> <span class="bx">X</span> / <code>double</code>은 <strong><code>%lf</code></strong>!</li>
               <li><span class="pill blk">2</span> 문자열 직접 복사·제거 끝 <strong><code>dst[j]='\0';</code></strong> / 비교 <code>strcmp==0</code> / <code>'A'</code> vs <code>"A"</code>!</li>
               <li><span class="pill blk">3</span> 초기화(<code>sum=0, c[i][j]=0</code>) · 범위(<code>0~n-1</code>) · 구조체 끝 <code>;</code> · <code>s.x</code> vs <code>p-&gt;x</code>!</li>
@@ -1935,5 +2049,140 @@ int main(void) {
   </div>
 </section>
 
+
+<!-- reader:script -->
+<script>
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const cpp = !!$('.ex');
+  const dialog = $('#finder'), field = $('#q'), list = $('.results'), scope = $('#scope');
+  const clean = s => s.replace(/\s+/g, ' ').trim();
+  const text = el => el ? clean(el.textContent) : '';
+  const sections = [], items = [];
+  function item(target, title, heading = false) {
+    if (!target) return;
+    const body = target.matches('.quiz')
+      ? Array.from(target.children).filter(child => !child.matches('.ans')).map(text).join(' ')
+      : heading ? '' : text(target);
+    const data = {target, title, body};
+    (heading ? sections : items).push(data);
+  }
+  if (cpp) {
+    for (const el of document.querySelectorAll('#cover,#index,#terms,#formulas,.chapter')) {
+      item(el, text(el.querySelector('h1,h2') || el), true);
+    }
+    for (const el of document.querySelectorAll('.ex,.quiz,.fcard,#index tr,#index h3,.chapter h3')) {
+      if (el.closest('thead') || el.closest('table.idx')) continue;
+      const name = el.querySelector('.id') ?
+        text(el.querySelector('.id'))+' '+text(el.querySelector('.ttl')) :
+        text(el.querySelector('.qh,h4,td') || el).slice(0,95);
+      item(el, name);
+    }
+  } else {
+    document.querySelectorAll('.page').forEach((el,i) => {
+      const page = 'P'+String(i+1).padStart(2,'0');
+      el.id = page;
+      item(el, page+' · '+text(el.querySelector('.ptitle')), true);
+      el.querySelectorAll('.box,.trap-box,.note-strip,.guide').forEach(box => {
+        if (box.parentElement.closest('.box,.trap-box')) return;
+        item(box, page+' · '+text(box.querySelector('.bt,.trap-head,.guide-title span') || box).slice(0,88));
+      });
+    });
+  }
+  const tables = new ResizeObserver(entries => {
+    for (const {target} of entries) {
+      const wide = target.scrollWidth > target.clientWidth + 1;
+      target.previousElementSibling.hidden = !wide;
+      target.tabIndex = wide ? 0 : -1;
+    }
+  });
+  document.querySelectorAll('table').forEach(t => {
+    const wrap = document.createElement('div');
+    wrap.className = 'book-table';
+    const hint = document.createElement('div');
+    hint.className = 'table-hint';
+    hint.textContent = '표를 좌우로 밀어 보세요 ↔';
+    hint.hidden = true;
+    t.before(hint, wrap);
+    tables.observe(wrap);
+    wrap.append(t);
+  });
+  let active = null;
+  function jump(el) {
+    dialog.close();
+    active?.classList.remove('found-block');
+    active = el;
+    el.classList.add('found-block');
+    el.tabIndex = -1;
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block:'start'});
+  }
+  function highlight(node, value, term) {
+    const pos = term ? value.toLowerCase().indexOf(term) : -1;
+    if (pos < 0) { node.textContent = value; return; }
+    const mark = document.createElement('mark');
+    mark.textContent = value.slice(pos,pos+term.length);
+    node.append(value.slice(0,pos),mark,value.slice(pos+term.length));
+  }
+  function update() {
+    const term = clean(field.value).toLowerCase();
+    const mode = scope?.value || 'all';
+    const source = term ? sections.concat(items) : mode === 'all' ? sections : items;
+    const results = source.filter(({target,title,body}) => {
+      if (mode !== 'all' && (!target.matches('.ex') || (mode === 'req') !== target.matches('.req'))) return false;
+      return !term || (title+' '+body).toLowerCase().includes(term);
+    });
+    list.replaceChildren();
+    for (const {target,title,body} of results) {
+      const btn = document.createElement('button');
+      highlight(btn,title,term);
+      const pos = term ? body.toLowerCase().indexOf(term) : -1;
+      if (pos >= 0) {
+        const line = document.createElement('small');
+        const snippet = body.slice(Math.max(0,pos-24),pos+term.length+45);
+        highlight(line,snippet,term);
+        btn.append(line);
+      }
+      btn.onclick = () => jump(target);
+      list.append(btn);
+    }
+    $('#cnt').textContent = results.length ? (term ? '검색 결과 ' : mode === 'all' ? '목차 ' : '예제 ') + results.length+'개' :
+      '일치하는 내용이 없어요. 검색어나 범위를 바꿔 보세요.';
+    list.scrollTop = 0;
+  }
+  function show() {
+    if (!dialog.open) dialog.showModal();
+    update();
+    field.focus();
+    field.select();
+  }
+  $('[data-find]').onclick = show;
+  $('[data-dismiss]').onclick = () => dialog.close();
+  $('#prt').onclick = () => window.print();
+  $('#clr').onclick = () => { field.value=''; if(scope) scope.value='all'; update(); field.focus(); };
+  if (scope) scope.onchange = update;
+  field.oninput = update;
+  field.onkeydown = e => {
+    if (e.isComposing) return;
+    if (e.key === 'Enter' && field.value.trim()) { e.preventDefault(); list.firstElementChild?.click(); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); list.firstElementChild?.focus(); }
+  };
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && !e.isComposing && !e.metaKey && !e.ctrlKey && !e.altKey && e.target !== field) {
+      e.preventDefault(); show();
+    }
+  });
+  document.querySelectorAll('.ans-toggle,#ansAll').forEach(btn => btn.onclick = () => {
+    const hide = document.body.classList.toggle('hide-ans');
+    document.querySelectorAll('.ans-toggle,#ansAll').forEach(b => b.textContent = hide ? '정답 보이기' : '정답 숨기기');
+    if (btn.id === 'ansAll') dialog.close();
+  });
+  const up = $('.jump-top');
+  up.onclick = () => { window.scrollTo(0,0); $('[data-find]').focus({preventScroll:true}); };
+  window.addEventListener('scroll', () => up.hidden = scrollY < innerHeight, {passive:true});
+})();
+</script>
+<!-- /reader:script -->
 </body>
 </html>

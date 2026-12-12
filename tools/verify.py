@@ -24,6 +24,8 @@ def main():
         parser.error("Install Node.js 22.7+ and include it in PATH")
     python = sys.executable
     run(python, "-B", "tools/check_content.py")
+    run(python, "-B", "tools/openbook/sync.py", "--check")
+    run(node, "--check", "tools/openbook/reader.js")
     for path in sorted((ROOT / "webapp/js").glob("*.js")):
         run(node, "--check", path.relative_to(ROOT))
     run(node, "--test", *sorted((ROOT / "tools").glob("test_*.mjs")))
