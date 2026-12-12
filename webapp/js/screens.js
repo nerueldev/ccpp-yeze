@@ -1,5 +1,6 @@
 // Study screens: practice (simulators + chapter quizzes), boss battle,
 // wrong-answer note and code codex. Same rules as the Godot build.
+import { mountPrediction } from './prediction.js';
 import { data, route, face, resolveExpr, BOSSES, loadBoss, loadCodex, quizzes, EXPRESSIONS } from './data.js';
 import { state, recordQuiz, recordBossScore, dropWrong, markExprSeen } from './state.js';
 import { fmt, strip, esc, personalize, codeBlock, codeLine, noteBody } from './text.js';
@@ -594,6 +595,7 @@ export async function openCodex(app, { tab }, nav) {
     if (cur === 'cpp') {
       h += header_(it, 'purple');
       if (it.full_code?.trim()) h += `<h4 class="sec">전체 코드 (MSVC)</h4><div class="cx-code">${numberedCode(it.full_code)}</div>`;
+      if (it.predict_output) h += '<section class="predict"></section>';
       const notes = it.line_explanations || [];
       if (notes.length) {
         h += '<h4 class="sec pink">줄별 해설 — 카드를 누르면 해당 줄이 강조돼요</h4><div class="lnotes">';
@@ -606,7 +608,7 @@ export async function openCodex(app, { tab }, nav) {
         });
         h += '</div>';
       }
-      if (it.expected_output) h += `<h4 class="sec">실행 결과</h4><div class="term"><small>C:\\yeze&gt; program.exe</small><pre>${esc(it.expected_output)}</pre></div>`;
+      if (it.expected_output) h += `<h4 class="sec">실행 예시</h4><div class="term"><small>C:\\yeze&gt; program.exe</small><pre>${esc(it.expected_output)}</pre></div>`;
       if (it.usage_and_variations?.length) h += `<h4 class="sec">응용 & 변형 포인트</h4><ul class="blist">${it.usage_and_variations.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`;
       if (it.common_mistakes?.length) h += `<h4 class="sec red">[!] 자주 하는 실수</h4><ul class="blist warn">${it.common_mistakes.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`;
     } else {
@@ -619,6 +621,7 @@ export async function openCodex(app, { tab }, nav) {
       if (tip) h += `<div class="cx-tip"><img src="${face('wink')}" alt=""><div><b>예제쨩의 한 줄 팁 ♡</b><p>${esc(tip)}</p></div></div>`;
     }
     detail.innerHTML = h + '</div>';
+    if (cur === 'cpp' && it.predict_output) mountPrediction(detail.querySelector('.predict'), it);
     if (scrollTop) { detail.scrollTop = 0; window.scrollTo(0, 0); }
   }
 

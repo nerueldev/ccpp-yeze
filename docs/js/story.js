@@ -1,12 +1,12 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
-import { drawPortrait } from './portrait.js?v=216b167c2e';
-import { data, route, face, resolveExpr, asset } from './data.js?v=216b167c2e';
-import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=216b167c2e';
-import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=216b167c2e';
-import { play, playBlip, setBgm } from './sound.js?v=216b167c2e';
-import { burstHearts, vibrate } from './fx.js?v=216b167c2e';
-import { epilogues } from './epilogues.js?v=216b167c2e';
+import { drawPortrait, speak } from './portrait.js?v=b74dfaf229';
+import { data, route, face, resolveExpr, asset } from './data.js?v=b74dfaf229';
+import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=b74dfaf229';
+import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=b74dfaf229';
+import { play, playBlip, setBgm } from './sound.js?v=b74dfaf229';
+import { burstHearts, vibrate } from './fx.js?v=b74dfaf229';
+import { epilogues } from './epilogues.js?v=b74dfaf229';
 
 const PAGE_CHARS = 70;
 const PAGE_CHARS_PORTRAIT = 52;
@@ -510,10 +510,7 @@ export function openStory(root, opts, nav) {
           if (s.textContent.trim() && ++typing.blips % 3 === 0) blip = true;
         }
         if (blip && !document.hidden && el.backlog.hidden && !prefs.open && !still.open && !petTimer && !mqReduce.matches) {
-          const mouth = el.face.querySelector('.voice');
-          if (mouth && !mouth.getAnimations().length) {
-            mouth.animate([{opacity:0}, {opacity:1, offset:.25}, {opacity:.95, offset:.65}, {opacity:0}], 132);
-          }
+          speak(el.face);
         }
         if (blip && !document.hidden && el.backlog.hidden && !prefs.open) playBlip(mood);
         if (typing.shown >= typing.spans.length) finishTyping();

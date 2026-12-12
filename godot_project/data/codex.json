@@ -32,7 +32,8 @@
    ],
    "common_mistakes": [
     "넓이만 비교하면 가로와 세로가 뒤바뀐 사각형까지 같다고 판단해요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "7-4",
@@ -56,7 +57,7 @@
     {
      "lines": "16",
      "code_hint": "c = a + b;",
-     "explanation": "연산이 끝난 뒤 show가 표시하는 순서대로 원본과 결과의 값을 확인해요.",
+     "explanation": "a + b는 kick과 punch를 각각 더한 새 Power(7, 11)을 만들어요. a와 b의 값은 그대로예요.",
      "npc_comment": "왼쪽에 대입되는 이름도 표시해 봐.",
      "is_exam_point": true
     }
@@ -66,7 +67,8 @@
    ],
    "common_mistakes": [
     "+에서 왼쪽 객체까지 수정하면 다음 계산의 시작값이 달라져요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "7-6",
@@ -90,7 +92,7 @@
     {
      "lines": "20",
      "code_hint": "c = a += b;",
-     "explanation": "연산이 끝난 뒤 show가 표시하는 순서대로 원본과 결과의 값을 확인해요.",
+     "explanation": "a += b가 먼저 a를 (7, 11)로 바꾸고 a의 참조를 반환해요. c에는 그 시점의 a가 복사돼요.",
      "npc_comment": "왼쪽에 대입되는 이름도 표시해 봐.",
      "is_exam_point": true
     }
@@ -100,7 +102,8 @@
    ],
    "common_mistakes": [
     "반환형에서 &를 빼면 연쇄 연산의 두 번째 변경이 복사본에 적용돼요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "7-7",
@@ -124,7 +127,7 @@
     {
      "lines": "18",
      "code_hint": "b = a + 2;",
-     "explanation": "연산이 끝난 뒤 show가 표시하는 순서대로 원본과 결과의 값을 확인해요.",
+     "explanation": "a + 2는 두 필드에 각각 2를 더한 (5, 7)을 반환해요. a는 (3, 5) 그대로예요.",
      "npc_comment": "왼쪽에 대입되는 이름도 표시해 봐.",
      "is_exam_point": true
     }
@@ -134,7 +137,8 @@
    ],
    "common_mistakes": [
     "a + 2를 구현했다고 2 + a까지 자동으로 처리되지는 않아요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "7-8",
@@ -158,7 +162,7 @@
     {
      "lines": "20",
      "code_hint": "b = ++a;",
-     "explanation": "연산이 끝난 뒤 show가 표시하는 순서대로 원본과 결과의 값을 확인해요.",
+     "explanation": "전위 ++는 a를 먼저 (4, 6)으로 바꿔요. 증가한 값이 b에도 들어가요.",
      "npc_comment": "왼쪽에 대입되는 이름도 표시해 봐.",
      "is_exam_point": true
     }
@@ -168,7 +172,8 @@
    ],
    "common_mistakes": [
     "전위 멤버 함수에 int 매개변수를 붙이면 후위 형식이 돼요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "7-10",
@@ -199,7 +204,7 @@
     {
      "lines": "21",
      "code_hint": "b = a++;",
-     "explanation": "연산이 끝난 뒤 show가 표시하는 순서대로 원본과 결과의 값을 확인해요.",
+     "explanation": "후위 ++는 증가 전 값 (3, 5)을 돌려줘요. b에는 그 값이 들어가고 a만 (4, 6)이 돼요.",
      "npc_comment": "왼쪽에 대입되는 이름도 표시해 봐.",
      "is_exam_point": true
     }
@@ -209,7 +214,8 @@
    ],
    "common_mistakes": [
     "지역 복사본 old를 참조로 반환하면 함수 종료 후 참조가 무효가 돼요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "prac7-2",
@@ -243,7 +249,8 @@
    ],
    "common_mistakes": [
     "후위 ++에서 espresso 대신 네 재료를 모두 올리면 음료의 배합이 달라져요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "prac7-12",
@@ -277,7 +284,8 @@
    ],
    "common_mistakes": [
     "정수 덧셈에서 설탕과 크림까지 늘리면 샷만 추가한다는 조건을 어겨요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "prac7-22",
@@ -311,7 +319,8 @@
    ],
    "common_mistakes": [
     "프렌드의 왼쪽 잔을 값으로 받으면 복사본만 바뀌고 반환 참조도 무효가 돼요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "prac7-1",
@@ -345,7 +354,8 @@
    ],
    "common_mistakes": [
     "정수 덧셈에서 설탕과 크림까지 늘리면 샷만 추가한다는 조건을 어겨요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "practice7-6",
@@ -379,7 +389,8 @@
    ],
    "common_mistakes": [
     "+=가 복사본을 반환하면 뒤의 += 10이 원래 a에 적용되지 않아요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "과제2-1 (교재 7-12)",
@@ -420,7 +431,8 @@
    ],
    "common_mistakes": [
     "주소만 복사하면 두 객체의 소멸자가 같은 배열을 두 번 해제할 수 있어요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "8-1",
@@ -454,7 +466,8 @@
    ],
    "common_mistakes": [
     "ColorPoint에서 x와 y를 이름으로 읽으려 하면 Point의 private 접근 제한에 걸려요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "8-4",
@@ -488,7 +501,8 @@
    ],
    "common_mistakes": [
     "private 상속이어도 Derived 내부에서는 Base의 protected 멤버에 접근할 수 있어요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "Prac8-3",
@@ -522,7 +536,8 @@
    ],
    "common_mistakes": [
     "파생 생성자 본문에서 Point(x, y);를 쓰면 이미 생성된 기본 클래스 부분을 초기화할 수 없어요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "Prac8-7",
@@ -556,7 +571,8 @@
    ],
    "common_mistakes": [
     "length에 전체 용량을 반환하면 빈 큐에서도 제거를 계속 시도해요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "과제2-2",
@@ -597,7 +613,8 @@
    ],
    "common_mistakes": [
     "잔량 확인 전에 print를 부르면 실패한 작업에서도 종이가 차감돼요."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "Prac9-1",
@@ -785,7 +802,8 @@
     "tos를 원소 개수로 사용하면서 -1로 초기화합니다.",
     "빈 스택에서 먼저 --tos를 수행해 음수 인덱스를 만듭니다.",
     "new[]로 할당한 배열을 delete로 해제합니다."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "9-1",
@@ -836,7 +854,8 @@
     "Derived 객체를 가리킨다는 이유만으로 base->f()도 Derived 구현이 실행된다고 생각합니다.",
     "Base의 비가상 함수와 이름이 같은 Derived 멤버에 override를 붙입니다.",
     "업캐스팅한 포인터를 만들면서 실제 객체도 Base로 바뀐다고 생각합니다."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "9-4",
@@ -886,7 +905,8 @@
    "common_mistakes": [
     "Circle::draw 안에서 `draw()`만 호출해 자기 자신을 계속 호출합니다.",
     "포인터의 선언 타입이 Shape*라는 이유로 pShape->draw()가 무조건 Shape::draw를 부른다고 판단합니다."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "9-6",
@@ -938,7 +958,7 @@
     {
      "lines": "39-43",
      "code_hint": "기본 포인터로 호출하고 삭제",
-     "explanation": "세 계산 함수는 실제 객체인 GoodCalc의 구현을 실행합니다. delete에서는 예제 9-5의 소멸 순서를 두 줄로 확인합니다.",
+     "explanation": "세 계산은 GoodCalc의 구현을 호출해요. 가상 소멸자 덕분에 delete 시 ~GoodCalc()가 먼저, ~Calculator()가 다음에 실행돼요.",
      "npc_comment": "계산 결과 세 줄 뒤에 소멸자 이름 두 줄이 따라와.",
      "is_exam_point": true
     }
@@ -951,7 +971,8 @@
     "`Calculator calc;`로 추상 클래스 객체를 직접 생성합니다.",
     "합계를 int로 선언한 채 `sum / size`를 계산해 평균의 소수 부분을 잃습니다.",
     "가상 소멸자 없는 기본 포인터로 파생 객체를 delete하면 동작이 정의되지 않습니다."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "과제2-3",
@@ -1081,7 +1102,8 @@
     "Java 과제 문법의 `abstract`, `super(name)`, `@Override`를 C++에 그대로 씁니다.",
     "추상 클래스 타입으로 객체 배열 `Animal animals[]`를 선언합니다.",
     "Animal* 배열의 원소를 `animal.speak()`로 호출합니다."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "10-1",
@@ -1139,7 +1161,8 @@
     "T&를 T로 바꿔 원본 대신 복사본만 교환합니다.",
     "`myswap(a, c)`처럼 int와 double을 섞어 하나의 T를 추론할 수 없게 합니다.",
     "임시 변수 없이 a에 먼저 b를 대입해 원래 a 값을 잃습니다."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "10-5",
@@ -1183,7 +1206,8 @@
     "비템플릿 함수가 인자 변환에서 불리한 경우에도 언제나 우선이라고 외웁니다.",
     "문자 배열을 정수로 출력해야 하는데 `static_cast<int>`를 빠뜨립니다.",
     "`char c[] = {1, 2}`와 `char c[] = {'1', '2'}`의 값이 같다고 생각합니다."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "10-6",
@@ -1241,7 +1265,8 @@
     "클래스 밖 멤버 정의에서 `template <class T>` 또는 `MyStack<T>::`를 빠뜨립니다.",
     "tos를 인덱스로 쓰면서 가득 찬 조건을 tos == 100으로 둡니다.",
     "빈 스택의 실패 표시를 무조건 `return 0;`으로 작성해 임의의 T에서도 통한다고 생각합니다."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "10-8",
@@ -1292,7 +1317,8 @@
     "클래스 밖 정의에서 `GClass<T1>`만 적거나 `template <class T1, class T2>`를 빠뜨립니다.",
     "get의 참조 기호 &를 빼고 호출자 변수에 값이 기록되길 기대합니다.",
     "get에 넘기는 변수의 타입이나 순서를 템플릿 인자와 다르게 적습니다."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "10-9",
@@ -1336,7 +1362,8 @@
     "빈 벡터에서 `v[0] = 1`로 저장을 시작합니다.",
     "반복문 조건에 `i <= v.size()`를 써서 마지막에 잘못된 원소에 접근합니다.",
     "size를 벡터가 미리 확보한 용량인 capacity와 혼동합니다."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "Prac10-3",
@@ -1387,7 +1414,8 @@
     "배열 이름을 `left == right`로 비교해 원소가 같은지 판단합니다.",
     "조건을 `i <= n`으로 써 비교 범위를 한 칸 넘깁니다.",
     "첫 원소가 같다는 이유로 반복문 내부에서 바로 true를 반환합니다."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "Prac10-4",
@@ -1445,7 +1473,8 @@
     "add를 값의 합으로 해석하거나 뒤 원소들을 오른쪽으로 이동시킵니다.",
     "범위의 끝을 `index > capacity`로 검사해 index == capacity를 허용합니다.",
     "print에 현재 보여 줄 개수 대신 배열의 전체 용량을 전달합니다."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "Sample12",
@@ -1503,7 +1532,8 @@
     "`sort`가 새 벡터를 돌려준다고 생각해 결과를 대입합니다.",
     "끝 반복자에 `vec.end() - 1`을 넣어 마지막 원소를 정렬에서 빠뜨립니다.",
     "정렬 뒤에 17이 보인다는 이유로 sort가 원소를 생성했다고 생각합니다."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "10-11",
@@ -1547,7 +1577,8 @@
     "`it != v.end()` 대신 end까지 포함해 마지막 뒤의 위치를 역참조합니다.",
     "벡터가 재할당된 뒤 이전 반복자를 계속 사용합니다.",
     "`int n = *it; n *= 2;`에서 n만 바꾸고 원소에 다시 대입하는 줄을 빠뜨립니다."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "10-13",
@@ -1651,7 +1682,8 @@
     "friend 선언을 빼먹어 private 멤버 a.x 접근 오류.",
     "강의 슬라이드에는 cout << q << r < endl; 로 '<' 하나가 빠진 오타가 있다. 반드시 << 두 개!",
     "함수 정의 쪽에도 friend를 붙이는 실수 — friend는 클래스 안 선언에만 쓴다."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "11-11",
@@ -1763,7 +1795,8 @@
     "cout << fivestar(); 처럼 괄호를 붙여 호출 → 매개변수 부족 컴파일 오류.",
     "리턴 타입을 void로 만들어 연속 << 가 끊김.",
     "매개변수를 ostream (참조 없이)로 작성 → 스트림은 복사 불가라 컴파일 오류."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "12-3",
@@ -1842,7 +1875,7 @@
    "is_exam_required": true,
    "title": "getline()으로 words.txt를 읽어 vector<string>에 저장하고 단어 검색",
    "summary": "getline(fin, line)으로 파일을 라인 단위로 읽어 벡터에 넣고, 입력한 문자열을 포함하는 단어를 find()로 찾아 출력한다.",
-   "full_code": "#include <iostream>\n#include <fstream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nvoid fileRead(vector<string>& v, ifstream& fin) { // fin으로부터 벡터 v에 읽어 들임\n    string line;\n    while (getline(fin, line)) { // fin 파일에서 한 라인 읽기\n        v.push_back(line);       // 읽은 라인을 벡터에 저장\n    }\n}\n\nvoid search(vector<string>& v, string word) { // 벡터 v에서 word를 찾아 출력\n    for (int i = 0; i < (int)v.size(); i++) {\n        int index = (int)v[i].find(word);\n        if (index != -1) // found\n            cout << v[i] << endl;\n    }\n}\n\nint main() {\n    vector<string> wordVector;\n    ifstream fin(\"words.txt\");\n    if (!fin) {\n        cout << \"words.txt 파일을 열 수 없습니다\" << endl;\n        return 0; // 열기 오류\n    }\n    fileRead(wordVector, fin); // 파일 전체를 wordVector에 라인별로 읽기\n    fin.close();\n    cout << \"words.txt 파일을 읽었습니다.\" << endl;\n\n    while (true) {\n        cout << \"검색할 단어를 입력하세요>>\";\n        string word;\n        getline(cin, word); // 키보드로부터 문자열 읽기\n        if (word == \"exit\")\n            break; // 프로그램 종료\n        search(wordVector, word); // 벡터에서 문자열을 검색하여 출력\n    }\n    cout << \"프로그램을 종료합니다.\" << endl;\n}\n",
+   "full_code": "#include <iostream>\n#include <fstream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nvoid fileRead(vector<string>& v, ifstream& fin) { // fin으로부터 벡터 v에 읽어 들임\n    string line;\n    while (getline(fin, line)) { // fin 파일에서 한 라인 읽기\n        v.push_back(line);       // 읽은 라인을 벡터에 저장\n    }\n}\n\nvoid search(vector<string>& v, string word) { // 벡터 v에서 word를 찾아 출력\n    for (int i = 0; i < (int)v.size(); i++) {\n        int index = (int)v[i].find(word);\n        if (index != -1) // found\n            cout << v[i] << endl;\n    }\n}\n\nint main() {\n    vector<string> wordVector;\n    ifstream fin(\"words.txt\");\n    if (!fin) {\n        cout << \"words.txt 파일을 열 수 없습니다\" << endl;\n        return 0; // 열기 오류\n    }\n    fileRead(wordVector, fin); // 파일 전체를 wordVector에 라인별로 읽기\n    fin.close();\n    cout << \"words.txt 파일을 읽었습니다.\" << endl;\n\n    while (true) {\n        cout << \"검색할 단어를 입력하세요>>\";\n        string word;\n        if (!getline(cin, word)) break; // 키보드로부터 문자열 읽기\n        if (word == \"exit\")\n            break; // 프로그램 종료\n        search(wordVector, word); // 벡터에서 문자열을 검색하여 출력\n    }\n    cout << \"프로그램을 종료합니다.\" << endl;\n}\n",
    "expected_output": "words.txt 파일을 읽었습니다.\n검색할 단어를 입력하세요>>love\nbelove\nclove\ncloven\nfoxglove\nglove\nlove\nlovebird\nlovelorn\nplover\npullover\nsloven\nSlovenia\n검색할 단어를 입력하세요>>exit\n프로그램을 종료합니다.\n(words.txt는 소스 파일과 같은 폴더에 있어야 함)",
    "line_explanations": [
     {
@@ -1882,7 +1915,7 @@
     },
     {
      "lines": "36-39",
-     "code_hint": "getline(cin, word); if (word == \"exit\") break;",
+     "code_hint": "if (!getline(cin, word)) break; if (word == \"exit\") break;",
      "explanation": "키보드에서도 같은 getline 함수를 쓴다(cin도 istream). exit 입력 시 종료, 아니면 검색.",
      "npc_comment": "getline은 파일이든 키보드든 똑같이 쓸 수 있어~",
      "is_exam_point": true
@@ -1982,7 +2015,7 @@
    "chapter_title": "C++ Part.2 · Ch.4 C++ 입출력 시스템과 파일 입출력 (12~13주차)",
    "category": "보강 실습",
    "is_exam_required": false,
-   "title": "int cin.get()으로 ';' 전까지 읽기 / cin.getline",
+   "title": "cin.get()과 cout.put()으로 세미콜론 전까지 출력하기",
    "summary": "int ch = cin.get()으로 한 글자씩 읽어 출력하다가 ';'를 만나면 멈춘다.",
    "full_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int ch;\n    cout << \"입력하세요>>\";\n    while ((ch = cin.get()) != EOF) { // 키보드에서 문자 읽기\n        if (ch == ';')                // 읽은 문자가 ';' 이면 읽기 종료\n            break;\n        else\n            cout.put(ch);             // 키보드에서 읽은 문자 출력\n    }\n    cout << endl;\n}\n",
    "expected_output": "입력하세요>>Hello C++;world\nHello C++",
@@ -2118,7 +2151,8 @@
    "common_mistakes": [
     "\"컴파일 오류\"라고 답하기 — 이건 실행 오류(논리 오류)다.",
     "2의 -3승 결과를 -8이나 0으로 착각. 반복 0회 → 1."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "13-4",
@@ -2129,7 +2163,7 @@
    "is_exam_required": true,
    "title": "try-throw-catch로 0 또는 음수 인원수 예외 처리",
    "summary": "인원수 n이 0 이하이면 throw n으로 예외를 던지고 catch(int x)에서 메시지를 출력한 뒤 다음 입력으로 넘어간다.",
-   "full_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, sum, average;\n    while (true) {\n        cout << \"합을 입력하세요>>\";\n        cin >> sum;\n        if (sum == 0) break; // 종료 조건\n\n        cout << \"인원수를 입력하세요>>\";\n        cin >> n;\n        try {\n            if (n <= 0)   // 오류 탐지\n                throw n;  // 예외 발생. catch(int x) 블록으로 점프\n            else\n                average = sum / n;\n        }\n        catch (int x) {\n            cout << \"예외 발생!! \" << x << \"으로 나눌 수 없음\" << endl;\n            average = 0;\n            cout << endl;\n            continue;\n        }\n        cout << \"평균 = \" << average << endl << endl; // 평균 출력\n    }\n}\n",
+   "full_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, sum, average;\n    while (true) {\n        cout << \"합을 입력하세요>>\";\n        if (!(cin >> sum)) break;\n        if (sum == 0) break; // 종료 조건\n\n        cout << \"인원수를 입력하세요>>\";\n        if (!(cin >> n)) break;\n        try {\n            if (n <= 0)   // 오류 탐지\n                throw n;  // 예외 발생. catch(int x) 블록으로 점프\n            else\n                average = sum / n;\n        }\n        catch (int x) {\n            cout << \"예외 발생!! \" << x << \"으로 나눌 수 없음\" << endl;\n            average = 0;\n            cout << endl;\n            continue;\n        }\n        cout << \"평균 = \" << average << endl << endl; // 평균 출력\n    }\n}\n",
    "expected_output": "합을 입력하세요>>15\n인원수를 입력하세요>>5\n평균 = 3\n\n합을 입력하세요>>12\n인원수를 입력하세요>>-3\n예외 발생!! -3으로 나눌 수 없음\n\n합을 입력하세요>>25\n인원수를 입력하세요>>0\n예외 발생!! 0으로 나눌 수 없음\n\n합을 입력하세요>>0",
    "line_explanations": [
     {
@@ -2230,7 +2264,8 @@
     "catch(char* s)로 받아서 예외를 못 잡고 프로그램 종료(문자열 리터럴은 const char*).",
     "x[i] - '0' 대신 x[i] - 0 을 써서 문자 코드(49 등)가 더해짐.",
     "#include <cstring> 누락으로 strlen 오류."
-   ]
+   ],
+   "predict_output": true
   },
   {
    "id": "13-8",
@@ -2241,8 +2276,8 @@
    "is_exam_required": true,
    "title": "예외 클래스 MyException 상속: DivideByZeroException, InvalidInputException",
    "summary": "예외 정보(줄 번호, 함수 이름, 메시지)를 담은 MyException을 만들고, 상속한 두 예외 클래스 객체를 throw해서 catch(클래스& e)로 처리한다.",
-   "full_code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass MyException { // 사용자가 만드는 기본 예외 클래스 선언\n    int lineNo;\n    string func, msg;\npublic:\n    MyException(int n, string f, string m) {\n        lineNo = n; func = f; msg = m;\n    }\n    void print() { cout << func << \":\" << lineNo << \" ,\" << msg << endl; }\n};\n\nclass DivideByZeroException : public MyException { // 0으로 나누는 예외 클래스 선언\npublic:\n    DivideByZeroException(int lineNo, string func, string msg)\n        : MyException(lineNo, func, msg) { }\n};\n\nclass InvalidInputException : public MyException { // 잘못된 입력 예외 클래스 선언\npublic:\n    InvalidInputException(int lineNo, string func, string msg)\n        : MyException(lineNo, func, msg) { }\n};\n\nint main() {\n    int x, y;\n    try {\n        cout << \"나눗셈을 합니다. 두 개의 양의 정수를 입력하세요>>\";\n        cin >> x >> y;\n        if (x < 0 || y < 0)\n            throw InvalidInputException(32, \"main()\", \"음수 입력 예외 발생\");\n        if (y == 0)\n            throw DivideByZeroException(34, \"main()\", \"0으로 나누는 예외 발생\");\n        cout << (double)x / (double)y << endl;\n    }\n    catch (DivideByZeroException& e) {\n        e.print();\n    }\n    catch (InvalidInputException& e) {\n        e.print();\n    }\n}\n",
-   "expected_output": "나눗셈을 합니다. 두 개의 양의 정수를 입력하세요>>2 5\n0.4\n\n(다시 실행)\n나눗셈을 합니다. 두 개의 양의 정수를 입력하세요>>200 -3\nmain():32 ,음수 입력 예외 발생\n\n(다시 실행)\n나눗셈을 합니다. 두 개의 양의 정수를 입력하세요>>20 0\nmain():34 ,0으로 나누는 예외 발생",
+   "full_code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass MyException { // 사용자가 만드는 기본 예외 클래스 선언\n    int lineNo;\n    string func, msg;\npublic:\n    MyException(int n, string f, string m) {\n        lineNo = n; func = f; msg = m;\n    }\n    void print() { cout << func << \":\" << lineNo << \" ,\" << msg << endl; }\n};\n\nclass DivideByZeroException : public MyException { // 0으로 나누는 예외 클래스 선언\npublic:\n    DivideByZeroException(int lineNo, string func, string msg)\n        : MyException(lineNo, func, msg) { }\n};\n\nclass InvalidInputException : public MyException { // 잘못된 입력 예외 클래스 선언\npublic:\n    InvalidInputException(int lineNo, string func, string msg)\n        : MyException(lineNo, func, msg) { }\n};\n\nint main() {\n    int x, y;\n    try {\n        cout << \"나눗셈을 합니다. 두 개의 양의 정수를 입력하세요>>\";\n        if (!(cin >> x >> y)) return 0;\n        if (x < 0 || y < 0)\n            throw InvalidInputException(__LINE__, \"main()\", \"음수 입력 예외 발생\");\n        if (y == 0)\n            throw DivideByZeroException(__LINE__, \"main()\", \"0으로 나누는 예외 발생\");\n        cout << (double)x / (double)y << endl;\n    }\n    catch (DivideByZeroException& e) {\n        e.print();\n    }\n    catch (InvalidInputException& e) {\n        e.print();\n    }\n}\n",
+   "expected_output": "나눗셈을 합니다. 두 개의 양의 정수를 입력하세요>>2 5\n0.4\n\n(다시 실행)\n나눗셈을 합니다. 두 개의 양의 정수를 입력하세요>>200 -3\nmain():33 ,음수 입력 예외 발생\n\n(다시 실행)\n나눗셈을 합니다. 두 개의 양의 정수를 입력하세요>>20 0\nmain():35 ,0으로 나누는 예외 발생",
    "line_explanations": [
     {
      "lines": "5-12",
@@ -2267,8 +2302,8 @@
     },
     {
      "lines": "33",
-     "code_hint": "throw InvalidInputException(32, \"main()\", \"음수 입력 예외 발생\");",
-     "explanation": "객체를 만들어서 던진다. 던진 객체는 복사되어 catch 매개변수로 전달된다. 32, 34는 슬라이드 원본 소스의 줄 번호를 그대로 넣은 값.",
+     "code_hint": "throw InvalidInputException(__LINE__, \"main()\", \"음수 입력 예외 발생\");",
+     "explanation": "__LINE__에는 현재 소스 줄 번호가 들어가요. 예외 객체에 이 번호를 담아 던지고 catch에서 참조로 받아요. 위에 줄을 추가하면 출력 번호도 달라져요.",
      "npc_comment": "throw 뒤에 객체 생성! new는 안 써~",
      "is_exam_point": true
     },
@@ -2307,7 +2342,7 @@
    "is_exam_required": true,
    "title": "int get() throw(char*) — 0~9 입력, 범위 밖이면 \"input fault\"",
    "summary": "0~9 정수를 입력받는 get() 함수가 범위 밖이면 문자열 예외를 던지고, main은 두 수의 곱을 출력하며 첫 숫자가 0이면 종료한다.",
-   "full_code": "#include <iostream>\nusing namespace std;\n\n// 강의 슬라이드 원형: int get() throw(char*);\n// 문자열 리터럴 \"input fault\"는 const char* 타입이므로, 실제 코드는\n// throw(...) 선언을 생략하고 catch(const char*)로 받는다. (MSVC/C++17 모두 경고 없이 컴파일)\nint get() {\n    int n;\n    if (!(cin >> n)) throw \"input fault\";\n    if (!cin) {              // 숫자가 아닌 값 입력 시 스트림 복구 후 예외\n        cin.clear();\n        cin.ignore(1000, '\\n');\n        throw \"input fault\";\n    }\n    if (n < 0 || n > 9)      // 0~9 범위 밖이면 문자열 예외 발생\n        throw \"input fault\";\n    return n;\n}\n\nint main() {\n    while (true) {\n        try {\n            cout << \"0~9 사이의 정수 입력 >> \";\n            int n = get();\n            if (n == 0) break;   // 첫 번째 숫자가 0이면 종료\n            cout << \"0~9 사이의 정수 입력 >> \";\n            int m = get();\n            cout << n << \"x\" << m << \"=\" << n * m << endl;\n        }\n        catch (const char* s) {\n            cout << s << \" 예외 발생, 계산할 수 없음\" << endl;\n        }\n    }\n    cout << \"프로그램을 종료합니다.\" << endl;\n}\n",
+   "full_code": "#include <iostream>\nusing namespace std;\n\n// 강의 슬라이드 원형: int get() throw(char*);\n// 문자열 리터럴 \"input fault\"는 const char* 타입이므로, 실제 코드는\n// throw(...) 선언을 생략하고 catch(const char*)로 받는다. (MSVC/C++17 모두 경고 없이 컴파일)\nint get() {\n    int n;\n    cin >> n;\n    if (!cin) {              // 숫자가 아닌 값 입력 시 스트림 복구 후 예외\n        if (!cin.eof() && !cin.bad()) cin.clear();\n        if (cin) cin.ignore(1000, '\\n');\n        throw \"input fault\";\n    }\n    if (n < 0 || n > 9)      // 0~9 범위 밖이면 문자열 예외 발생\n        throw \"input fault\";\n    return n;\n}\n\nint main() {\n    while (!cin.eof() && !cin.bad()) {\n        try {\n            cout << \"0~9 사이의 정수 입력 >> \";\n            int n = get();\n            if (n == 0) break;   // 첫 번째 숫자가 0이면 종료\n            cout << \"0~9 사이의 정수 입력 >> \";\n            int m = get();\n            cout << n << \"x\" << m << \"=\" << n * m << endl;\n        }\n        catch (const char* s) {\n            cout << s << \" 예외 발생, 계산할 수 없음\" << endl;\n        }\n    }\n    cout << \"프로그램을 종료합니다.\" << endl;\n}\n",
    "expected_output": "0~9 사이의 정수 입력 >> 2\n0~9 사이의 정수 입력 >> 8\n2x8=16\n0~9 사이의 정수 입력 >> 4\n0~9 사이의 정수 입력 >> 10\ninput fault 예외 발생, 계산할 수 없음\n0~9 사이의 정수 입력 >> 0\n프로그램을 종료합니다.",
    "line_explanations": [
     {
@@ -2320,7 +2355,7 @@
     {
      "lines": "7-17",
      "code_hint": "if (n < 0 || n > 9) throw \"input fault\";",
-     "explanation": "정수를 읽고 0~9 범위를 벗어나면 \"input fault\" 문자열 예외를 던진다. 숫자가 아닌 글자를 넣었을 때 무한 반복을 막으려고 cin.clear()/ignore()로 스트림을 복구하는 코드도 넣었다(보너스).",
+     "explanation": "정수 변환이 실패하면 스트림 상태를 확인해요. 잘못된 문자라면 clear()로 오류를 풀고 ignore()로 줄 끝까지 최대 1000자를 버린 뒤 예외를 던져요. 입력이 끝났거나 장치 오류가 나면 반복을 종료해요.",
      "npc_comment": "범위 검사 조건 n < 0 || n > 9, 부등호 방향 조심!",
      "is_exam_point": true
     },
@@ -2341,7 +2376,7 @@
     {
      "lines": "30-32",
      "code_hint": "catch (const char* s) { cout << s << \" 예외 발생, 계산할 수 없음\"; }",
-     "explanation": "\"input fault\"는 const char* 타입이라 catch(const char*)로 받는다. while 안에 try-catch가 있으므로 예외 후에도 다시 입력을 받는다.",
+     "explanation": "문자열 리터럴을 던지면 배열이 포인터로 변환되므로 const char*로 받아요. 입력을 복구했다면 다음 반복에서 다시 시도해요.",
      "npc_comment": "catch(char*)로 쓰면 못 잡고 프로그램이 죽어. const 꼭!",
      "is_exam_point": true
     }
@@ -2372,8 +2407,8 @@
     {
      "lines": "5-6",
      "code_hint": "char decideGrade(int score) throw(int)",
-     "explanation": "[throw(...) 표기 주의] 강의 슬라이드의 int get() throw(char*) 같은 '동적 예외 명세'는 C++11에서 비권장, C++17에서 제거되었다. MSVC(Visual Studio)는 이 문법을 받아 주되 경고 C4290(예외 명세 무시)을 띄우고, C++17 엄격 모드 컴파일러(g++ 등)는 오류를 낸다. 그래서 실제 코드에서는 throw(...)를 생략하거나, 예외를 절대 던지지 않는 함수에만 noexcept를 붙인다. 또 문자열 리터럴 \"input fault\"의 타입은 const char*라서 catch(char*)가 아니라 catch(const char*)로 받아야 잡힌다. 시험 답안에는 슬라이드 원형을 그대로 써도 된다.",
-     "npc_comment": "throw(int)는 'int 예외를 던질 수 있어요'라는 안내문이야. 요즘 표준에선 빠졌어~",
+     "explanation": "C++17에서는 함수 선언 끝에 throw(int)를 적지 않아요. decideGrade의 본문에서 범위를 벗어난 점수 자체를 던지고 호출자가 int로 받아요.",
+     "npc_comment": "점수를 그대로 던지면 어떤 값이 잘못됐는지 바로 보여 줄 수 있어.",
      "is_exam_point": true
     },
     {
@@ -2421,8 +2456,8 @@
     {
      "lines": "5-7",
      "code_hint": "int getFileSize(const char* file) throw(char*)",
-     "explanation": "[throw(...) 표기 주의] 강의 슬라이드의 int get() throw(char*) 같은 '동적 예외 명세'는 C++11에서 비권장, C++17에서 제거되었다. MSVC(Visual Studio)는 이 문법을 받아 주되 경고 C4290(예외 명세 무시)을 띄우고, C++17 엄격 모드 컴파일러(g++ 등)는 오류를 낸다. 그래서 실제 코드에서는 throw(...)를 생략하거나, 예외를 절대 던지지 않는 함수에만 noexcept를 붙인다. 또 문자열 리터럴 \"input fault\"의 타입은 const char*라서 catch(char*)가 아니라 catch(const char*)로 받아야 잡힌다. 시험 답안에는 슬라이드 원형을 그대로 써도 된다. 특히 이 슬라이드는 선언은 throw(char*)인데 실제로는 int(-1, -2)를 던져서 선언과 몸체가 맞지 않는다. 그래서 여기서는 catch(int)로 받았다.",
-     "npc_comment": "선언이랑 실제 던지는 타입이 다르다니! 이런 혼란 때문에 C++17에서 없앤 거야.",
+     "explanation": "C++17에서는 동적 예외 명세를 생략해요. 이 함수가 실제로 던지는 값은 문자열이 아니라 정수 -1 또는 -2여서 catch(int e)가 처리해요.",
+     "npc_comment": "파일 이름이 없을 때와 열리지 않을 때, 두 경우의 반환 경로를 따라가 봐.",
      "is_exam_point": true
     },
     {

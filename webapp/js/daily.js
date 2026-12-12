@@ -1,6 +1,7 @@
 // Optional Korean daily story dialog: 6 short self-contained scenes,
 // deterministic recommendation from local time & progress, no save writes.
 import { state } from './state.js';
+import { drawPortrait, speak } from './portrait.js';
 import { face } from './data.js';
 import { personalize } from './text.js';
 import { play } from './sound.js';
@@ -445,6 +446,8 @@ export function openDaily(root) {
       el('img', { src: face(expr), alt: 'C++ 예제쨩' }),
     );
 
+    drawPortrait(faceWrap, expr);
+    speak(faceWrap, 3);
     const lineEl = el('p', { className: 'daily-line', 'aria-live': 'polite' });
     lineEl.textContent = personalize(rawLine);
 

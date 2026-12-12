@@ -1,18 +1,19 @@
-import { epilogues } from './epilogues.js?v=216b167c2e';
-import { activityStats } from './activity.js?v=216b167c2e';
+import { drawPortrait, speak } from './portrait.js?v=b74dfaf229';
+import { epilogues } from './epilogues.js?v=b74dfaf229';
+import { activityStats } from './activity.js?v=b74dfaf229';
 // App shell: screens (title, hub, story, album), modals, toasts, routing.
-import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=216b167c2e';
-import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=216b167c2e';
-import { esc, strip, personalize } from './text.js?v=216b167c2e';
-import { setBgm, play, playBlip } from './sound.js?v=216b167c2e';
-import { burstHearts, vibrate, screenFlash } from './fx.js?v=216b167c2e';
-import { openStory } from './story.js?v=216b167c2e';
-import { openExam } from './exam.js?v=216b167c2e';
-import { openDaily, dailyTitle } from './daily.js?v=216b167c2e';
-import { mountBackup } from './backup.js?v=216b167c2e';
-import { openReport, openReview, pendingCount } from './progress.js?v=216b167c2e';
-import { openBond, unlocked, unread } from './bond.js?v=216b167c2e';
-import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=216b167c2e';
+import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=b74dfaf229';
+import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=b74dfaf229';
+import { esc, strip, personalize } from './text.js?v=b74dfaf229';
+import { setBgm, play, playBlip } from './sound.js?v=b74dfaf229';
+import { burstHearts, vibrate, screenFlash } from './fx.js?v=b74dfaf229';
+import { openStory } from './story.js?v=b74dfaf229';
+import { openExam } from './exam.js?v=b74dfaf229';
+import { openDaily, dailyTitle } from './daily.js?v=b74dfaf229';
+import { mountBackup } from './backup.js?v=b74dfaf229';
+import { openReport, openReview, pendingCount } from './progress.js?v=b74dfaf229';
+import { openBond, unlocked, unread } from './bond.js?v=b74dfaf229';
+import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=b74dfaf229';
 
 let app = document.getElementById('app');
 const BASE = ''; // site root (openbook/, legacy/)
@@ -469,9 +470,13 @@ function albumScreen() {
     </section>
     <section class="al-pane" data-pane="expr">
       <div class="expr-preview">
-        <div class="ep-face"><img alt=""></div>
+        <button class="ep-face" data-spotlight aria-label="선택한 표정 크게 보기"><img alt=""></button>
         <div class="ep-t"><small class="caps ep-id"></small><b class="ep-name"></b><p class="ep-quote"></p>
           <span class="muted small">발견 ${seenCount} / ${EXPRESSIONS.length}  ·  스토리와 퀴즈에서 새 표정을 만날 수 있어요</span></div>
+      </div>
+      <div class="expr-tools">
+        <button class="sbtn" data-spotlight>전체 화면으로 감상</button>
+        <label><input type="checkbox" data-seen-only> 발견한 표정만</label>
       </div>
       <div class="expr-grid">${EXPRESSIONS.map((ex) => {
         const on = seen.has(ex);
@@ -479,6 +484,13 @@ function albumScreen() {
           <img src="${face(ex)}" alt="" loading="lazy"><span class="ec-n">${esc((EXPR_INFO[ex] || [ex])[0])}</span>${on ? '<span class="ec-badge">발견 ✓</span>' : ''}</button>`;
       }).join('')}</div>
     </section></div>
+    <dialog class="spotlight" aria-label="표정 감상">
+      <form method="dialog"><button class="tbtn" aria-label="표정 감상 닫기">닫기 ✕</button></form>
+      <div class="spot-art"><img alt=""></div>
+      <div class="spot-copy" aria-live="polite"><small class="caps"></small><h3></h3><p></p></div>
+      <div class="spot-nav"><button data-step="-1" aria-label="이전 표정">‹</button>
+        <button data-repeat>다시 보기</button><button data-step="1" aria-label="다음 표정">›</button></div>
+    </dialog>
     <dialog class="viewer" aria-label="추억 크게 보기"><img alt=""><button class="tbtn" data-close-v>닫기 ✕</button></dialog>`;
   const viewer = app.querySelector('.viewer');
   const preview = app.querySelector('.expr-preview');
@@ -492,13 +504,50 @@ function albumScreen() {
     });
     app.querySelectorAll('.al-pane').forEach((p) => { p.hidden = p.dataset.pane !== tab; });
   };
+  const spot = app.querySelector('.spotlight');
+  const filter = app.querySelector('[data-seen-only]');
+  const available = () => EXPRESSIONS.filter(ex => !filter.checked || seen.has(ex));
+  let current = firstSeen;
   const showExpr = (ex) => {
+    current = ex;
+    drawPortrait(preview.querySelector('.ep-face'), ex);
     const [name, quote] = EXPR_INFO[ex] || [ex, ''];
     preview.querySelector('img').src = face(ex);
     preview.querySelector('.ep-id').textContent = ex.replace('_', ' ').toUpperCase();
     preview.querySelector('.ep-name').textContent = name + (seen.has(ex) ? '' : '  (미발견)');
     preview.querySelector('.ep-quote').textContent = `"${quote}"`;
-    app.querySelectorAll('.expr-card').forEach((c) => c.classList.toggle('on', c.dataset.ex === ex));
+    app.querySelectorAll('.expr-card').forEach(c => {
+      c.classList.toggle('on', c.dataset.ex === ex);
+      c.setAttribute('aria-pressed', String(c.dataset.ex === ex));
+    });
+  };
+  function present(delta = 0) {
+    const availableFaces = available();
+    const i = (availableFaces.indexOf(current) + delta + availableFaces.length) % availableFaces.length;
+    const ex = availableFaces[i];
+    const [name, line] = EXPR_INFO[ex];
+    showExpr(ex);
+    const frame = spot.querySelector('.spot-art');
+    frame.querySelector('img').src = face(ex);
+    drawPortrait(frame, ex);
+    spot.querySelector('small').textContent = `${i+1} / ${availableFaces.length} · ${seen.has(ex) ? '발견' : '미발견'}`;
+    spot.querySelector('h3').textContent = name;
+    spot.querySelector('p').textContent = line;
+    spot.querySelectorAll('[data-step]').forEach(b => b.disabled = availableFaces.length < 2);
+    if (!spot.open) spot.showModal();
+    speak(frame, 4);
+    playBlip(ex);
+  }
+  filter.disabled = !seenCount;
+  filter.onchange = () => {
+    app.querySelectorAll('.expr-card').forEach(c => c.hidden = filter.checked && !seen.has(c.dataset.ex));
+    if (!available().includes(current)) showExpr(firstSeen);
+  };
+  spot.onkeydown = e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      present(e.key === 'ArrowLeft' ? -1 : 1);
+    }
   };
   showExpr(firstSeen);
   showTab(albumTab);
@@ -516,7 +565,9 @@ function albumScreen() {
     if (e.target.closest('.viewer')) { viewer.close(); return; }
     const t = e.target.closest('button');
     if (!t) return;
-    if (t.dataset.back !== undefined) { play('click'); history.length > 1 ? history.back() : go('#/'); }
+    if (t.hasAttribute('data-spotlight') || t.hasAttribute('data-repeat')) present();
+    else if (t.dataset.step) present(Number(t.dataset.step));
+    else if (t.dataset.back !== undefined) { play('click'); history.length > 1 ? history.back() : go('#/'); }
     else if (t.dataset.tab) { play('click'); showTab(t.dataset.tab); }
     else if (t.dataset.replay) { play('next'); go('#/story/' + t.dataset.replay + '/ending'); }
     else if (t.dataset.cg) {
@@ -530,6 +581,7 @@ function albumScreen() {
       playBlip(ex);
       burstHearts(preview.querySelector('.ep-face'), 4);
       const f = preview.querySelector('.ep-face');
+      speak(f, 3);
       f.classList.remove('pop');
       void f.offsetWidth;
       f.classList.add('pop');

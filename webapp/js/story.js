@@ -1,6 +1,6 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
-import { drawPortrait } from './portrait.js';
+import { drawPortrait, speak } from './portrait.js';
 import { data, route, face, resolveExpr, asset } from './data.js';
 import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js';
 import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js';
@@ -510,10 +510,7 @@ export function openStory(root, opts, nav) {
           if (s.textContent.trim() && ++typing.blips % 3 === 0) blip = true;
         }
         if (blip && !document.hidden && el.backlog.hidden && !prefs.open && !still.open && !petTimer && !mqReduce.matches) {
-          const mouth = el.face.querySelector('.voice');
-          if (mouth && !mouth.getAnimations().length) {
-            mouth.animate([{opacity:0}, {opacity:1, offset:.25}, {opacity:.95, offset:.65}, {opacity:0}], 132);
-          }
+          speak(el.face);
         }
         if (blip && !document.hidden && el.backlog.hidden && !prefs.open) playBlip(mood);
         if (typing.shown >= typing.spans.length) finishTyping();

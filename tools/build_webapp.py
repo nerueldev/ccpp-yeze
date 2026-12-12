@@ -64,7 +64,8 @@ def make_subset(src: Path, dst: Path, text: str):
     opts.layout_features = ["*"]
     opts.name_IDs = ["*"]
     opts.notdef_outline = True
-    font = TTFont(str(src))
+    # Preserve the source font timestamp so the same inputs keep their cache key.
+    font = TTFont(str(src), recalcTimestamp=False)
     sub = subset.Subsetter(opts)
     sub.populate(text=text)
     sub.subset(font)

@@ -1,4 +1,4 @@
-import { esc } from './text.js?v=216b167c2e';
+import { esc } from './text.js?v=b74dfaf229';
 
 const percent = r => Math.round(100 * r.correct / r.total);
 const date = at => new Date(at).toLocaleString('ko-KR', {

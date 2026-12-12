@@ -125,6 +125,23 @@ def check_presentation(browser, base):
     page.goto(base+'album')
     page.locator('[data-tab=cg]').press('ArrowRight')
     page.wait_for_selector('[data-pane=expr]')
+    page.locator(".ep-face").click()
+    seen = set()
+    for _ in range(32):
+        frame = page.locator(".spot-art")
+        frame.locator("img").evaluate("img => img.decode()")
+        assert frame.locator(".voice").count() == 1
+        assert frame.locator(".voice").evaluate("el => !el.getAnimations().length")
+        assert frame.evaluate("""e => {
+            const img = e.querySelector('img'), v = e.querySelector('svg').viewBox.baseVal;
+            return img.naturalWidth === v.width && img.naturalHeight === v.height;
+        }""")
+        seen.add(frame.locator("img").get_attribute("src"))
+        page.keyboard.press("ArrowRight")
+    assert len(seen) == 32
+    page.keyboard.press("Escape")
+    page.check("[data-seen-only]")
+    assert page.locator(".expr-card:visible").count() == page.locator(".expr-card.seen").count()
     page.locator('[data-tab=expr]').press('Home')
     page.wait_for_selector('[data-pane=cg]')
     page.goto(base+'hub')
@@ -133,6 +150,45 @@ def check_presentation(browser, base):
         page.set_viewport_size({'width':w,'height':h})
         page.wait_for_timeout(120)
         assert page.locator('.study-links button').evaluate_all("els=>els.every(e=>e.scrollWidth<=e.clientWidth+1 && e.offsetHeight>=44)")
+    page.goto(base+"codex")
+    page.wait_for_selector(".cx-item")
+    before = page.evaluate("localStorage.yeze_save_v1")
+    page.click('[data-id="7-4"]')
+    page.fill(".predict input", "kick=4,punch=5")
+    page.press(".predict input", "Enter")
+    assert "6번째" in page.locator(".predict [role=status]").inner_text()
+    page.click(".predict [data-reveal]")
+    assert "kick=3,punch=5" in page.locator(".predict [role=status]").inner_text()
+    page.click(".predict [data-reveal]")
+    page.fill(".predict input", "kick=3,punch=5")
+    page.press(".predict input", "Enter")
+    assert "1 / 3" in page.locator(".predict-head span").inner_text()
+    page.click("[data-output-next]")
+    assert page.locator(".predict input").input_value() == ""
+    assert before == page.evaluate("localStorage.yeze_save_v1")
+    result = page.evaluate("""async () => {
+        const {cpp_examples} = await (await fetch("data/codex.json")).json();
+        let count = 0;
+        for (const sample of cpp_examples) {
+            const card = [...document.querySelectorAll('.cx-item')].find(b=>b.dataset.id===sample.id);
+            card.click();
+            const form = document.querySelector('.predict form');
+            if (!!form !== !!sample.predict_output) throw Error(sample.id);
+            if (!form) continue;
+            count++;
+            const lines = sample.expected_output.split(String.fromCharCode(10)).filter(s=>s.trim());
+            if (sample.id === '11-12') lines.pop();
+            for (const line of lines) {
+                form.querySelector('input').value = line;
+                form.requestSubmit();
+                if (!form.querySelector('input').readOnly) throw Error(sample.id + ' ' + line);
+                document.querySelector('[data-output-next]').click();
+            }
+        }
+        return count;
+    }""")
+    assert result == 35 and before == page.evaluate("localStorage.yeze_save_v1")
+    print("All 35 output exercises, retry, feedback and unchanged saves OK")
     print("Portrait blink / voice, reduced motion, album keyboard, study cards OK")
     page.close()
 

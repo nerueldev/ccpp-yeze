@@ -1,4 +1,5 @@
 import { state, setFlag, markExprSeen } from './state.js';
+import { drawPortrait, speak } from './portrait.js';
 import { face } from './data.js';
 import { personalize } from './text.js';
 import { play } from './sound.js';
@@ -63,8 +64,11 @@ export function openBond(root, refresh) {
     markExprSeen(expr);
     dialog.innerHTML = `
       <div class="bond-head"><span>${active.title} · ${line + 1} / 3</span><button class="tbtn" data-list>목록</button></div>
-      <div class="bond-scene"><img src="${face(expr)}" alt=""><div><b>C++ 예제쨩</b><p class="bond-line"></p></div></div>
+      <div class="bond-scene"><span class="bond-face"><img src="${face(expr)}" alt=""></span><div><b>C++ 예제쨩</b><p class="bond-line"></p></div></div>
       <button class="btn primary" data-more>${line === 2 ? '이야기 목록' : '다음 대사 ▸'}</button>`;
+    const frame = dialog.querySelector('.bond-face');
+    drawPortrait(frame, expr);
+    speak(frame, 3);
     dialog.querySelector('.bond-line').textContent = personalize(text);
     dialog.querySelector('[data-more]').focus({ preventScroll: true });
     if (line === 2 && !state.bond_read.includes(String(active.at))) {
