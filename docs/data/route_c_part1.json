@@ -49,11 +49,11 @@
    "short": "Ch.1 C 시작·자료형",
    "title": "Ch.1 C 프로그램 구조 · 변수와 자료형 (1~2주차)",
    "subtitle": "main의 구조, 자료형 크기, 서식 지정자, 진법과 오버플로우까지 기초 체력을 다져요.",
-   "tip": "double 입력은 %lf, 일반 변수엔 &! short 32767+1은 -32768!",
+   "tip": "double 입력은 %lf, 일반 변수엔 &! short끼리 더해도 정수 승격부터 확인해!",
    "simulators": [
     {
      "id": "c_trace_types",
-     "title": "오버플로우 & 문자 연산 추적",
+     "title": "정수 변환 & 문자 연산 추적",
      "kind": "trace",
      "desc": "변수 상자가 어떻게 바뀌는지 한 줄씩 따라가 봐요.",
      "code": "#include <stdio.h>\nint main(void) {\n    short s = 32767;\n    char c = 'A';\n    s = s + 1;\n    c = c + 2;\n    printf(\"%d %c %d\\n\", s, c, c);\n    return 0;\n}",
@@ -64,7 +64,7 @@
         "s": "32767"
        },
        "out": "",
-       "note": "short의 최댓값 32767로 시작해요."
+       "note": "GCC에서 16비트 short, 32비트 int, ASCII를 가정해요. s는 32767로 시작해요."
       },
       {
        "line": 4,
@@ -82,7 +82,7 @@
         "c": "'A'(65)"
        },
        "out": "",
-       "note": "32767 + 1 → 오버플로우! 최솟값 -32768로 넘어가요."
+       "note": "int로 계산한 32768을 short에 저장하면 이 환경에서는 -32768이 돼요."
       },
       {
        "line": 6,
@@ -143,7 +143,7 @@
      "title": "4. 상수 · 진법 · 오버플로우",
      "badge": "2주차",
      "warn": false,
-     "body_bbcode": "• 8진수는 앞에 [color=#34d399]0[/color]: [color=#34d399]012[/color] = 10 / 16진수는 [color=#34d399]0x[/color]: [color=#34d399]0x1A[/color] = 26\n• 기호 상수: [color=#34d399]#define PI 3.141592[/color] 또는 [color=#34d399]const double PI = 3.141592;[/color]\n  → 읽기 쉽고, 값을 한 곳에서만 바꾸면 돼요.\n• [b][color=#f8fafc]오버플로우[/color][/b]: [color=#34d399]short[/color]의 최댓값 32767에 1을 더하면 [b][color=#f8fafc]-32768[/color][/b]로 넘어가요.\n• [color=#34d399]unsigned short[/color] 0에서 1을 빼면 65535가 돼요.\n• 문자도 정수! [color=#34d399]'A' + 2[/color] = [color=#34d399]'C'[/color], [color=#34d399]'a' - 'A'[/color] = 32",
+     "body_bbcode": "• 8진수는 앞에 [color=#34d399]0[/color]: [color=#34d399]012[/color] = 10 / 16진수는 [color=#34d399]0x[/color]: [color=#34d399]0x1A[/color] = 26\n• 기호 상수: [color=#34d399]#define PI 3.141592[/color] 또는 [color=#34d399]const double PI = 3.141592;[/color]\n  → 읽기 쉽고, 값을 한 곳에서만 바꾸면 돼요.\n• GCC 기준 (16비트 short, 32비트 int): 32767 + 1은 32768. 이를 short에 저장하면 [b][color=#f8fafc]-32768[/color][/b]로 변환돼요.\n• 부호 있는 정수의 산술 오버플로우는 정의되지 않은 동작이에요.\n• [color=#34d399]unsigned short[/color] 에 -1을 저장하면 이 환경에서는 65535가 돼요.\n• ASCII 기준: [color=#34d399]'A' + 2[/color] = [color=#34d399]'C'[/color], [color=#34d399]'a' - 'A'[/color] = 32",
      "code": "",
      "index": 3
     }
@@ -169,7 +169,7 @@
     {
      "id": "cm1_2",
      "type": "multiple_choice",
-     "question": "다음 코드의 출력은?",
+     "question": "다음 코드의 출력은? (GCC, 16비트 short와 32비트 int 기준)",
      "code": "short s = 32767;\ns = s + 1;\nprintf(\"%d\", s);",
      "choices": [
       "32768",
@@ -179,7 +179,7 @@
      ],
      "answer_index": 1,
      "answer_text": "-32768",
-     "explanation": "[color=#34d399]short[/color]는 2바이트라 32767이 최댓값이에요. 1을 더하면 [b][color=#f8fafc]오버플로우[/color][/b]로 최솟값 -32768로 넘어가요.",
+     "explanation": "덧셈은 [color=#34d399]int[/color]로 계산해서 32768이 돼요. 이 값을 16비트 [color=#34d399]short[/color]에 다시 저장할 때 GCC에서는 -32768로 변환해요. 범위를 벗어난 부호 있는 정수 변환은 구현에 따라 달라요.",
      "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
      "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
     },
@@ -203,7 +203,7 @@
     {
      "id": "cm1_4",
      "type": "multiple_choice",
-     "question": "다음 코드의 출력은?",
+     "question": "ASCII 환경에서 다음 코드의 출력은?",
      "code": "printf(\"%c %d\", 'A' + 2, 'a' - 'A');",
      "choices": [
       "C 32",
@@ -213,7 +213,7 @@
      ],
      "answer_index": 0,
      "answer_text": "C 32",
-     "explanation": "문자는 아스키 코드 정수예요. 'A'(65)+2 = 67 = 'C'이고, 'a'(97) - 'A'(65) = 32예요.",
+     "explanation": "ASCII에서는 문자마다 정숫값이 있어요. 'A'(65)+2 = 67 = 'C'이고, 'a'(97) - 'A'(65) = 32예요.",
      "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
      "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
     },
@@ -304,7 +304,7 @@
      "expr": "smug",
      "text": "숫자 앞에 [color=#34d399]0[/color]이 붙으면 8진수, [color=#34d399]0x[/color]면 16진수야. 보기엔 12인데 사실 10인 함정, 시험에 잘 나와.",
      "card_title": "4. 상수 · 진법 · 오버플로우 [2주차]",
-     "card_body": "• 8진수는 앞에 [color=#34d399]0[/color]: [color=#34d399]012[/color] = 10 / 16진수는 [color=#34d399]0x[/color]: [color=#34d399]0x1A[/color] = 26\n• 기호 상수: [color=#34d399]#define PI 3.141592[/color] 또는 [color=#34d399]const double PI = 3.141592;[/color]\n  → 읽기 쉽고, 값을 한 곳에서만 바꾸면 돼요.\n• [b][color=#f8fafc]오버플로우[/color][/b]: [color=#34d399]short[/color]의 최댓값 32767에 1을 더하면 [b][color=#f8fafc]-32768[/color][/b]로 넘어가요.\n• [color=#34d399]unsigned short[/color] 0에서 1을 빼면 65535가 돼요.\n• 문자도 정수! [color=#34d399]'A' + 2[/color] = [color=#34d399]'C'[/color], [color=#34d399]'a' - 'A'[/color] = 32",
+     "card_body": "• 8진수는 앞에 [color=#34d399]0[/color]: [color=#34d399]012[/color] = 10 / 16진수는 [color=#34d399]0x[/color]: [color=#34d399]0x1A[/color] = 26\n• 기호 상수: [color=#34d399]#define PI 3.141592[/color] 또는 [color=#34d399]const double PI = 3.141592;[/color]\n  → 읽기 쉽고, 값을 한 곳에서만 바꾸면 돼요.\n• GCC 기준 (16비트 short, 32비트 int): 32767 + 1은 32768. 이를 short에 저장하면 [b][color=#f8fafc]-32768[/color][/b]로 변환돼요.\n• 부호 있는 정수의 산술 오버플로우는 정의되지 않은 동작이에요.\n• [color=#34d399]unsigned short[/color] 에 -1을 저장하면 이 환경에서는 65535가 돼요.\n• ASCII 기준: [color=#34d399]'A' + 2[/color] = [color=#34d399]'C'[/color], [color=#34d399]'a' - 'A'[/color] = 32",
      "code": ""
     },
     {
@@ -333,9 +333,9 @@
      "speaker": "C++ 예제쨩",
      "mood": "explain",
      "expr": "surprised",
-     "text": "마지막으로 [b][color=#f8fafc]오버플로우[/color][/b]! 상자보다 큰 값을 넣으면 반대쪽 끝으로 넘어가. 시계 바늘이 12 다음에 1로 돌아가는 거랑 비슷해.",
+     "text": "마지막으로 [b][color=#f8fafc]오버플로우[/color][/b]! 부호 없는 정수 계산은 시계처럼 한 바퀴 돌아. 부호 있는 정수 계산이 범위를 넘을 때도 그렇다고 생각하면 위험해!",
      "card_title": "4. 상수 · 진법 · 오버플로우 [2주차]",
-     "card_body": "• 8진수는 앞에 [color=#34d399]0[/color]: [color=#34d399]012[/color] = 10 / 16진수는 [color=#34d399]0x[/color]: [color=#34d399]0x1A[/color] = 26\n• 기호 상수: [color=#34d399]#define PI 3.141592[/color] 또는 [color=#34d399]const double PI = 3.141592;[/color]\n  → 읽기 쉽고, 값을 한 곳에서만 바꾸면 돼요.\n• [b][color=#f8fafc]오버플로우[/color][/b]: [color=#34d399]short[/color]의 최댓값 32767에 1을 더하면 [b][color=#f8fafc]-32768[/color][/b]로 넘어가요.\n• [color=#34d399]unsigned short[/color] 0에서 1을 빼면 65535가 돼요.\n• 문자도 정수! [color=#34d399]'A' + 2[/color] = [color=#34d399]'C'[/color], [color=#34d399]'a' - 'A'[/color] = 32",
+     "card_body": "• 8진수는 앞에 [color=#34d399]0[/color]: [color=#34d399]012[/color] = 10 / 16진수는 [color=#34d399]0x[/color]: [color=#34d399]0x1A[/color] = 26\n• 기호 상수: [color=#34d399]#define PI 3.141592[/color] 또는 [color=#34d399]const double PI = 3.141592;[/color]\n  → 읽기 쉽고, 값을 한 곳에서만 바꾸면 돼요.\n• GCC 기준 (16비트 short, 32비트 int): 32767 + 1은 32768. 이를 short에 저장하면 [b][color=#f8fafc]-32768[/color][/b]로 변환돼요.\n• 부호 있는 정수의 산술 오버플로우는 정의되지 않은 동작이에요.\n• [color=#34d399]unsigned short[/color] 에 -1을 저장하면 이 환경에서는 65535가 돼요.\n• ASCII 기준: [color=#34d399]'A' + 2[/color] = [color=#34d399]'C'[/color], [color=#34d399]'a' - 'A'[/color] = 32",
      "code": ""
     },
     {
@@ -345,7 +345,7 @@
      "expr": "puzzled",
      "expr_correct": "excited",
      "expr_wrong": "teary",
-     "prompt": "그럼 이 코드는? 다음 코드의 출력은?",
+     "prompt": "그럼 이 코드는? 다음 코드의 출력은? (GCC, 16비트 short와 32비트 int 기준)",
      "quiz_id": "cm1_2",
      "code": "short s = 32767;\ns = s + 1;\nprintf(\"%d\", s);",
      "choices": [
@@ -355,7 +355,7 @@
       "0"
      ],
      "answer_index": 1,
-     "explanation": "[color=#34d399]short[/color]는 2바이트라 32767이 최댓값이에요. 1을 더하면 [b][color=#f8fafc]오버플로우[/color][/b]로 최솟값 -32768로 넘어가요.",
+     "explanation": "덧셈은 [color=#34d399]int[/color]로 계산해서 32768이 돼요. 이 값을 16비트 [color=#34d399]short[/color]에 다시 저장할 때 GCC에서는 -32768로 변환해요. 범위를 벗어난 부호 있는 정수 변환은 구현에 따라 달라요.",
      "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
      "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
     },
@@ -774,7 +774,7 @@
          "note": "break → switch를 빠져나가요."
         },
         {
-         "line": 13,
+         "line": 12,
          "vars": {
           "month": "2",
           "days": "28"
@@ -833,7 +833,7 @@
          "note": "break!"
         },
         {
-         "line": 13,
+         "line": 12,
          "vars": {
           "month": "4",
           "days": "30"
@@ -883,7 +883,7 @@
          "note": "days = 31"
         },
         {
-         "line": 13,
+         "line": 12,
          "vars": {
           "month": "7",
           "days": "31"
@@ -1516,13 +1516,13 @@
      "code": "int get_max(int x, int y) {\n    if (x > y) return x;\n    return y;\n}\nint main(void) {\n    int a = 3, b = 7;\n    int m = get_max(a, b);\n    printf(\"max = %d\\n\", m);\n    return 0;\n}",
      "steps": [
       {
-       "line": 6,
+       "line": 5,
        "vars": {},
        "out": "",
        "note": "프로그램은 항상 main부터 시작해요."
       },
       {
-       "line": 7,
+       "line": 6,
        "vars": {
         "a": "3",
         "b": "7"
@@ -1531,7 +1531,7 @@
        "note": "main의 지역 변수 a, b"
       },
       {
-       "line": 8,
+       "line": 7,
        "vars": {
         "a": "3",
         "b": "7"
@@ -1573,7 +1573,7 @@
        "note": "return y; → 7을 들고 호출한 곳으로 돌아가요. x, y는 사라져요."
       },
       {
-       "line": 8,
+       "line": 7,
        "vars": {
         "a": "3",
         "b": "7",
@@ -1583,7 +1583,7 @@
        "note": "반환값 7이 m에 저장"
       },
       {
-       "line": 9,
+       "line": 8,
        "vars": {
         "a": "3",
         "b": "7",
@@ -1593,7 +1593,7 @@
        "note": "출력!"
       },
       {
-       "line": 10,
+       "line": 9,
        "vars": {
         "a": "3",
         "b": "7",

@@ -1,5 +1,7 @@
 // Player progress, rewards, checkpoints, audio settings and saves (localStorage).
 // Rules: affection never goes down, first-ever correct answer rewards ONCE.
+import { nextReview } from './review.js';
+
 const AUTO_KEY = 'yeze_save_v1';
 const SLOT_KEY = (n) => `yeze_slot_${n}`;
 const listeners = new Set();
@@ -18,6 +20,11 @@ const fresh = () => ({
   last_route_id: 'c_part1',
   last_chapter_id: 'c_m1',
   last_node_idx: 0,
+  story_position: null,
+  read_scenes: [],
+  bond_read: [],
+  text_speed: 48,
+  auto_delay: 2400,
   sfx_enabled: true,
   bgm_enabled: true,
   blip_enabled: true,
@@ -35,43 +42,79 @@ export function setRouteLookup(fn) { routeLookup = fn; }
 export function onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 const emit = (ev = {}) => listeners.forEach((fn) => fn(ev));
 
-const strArr = (v) => (Array.isArray(v) ? [...new Set(v.map(String).filter(Boolean))] : []);
+const strArr = (v) => (Array.isArray(v) ? [...new Set(v.filter((s) => typeof s === 'string' && s))] : []);
+const isDict = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+const count = (v, fallback = 0) => {
+  const n = typeof v === 'string' && /^\d+$/.test(v) ? Number(v) : v;
+  return Number.isSafeInteger(n) ? Math.max(0, n) : fallback;
+};
 const clamp01 = (v, fb) => {
   const n = Number(v);
   return Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : fb;
 };
 
-export function fromDict(d) {
-  const f = fresh();
-  state.affection = Math.max(0, parseInt(d.affection ?? 20, 10) || 0);
-  state.exp = Math.max(0, parseInt(d.exp ?? 0, 10) || 0);
-  state.cleared_chapters = strArr(d.cleared_chapters);
-  state.cleared_routes = strArr(d.cleared_routes);
-  state.unlocked_cgs = strArr(d.unlocked_cgs);
-  const rawAq = d.answered_quizzes && typeof d.answered_quizzes === 'object' ? d.answered_quizzes : {};
-  state.answered_quizzes = {};
-  for (const [qid, rec] of Object.entries(rawAq)) {
-    if (!rec || typeof rec !== 'object') continue;
-    const correct = !!rec.correct;
-    // Backfill `rewarded` for legacy saves where `correct` implied already rewarded.
-    const rewarded = rec.rewarded !== undefined ? !!rec.rewarded : correct;
-    state.answered_quizzes[qid] = { chosen: rec.chosen, correct, rewarded };
+// Decode before touching live progress. Godot v1 lacks several web-only fields.
+function decodeSave(d) {
+  const next = fresh();
+  if (!isDict(d) || !Object.keys(next).some((key) => Object.hasOwn(d, key))) {
+    throw new Error('Invalid Yeze save');
   }
-  state.wrong_ids = strArr(d.wrong_ids);
-  state.boss_best = { ...f.boss_best };
-  for (const k of Object.keys(state.boss_best)) state.boss_best[k] = parseInt(d.boss_best?.[k] ?? 0, 10) || 0;
-  state.seen_exprs = strArr([...(f.seen_exprs), ...(Array.isArray(d.seen_exprs) ? d.seen_exprs : [])]);
-  state.has_started = !!d.has_started || state.cleared_chapters.length > 0 || state.exp > 0;
-  state.last_route_id = String(d.last_route_id || f.last_route_id);
-  state.last_chapter_id = String(d.last_chapter_id || f.last_chapter_id);
-  state.last_node_idx = Math.max(0, parseInt(d.last_node_idx ?? 0, 10) || 0);
-  state.sfx_enabled = d.sfx_enabled !== false;
-  state.bgm_enabled = d.bgm_enabled !== false;
-  state.blip_enabled = d.blip_enabled !== false;
-  state.sfx_volume = clamp01(d.sfx_volume, f.sfx_volume);
-  state.bgm_volume = clamp01(d.bgm_volume, f.bgm_volume);
-  state.auto_advance = !!d.auto_advance;
-  state.player_name = String(d.player_name ?? '');
+  next.affection = Math.min(100, count(d.affection, next.affection));
+  next.exp = count(d.exp);
+  next.cleared_chapters = strArr(d.cleared_chapters);
+  next.cleared_routes = strArr(d.cleared_routes);
+  next.unlocked_cgs = strArr(d.unlocked_cgs);
+  const rawAq = isDict(d.answered_quizzes) ? d.answered_quizzes : {};
+  for (const [qid, rec] of Object.entries(rawAq)) {
+    if (!isDict(rec) || typeof rec.correct !== 'boolean' || !qid || qid === '__proto__') continue;
+    const correct = rec.correct;
+    // Backfill `rewarded` for legacy saves where `correct` implied already rewarded.
+    const rewarded = correct || rec.rewarded === true;
+    const attempts = count(rec.attempts);
+    const due = count(rec.due);
+    next.answered_quizzes[qid] = { chosen: count(rec.chosen, -1), correct, rewarded,
+      recovered: rec.recovered === true, attempts, hits: Math.min(attempts, count(rec.hits)), level: correct ? Math.min(5, count(rec.level)) : 0,
+      due: due <= 8640000000000000 ? due : 0 };
+  }
+  next.wrong_ids = strArr(d.wrong_ids).filter((id) => !next.answered_quizzes[id]?.correct);
+  // Some imported saves only carry the wrong-answer list.
+  for (const id of next.wrong_ids) {
+    if (!next.answered_quizzes[id]) next.answered_quizzes[id] = { correct: false, rewarded: false };
+  }
+  for (const k of Object.keys(next.boss_best)) next.boss_best[k] = count(d.boss_best?.[k]);
+  next.seen_exprs = strArr([...next.seen_exprs, ...strArr(d.seen_exprs)]);
+  next.has_started = d.has_started === true || next.cleared_chapters.length > 0 || next.exp > 0 ||
+    Object.keys(next.answered_quizzes).length > 0 || next.wrong_ids.length > 0;
+  for (const key of ['last_route_id', 'last_chapter_id']) {
+    if (typeof d[key] === 'string' && d[key]) next[key] = d[key];
+  }
+  next.last_node_idx = count(d.last_node_idx);
+  const pos = d.story_position;
+  if (isDict(pos) && typeof pos.routeId === 'string' && pos.routeId &&
+      typeof pos.chapterId === 'string' && pos.chapterId &&
+      Number.isSafeInteger(pos.scene) && pos.scene >= 0 &&
+      Number.isSafeInteger(pos.page) && pos.page >= 0) {
+    next.story_position = { routeId: pos.routeId, chapterId: pos.chapterId, scene: pos.scene,
+      page: pos.page, opening: pos.opening === true, ending: pos.ending === true };
+    if (pos.ending === true && (pos.reply === 0 || pos.reply === 1)) next.story_position.reply = pos.reply;
+    if (pos.ending === true && pos.finished === true) next.story_position.finished = true;
+  }
+  next.read_scenes = strArr(d.read_scenes);
+  next.bond_read = strArr(d.bond_read);
+  if ([0, 28, 48, 76].includes(d.text_speed)) next.text_speed = d.text_speed;
+  if ([1500, 2400, 4000].includes(d.auto_delay)) next.auto_delay = d.auto_delay;
+  next.sfx_enabled = d.sfx_enabled !== false;
+  next.bgm_enabled = d.bgm_enabled !== false;
+  next.blip_enabled = d.blip_enabled !== false;
+  next.sfx_volume = clamp01(d.sfx_volume, next.sfx_volume);
+  next.bgm_volume = clamp01(d.bgm_volume, next.bgm_volume);
+  next.auto_advance = d.auto_advance === true;
+  if (typeof d.player_name === 'string') next.player_name = d.player_name;
+  return next;
+}
+
+export function fromDict(d) {
+  Object.assign(state, decodeSave(d));
   emit();
 }
 
@@ -122,8 +165,12 @@ export function loadSlot(n) {
 export function slotSummary(n) {
   try {
     const d = JSON.parse(localStorage.getItem(SLOT_KEY(n)) || 'null');
-    if (!d) return null;
-    return { affection: d.affection ?? 20, exp: d.exp ?? 0, cleared: (d.cleared_chapters || []).length, saved_at: d.saved_at || '', name: d.player_name || '' };
+    const saved = decodeSave(d);
+    return { affection: saved.affection, exp: saved.exp, cleared: saved.cleared_chapters.length,
+      routeId: saved.story_position?.routeId ?? saved.last_route_id,
+      chapterId: saved.story_position?.chapterId ?? saved.last_chapter_id,
+      ending: saved.story_position?.ending ?? false,
+      saved_at: typeof d.saved_at === 'string' ? d.saved_at : '', name: saved.player_name };
   } catch (e) { return null; }
 }
 
@@ -156,11 +203,17 @@ export async function importGodotSave(hasWebAuto = false) {
       cur.onerror = () => res();
     });
     db.close();
-    const dec = (bytes) => JSON.parse(new TextDecoder().decode(new Uint8Array(bytes.buffer || bytes)));
+    const dec = (bytes) => JSON.parse(new TextDecoder().decode(
+      ArrayBuffer.isView(bytes) ? bytes : new Uint8Array(bytes)));
     let migratedAny = false;
     for (const [k, v] of Object.entries(found)) {
       if (k.startsWith('yeze_slot_') && !localStorage.getItem(k)) {
-        try { localStorage.setItem(k, JSON.stringify(dec(v))); migratedAny = true; } catch (e) { /* ignore */ }
+        try {
+          const slot = dec(v);
+          decodeSave(slot);
+          localStorage.setItem(k, JSON.stringify(slot));
+          migratedAny = true;
+        } catch (e) { /* skip unusable slots */ }
       }
     }
     if (!hasWebAuto && found.yeze_save_v1) {
@@ -205,8 +258,8 @@ export function markExprSeen(expr) {
 export function addReward(exp, aff) {
   const prevRank = rankTitle();
   state.exp += Math.max(0, exp);
-  const gain = Math.max(0, aff); // never penalize affection
-  if (gain > 0) state.affection = Math.min(100, state.affection + gain);
+  const gain = Math.max(0, Math.min(100 - state.affection, aff));
+  state.affection += gain;
   const nextRank = rankTitle();
   const rankUp = nextRank !== prevRank ? nextRank : null;
   saveAuto();
@@ -217,7 +270,8 @@ export function recordQuiz(qid, chosen, ok) {
   if (!qid) return;
   const prev = state.answered_quizzes[qid];
   const alreadyRewarded = !!prev?.rewarded;
-  state.answered_quizzes[qid] = { chosen, correct: ok, rewarded: alreadyRewarded || ok };
+  const recovered = !!prev?.recovered || (ok && prev?.correct === false);
+  state.answered_quizzes[qid] = { chosen, correct: ok, rewarded: alreadyRewarded || ok, recovered, ...nextReview(prev, ok) };
   state.has_started = true;
   if (ok) {
     state.wrong_ids = state.wrong_ids.filter((x) => x !== qid);
@@ -273,6 +327,7 @@ export function markRouteCleared(rid, force = false) {
 }
 
 export function setLast(rid, cid) {
+  if (state.last_route_id !== rid || state.last_chapter_id !== cid) state.last_node_idx = 0;
   state.has_started = true;
   state.last_route_id = rid;
   state.last_chapter_id = cid;

@@ -182,7 +182,15 @@ function c_ptr_ops(root, react) {
       l.set(`실행: v = (*p)++;\n① 현재 *p(${st.v})를 v에 대입 → ② p는 그대로! a[${p}] 값만 ${a[p]}(+1)로 증가!`);
       react('happy', `v = (*p)++! 괄호 덕분에 화살표는 가만히 있고 상자 속 값만 ${a[p]}로 +1 됐어!`);
     } else if (op === 3) {
-      if (p >= 4) { play('bad'); react('error', '잠깐!! *++p는 p를 먼저 a+5(배열 밖)로 옮긴 뒤 역참조해서 UB야! 리셋해 줘!'); return; }
+      if (p >= 4) {
+        const reason = p === 4
+          ? '++p로 a+5까지 이동할 수 있지만, 그 위치를 역참조하면 UB야!'
+          : 'p가 이미 a+5에 있어. ++p로 a+6을 만드는 연산 자체가 UB야!';
+        play('bad');
+        l.set('실행 중단: v = *++p;\n' + reason);
+        react('error', reason + ' 리셋해 줘!');
+        return;
+      }
       st.p = p + 1; st.v = a[st.p]; play('next');
       l.set(`실행: v = *++p;\n① 화살표 p를 먼저 a[${st.p}]로 이동 → ② 이동한 칸의 값(${st.v})을 v에 대입!`);
       react('default', `v = *++p! 전위 ++p가 먼저 화살표를 a[${st.p}]로 옮긴 뒤 ${st.v}를 읽었어!`);
@@ -260,29 +268,26 @@ function c_str_null(root, react) {
 // ==================== 6. union & blackjack ====================
 function c_union_bj(root, react) {
   let bytes = ['00', '00', '00', '00'];
-  const c1 = card(root, '◈ union (공용체) 4바이트 공유 덮어쓰기', 'union U { int i; char c; } — 모든 멤버가 같은 시작 주소(byte 0)를 공유합니다.');
+  const c1 = card(root, '◈ union (공용체) 4바이트 공유 덮어쓰기', 'union U { int i; char c; } — 4바이트 int, 리틀엔디언, ASCII 환경에서 u.i = 0으로 시작해요.');
   const r1 = row(c1), m1 = cells(c1), l1 = log(c1, 'u.c = \'A\' 저장 후 u.i = 10000을 저장하면 byte 0이 어떻게 변하는지 확인하세요!');
   const draw = (hi) => fill(m1, bytes.map((v, i) => cell(`byte ${i}`, v, i === 0 ? 'u.c 공유!' : 'u.i',
     hi === 2 ? C.danger : hi === 1 && i === 0 ? C.mint : C.border, C.alt, 86)));
   draw(0);
   btn(r1, "u.c = 'A' (65) 저장", () => {
     play('next');
-    const hadInt = bytes[1] !== '00' || bytes[2] !== '00' || bytes[3] !== '00';
-    bytes[0] = "41('A')";
+    bytes = ["41('A')", '??', '??', '??'];
     draw(1);
-    l1.set(hadInt
-      ? `u.c = 'A'(0x41) 저장 → 1바이트(byte 0)만 0x41로 덮어씀! 나머지 byte 1~3(${bytes.slice(1).join(' ')})은 그대로 남아요.`
-      : "u.c = 'A'(0x41) 저장 → byte 0에 0x41 기록! printf(\"%c\", u.c) → 'A'");
-    react('default', hadInt
-      ? "u.c는 1바이트 char라서 byte 0만 0x41로 바뀌고, byte 1~3에 남아 있던 기존 값(27 00 00)은 그대로야!"
-      : "공용체 u.c = 'A'를 넣었어! 이제 u.i = 10000 버튼을 눌러보면 어떻게 될까?");
+    l1.set("u.c = 'A' → byte 0에 0x41 기록! byte 1~3의 값은 C 표준에서 정하지 않아요(??).");
+    react('default', "두 멤버가 같은 주소에서 시작해. 이번엔 u.i를 저장하면 byte 0이 어떻게 될까?");
   }, 'purple');
-  btn(r1, 'u.i = 10000 저장 (덮어씀!)', () => {
-    play('bad');
+  btn(r1, 'u.i = 10000 저장', () => {
+    const hadChar = bytes[0] === "41('A')";
+    play('next');
     bytes = ['10', '27', '00', '00'];
     draw(2);
-    l1.set("[color=#fb7185]u.i = 10000 (0x00002710, 리틀엔디언: 10 27 00 00) 저장!\n기존 byte 0의 'A'(0x41)가 0x10으로 덮어씌워졌어요![/color]");
-    react('explain', "봤지?! union은 같은 4바이트 방을 나눠 써서 u.i를 넣는 순간 u.c의 'A'가 덮어씌워져!");
+    l1.set('u.i = 10000 (0x00002710) → 리틀엔디언 순서로 10 27 00 00 저장!' +
+      (hadChar ? "\nbyte 0의 'A'(0x41)가 0x10으로 바뀌었어요." : ''));
+    react('explain', hadChar ? "u.i를 저장하면서 u.c의 'A'가 덮어씌워졌어!" : '리틀엔디언에서는 가장 낮은 주소에 하위 바이트인 0x10이 들어가.');
   }, 'red');
 
   const c2 = card(root, '◈ 블랙잭 2장 점수 계산기', 'J/Q/K=10, A=11 (단 합이 21 초과이고 A가 있으면 -10 보정)');
@@ -516,12 +521,15 @@ function stepTracer(root, react, title, sub, cases, labels, opts) {
   const c = card(root, title, sub);
   const ctrl = row(c);
   select(ctrl, labels, (i) => { ki = i; step = 0; draw(true); });
-  btn(ctrl, '▶ 다음 단계', () => { step++; draw(true); }, 'purple');
-  btn(ctrl, '↺ 처음부터', () => { play('click'); step = 0; draw(false); });
+  const prev = btn(ctrl, '◀ 이전', () => { step--; draw(true); });
+  const next = btn(ctrl, '▶ 다음 단계', () => { step++; draw(true); }, 'purple');
+  btn(ctrl, '↺ 처음부터', () => { step = 0; draw(true); });
   const flow = cells(c), l = log(c);
   function draw(speak) {
     const steps = cases[keys[ki]];
     step = Math.max(0, Math.min(step, steps.length - 1));
+    prev.disabled = step === 0;
+    next.disabled = step === steps.length - 1;
     fill(flow, steps.map((s, i) => opts.cell(s, i, step)));
     l.set(opts.log(steps, step));
     if (speak) opts.speak(steps, step);
@@ -589,9 +597,17 @@ function trace(root, react, spec) {
   c.appendChild(note);
   const nav = row(c);
   nav.classList.add('tracenav');
-  const render = () => {
+  const render = (speak = true) => {
     const steps = scenarios[sc].steps || [];
-    if (!steps.length) return;
+    back.disabled = reset.disabled = i === 0;
+    next.disabled = i >= steps.length - 1;
+    if (!steps.length) {
+      code.textContent = spec.code || '';
+      vars.replaceChildren();
+      out.textContent = stepLbl.textContent = '';
+      note.textContent = '실행 단계가 없어요.';
+      return;
+    }
     i = Math.max(0, Math.min(i, steps.length - 1));
     const s = steps[i];
     const cur = +s.line || 0;
@@ -611,6 +627,10 @@ function trace(root, react, spec) {
     out.classList.toggle('empty', !o);
     note.textContent = personalize(s.note || '');
     stepLbl.textContent = `STEP ${i + 1} / ${steps.length}`;
+    if (speak || steps.length === 1) {
+      if (next.disabled) react('proud', spec.done || '끝까지 추적 완료! 이 흐름 그대로 시험지에 손으로 따라가면 돼 ♡');
+      else react('explain', note.textContent || '다음 줄에서 어떤 값이 바뀔까?');
+    }
     // Keep the current line in view inside the code box only.
     const curEl = code.querySelector('.cur');
     if (curEl) {
@@ -619,15 +639,9 @@ function trace(root, react, spec) {
       else if (bot > code.scrollTop + code.clientHeight - 8) code.scrollTop = bot - code.clientHeight + 8;
     }
   };
-  btn(nav, '처음으로', () => { i = 0; render(); });
-  btn(nav, '◀ 이전', () => { i = Math.max(0, i - 1); render(); });
-  btn(nav, '다음 ▶', () => {
-    const steps = scenarios[sc].steps || [];
-    if (i < steps.length - 1) {
-      i++; play('click'); render();
-      if (i === steps.length - 1) react('proud', spec.done || '끝까지 추적 완료! 이 흐름 그대로 시험지에 손으로 따라가면 돼 ♡');
-    }
-  }, 'purple');
+  const reset = btn(nav, '처음으로', () => { i = 0; render(); });
+  const back = btn(nav, '◀ 이전', () => { i--; render(); });
+  const next = btn(nav, '다음 ▶', () => { i++; play('click'); render(); }, 'purple');
   const stepLbl = h('span', 'steplbl');
   nav.appendChild(stepLbl);
   if (scRow) scenarios.forEach((s, si) => btn(scRow, s.label || `실행 ${si + 1}`, () => {
@@ -636,7 +650,7 @@ function trace(root, react, spec) {
     render();
   }));
   scRow?.firstChild?.classList.add('on');
-  render();
+  render(false);
 }
 
 const BUILDERS = { c_static, c_bsearch, c_ptr_ops, c_swap_dptr, c_str_null, c_union_bj, c_feof, c_fseek, c_linked_list, cpp_operator, cpp_inherit, cpp_virtual, cpp_vector, cpp_stream, cpp_exception };

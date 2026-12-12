@@ -368,7 +368,7 @@
    "short": "Ch.2 클래스와 객체",
    "title": "Ch.2 클래스와 객체 · 생성자 · 소멸자 · 접근 지정 (3주차)",
    "subtitle": "클래스 작성, 생성자/소멸자 규칙, 생성·소멸 순서, 인라인과 struct까지 객체지향의 첫 단원을 끝내요.",
-   "tip": "생성자는 리턴 타입 없음! 생성자를 하나라도 만들면 기본 생성자는 사라짐!",
+   "tip": "생성자는 리턴 타입 없음! 생성자를 직접 선언하면 기본 생성자 자동 선언은 없어!",
    "simulators": [
     {
      "id": "cpp_trace_ctor",
@@ -457,7 +457,7 @@
      "title": "2. 생성자",
      "badge": "단골 함정",
      "warn": true,
-     "body_bbcode": "• 객체가 생성될 때 [b][color=#f8fafc]딱 한 번[/color][/b] 자동 호출, 이름 = 클래스 이름\n• [b][color=#f8fafc]리턴 타입이 없어요[/color][/b] (void도 안 됨!)\n• 여러 개 중복 가능 → 인자에 맞는 하나만 실행\n• 생성자가 [b][color=#f8fafc]하나도 없으면[/color][/b] 컴파일러가 기본 생성자를 자동으로 만들어 줘요.\n• 하나라도 만들면 기본 생성자는 자동 생성 안 됨 → [color=#34d399]Circle c;[/color] 오류!\n• 위임 생성자: [color=#34d399]Circle() : Circle(1) { }[/color] / 멤버 초기화 리스트: [color=#34d399]Circle(int r) : radius(r) { }[/color]",
+     "body_bbcode": "• 객체를 초기화할 때 호출, 이름 = 클래스 이름\n• [b][color=#f8fafc]리턴 타입이 없어요[/color][/b] (void도 안 됨!)\n• 여러 개 중복 가능 → 인자에 맞는 생성자를 선택\n• 생성자가 [b][color=#f8fafc]하나도 없으면[/color][/b] 컴파일러가 기본 생성자를 자동으로 만들어 줘요.\n• Circle(int r)만 선언하면 인자 없이 호출할 생성자가 없음 → [color=#34d399]Circle c;[/color] 오류!\n• 위임 생성자: [color=#34d399]Circle() : Circle(1) { }[/color] / 멤버 초기화 리스트: [color=#34d399]Circle(int r) : radius(r) { }[/color]",
      "code": "",
      "index": 1
     },
@@ -473,7 +473,7 @@
      "title": "4. 인라인 함수 · struct",
      "badge": "3주차",
      "warn": false,
-     "body_bbcode": "• [color=#34d399]inline int square(int x) { return x * x; }[/color] — 호출 대신 코드를 그 자리에 펼쳐 오버헤드 제거\n• 짧은 함수에만! 클래스 선언부 안에 구현한 멤버 함수는 [b][color=#f8fafc]자동 인라인[/color][/b]\n• C++ [color=#34d399]struct[/color]도 멤버 함수·생성자를 가질 수 있어요.\n• class와 struct의 유일한 차이: [b][color=#f8fafc]기본 접근 지정[/color][/b] (class는 private, struct는 public)",
+     "body_bbcode": "• [color=#34d399]inline int square(int x) { return x * x; }[/color] — 호출 위치에 코드를 펼칠지는 컴파일러가 결정해요.\n• 일반 헤더에서 클래스 안에 정의한 멤버 함수에는 [b][color=#f8fafc]inline[/color][/b]이 암시돼요.\n• C++ [color=#34d399]struct[/color]도 멤버 함수·생성자를 가질 수 있어요.\n• class와 struct의 멤버 및 상속의 [b][color=#f8fafc]기본 접근 지정[/color][/b] (class는 private, struct는 public)",
      "code": "",
      "index": 3
     }
@@ -560,7 +560,7 @@
      ],
      "answer_index": 1,
      "answer_text": "struct의 기본 접근 지정은 public, class는 private이다",
-     "explanation": "C++ struct는 멤버 함수와 생성자를 모두 가질 수 있어요. 차이는 [b][color=#f8fafc]기본 접근 지정[/color][/b]뿐!",
+     "explanation": "C++ struct도 멤버 함수와 생성자를 가질 수 있어요. 멤버와 상속의 기본 접근 지정은 struct가 public, class가 private이에요.",
      "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
      "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
     }
@@ -593,7 +593,7 @@
      "expr": "determined",
      "text": "생성자는 객체가 태어날 때 딱 한 번 불려. 리턴 타입이 [b][color=#f8fafc]아예 없다[/color][/b]는 거, 꼭 기억해!",
      "card_title": "2. 생성자 [단골 함정]",
-     "card_body": "• 객체가 생성될 때 [b][color=#f8fafc]딱 한 번[/color][/b] 자동 호출, 이름 = 클래스 이름\n• [b][color=#f8fafc]리턴 타입이 없어요[/color][/b] (void도 안 됨!)\n• 여러 개 중복 가능 → 인자에 맞는 하나만 실행\n• 생성자가 [b][color=#f8fafc]하나도 없으면[/color][/b] 컴파일러가 기본 생성자를 자동으로 만들어 줘요.\n• 하나라도 만들면 기본 생성자는 자동 생성 안 됨 → [color=#34d399]Circle c;[/color] 오류!\n• 위임 생성자: [color=#34d399]Circle() : Circle(1) { }[/color] / 멤버 초기화 리스트: [color=#34d399]Circle(int r) : radius(r) { }[/color]",
+     "card_body": "• 객체를 초기화할 때 호출, 이름 = 클래스 이름\n• [b][color=#f8fafc]리턴 타입이 없어요[/color][/b] (void도 안 됨!)\n• 여러 개 중복 가능 → 인자에 맞는 생성자를 선택\n• 생성자가 [b][color=#f8fafc]하나도 없으면[/color][/b] 컴파일러가 기본 생성자를 자동으로 만들어 줘요.\n• Circle(int r)만 선언하면 인자 없이 호출할 생성자가 없음 → [color=#34d399]Circle c;[/color] 오류!\n• 위임 생성자: [color=#34d399]Circle() : Circle(1) { }[/color] / 멤버 초기화 리스트: [color=#34d399]Circle(int r) : radius(r) { }[/color]",
      "code": ""
     },
     {
@@ -622,9 +622,9 @@
      "speaker": "C++ 예제쨩",
      "mood": "error",
      "expr": "panic",
-     "text": "[b][color=#fb7185]시험 단골[/color][/b] 생성자를 하나라도 직접 만들면 기본 생성자는 자동으로 안 생겨. 그래서 [color=#34d399]Circle b;[/color]가 오류가 나.",
+     "text": "[b][color=#fb7185]시험 단골[/color][/b] 생성자를 하나라도 직접 만들면 기본 생성자는 자동으로 안 생겨. Circle(int r)만 있다면 [color=#34d399]Circle b;[/color]는 오류야.",
      "card_title": "2. 생성자 [단골 함정]",
-     "card_body": "• 객체가 생성될 때 [b][color=#f8fafc]딱 한 번[/color][/b] 자동 호출, 이름 = 클래스 이름\n• [b][color=#f8fafc]리턴 타입이 없어요[/color][/b] (void도 안 됨!)\n• 여러 개 중복 가능 → 인자에 맞는 하나만 실행\n• 생성자가 [b][color=#f8fafc]하나도 없으면[/color][/b] 컴파일러가 기본 생성자를 자동으로 만들어 줘요.\n• 하나라도 만들면 기본 생성자는 자동 생성 안 됨 → [color=#34d399]Circle c;[/color] 오류!\n• 위임 생성자: [color=#34d399]Circle() : Circle(1) { }[/color] / 멤버 초기화 리스트: [color=#34d399]Circle(int r) : radius(r) { }[/color]",
+     "card_body": "• 객체를 초기화할 때 호출, 이름 = 클래스 이름\n• [b][color=#f8fafc]리턴 타입이 없어요[/color][/b] (void도 안 됨!)\n• 여러 개 중복 가능 → 인자에 맞는 생성자를 선택\n• 생성자가 [b][color=#f8fafc]하나도 없으면[/color][/b] 컴파일러가 기본 생성자를 자동으로 만들어 줘요.\n• Circle(int r)만 선언하면 인자 없이 호출할 생성자가 없음 → [color=#34d399]Circle c;[/color] 오류!\n• 위임 생성자: [color=#34d399]Circle() : Circle(1) { }[/color] / 멤버 초기화 리스트: [color=#34d399]Circle(int r) : radius(r) { }[/color]",
      "code": ""
     },
     {
@@ -686,7 +686,7 @@
      "expr": "wink",
      "text": "실습 탭에서 생성자·소멸자가 언제 불리는지 직접 추적해 봐. 순서 문제는 눈으로 한 번 보면 안 틀려 ♡",
      "card_title": "4. 인라인 함수 · struct [3주차]",
-     "card_body": "• [color=#34d399]inline int square(int x) { return x * x; }[/color] — 호출 대신 코드를 그 자리에 펼쳐 오버헤드 제거\n• 짧은 함수에만! 클래스 선언부 안에 구현한 멤버 함수는 [b][color=#f8fafc]자동 인라인[/color][/b]\n• C++ [color=#34d399]struct[/color]도 멤버 함수·생성자를 가질 수 있어요.\n• class와 struct의 유일한 차이: [b][color=#f8fafc]기본 접근 지정[/color][/b] (class는 private, struct는 public)",
+     "card_body": "• [color=#34d399]inline int square(int x) { return x * x; }[/color] — 호출 위치에 코드를 펼칠지는 컴파일러가 결정해요.\n• 일반 헤더에서 클래스 안에 정의한 멤버 함수에는 [b][color=#f8fafc]inline[/color][/b]이 암시돼요.\n• C++ [color=#34d399]struct[/color]도 멤버 함수·생성자를 가질 수 있어요.\n• class와 struct의 멤버 및 상속의 [b][color=#f8fafc]기본 접근 지정[/color][/b] (class는 private, struct는 public)",
      "code": ""
     }
    ],
@@ -708,7 +708,7 @@
      "code": "class Circle {\n    int radius;\npublic:\n    Circle(int r) { radius = r; cout << \"생성\" << r << \" \"; }\n    ~Circle() { cout << \"소멸\" << radius << \" \"; }\n    void setRadius(int radius) { this->radius = radius; }\n};\nint main() {\n    Circle *p = new Circle(3);\n    p->setRadius(7);\n    delete p;\n    Circle *arr = new Circle[2]{ Circle(1), Circle(2) };\n    delete [] arr;\n}",
      "steps": [
       {
-       "line": 10,
+       "line": 9,
        "vars": {
         "p": "→ Circle(3)",
         "heap": "radius=3"
@@ -717,7 +717,7 @@
        "note": "new가 힙에 객체를 만들고 생성자를 호출해요."
       },
       {
-       "line": 7,
+       "line": 6,
        "vars": {
         "p": "→ Circle",
         "heap": "radius=7"
@@ -726,7 +726,7 @@
        "note": "this->radius는 멤버, radius는 매개변수 7"
       },
       {
-       "line": 12,
+       "line": 11,
        "vars": {
         "p": "(반환됨)",
         "heap": "-"
@@ -735,7 +735,7 @@
        "note": "delete가 소멸자를 부르고 메모리를 돌려줘요."
       },
       {
-       "line": 13,
+       "line": 12,
        "vars": {
         "arr": "→ [1, 2]",
         "heap": "radius=1, radius=2"
@@ -744,7 +744,7 @@
        "note": "객체 배열을 동적으로 생성"
       },
       {
-       "line": 14,
+       "line": 13,
        "vars": {
         "arr": "(반환됨)",
         "heap": "-"
@@ -768,7 +768,7 @@
      "title": "2. new / delete 동적 생성",
      "badge": "단골 함정",
      "warn": true,
-     "body_bbcode": "| 대상 | 생성 | 반환\n| 기본 타입 | [color=#34d399]int *p = new int(5);[/color] | [color=#34d399]delete p;[/color]\n| 배열 | [color=#34d399]int *a = new int[n];[/color] | [color=#34d399]delete [] a;[/color]\n| 객체 | [color=#34d399]Circle *c = new Circle(3);[/color] | [color=#34d399]delete c;[/color]\n| 객체 배열 | [color=#34d399]Circle *ca = new Circle[3];[/color] | [color=#34d399]delete [] ca;[/color]\n• new는 생성자를, delete는 소멸자를 자동 호출 (malloc/free는 안 함!)\n• 배열은 반드시 [color=#34d399]delete [][/color] — 빠뜨리면 첫 원소만 소멸돼요.\n• 같은 메모리를 두 번 delete하거나 new로 받지 않은 주소를 delete하면 오류",
+     "body_bbcode": "| 대상 | 생성 | 반환\n| 기본 타입 | [color=#34d399]int *p = new int(5);[/color] | [color=#34d399]delete p;[/color]\n| 배열 | [color=#34d399]int *a = new int[n];[/color] | [color=#34d399]delete [] a;[/color]\n| 객체 | [color=#34d399]Circle *c = new Circle(3);[/color] | [color=#34d399]delete c;[/color]\n| 객체 배열 | [color=#34d399]Circle *ca = new Circle[3];[/color] | [color=#34d399]delete [] ca;[/color]\n• new는 생성자를, delete는 소멸자를 자동 호출 (malloc/free는 안 함!)\n• 배열은 반드시 [color=#34d399]delete [][/color] — new []로 할당한 배열에 delete만 쓰면 정의되지 않은 동작이에요.\n• 같은 메모리를 두 번 delete하거나 new로 받지 않은 주소를 delete하면 오류",
      "code": "",
      "index": 1
     },
@@ -892,7 +892,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "explain",
      "expr": "thinking",
-     "text": "객체 배열을 만들면 원소마다 기본 생성자가 불려. 소멸은 역시 [b][color=#f8fafc]역순[/color][/b]이야.",
+     "text": "Circle c[3];처럼 초기값 없이 객체 배열을 만들면 원소마다 기본 생성자가 불려. 소멸은 역시 [b][color=#f8fafc]역순[/color][/b]이야.",
      "card_title": "1. 객체 포인터와 객체 배열 [4주차]",
      "card_body": "• [color=#34d399]Circle *p = &donut;[/color] → 멤버 접근은 [color=#34d399]p->getArea()[/color] 또는 [color=#34d399](*p).getArea()[/color]\n• 초기화 안 한 포인터로 접근하면 실행 오류!\n• [color=#34d399]Circle c[3];[/color] → 원소마다 [b][color=#f8fafc]기본 생성자[/color][/b] 호출 (없으면 컴파일 오류)\n• 초기화: [color=#34d399]Circle c[3] = { Circle(10), Circle(20), Circle() };[/color]\n• 배열 소멸은 [b][color=#f8fafc]역순[/color][/b]: c[2] → c[1] → c[0]",
      "code": ""
@@ -925,7 +925,7 @@
      "expr": "proud",
      "text": "C의 malloc/free 대신 C++은 [color=#34d399]new[/color]/[color=#34d399]delete[/color]! 생성자랑 소멸자까지 알아서 불러 줘서 훨씬 똑똑해.",
      "card_title": "2. new / delete 동적 생성 [단골 함정]",
-     "card_body": "| 대상 | 생성 | 반환\n| 기본 타입 | [color=#34d399]int *p = new int(5);[/color] | [color=#34d399]delete p;[/color]\n| 배열 | [color=#34d399]int *a = new int[n];[/color] | [color=#34d399]delete [] a;[/color]\n| 객체 | [color=#34d399]Circle *c = new Circle(3);[/color] | [color=#34d399]delete c;[/color]\n| 객체 배열 | [color=#34d399]Circle *ca = new Circle[3];[/color] | [color=#34d399]delete [] ca;[/color]\n• new는 생성자를, delete는 소멸자를 자동 호출 (malloc/free는 안 함!)\n• 배열은 반드시 [color=#34d399]delete [][/color] — 빠뜨리면 첫 원소만 소멸돼요.\n• 같은 메모리를 두 번 delete하거나 new로 받지 않은 주소를 delete하면 오류",
+     "card_body": "| 대상 | 생성 | 반환\n| 기본 타입 | [color=#34d399]int *p = new int(5);[/color] | [color=#34d399]delete p;[/color]\n| 배열 | [color=#34d399]int *a = new int[n];[/color] | [color=#34d399]delete [] a;[/color]\n| 객체 | [color=#34d399]Circle *c = new Circle(3);[/color] | [color=#34d399]delete c;[/color]\n| 객체 배열 | [color=#34d399]Circle *ca = new Circle[3];[/color] | [color=#34d399]delete [] ca;[/color]\n• new는 생성자를, delete는 소멸자를 자동 호출 (malloc/free는 안 함!)\n• 배열은 반드시 [color=#34d399]delete [][/color] — new []로 할당한 배열에 delete만 쓰면 정의되지 않은 동작이에요.\n• 같은 메모리를 두 번 delete하거나 new로 받지 않은 주소를 delete하면 오류",
      "code": ""
     },
     {
@@ -935,7 +935,7 @@
      "expr": "angry",
      "text": "[b][color=#fb7185]감점 주의[/color][/b] 배열로 할당했으면 반드시 [color=#34d399]delete [][/color]. 대괄호 빼먹는 거 손코딩에서 진짜 많이 틀려.",
      "card_title": "2. new / delete 동적 생성 [단골 함정]",
-     "card_body": "| 대상 | 생성 | 반환\n| 기본 타입 | [color=#34d399]int *p = new int(5);[/color] | [color=#34d399]delete p;[/color]\n| 배열 | [color=#34d399]int *a = new int[n];[/color] | [color=#34d399]delete [] a;[/color]\n| 객체 | [color=#34d399]Circle *c = new Circle(3);[/color] | [color=#34d399]delete c;[/color]\n| 객체 배열 | [color=#34d399]Circle *ca = new Circle[3];[/color] | [color=#34d399]delete [] ca;[/color]\n• new는 생성자를, delete는 소멸자를 자동 호출 (malloc/free는 안 함!)\n• 배열은 반드시 [color=#34d399]delete [][/color] — 빠뜨리면 첫 원소만 소멸돼요.\n• 같은 메모리를 두 번 delete하거나 new로 받지 않은 주소를 delete하면 오류",
+     "card_body": "| 대상 | 생성 | 반환\n| 기본 타입 | [color=#34d399]int *p = new int(5);[/color] | [color=#34d399]delete p;[/color]\n| 배열 | [color=#34d399]int *a = new int[n];[/color] | [color=#34d399]delete [] a;[/color]\n| 객체 | [color=#34d399]Circle *c = new Circle(3);[/color] | [color=#34d399]delete c;[/color]\n| 객체 배열 | [color=#34d399]Circle *ca = new Circle[3];[/color] | [color=#34d399]delete [] ca;[/color]\n• new는 생성자를, delete는 소멸자를 자동 호출 (malloc/free는 안 함!)\n• 배열은 반드시 [color=#34d399]delete [][/color] — new []로 할당한 배열에 delete만 쓰면 정의되지 않은 동작이에요.\n• 같은 메모리를 두 번 delete하거나 new로 받지 않은 주소를 delete하면 오류",
      "code": ""
     },
     {
@@ -1009,7 +1009,7 @@
    "short": "Ch.4 참조·복사 생성자",
    "title": "Ch.4 함수와 참조 · 참조 리턴 · 복사 생성자 (5주차)",
    "subtitle": "값·주소·참조 전달의 차이와 복사 생성자의 호출 시점, 얕은/깊은 복사를 정리해요.",
-   "tip": "참조는 별명! 값으로 넘기면 복사 생성자가 불린다!",
+   "tip": "참조는 별명! 기존 객체를 값으로 넘길 때 복사 생성자를 확인해!",
    "simulators": [
     {
      "id": "cpp_trace_copy",
@@ -1019,7 +1019,7 @@
      "code": "class T {\npublic:\n    T() { cout << \"생성 \"; }\n    T(const T &t) { cout << \"복사 \"; }\n    ~T() { cout << \"소멸 \"; }\n};\nvoid byValue(T t) { }\nvoid byRef(T &t) { }\nint main() {\n    T a;\n    byValue(a);\n    byRef(a);\n}",
      "steps": [
       {
-       "line": 11,
+       "line": 10,
        "vars": {
         "객체": "a"
        },
@@ -1027,7 +1027,7 @@
        "note": "a 생성 → 일반 생성자"
       },
       {
-       "line": 12,
+       "line": 11,
        "vars": {
         "객체": "a, t(복사본)"
        },
@@ -1035,7 +1035,7 @@
        "note": "값으로 넘기면 매개변수 t가 복사 생성자로 만들어져요."
       },
       {
-       "line": 8,
+       "line": 7,
        "vars": {
         "객체": "a"
        },
@@ -1043,7 +1043,7 @@
        "note": "byValue가 끝나면 복사본 t가 소멸돼요."
       },
       {
-       "line": 13,
+       "line": 12,
        "vars": {
         "객체": "a (t는 a의 별명)"
        },
@@ -1051,7 +1051,7 @@
        "note": "참조로 넘기면 복사도 소멸도 없어요!"
       },
       {
-       "line": 14,
+       "line": 13,
        "vars": {
         "객체": "-"
        },
@@ -1082,7 +1082,7 @@
      "title": "3. 복사 생성자 · 얕은/깊은 복사",
      "badge": "최빈출",
      "warn": true,
-     "body_bbcode": "• 형식: [color=#34d399]Circle(const Circle &c);[/color] — 매개변수는 [b][color=#f8fafc]자기 클래스의 참조[/color][/b]\n• 호출 시점: ① [color=#34d399]Circle b(a);[/color] / [color=#34d399]Circle b = a;[/color] ② 객체를 [b][color=#f8fafc]값으로[/color][/b] 함수에 전달 ③ 객체를 [b][color=#f8fafc]값으로[/color][/b] 리턴\n• 직접 안 만들면 컴파일러가 [b][color=#f8fafc]디폴트 복사 생성자[/color][/b](멤버 단순 복사 = 얕은 복사)를 만들어요.\n• 포인터 멤버가 있으면 얕은 복사 → 두 객체가 같은 메모리를 가리키다 [b][color=#f8fafc]이중 delete[/color][/b]로 오류!\n• 해결: 깊은 복사 — 새로 [color=#34d399]new[/color] 하고 내용을 복사",
+     "body_bbcode": "• 형식: [color=#34d399]Circle(const Circle &c);[/color] — 매개변수는 [b][color=#f8fafc]자기 클래스의 참조[/color][/b]\n• 호출 시점: ① [color=#34d399]Circle b(a);[/color] / [color=#34d399]Circle b = a;[/color] ② 객체를 [b][color=#f8fafc]값으로[/color][/b] 함수에 전달 ③ 값으로 리턴할 때는 이동하거나 복사를 생략할 수 있어요.\n• 직접 안 만들면 컴파일러가 [b][color=#f8fafc]디폴트 복사 생성자[/color][/b](멤버별로 복사)를 만들어요.\n• 포인터의 주소만 복사한 뒤 두 소멸자가 같은 메모리를 해제하면 [b][color=#f8fafc]이중 delete[/color][/b]로 오류!\n• 해결: 깊은 복사 — 새로 [color=#34d399]new[/color] 하고 내용을 복사",
      "code": "class Person {\n    char *name;\npublic:\n    Person(const Person &p) {          // 깊은 복사\n        name = new char[strlen(p.name) + 1];\n        strcpy(name, p.name);\n    }\n    ~Person() { delete [] name; }\n};",
      "index": 2
     },
@@ -1150,7 +1150,7 @@
     {
      "id": "cpm4_4",
      "type": "multiple_choice",
-     "question": "포인터 멤버를 가진 클래스에서 디폴트 복사 생성자만 사용하면 생기는 문제는?",
+     "question": "new로 만든 객체를 포인터 멤버로 소유하고 소멸자에서 delete하는 클래스예요. 디폴트 복사 생성자로 복사하면 어떤 문제가 생길까요?",
      "code": "",
      "choices": [
       "컴파일 오류가 난다",
@@ -1260,9 +1260,9 @@
      "speaker": "C++ 예제쨩",
      "mood": "explain",
      "expr": "determined",
-     "text": "이번 단원 최빈출, [b][color=#f8fafc]복사 생성자[/color][/b]! 객체를 복사해서 만들 때, 값으로 넘길 때, 값으로 리턴할 때 불려.",
+     "text": "이번 단원 최빈출, [b][color=#f8fafc]복사 생성자[/color][/b]! 객체를 복사해서 만들 때, 기존 객체를 값으로 넘길 때 불려. 반환할 때는 복사가 생략되기도 해!",
      "card_title": "3. 복사 생성자 · 얕은/깊은 복사 [최빈출]",
-     "card_body": "• 형식: [color=#34d399]Circle(const Circle &c);[/color] — 매개변수는 [b][color=#f8fafc]자기 클래스의 참조[/color][/b]\n• 호출 시점: ① [color=#34d399]Circle b(a);[/color] / [color=#34d399]Circle b = a;[/color] ② 객체를 [b][color=#f8fafc]값으로[/color][/b] 함수에 전달 ③ 객체를 [b][color=#f8fafc]값으로[/color][/b] 리턴\n• 직접 안 만들면 컴파일러가 [b][color=#f8fafc]디폴트 복사 생성자[/color][/b](멤버 단순 복사 = 얕은 복사)를 만들어요.\n• 포인터 멤버가 있으면 얕은 복사 → 두 객체가 같은 메모리를 가리키다 [b][color=#f8fafc]이중 delete[/color][/b]로 오류!\n• 해결: 깊은 복사 — 새로 [color=#34d399]new[/color] 하고 내용을 복사",
+     "card_body": "• 형식: [color=#34d399]Circle(const Circle &c);[/color] — 매개변수는 [b][color=#f8fafc]자기 클래스의 참조[/color][/b]\n• 호출 시점: ① [color=#34d399]Circle b(a);[/color] / [color=#34d399]Circle b = a;[/color] ② 객체를 [b][color=#f8fafc]값으로[/color][/b] 함수에 전달 ③ 값으로 리턴할 때는 이동하거나 복사를 생략할 수 있어요.\n• 직접 안 만들면 컴파일러가 [b][color=#f8fafc]디폴트 복사 생성자[/color][/b](멤버별로 복사)를 만들어요.\n• 포인터의 주소만 복사한 뒤 두 소멸자가 같은 메모리를 해제하면 [b][color=#f8fafc]이중 delete[/color][/b]로 오류!\n• 해결: 깊은 복사 — 새로 [color=#34d399]new[/color] 하고 내용을 복사",
      "code": "class Person {\n    char *name;\npublic:\n    Person(const Person &p) {          // 깊은 복사\n        name = new char[strlen(p.name) + 1];\n        strcpy(name, p.name);\n    }\n    ~Person() { delete [] name; }\n};"
     },
     {
@@ -1291,9 +1291,9 @@
      "speaker": "C++ 예제쨩",
      "mood": "error",
      "expr": "panic",
-     "text": "포인터 멤버가 있는데 디폴트 복사 생성자를 쓰면 [b][color=#f8fafc]얕은 복사[/color][/b]가 돼서 같은 메모리를 두 번 delete해. 그래서 깊은 복사를 직접 만들어야 해!",
+     "text": "포인터를 [b][color=#f8fafc]얕은 복사[/color][/b]하면 주소가 같아. 둘 다 소멸자에서 delete하면 위험하니까, 각자 소유하려면 깊은 복사를 해 보자!",
      "card_title": "3. 복사 생성자 · 얕은/깊은 복사 [최빈출]",
-     "card_body": "• 형식: [color=#34d399]Circle(const Circle &c);[/color] — 매개변수는 [b][color=#f8fafc]자기 클래스의 참조[/color][/b]\n• 호출 시점: ① [color=#34d399]Circle b(a);[/color] / [color=#34d399]Circle b = a;[/color] ② 객체를 [b][color=#f8fafc]값으로[/color][/b] 함수에 전달 ③ 객체를 [b][color=#f8fafc]값으로[/color][/b] 리턴\n• 직접 안 만들면 컴파일러가 [b][color=#f8fafc]디폴트 복사 생성자[/color][/b](멤버 단순 복사 = 얕은 복사)를 만들어요.\n• 포인터 멤버가 있으면 얕은 복사 → 두 객체가 같은 메모리를 가리키다 [b][color=#f8fafc]이중 delete[/color][/b]로 오류!\n• 해결: 깊은 복사 — 새로 [color=#34d399]new[/color] 하고 내용을 복사",
+     "card_body": "• 형식: [color=#34d399]Circle(const Circle &c);[/color] — 매개변수는 [b][color=#f8fafc]자기 클래스의 참조[/color][/b]\n• 호출 시점: ① [color=#34d399]Circle b(a);[/color] / [color=#34d399]Circle b = a;[/color] ② 객체를 [b][color=#f8fafc]값으로[/color][/b] 함수에 전달 ③ 값으로 리턴할 때는 이동하거나 복사를 생략할 수 있어요.\n• 직접 안 만들면 컴파일러가 [b][color=#f8fafc]디폴트 복사 생성자[/color][/b](멤버별로 복사)를 만들어요.\n• 포인터의 주소만 복사한 뒤 두 소멸자가 같은 메모리를 해제하면 [b][color=#f8fafc]이중 delete[/color][/b]로 오류!\n• 해결: 깊은 복사 — 새로 [color=#34d399]new[/color] 하고 내용을 복사",
      "code": "class Person {\n    char *name;\npublic:\n    Person(const Person &p) {          // 깊은 복사\n        name = new char[strlen(p.name) + 1];\n        strcpy(name, p.name);\n    }\n    ~Person() { delete [] name; }\n};"
     },
     {
@@ -1315,7 +1315,7 @@
    "short": "Ch.5 함수 중복·static",
    "title": "Ch.5 함수 중복 · 디폴트 매개변수 · static 멤버 (6주차)",
    "subtitle": "함수 중복의 조건과 모호성, 디폴트 매개변수 규칙, 모든 객체가 공유하는 static 멤버를 정리해요.",
-   "tip": "리턴 타입만 다르면 중복 아님! static 멤버는 클래스 밖에서 꼭 선언!",
+   "tip": "리턴 타입만 다르면 중복 아님! static 데이터 멤버는 모든 객체가 공유해!",
    "simulators": [
     {
      "id": "cpp_trace_static",
@@ -1401,7 +1401,7 @@
      "title": "3. 함수 중복의 모호성",
      "badge": "단골 함정",
      "warn": true,
-     "body_bbcode": "• 형변환 모호성: [color=#34d399]f(float)[/color], [color=#34d399]f(double)[/color]이 있을 때 [color=#34d399]f(3)[/color] → 어느 쪽으로 변환할지 모호\n• 참조 모호성: [color=#34d399]f(int a)[/color], [color=#34d399]f(int &a)[/color] → [color=#34d399]f(n)[/color] 호출이 모호\n• 디폴트 모호성: [color=#34d399]f(char *s, int n = 0)[/color], [color=#34d399]f(char *s)[/color] → [color=#34d399]f(\"hi\")[/color]가 모호\n• 모호한 호출은 [b][color=#f8fafc]컴파일 오류[/color][/b]",
+     "body_bbcode": "• 형변환 모호성: [color=#34d399]f(float)[/color], [color=#34d399]f(double)[/color]이 있을 때 [color=#34d399]f(3)[/color] → 어느 쪽으로 변환할지 모호\n• 참조 모호성: [color=#34d399]f(int a)[/color], [color=#34d399]f(int &a)[/color] → [color=#34d399]f(n)[/color] 호출이 모호\n• 디폴트 모호성: [color=#34d399]f(const char *s, int n = 0)[/color], [color=#34d399]f(const char *s)[/color] → [color=#34d399]f(\"hi\")[/color]가 모호\n• 모호한 호출은 [b][color=#f8fafc]컴파일 오류[/color][/b]",
      "code": "",
      "index": 2
     },
@@ -1409,7 +1409,7 @@
      "title": "4. static 멤버",
      "badge": "최빈출",
      "warn": true,
-     "body_bbcode": "• [color=#34d399]static int count;[/color] — 클래스의 [b][color=#f8fafc]모든 객체가 공유[/color][/b]하는 멤버 (객체마다 따로 없음)\n• 반드시 클래스 밖에서 [b][color=#f8fafc]전역 공간에 선언[/color][/b]: [color=#34d399]int Person::count = 0;[/color]\n• 접근: [color=#34d399]Person::count[/color] (클래스 이름으로) 또는 [color=#34d399]객체.count[/color]\n• static 멤버 함수는 [b][color=#f8fafc]static 멤버만[/color][/b] 사용 가능, [color=#34d399]this[/color] 사용 불가\n• 객체 개수 세기, 공유 카운터, 유틸리티 함수([color=#34d399]Math::abs[/color])에 활용",
+     "body_bbcode": "• [color=#34d399]static int count;[/color] — 클래스의 [b][color=#f8fafc]모든 객체가 공유[/color][/b]하는 멤버 (객체마다 따로 없음)\n• 위 count는 클래스 밖에서 [b][color=#f8fafc]정의[/color][/b]: [color=#34d399]int Person::count = 0;[/color]\n• 접근: [color=#34d399]Person::count[/color] (클래스 이름으로) 또는 [color=#34d399]객체.count[/color]\n• static 멤버 함수에는 [color=#34d399]this[/color]가 없어요. 비정적 멤버에 접근할 때는 객체를 지정해요.\n• 객체 개수 세기, 공유 카운터, 유틸리티 함수([color=#34d399]Math::abs[/color])에 활용",
      "code": "class Person {\npublic:\n    static int count;\n    Person() { count++; }\n    ~Person() { count--; }\n};\nint Person::count = 0;     // 클래스 밖 선언 필수!",
      "index": 3
     }
@@ -1496,7 +1496,7 @@
      ],
      "answer_index": 1,
      "answer_text": "this 포인터를 사용할 수 있다",
-     "explanation": "static 멤버 함수는 특정 객체에 속하지 않아서 [color=#34d399]this[/color]가 없어요. non-static 멤버도 사용할 수 없어요.",
+     "explanation": "static 멤버 함수에는 [color=#34d399]this[/color]가 없어요. 비정적 멤버에 접근하려면 인자로 받은 객체처럼 접근할 대상이 필요해요.",
      "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
      "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
     }
@@ -1581,7 +1581,7 @@
      "expr": "confused",
      "text": "함수 중복이랑 디폴트 매개변수를 같이 쓰면 [b][color=#f8fafc]모호성[/color][/b] 오류가 날 수 있어. 카드에 세 가지 유형 정리해 뒀어.",
      "card_title": "3. 함수 중복의 모호성 [단골 함정]",
-     "card_body": "• 형변환 모호성: [color=#34d399]f(float)[/color], [color=#34d399]f(double)[/color]이 있을 때 [color=#34d399]f(3)[/color] → 어느 쪽으로 변환할지 모호\n• 참조 모호성: [color=#34d399]f(int a)[/color], [color=#34d399]f(int &a)[/color] → [color=#34d399]f(n)[/color] 호출이 모호\n• 디폴트 모호성: [color=#34d399]f(char *s, int n = 0)[/color], [color=#34d399]f(char *s)[/color] → [color=#34d399]f(\"hi\")[/color]가 모호\n• 모호한 호출은 [b][color=#f8fafc]컴파일 오류[/color][/b]",
+     "card_body": "• 형변환 모호성: [color=#34d399]f(float)[/color], [color=#34d399]f(double)[/color]이 있을 때 [color=#34d399]f(3)[/color] → 어느 쪽으로 변환할지 모호\n• 참조 모호성: [color=#34d399]f(int a)[/color], [color=#34d399]f(int &a)[/color] → [color=#34d399]f(n)[/color] 호출이 모호\n• 디폴트 모호성: [color=#34d399]f(const char *s, int n = 0)[/color], [color=#34d399]f(const char *s)[/color] → [color=#34d399]f(\"hi\")[/color]가 모호\n• 모호한 호출은 [b][color=#f8fafc]컴파일 오류[/color][/b]",
      "code": ""
     },
     {
@@ -1589,9 +1589,9 @@
      "speaker": "C++ 예제쨩",
      "mood": "explain",
      "expr": "determined",
-     "text": "이번 단원 하이라이트, [b][color=#f8fafc]static 멤버[/color][/b]! 모든 객체가 하나를 같이 써. 그리고 클래스 밖에서 [color=#34d399]int P::count = 0;[/color] 선언 필수!",
+     "text": "이번 단원 하이라이트, [b][color=#f8fafc]static 멤버[/color][/b]! 모든 객체가 하나를 같이 써. 이 예제에서는 클래스 밖에서 [color=#34d399]int P::count = 0;[/color]로 정의해.",
      "card_title": "4. static 멤버 [최빈출]",
-     "card_body": "• [color=#34d399]static int count;[/color] — 클래스의 [b][color=#f8fafc]모든 객체가 공유[/color][/b]하는 멤버 (객체마다 따로 없음)\n• 반드시 클래스 밖에서 [b][color=#f8fafc]전역 공간에 선언[/color][/b]: [color=#34d399]int Person::count = 0;[/color]\n• 접근: [color=#34d399]Person::count[/color] (클래스 이름으로) 또는 [color=#34d399]객체.count[/color]\n• static 멤버 함수는 [b][color=#f8fafc]static 멤버만[/color][/b] 사용 가능, [color=#34d399]this[/color] 사용 불가\n• 객체 개수 세기, 공유 카운터, 유틸리티 함수([color=#34d399]Math::abs[/color])에 활용",
+     "card_body": "• [color=#34d399]static int count;[/color] — 클래스의 [b][color=#f8fafc]모든 객체가 공유[/color][/b]하는 멤버 (객체마다 따로 없음)\n• 위 count는 클래스 밖에서 [b][color=#f8fafc]정의[/color][/b]: [color=#34d399]int Person::count = 0;[/color]\n• 접근: [color=#34d399]Person::count[/color] (클래스 이름으로) 또는 [color=#34d399]객체.count[/color]\n• static 멤버 함수에는 [color=#34d399]this[/color]가 없어요. 비정적 멤버에 접근할 때는 객체를 지정해요.\n• 객체 개수 세기, 공유 카운터, 유틸리티 함수([color=#34d399]Math::abs[/color])에 활용",
      "code": "class Person {\npublic:\n    static int count;\n    Person() { count++; }\n    ~Person() { count--; }\n};\nint Person::count = 0;     // 클래스 밖 선언 필수!"
     },
     {
@@ -1622,7 +1622,7 @@
      "expr": "wink",
      "text": "실습 탭에서 static 카운터가 객체 생성·소멸에 따라 어떻게 변하는지 추적해 봐. 다음은 프렌드와 연산자 중복이야 ♡",
      "card_title": "4. static 멤버 [최빈출]",
-     "card_body": "• [color=#34d399]static int count;[/color] — 클래스의 [b][color=#f8fafc]모든 객체가 공유[/color][/b]하는 멤버 (객체마다 따로 없음)\n• 반드시 클래스 밖에서 [b][color=#f8fafc]전역 공간에 선언[/color][/b]: [color=#34d399]int Person::count = 0;[/color]\n• 접근: [color=#34d399]Person::count[/color] (클래스 이름으로) 또는 [color=#34d399]객체.count[/color]\n• static 멤버 함수는 [b][color=#f8fafc]static 멤버만[/color][/b] 사용 가능, [color=#34d399]this[/color] 사용 불가\n• 객체 개수 세기, 공유 카운터, 유틸리티 함수([color=#34d399]Math::abs[/color])에 활용",
+     "card_body": "• [color=#34d399]static int count;[/color] — 클래스의 [b][color=#f8fafc]모든 객체가 공유[/color][/b]하는 멤버 (객체마다 따로 없음)\n• 위 count는 클래스 밖에서 [b][color=#f8fafc]정의[/color][/b]: [color=#34d399]int Person::count = 0;[/color]\n• 접근: [color=#34d399]Person::count[/color] (클래스 이름으로) 또는 [color=#34d399]객체.count[/color]\n• static 멤버 함수에는 [color=#34d399]this[/color]가 없어요. 비정적 멤버에 접근할 때는 객체를 지정해요.\n• 객체 개수 세기, 공유 카운터, 유틸리티 함수([color=#34d399]Math::abs[/color])에 활용",
      "code": "class Person {\npublic:\n    static int count;\n    Person() { count++; }\n    ~Person() { count--; }\n};\nint Person::count = 0;     // 클래스 밖 선언 필수!"
     }
    ],

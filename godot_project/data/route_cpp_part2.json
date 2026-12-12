@@ -1028,7 +1028,7 @@
      ],
      "answer_index": 0,
      "answer_text": "O",
-     "explanation": "ios::binary가 없으면 텍스트 I/O. 텍스트 I/O에서는 윈도우의 '\\r\\n'이 '\\n' 하나로 읽힌다(12-3에서 206 바이트로 세지는 이유).",
+     "explanation": "ios::binary가 없으면 텍스트 모드예요. Windows의 일반적인 텍스트 모드에서는 '\\r\\n'을 '\\n' 하나로 읽어요.",
      "npc_correct": "정답! 그래서 12-3에서 219가 아니라 206이 나온 거야~",
      "npc_wrong": "아니야~ binary를 따로 써야 바이너리 모드야. 기본은 텍스트!"
     },

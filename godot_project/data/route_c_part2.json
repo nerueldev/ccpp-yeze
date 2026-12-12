@@ -340,7 +340,7 @@
      ],
      "answer_index": 1,
      "answer_text": "10",
-     "explanation": "*pi++는 i의 값을 올리는 게 아니라 포인터 pi의 주소만 +4바이트 이동시켜요! i는 10 그대로입니다. 값을 올리려면 (*pi)++!",
+     "explanation": "*pi++는 *(pi++)로 해석해요. i는 그대로 10이고, pi는 int 한 칸 뒤를 가리켜요. 그 위치는 역참조하면 안 돼요! i를 올리려면 (*pi)++를 써요.",
      "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
      "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
     }
@@ -1027,7 +1027,7 @@
    "short": "Ch.6 텍스트 파일",
    "title": "Ch.6 텍스트 파일 입출력: fopen 모드 · EOF · while(!feof) 함정 (13주차)",
    "subtitle": "열기 → NULL 검사 → 읽기/쓰기 → 닫기 공식과 악명 높은 !feof 함정을 끝내요.",
-   "tip": "while(!feof(fp))는 마지막 값이 두 번! fgetc는 int로!",
+   "tip": "반복 조건은 feof 대신 읽기 성공 여부로! fgetc는 int로!",
    "simulators": [
     {
      "id": "c_feof",
@@ -1416,7 +1416,7 @@
      "title": "1. 메모리 4영역 & <stdlib.h> 4대 함수",
      "badge": "14주차",
      "warn": false,
-     "body_bbcode": "[b][color=#f8fafc]메모리 4영역[/color][/b]: 코드(명령어) | 데이터(전역·static) | [b][color=#f8fafc]힙(malloc~free)[/color][/b] | 스택(지역·매개변수)\n\n           | 함수 | 초기화 | 핵심 주의\n\n           | [color=#34d399]malloc(n * sizeof(T))[/color] | [b][color=#f8fafc]쓰레기값[/color][/b] | 할당 후 [b][color=#f8fafc]NULL 검사 + 입력[/color][/b] 필수!\n\n           | [color=#34d399]calloc(n, sizeof(T))[/color] | [b][color=#f8fafc]전 비트 0[/color][/b] | 인자 2개(개수, 항목 크기)\n\n           | [color=#34d399]realloc(p, new_sz)[/color] | 기존 유지 | 임시포인터 [color=#34d399]q[/color]로 검사 후 [color=#34d399]p = q[/color]!\n\n           | [color=#34d399]free(p)[/color] | - | [color=#34d399]free(NULL)[/color] 안전, 해제 후 [color=#34d399]p = NULL;[/color]",
+     "body_bbcode": "[b][color=#f8fafc]메모리 4영역[/color][/b]: 코드(명령어) | 데이터(전역·static) | [b][color=#f8fafc]힙(malloc~free)[/color][/b] | 스택(지역·매개변수)\n\n           | 함수 | 초기화 | 핵심 주의\n\n           | [color=#34d399]malloc(n * sizeof(T))[/color] | [b][color=#f8fafc]쓰레기값[/color][/b] | 할당 후 [b][color=#f8fafc]NULL 검사 + 입력[/color][/b] 필수!\n\n           | [color=#34d399]calloc(n, sizeof(T))[/color] | [b][color=#f8fafc]전 비트 0[/color][/b] | 인자 2개(개수, 항목 크기)\n\n           | [color=#34d399]realloc(p, new_sz)[/color] | 두 크기 중 작은 만큼 보존 | 임시포인터 [color=#34d399]q[/color]로 검사 후 [color=#34d399]p = q[/color]!\n\n           | [color=#34d399]free(p)[/color] | - | [color=#34d399]free(NULL)[/color] 안전, 해제 후 [color=#34d399]p = NULL;[/color]",
      "code": ""
     },
     {
@@ -1440,7 +1440,7 @@
     {
      "id": "q9_1",
      "type": "multiple_choice",
-     "question": "realloc 사용 시 실패하더라도 기존 메모리 주소를 잃지 않는 안전한 패턴은?",
+     "question": "sz > 0일 때 realloc이 실패해도 기존 메모리 주소를 잃지 않는 패턴은?",
      "code": "",
      "choices": [
       "p = realloc(p, sz);",
@@ -1474,7 +1474,7 @@
     {
      "id": "q9_3",
      "type": "multiple_choice",
-     "question": "2차원 동적 배열 int **img (rows행)를 해제할 때 올바른 순서는?",
+     "question": "각 행과 포인터 배열을 따로 할당한 int **img (rows행)를 해제하는 순서는?",
      "code": "",
      "choices": [
       "free(img) 후 각 free(img[i])",
@@ -1496,7 +1496,7 @@
      "mood": "explain",
      "text": "C 마지막 단원, [b][color=#f8fafc]동적 메모리 할당[/color][/b]! 실행 중에 필요한 개수를 입력받아 힙에서 메모리를 빌리고 [color=#34d399]free[/color]로 돌려주는 기술이야.",
      "card_title": "1. 메모리 4영역 & <stdlib.h> 4대 함수",
-     "card_body": "[b][color=#f8fafc]메모리 4영역[/color][/b]: 코드(명령어) | 데이터(전역·static) | [b][color=#f8fafc]힙(malloc~free)[/color][/b] | 스택(지역·매개변수)\n\n           | 함수 | 초기화 | 핵심 주의\n\n           | [color=#34d399]malloc(n * sizeof(T))[/color] | [b][color=#f8fafc]쓰레기값[/color][/b] | 할당 후 [b][color=#f8fafc]NULL 검사 + 입력[/color][/b] 필수!\n\n           | [color=#34d399]calloc(n, sizeof(T))[/color] | [b][color=#f8fafc]전 비트 0[/color][/b] | 인자 2개(개수, 항목 크기)\n\n           | [color=#34d399]realloc(p, new_sz)[/color] | 기존 유지 | 임시포인터 [color=#34d399]q[/color]로 검사 후 [color=#34d399]p = q[/color]!\n\n           | [color=#34d399]free(p)[/color] | - | [color=#34d399]free(NULL)[/color] 안전, 해제 후 [color=#34d399]p = NULL;[/color]",
+     "card_body": "[b][color=#f8fafc]메모리 4영역[/color][/b]: 코드(명령어) | 데이터(전역·static) | [b][color=#f8fafc]힙(malloc~free)[/color][/b] | 스택(지역·매개변수)\n\n           | 함수 | 초기화 | 핵심 주의\n\n           | [color=#34d399]malloc(n * sizeof(T))[/color] | [b][color=#f8fafc]쓰레기값[/color][/b] | 할당 후 [b][color=#f8fafc]NULL 검사 + 입력[/color][/b] 필수!\n\n           | [color=#34d399]calloc(n, sizeof(T))[/color] | [b][color=#f8fafc]전 비트 0[/color][/b] | 인자 2개(개수, 항목 크기)\n\n           | [color=#34d399]realloc(p, new_sz)[/color] | 두 크기 중 작은 만큼 보존 | 임시포인터 [color=#34d399]q[/color]로 검사 후 [color=#34d399]p = q[/color]!\n\n           | [color=#34d399]free(p)[/color] | - | [color=#34d399]free(NULL)[/color] 안전, 해제 후 [color=#34d399]p = NULL;[/color]",
      "code": "",
      "expr": "determined"
     },
@@ -1506,7 +1506,7 @@
      "mood": "error",
      "text": "실수 두 개! ① [color=#34d399]malloc[/color]으로 받은 메모리는 쓰레기값이야(0이 필요하면 [color=#34d399]calloc[/color]). ② [color=#34d399]p = realloc(p, sz)[/color]는 실패하면 원래 주소를 잃어. 임시 포인터로 받자!",
      "card_title": "1. 메모리 4영역 & <stdlib.h> 4대 함수",
-     "card_body": "[b][color=#f8fafc]메모리 4영역[/color][/b]: 코드(명령어) | 데이터(전역·static) | [b][color=#f8fafc]힙(malloc~free)[/color][/b] | 스택(지역·매개변수)\n\n           | 함수 | 초기화 | 핵심 주의\n\n           | [color=#34d399]malloc(n * sizeof(T))[/color] | [b][color=#f8fafc]쓰레기값[/color][/b] | 할당 후 [b][color=#f8fafc]NULL 검사 + 입력[/color][/b] 필수!\n\n           | [color=#34d399]calloc(n, sizeof(T))[/color] | [b][color=#f8fafc]전 비트 0[/color][/b] | 인자 2개(개수, 항목 크기)\n\n           | [color=#34d399]realloc(p, new_sz)[/color] | 기존 유지 | 임시포인터 [color=#34d399]q[/color]로 검사 후 [color=#34d399]p = q[/color]!\n\n           | [color=#34d399]free(p)[/color] | - | [color=#34d399]free(NULL)[/color] 안전, 해제 후 [color=#34d399]p = NULL;[/color]",
+     "card_body": "[b][color=#f8fafc]메모리 4영역[/color][/b]: 코드(명령어) | 데이터(전역·static) | [b][color=#f8fafc]힙(malloc~free)[/color][/b] | 스택(지역·매개변수)\n\n           | 함수 | 초기화 | 핵심 주의\n\n           | [color=#34d399]malloc(n * sizeof(T))[/color] | [b][color=#f8fafc]쓰레기값[/color][/b] | 할당 후 [b][color=#f8fafc]NULL 검사 + 입력[/color][/b] 필수!\n\n           | [color=#34d399]calloc(n, sizeof(T))[/color] | [b][color=#f8fafc]전 비트 0[/color][/b] | 인자 2개(개수, 항목 크기)\n\n           | [color=#34d399]realloc(p, new_sz)[/color] | 두 크기 중 작은 만큼 보존 | 임시포인터 [color=#34d399]q[/color]로 검사 후 [color=#34d399]p = q[/color]!\n\n           | [color=#34d399]free(p)[/color] | - | [color=#34d399]free(NULL)[/color] 안전, 해제 후 [color=#34d399]p = NULL;[/color]",
      "code": "",
      "expr": "frustrated"
     },
@@ -1524,7 +1524,7 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "바로 확인해 보자! realloc 사용 시 실패하더라도 기존 메모리 주소를 잃지 않는 안전한 패턴은?",
+     "prompt": "바로 확인해 보자! sz > 0일 때 realloc이 실패해도 기존 메모리 주소를 잃지 않는 패턴은?",
      "quiz_id": "q9_1",
      "code": "",
      "choices": [

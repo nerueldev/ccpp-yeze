@@ -1,16 +1,19 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
-import { data, route, face, resolveExpr, asset } from './data.js?v=1f613f397f';
-import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=1f613f397f';
-import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=1f613f397f';
-import { play, playBlip, setBgm } from './sound.js?v=1f613f397f';
-import { burstHearts, vibrate } from './fx.js?v=1f613f397f';
+import { data, route, face, resolveExpr, asset } from './data.js?v=0802091320';
+import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=0802091320';
+import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=0802091320';
+import { play, playBlip, setBgm } from './sound.js?v=0802091320';
+import { burstHearts, vibrate } from './fx.js?v=0802091320';
+import { epilogues } from './epilogues.js?v=0802091320';
 
 const PAGE_CHARS = 70;
 const PAGE_CHARS_PORTRAIT = 52;
-const CPS = 48; // typing speed, characters per second
-const AUTO_DELAY = 2400;
 const SHAKE = ['panic', 'shocked', 'angry', 'frustrated'];
+const SETTLE = {
+  wink: 'soft_smile', excited: 'soft_smile', laugh: 'soft_smile', triumph: 'proud',
+  shocked: 'thinking', surprised: 'puzzled', panic: 'determined', frustrated: 'focus',
+};
 
 const mqPortrait = matchMedia('(max-aspect-ratio: 100/103)');
 const mqCompact = matchMedia('(orientation: landscape) and (max-height: 560px)');
@@ -25,6 +28,8 @@ export function openStory(root, opts, nav) {
   let nodes = [];
   let idx = 0;
   let ending = false;
+  let replay = !!opts.endingOnly;
+  let reply = null;
   let quizLocked = false;
   let mood = '';
   let backlog = [];
@@ -35,10 +40,12 @@ export function openStory(root, opts, nav) {
   let typing = null; // {spans, start, shown, blips}
   let offset = 0; // expanded opening nodes placed before the chapter's own nodes
   let petTimer = 0;
+  let expressionTimer = 0;
   let petPrev = '';
   let petExpr = '';
   let autoTimer = 0;
   let raf = 0;
+  const read = new Set(state.read_scenes);
 
   root.className = 'scr story';
   root.innerHTML = `
@@ -53,6 +60,9 @@ export function openStory(root, opts, nav) {
         <button class="chap"></button>
       </div>
       <span class="sp"></span>
+      <button class="tbtn view-cg" aria-label="엔딩 원화 감상">원화</button>
+      <button class="tbtn skip-read" aria-label="읽은 대사 넘기기">읽은 대사 ▶▶</button>
+      <button class="tbtn prefs" aria-label="읽기 설정">설정</button>
       <button class="heart" title="예제쨩에게 응원받기"></button>
     </header>
     <div class="memory caps"></div>
@@ -86,6 +96,17 @@ export function openStory(root, opts, nav) {
       </div>
     </footer>
     <div class="chapmenu" hidden></div>
+    <dialog class="still"><button aria-label="대화로 돌아가기"><img alt="엔딩 원화"><span>대화로 돌아가기 ✕</span></button></dialog>
+    <dialog class="reading">
+      <form method="dialog"><div class="bl-top"><strong>읽기 설정</strong><button class="tbtn">닫기 ✕</button></div></form>
+      <fieldset><legend>대사 속도</legend><div data-setting="text_speed">
+        <button value="28">천천히</button><button value="48">보통</button><button value="76">빠르게</button><button value="0">즉시</button>
+      </div></fieldset>
+      <fieldset><legend>오토 대기 시간</legend><div data-setting="auto_delay">
+        <button value="1500">1.5초</button><button value="2400">2.4초</button><button value="4000">4초</button>
+      </div></fieldset>
+      <p class="muted small">읽은 대사 넘기기는 새로운 대사나 퀴즈 앞에서 멈춰요. 퀴즈 해설은 직접 넘길 때까지 기다려요.</p>
+    </dialog>
     <div class="backlog" hidden>
       <div class="bl-in">
         <div class="bl-top"><span class="caps">BACKLOG</span><button class="tbtn bl-close">닫기 ✕</button></div>
@@ -106,26 +127,44 @@ export function openStory(root, opts, nav) {
   el.routeLbl.textContent = `${rdata?.meta?.code || ''}  ·  ${rdata?.meta?.title || ''}`.toUpperCase();
 
   // ── Flow ───────────────────────────────────────────────────
-  function expand(src) {
+  const prefs = $('.reading');
+  const still = $('.still');
+  $('.view-cg').onclick = () => {
+    finishTyping();
+    still.querySelector('img').src = el.cg.src;
+    still.showModal();
+  };
+  still.querySelector('button').onclick = () => still.close();
+  still.onclose = resetDelay;
+  const skip = $('.skip-read');
+  function expand(src, opening = false) {
     const max = mqPortrait.matches ? PAGE_CHARS_PORTRAIT : PAGE_CHARS;
     const out = [];
-    for (const n of src) {
-      if ((n.type || 'dialogue') !== 'dialogue') { out.push(n); continue; }
-      paginate(n.text, max).forEach((t, p) => out.push({ ...n, text: t, _page: p }));
+    for (const [scene, n] of src.entries()) {
+      const base = { ...n, scene, opening, _page: 0 };
+      if ((n.type || 'dialogue') !== 'dialogue') { out.push(base); continue; }
+      const pages = paginate(n.text, max);
+      pages.forEach((text, p) => out.push({ ...base, text, _page: p,
+        readKey: [rid, ending ? 'end' : opening ? 'intro' : chapters[chapterIdx].id, scene, pages.length, p].join('/') }));
     }
     return out;
   }
 
   function loadChapter(i, withOpening, restoreIdx = false) {
     ending = false;
+    replay = false;
+    reply = null;
     root.classList.remove('cg-on');
     setBgm('daily');
     chapterIdx = Math.min(Math.max(0, i), Math.max(0, chapters.length - 1));
-    const opening = withOpening ? expand(rdata.opening || []) : [];
     const ch = chapters[chapterIdx];
     // Read the scene checkpoint before setLast() records this chapter.
     const resume = restoreIdx && !withOpening && state.last_route_id === rid && state.last_chapter_id === ch?.id;
     const resumeIdx = state.last_node_idx;
+    const pos = resume && state.story_position;
+    const match = pos && pos.routeId === rid && pos.chapterId === ch.id;
+    if (match && pos.ending && canUnlockRoute(rid)) { loadEnding(false, pos); return; }
+    const opening = withOpening || (match && pos.opening) ? expand(rdata.opening || [], true) : [];
     if (ch) {
       setLast(rid, ch.id);
       el.chap.innerHTML = `${esc(ch.short || '')} <span class="caret">▾</span>`;
@@ -133,12 +172,21 @@ export function openStory(root, opts, nav) {
     offset = opening.length;
     nodes = [...opening, ...expand(ch?.vn_nodes || [])];
     idx = resume ? Math.min(resumeIdx, Math.max(0, nodes.length - 1)) : 0;
+    if (match) restoreScene(pos);
+    nav.replace(`#/story/${rid}/${ch.id}`);
     noteTitle = null;
     render();
   }
 
   /** `freshCg`: the CG was just unlocked by markChapterCleared() right before this call. */
-  function loadEnding(freshCg = false) {
+  function restoreScene(pos) {
+    const first = nodes.findIndex(n => n.scene === pos.scene && n.opening === pos.opening);
+    if (first < 0) return;
+    idx = first;
+    while (idx - first < pos.page && nodes[idx + 1]?.scene === pos.scene && nodes[idx + 1].opening === pos.opening) idx++;
+  }
+
+  function loadEnding(freshCg = false, pos = null) {
     if (!canUnlockRoute(rid)) {
       nav.toast('앞 단원을 먼저 모두 완료하면 엔딩과 추억 CG가 열려요 ♡');
       const first = firstUnclearedChapter(rid);
@@ -148,9 +196,14 @@ export function openStory(root, opts, nav) {
       return;
     }
     ending = true;
+    chapterIdx = chapters.length - 1;
+    offset = 0;
+    if (!replay) nav.replace(`#/story/${rid}/${chapters[chapterIdx].id}`);
     setBgm('ending');
-    nodes = expand(rdata.ending || []);
+    reply = pos?.reply ?? null;
+    buildEnding();
     idx = 0;
+    if (pos) restoreScene(pos);
     if (markRouteCleared(rid) || freshCg) nav.toast('추억 CG 해금! 앨범에서 다시 볼 수 있어 ♡');
     el.cg.src = asset(rdata.meta.cg);
     const cgt = rdata.meta.cg_title || '';
@@ -160,13 +213,43 @@ export function openStory(root, opts, nav) {
     render();
   }
 
+  function buildEnding() {
+    const story = epilogues[rid];
+    const script = [...(rdata.ending || [])];
+    if (story) {
+      script.push({ text: story.intro, expr: 'soft_smile' },
+        { type: 'reply', prompt: story.prompt, choices: story.replies.map(r => r[0]), expr: 'shy' });
+      if (reply !== null) {
+        const [, expr, text] = story.replies[reply];
+        script.push({ expr, text }, { text: story.close, expr: 'lovestruck' });
+      }
+    }
+    nodes = expand(script);
+    // A new branch is unread even when its sibling was seen in a previous replay.
+    if (reply !== null) {
+      for (const n of nodes) if (n.scene === script.length - 2) n.readKey += '/' + reply;
+    }
+  }
+
   function setMood(m, animate = true) {
+    clearTimeout(expressionTimer);
     if (m === mood) return;
+    const outgoing = mood;
     mood = m;
     markExprSeen(m);
     el.faceImg.src = face(m);
-    if (!animate) return;
+    el.face.querySelector('.outgoing')?.remove();
     el.face.classList.remove('pop', 'shake');
+    if (mqReduce.matches) return;
+    if (outgoing && !SHAKE.includes(m)) {
+      const previous = document.createElement('img');
+      previous.className = 'outgoing';
+      previous.alt = '';
+      previous.src = face(outgoing);
+      previous.onanimationend = () => previous.remove();
+      el.face.appendChild(previous);
+    }
+    if (!animate) return;
     void el.face.offsetWidth;
     el.face.classList.add(SHAKE.includes(m) ? 'shake' : 'pop');
   }
@@ -185,16 +268,24 @@ export function openStory(root, opts, nav) {
     quizLocked = false;
     if (petTimer) hidePet(false);
     el.choices.innerHTML = '';
-    root.classList.remove('quiz', 'answered');
+    root.classList.remove('quiz', 'answered', 'reply');
+    el.stage.scrollTop = 0;
     const curCh = chapters[chapterIdx];
-    if (!ending && curCh) setCheckpoint(rid, curCh.id, Math.max(0, idx - offset));
+    if (curCh && !replay) {
+      state.story_position = { routeId: rid, chapterId: curCh.id, scene: node.scene,
+        page: node._page, opening: node.opening, ending, reply };
+      setCheckpoint(rid, curCh.id, Math.max(0, idx - offset));
+    }
+    skip.disabled = !read.has(node.readKey) || idx === nodes.length - 1;
     setMood(resolveExpr(node));
     el.nameplate.textContent = node.speaker || 'C++ 예제쨩';
     el.prog.style.width = `${((idx + 1) / Math.max(1, nodes.length)) * 100}%`;
     el.prev.disabled = idx <= 0;
     const code = String(node.code || '').trim();
 
-    if (type === 'choice_quiz') {
+    if (type === 'choice_quiz' || type === 'reply') {
+      noteHidden = false;
+      root.classList.toggle('reply', type === 'reply');
       quizLocked = true;
       root.classList.add('quiz');
       noteTitle = null;
@@ -204,8 +295,15 @@ export function openStory(root, opts, nav) {
       (node.choices || []).forEach((c, i) => {
         const b = document.createElement('button');
         b.className = 'choice';
-        b.innerHTML = `<span class="ck"></span><span class="ct">${fmt(String(c))}</span>`;
-        b.addEventListener('click', (e) => { e.stopPropagation(); answer(node, i, ans, b); });
+        b.innerHTML = `<span class="ck">${i + 1}</span><span class="ct">${fmt(String(c))}</span>`;
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (type !== 'reply') { answer(node, i, ans, b); return; }
+          reply = i;
+          logLine('나', esc(c));
+          buildEnding();
+          advance();
+        });
         el.choices.appendChild(b);
       });
       say(node.prompt);
@@ -227,6 +325,8 @@ export function openStory(root, opts, nav) {
     if (!quizLocked) return;
     quizLocked = false;
     const ok = chosen === ans;
+    logLine('내 답변', fmt(node.choices[chosen]) +
+      (ok ? ' <span class="ok">✓</span>' : `<br><span class="ok">정답 · ${fmt(node.choices[ans])}</span>`));
     recordQuiz(String(node.quiz_id || ''), chosen, ok);
     [...el.choices.children].forEach((b, i) => {
       b.disabled = true;
@@ -255,8 +355,10 @@ export function openStory(root, opts, nav) {
   function updateNext() {
     let t = '▼';
     if (quizLocked) t = '';
-    else if (idx >= nodes.length - 1) t = ending ? '허브로 ▶' : chapterIdx < chapters.length - 1 ? '다음 단원 ▶' : '엔딩 ♡';
+    else if (idx >= nodes.length - 1) t = ending ? (replay ? '앨범으로 ▶' : '허브로 ▶') : chapterIdx < chapters.length - 1 ? '다음 단원 ▶' : '엔딩 ♡';
     el.next.textContent = t;
+    el.next.disabled = quizLocked;
+    el.next.setAttribute('aria-label', t.length > 1 ? t : '다음 대사');
     el.next.classList.toggle('word', t.length > 1);
   }
 
@@ -275,13 +377,24 @@ export function openStory(root, opts, nav) {
   }
 
   function advance() {
+    const key = nodes[idx].readKey;
+    if (key && !read.has(key)) {
+      read.add(key);
+      state.read_scenes.push(key);
+    }
     if (idx < nodes.length - 1) {
       play('next');
       idx++;
       render();
       return;
     }
-    if (ending) { play('good'); nav.hub(); return; }
+    if (ending) {
+      if (!replay) state.story_position.finished = true;
+      setFlag('read_scenes', state.read_scenes);
+      play('good');
+      nav.go(replay ? '#/album' : '#/hub');
+      return;
+    }
     const ch = chapters[chapterIdx];
     const hadCg = state.unlocked_cgs.includes(rid);
     if (ch) markChapterCleared(ch.id, rid);
@@ -303,9 +416,16 @@ export function openStory(root, opts, nav) {
   }
 
   // ── Typing ────────────────────────────────────────────────
+  function logLine(speaker, html, expr) {
+    const portrait = expr ? `<img src="${face(expr)}" alt="">` : '<span class="bl-self">나</span>';
+    backlog.push(`<div class="bl-item">${portrait}<div><b>${esc(speaker)}</b><p>${html}</p></div></div>`);
+    if (backlog.length > 120) backlog.shift();
+  }
+
   function say(text) {
     const html = fmt(text);
     el.say.innerHTML = html;
+    el.say.scrollTop = 0;
     const spans = [];
     const walker = document.createTreeWalker(el.say, NodeFilter.SHOW_TEXT);
     const texts = [];
@@ -322,15 +442,24 @@ export function openStory(root, opts, nav) {
       tn.replaceWith(frag);
     }
     fitFont();
-    typing = { spans, start: performance.now(), shown: 0, blips: 0 };
+    // Pause only at prose boundaries, never between decimal digits or C operators.
+    let time = 0;
+    const times = spans.map((s, i) => {
+      time += 1000 / (state.text_speed || 48);
+      const at = time;
+      if (!s.closest('code, .c-code') && spans[i + 1]?.textContent === ' ') {
+        if (s.textContent === '…') time += 240;
+        else if (/[.!?]/.test(s.textContent)) time += 135;
+        else if (s.textContent === ',') time += 70;
+      }
+      return at;
+    });
+    typing = { spans, times, start: performance.now(), shown: 0, blips: 0 };
     autoTimer = 0;
     root.classList.add('typing');
     const plain = strip(text);
-    if (plain) {
-      backlog.push(`<div class="bl-item"><b>${esc(el.nameplate.textContent)}</b><p>${html}</p></div>`);
-      if (backlog.length > 120) backlog.shift();
-    }
-    if (mqReduce.matches) finishTyping(); // reduced motion: show the whole line at once
+    if (plain) logLine(el.nameplate.textContent, html, mood);
+    if (mqReduce.matches || !state.text_speed) finishTyping();
     loop();
   }
 
@@ -340,6 +469,13 @@ export function openStory(root, opts, nav) {
     typing = null;
     root.classList.remove('typing');
     autoTimer = performance.now();
+    // Let brief reactions settle while the player reads a longer note.
+    const resting = SETTLE[mood];
+    if (resting && !quizLocked && !petTimer && !mqReduce.matches) {
+      expressionTimer = setTimeout(() => {
+        if (!document.hidden && !prefs.open && !still.open && el.backlog.hidden) setMood(resting, false);
+      }, 1250);
+    }
   }
 
   // Long lines on a narrow phone could spill out of the box: shrink to fit.
@@ -357,24 +493,53 @@ export function openStory(root, opts, nav) {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(function tick(now) {
       if (typing) {
-        const n = Math.max(0, Math.min(typing.spans.length, Math.floor(((now - typing.start) / 1000) * CPS)));
-        for (let i = typing.shown; i < n; i++) {
-          const s = typing.spans[i];
+        let blip = false;
+        while (typing.shown < typing.spans.length && typing.times[typing.shown] <= now - typing.start) {
+          const s = typing.spans[typing.shown++];
           s.classList.add('on');
-          if (s.textContent.trim() && ++typing.blips % 3 === 0) playBlip(mood);
+          if (s.textContent.trim() && ++typing.blips % 3 === 0) blip = true;
         }
-        typing.shown = n;
-        if (n >= typing.spans.length) finishTyping();
-      } else if (state.auto_advance && !quizLocked && el.backlog.hidden && autoTimer && now - autoTimer >= AUTO_DELAY) {
+        if (blip && !document.hidden && el.backlog.hidden && !prefs.open) playBlip(mood);
+        if (typing.shown >= typing.spans.length) finishTyping();
+      } else if (state.auto_advance && !root.classList.contains('quiz') && autoTimer && now - autoTimer >= state.auto_delay) {
+        if (document.hidden || prefs.open || still.open || !el.menu.hidden || !el.backlog.hidden || petTimer || root.classList.contains('note-big')) {
+          autoTimer = now;
+          raf = requestAnimationFrame(tick);
+          return;
+        }
         autoTimer = 0;
         advance();
         return;
       }
-      if (typing || state.auto_advance) raf = requestAnimationFrame(tick);
+      if (typing || (state.auto_advance && !root.classList.contains('quiz'))) raf = requestAnimationFrame(tick);
     });
   }
 
   // ── Input ──────────────────────────────────────────────────
+  function resetDelay() { if (!typing) autoTimer = performance.now(); }
+  document.addEventListener('visibilitychange', resetDelay);
+  el.nscroll.addEventListener('scroll', resetDelay);
+  prefs.addEventListener('close', resetDelay);
+  function showSettings() {
+    prefs.querySelectorAll('[data-setting] button').forEach(b => {
+      b.setAttribute('aria-pressed', String(+b.value === state[b.parentElement.dataset.setting]));
+    });
+  }
+  $('.prefs').onclick = () => { showSettings(); prefs.showModal(); };
+  prefs.onclick = e => {
+    const b = e.target.closest('[data-setting] button');
+    if (!b) return;
+    finishTyping();
+    setFlag(b.parentElement.dataset.setting, +b.value);
+    showSettings();
+  };
+  skip.onclick = () => {
+    if (skip.disabled) return;
+    while (idx < nodes.length - 1 && read.has(nodes[idx].readKey)) idx++;
+    noteTitle = null;
+    play('next');
+    render();
+  };
   function onTap() {
     if (!el.backlog.hidden) return;
     if (!el.menu.hidden) { el.menu.hidden = true; return; }
@@ -415,8 +580,9 @@ export function openStory(root, opts, nav) {
     el.backlog.hidden = false;
     el.blList.scrollTop = el.blList.scrollHeight;
   });
-  $('.bl-close').addEventListener('click', () => { el.backlog.hidden = true; loop(); });
-  el.backlog.addEventListener('click', (e) => { if (e.target === el.backlog) { el.backlog.hidden = true; loop(); } });
+  function closeLog() { el.backlog.hidden = true; resetDelay(); loop(); }
+  $('.bl-close').addEventListener('click', closeLog);
+  el.backlog.addEventListener('click', (e) => { if (e.target === el.backlog) closeLog(); });
   el.auto.addEventListener('click', () => {
     play('click');
     setFlag('auto_advance', !state.auto_advance);
@@ -486,8 +652,10 @@ export function openStory(root, opts, nav) {
   function refreshHeart() { el.heart.textContent = `♡ ${state.affection}`; }
 
   function onKey(e) {
+    if (prefs.open || still.open || e.isComposing || e.repeat) return;
+    if (!el.menu.hidden) { if (e.key === 'Escape') el.menu.hidden = true; return; }
     if (e.target.closest && e.target.closest('input, textarea, select')) return;
-    if (!el.backlog.hidden) { if (e.key === 'Escape') el.backlog.hidden = true; return; }
+    if (!el.backlog.hidden) { if (e.key === 'Escape') closeLog(); return; }
     if (e.key === ' ' || e.key === 'Enter') {
       // keyboard-focused buttons / links activate natively
       if (e.target.closest && e.target.closest('button, a, input, textarea, select')) return;
@@ -513,9 +681,11 @@ export function openStory(root, opts, nav) {
   else loadChapter(chapterIdx, !!opts.opening, !opts.opening);
 
   return () => {
+    clearTimeout(expressionTimer);
     cancelAnimationFrame(raf);
     clearTimeout(petTimer);
     document.removeEventListener('keydown', onKey);
+    document.removeEventListener('visibilitychange', resetDelay);
     window.removeEventListener('resize', onResize);
     offState();
   };

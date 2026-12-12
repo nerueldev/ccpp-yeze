@@ -1,0 +1,155 @@
+"""Exercise all routes in a temporary Chromium profile against the built site."""
+import json
+import os
+from functools import partial
+from http.server import ThreadingHTTPServer
+from threading import Thread
+
+from playwright.sync_api import sync_playwright
+from test_boss_review import DOCS, QuietHandler
+
+
+def run(browser, base):
+    errors = []
+    page = browser.new_page(viewport={"width": 375, "height": 812}, reduced_motion="reduce")
+    page.set_default_timeout(4000)
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
+
+    def save():
+        return page.evaluate("JSON.parse(localStorage.yeze_save_v1)")
+
+    page.goto(base + "hub")
+    page.click(".study-next button")
+    page.click(".prefs")
+    page.click('[data-setting="text_speed"] [value="0"]')
+    page.click('[data-setting="auto_delay"] [value="1500"]')
+    page.click(".reading form button")
+    page.click(".say")
+    position = save()["story_position"]
+    assert position["opening"]
+    page.reload()
+    page.wait_for_selector(".say")
+    assert save()["story_position"] == position
+    page.click(".q-prev")
+    page.click(".skip-read")
+    assert save()["story_position"] == position
+    page.click(".q-auto")
+    page.click(".chap")
+    page.wait_for_timeout(1750)
+    assert save()["story_position"] == position
+    page.keyboard.press("Escape")
+    page.click(".q-auto")
+    page.click(".chap")
+    page.click(".chapmenu button[data-i='1']")
+    page.click(".say")
+    position = save()["story_position"]
+    page.set_viewport_size({"width": 1150, "height": 760})
+    page.reload()
+    page.wait_for_selector(".say")
+    assert save()["story_position"]["scene"] == position["scene"]
+    assert save()["text_speed"] == 0 and save()["auto_delay"] == 1500
+    assert page.url.endswith("/c_m2")
+    page.click(".q-quiz")
+    q = json.loads((DOCS / "data/route_c_part1.json").read_text(encoding="utf8"))["chapters"][1]["quizzes"][0]
+    page.click(f'.qcard:first-of-type [data-k="{(q["answer_index"] + 1) % len(q["choices"])}"]')
+    page.click("[data-back]")
+    page.click(".study-next [data-sim$='/review']")
+    page.click("[data-back]")
+    page.click(".tool[data-wrong]")
+    page.click('[data-scope="c_part1"]')
+    assert page.locator(".wn-list .qcard").count() == 1
+    page.click("[data-lab]")
+    page.wait_for_selector(".simhost > *")
+    assert page.url.endswith("/c_m2/sim")
+    page.click("[data-back]")
+    page.click('.study-next [data-sim$="/review"]')
+    page.wait_for_selector(".qcard")
+    assert not page.locator(".correct,.wrong,.qfb:visible").count()
+    page.click(f'.qcard [data-k="{q["answer_index"]}"]')
+    assert not save()["wrong_ids"]
+    page.click("[data-back]")
+    page.click(".h-top [data-save]")
+    page.click('.slots [data-save="1"]')
+    assert "Ch.2" in page.locator(".slot-t").first.inner_text()
+    page.click("[data-close]")
+    assert not errors, errors
+    page.close()
+
+    routes = json.loads((DOCS / "data/routes.json").read_text(encoding="utf8"))["routes"]
+    for width, height in [(360, 740), (740, 360), (1280, 800)]:
+        page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+        page.set_default_timeout(4000)
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
+        quizzes = 0
+        for route in routes:
+            rid = route["id"]
+            chapters = json.loads((DOCS / f"data/route_{rid}.json").read_text(encoding="utf8"))["chapters"]
+            page.goto(base + f'story/{rid}/{chapters[0]["id"]}/opening')
+            page.wait_for_selector(".say")
+            result = page.evaluate("""() => {
+              const $ = s => document.querySelector(s);
+              let count = 0, ending = false;
+              for (let n = 0; n < 300; n++) {
+                if (!$('.say').textContent) throw Error('Empty dialogue');
+                if ($('.quiz:not(.answered)')) {
+                  if ($('.choice').getBoundingClientRect().top < $('.stage').getBoundingClientRect().top - 1 && !$('.stage').scrollTop)
+                    throw Error('Inaccessible first answer ' + location.hash);
+                  if ($('.reply')) $('.choice').click();
+                  else { $('.choice').click(); count++; }
+                }
+                ending ||= !!$('.cg-on');
+                const done = !!$('.cg-on') && $('.next').textContent.includes('허브');
+                $('.say').click();
+                if (done) return {ending, count};
+              }
+              throw Error('Story stalled ' + location.hash);
+            }""")
+            page.wait_for_selector(".hub")
+            quizzes += result["count"]
+            assert result["ending"] and rid in save()["unlocked_cgs"]
+            before = save()
+            assert before["story_position"]["finished"] and before["story_position"]["reply"] == 0
+            page.goto(base + "album")
+            page.click(f'[data-replay^="{rid}/"]')
+            page.wait_for_selector(".cg-on")
+            page.click(".view-cg")
+            page.wait_for_selector(".still[open]")
+            page.keyboard.press("Escape")
+            page.wait_for_selector(".still", state="hidden")
+            page.evaluate("""() => {
+              for (let i = 0; i < 20 && !document.querySelector('.reply'); i++) document.querySelector('.say').click();
+            }""")
+            page.click(".reply .choice:nth-child(2)")
+            page.click(".q-log")
+            assert page.locator(".bl-item .bl-self").count() == 1
+            page.keyboard.press("Escape")
+            page.evaluate("""() => {
+              for (let i = 0; i < 20; i++) {
+                const done = document.querySelector('.next').textContent.includes('앨범');
+                document.querySelector('.say').click();
+                if (done) break;
+              }
+            }""")
+            page.wait_for_selector('[data-pane="cg"]')
+            for key in ["exp", "affection", "story_position", "wrong_ids"]:
+                assert before[key] == save()[key], key
+            for ch in chapters:
+                page.goto(base + f'practice/{rid}/{ch["id"]}/sim')
+                page.wait_for_selector(".simhost > *")
+        assert len(save()["cleared_chapters"]) == 25 and quizzes == 62
+        assert not errors, errors
+        print(width, height, "25 chapters, 62 quizzes, 4 endings, 25 simulators OK")
+        page.close()
+
+
+if __name__ == "__main__":
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(DOCS))) as server, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("YEZE_BROWSER"))
+        Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            run(browser, f"http://127.0.0.1:{server.server_port}/#/")
+        finally:
+            browser.close()
+            server.shutdown()

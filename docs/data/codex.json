@@ -2528,7 +2528,7 @@
    "summary": "main의 구조, 자료형 크기, 서식 지정자, 진법과 오버플로우까지 기초 체력을 다져요.",
    "full_code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, C!\\n\");   // \\n = 줄바꿈\n    return 0;\n}",
    "body_bbcode": "• [color=#34d399]#include <stdio.h>[/color] : printf/scanf가 들어 있는 헤더를 불러와요.\n• [color=#34d399]int main(void) { ... return 0; }[/color] : 실행은 언제나 [b][color=#f8fafc]main[/color][/b]에서 시작해요.\n• 문장 끝에는 [color=#34d399];[/color] — 빠지면 바로 컴파일 에러!\n• 소스(.c) → [b][color=#f8fafc]컴파일[/color][/b](목적 파일) → [b][color=#f8fafc]링크[/color][/b](라이브러리 결합) → 실행 파일(.exe)\n• 주석: [color=#34d399]// 한 줄[/color], [color=#34d399]/* 여러 줄 */[/color]",
-   "expected_output": "double 입력은 %lf, 일반 변수엔 &! short 32767+1은 -32768!"
+   "expected_output": "double 입력은 %lf, 일반 변수엔 &! short끼리 더해도 정수 승격부터 확인해!"
   },
   {
    "id": "c_m1_c2",
@@ -2539,9 +2539,9 @@
    "is_exam_required": "True",
    "title": "2. 자료형과 크기 (sizeof)",
    "summary": "main의 구조, 자료형 크기, 서식 지정자, 진법과 오버플로우까지 기초 체력을 다져요.",
-   "full_code": "| 자료형 | 크기 | 용도\n| char | 1바이트 | 문자 ('A' = 65)\n| short | 2바이트 | 작은 정수 (약 ±3만 2천)\n| int | 4바이트 | 기본 정수 (약 ±21억)\n| long | 4바이트 | MSVC 기준 int와 같음\n| long long | 8바이트 | 아주 큰 정수\n| float | 4바이트 | 실수 (유효숫자 약 7자리)\n| double | 8바이트 | 실수 (유효숫자 약 15자리)\n• 크기는 sizeof(int)처럼 직접 확인할 수 있어요.",
+   "full_code": "",
    "body_bbcode": "| 자료형 | 크기 | 용도\n| [color=#34d399]char[/color] | 1바이트 | 문자 ('A' = 65)\n| [color=#34d399]short[/color] | 2바이트 | 작은 정수 (약 ±3만 2천)\n| [color=#34d399]int[/color] | 4바이트 | 기본 정수 (약 ±21억)\n| [color=#34d399]long[/color] | 4바이트 | MSVC 기준 int와 같음\n| [color=#34d399]long long[/color] | 8바이트 | 아주 큰 정수\n| [color=#34d399]float[/color] | 4바이트 | 실수 (유효숫자 약 7자리)\n| [color=#34d399]double[/color] | 8바이트 | 실수 (유효숫자 약 15자리)\n• 크기는 [color=#34d399]sizeof(int)[/color]처럼 직접 확인할 수 있어요.",
-   "expected_output": "double 입력은 %lf, 일반 변수엔 &! short 32767+1은 -32768!"
+   "expected_output": "double 입력은 %lf, 일반 변수엔 &! short끼리 더해도 정수 승격부터 확인해!"
   },
   {
    "id": "c_m1_c3",
@@ -2552,9 +2552,9 @@
    "is_exam_required": "True",
    "title": "3. 서식 지정자 총정리",
    "summary": "main의 구조, 자료형 크기, 서식 지정자, 진법과 오버플로우까지 기초 체력을 다져요.",
-   "full_code": "| 지정자 | 의미 | 예\n| %d | 10진 정수 | 255\n| %u | 부호 없는 정수 | 4000000000\n| %f | 실수 (printf) | 3.140000\n| %lf | double 입력 (scanf) | scanf(\"%lf\", &d)\n| %e | 지수 표기 | 1.235670e+02\n| %c / %s | 문자 / 문자열 | A / Hello\n| %o / %x | 8진수 / 16진수 | 377 / ff\n• scanf에는 변수 앞에 &! (배열·문자열은 예외)\n• %.2f = 소수점 둘째 자리까지, %5d = 5칸 폭",
+   "full_code": "",
    "body_bbcode": "| 지정자 | 의미 | 예\n| [color=#34d399]%d[/color] | 10진 정수 | 255\n| [color=#34d399]%u[/color] | 부호 없는 정수 | 4000000000\n| [color=#34d399]%f[/color] | 실수 (printf) | 3.140000\n| [color=#34d399]%lf[/color] | [b][color=#f8fafc]double 입력 (scanf)[/color][/b] | scanf(\"%lf\", &d)\n| [color=#34d399]%e[/color] | 지수 표기 | 1.235670e+02\n| [color=#34d399]%c[/color] / [color=#34d399]%s[/color] | 문자 / 문자열 | A / Hello\n| [color=#34d399]%o[/color] / [color=#34d399]%x[/color] | 8진수 / 16진수 | 377 / ff\n• scanf에는 변수 앞에 [color=#34d399]&[/color]! (배열·문자열은 예외)\n• [color=#34d399]%.2f[/color] = 소수점 둘째 자리까지, [color=#34d399]%5d[/color] = 5칸 폭",
-   "expected_output": "double 입력은 %lf, 일반 변수엔 &! short 32767+1은 -32768!"
+   "expected_output": "double 입력은 %lf, 일반 변수엔 &! short끼리 더해도 정수 승격부터 확인해!"
   },
   {
    "id": "c_m1_c4",
@@ -2565,9 +2565,9 @@
    "is_exam_required": "True",
    "title": "4. 상수 · 진법 · 오버플로우",
    "summary": "main의 구조, 자료형 크기, 서식 지정자, 진법과 오버플로우까지 기초 체력을 다져요.",
-   "full_code": "• 8진수는 앞에 0: 012 = 10 / 16진수는 0x: 0x1A = 26\n• 기호 상수: #define PI 3.141592 또는 const double PI = 3.141592;\n  → 읽기 쉽고, 값을 한 곳에서만 바꾸면 돼요.\n• 오버플로우: short의 최댓값 32767에 1을 더하면 -32768로 넘어가요.\n• unsigned short 0에서 1을 빼면 65535가 돼요.\n• 문자도 정수! 'A' + 2 = 'C', 'a' - 'A' = 32",
-   "body_bbcode": "• 8진수는 앞에 [color=#34d399]0[/color]: [color=#34d399]012[/color] = 10 / 16진수는 [color=#34d399]0x[/color]: [color=#34d399]0x1A[/color] = 26\n• 기호 상수: [color=#34d399]#define PI 3.141592[/color] 또는 [color=#34d399]const double PI = 3.141592;[/color]\n  → 읽기 쉽고, 값을 한 곳에서만 바꾸면 돼요.\n• [b][color=#f8fafc]오버플로우[/color][/b]: [color=#34d399]short[/color]의 최댓값 32767에 1을 더하면 [b][color=#f8fafc]-32768[/color][/b]로 넘어가요.\n• [color=#34d399]unsigned short[/color] 0에서 1을 빼면 65535가 돼요.\n• 문자도 정수! [color=#34d399]'A' + 2[/color] = [color=#34d399]'C'[/color], [color=#34d399]'a' - 'A'[/color] = 32",
-   "expected_output": "double 입력은 %lf, 일반 변수엔 &! short 32767+1은 -32768!"
+   "full_code": "",
+   "body_bbcode": "• 8진수는 앞에 [color=#34d399]0[/color]: [color=#34d399]012[/color] = 10 / 16진수는 [color=#34d399]0x[/color]: [color=#34d399]0x1A[/color] = 26\n• 기호 상수: [color=#34d399]#define PI 3.141592[/color] 또는 [color=#34d399]const double PI = 3.141592;[/color]\n  → 읽기 쉽고, 값을 한 곳에서만 바꾸면 돼요.\n• GCC 기준 (16비트 short, 32비트 int): 32767 + 1은 32768. 이를 short에 저장하면 [b][color=#f8fafc]-32768[/color][/b]로 변환돼요.\n• 부호 있는 정수의 산술 오버플로우는 정의되지 않은 동작이에요.\n• [color=#34d399]unsigned short[/color] 에 -1을 저장하면 이 환경에서는 65535가 돼요.\n• ASCII 기준: [color=#34d399]'A' + 2[/color] = [color=#34d399]'C'[/color], [color=#34d399]'a' - 'A'[/color] = 32",
+   "expected_output": "double 입력은 %lf, 일반 변수엔 &! short끼리 더해도 정수 승격부터 확인해!"
   },
   {
    "id": "c_m2_c1",
@@ -2578,7 +2578,7 @@
    "is_exam_required": "True",
    "title": "1. 산술 연산자와 정수 나눗셈",
    "summary": "정수 나눗셈, 증감 연산자, 단축 계산, 형변환처럼 출력 예측 문제의 단골을 정리해요.",
-   "full_code": "• 정수 ÷ 정수 = 정수: 7 / 2 = 3, 7 % 2 = 1\n• 한쪽만 실수여도 실수 계산: 7.0 / 2 = 3.5\n• %는 정수 전용. 짝수 판별 x % 2 == 0, 배수 판별 x % 3 == 0\n• 초 → 분/초: min = sec / 60; s = sec % 60; (1000초 = 16분 40초)\n• C에는 거듭제곱 연산자가 없어요 → x * x 또는 pow(x, 2)",
+   "full_code": "",
    "body_bbcode": "• 정수 ÷ 정수 = [b][color=#f8fafc]정수[/color][/b]: [color=#34d399]7 / 2[/color] = 3, [color=#34d399]7 % 2[/color] = 1\n• 한쪽만 실수여도 실수 계산: [color=#34d399]7.0 / 2[/color] = 3.5\n• [color=#34d399]%[/color]는 정수 전용. 짝수 판별 [color=#34d399]x % 2 == 0[/color], 배수 판별 [color=#34d399]x % 3 == 0[/color]\n• 초 → 분/초: [color=#34d399]min = sec / 60; s = sec % 60;[/color] (1000초 = 16분 40초)\n• C에는 거듭제곱 연산자가 없어요 → [color=#34d399]x * x[/color] 또는 [color=#34d399]pow(x, 2)[/color]",
    "expected_output": "5/4는 1! x++는 쓰고 나서 증가! &&는 왼쪽이 거짓이면 오른쪽을 안 봐!"
   },
@@ -2591,7 +2591,7 @@
    "is_exam_required": "True",
    "title": "2. 증감 연산자 · 복합 대입",
    "summary": "정수 나눗셈, 증감 연산자, 단축 계산, 형변환처럼 출력 예측 문제의 단골을 정리해요.",
-   "full_code": "| 식 | 의미 | x=10일 때 식의 값 → x\n| ++x | 먼저 증가 후 사용 | 11 → 11\n| x++ | 먼저 사용 후 증가 | 10 → 11\n| --x | 먼저 감소 후 사용 | 9 → 9\n• 상수·수식엔 못 써요: 10++, (x+1)++ → 오류\n• x *= y + 1;은 x = x * (y + 1); (오른쪽 전체가 먼저!)\n• y = x = 3; → 오른쪽부터 대입되어 둘 다 3",
+   "full_code": "",
    "body_bbcode": "| 식 | 의미 | x=10일 때 식의 값 → x\n| [color=#34d399]++x[/color] | 먼저 증가 후 사용 | 11 → 11\n| [color=#34d399]x++[/color] | 먼저 사용 후 증가 | 10 → 11\n| [color=#34d399]--x[/color] | 먼저 감소 후 사용 | 9 → 9\n• 상수·수식엔 못 써요: [color=#34d399]10++[/color], [color=#34d399](x+1)++[/color] → 오류\n• [color=#34d399]x *= y + 1;[/color]은 [color=#34d399]x = x * (y + 1);[/color] (오른쪽 전체가 먼저!)\n• [color=#34d399]y = x = 3;[/color] → 오른쪽부터 대입되어 둘 다 3",
    "expected_output": "5/4는 1! x++는 쓰고 나서 증가! &&는 왼쪽이 거짓이면 오른쪽을 안 봐!"
   },
@@ -2604,7 +2604,7 @@
    "is_exam_required": "True",
    "title": "3. 관계 · 논리 · 조건 연산자",
    "summary": "정수 나눗셈, 증감 연산자, 단축 계산, 형변환처럼 출력 예측 문제의 단골을 정리해요.",
-   "full_code": "• 참/거짓: 0만 거짓, 0이 아니면 전부 참 (음수도 참!)\n• &&: 왼쪽이 거짓이면 오른쪽은 아예 실행 안 함 (단축 계산)\n• ||: 왼쪽이 참이면 오른쪽은 실행 안 함\n• 조건 연산자: max = (x > y) ? x : y; / abs = (x > 0) ? x : -x;\n• 비교는 ==, 대입은 = — if (x = 0)은 대입이라 항상 거짓!",
+   "full_code": "",
    "body_bbcode": "• 참/거짓: [b][color=#f8fafc]0만 거짓[/color][/b], 0이 아니면 전부 참 (음수도 참!)\n• [color=#34d399]&&[/color]: 왼쪽이 거짓이면 오른쪽은 [b][color=#f8fafc]아예 실행 안 함[/color][/b] (단축 계산)\n• [color=#34d399]||[/color]: 왼쪽이 참이면 오른쪽은 실행 안 함\n• 조건 연산자: [color=#34d399]max = (x > y) ? x : y;[/color] / [color=#34d399]abs = (x > 0) ? x : -x;[/color]\n• 비교는 [color=#34d399]==[/color], 대입은 [color=#34d399]=[/color] — [color=#34d399]if (x = 0)[/color]은 대입이라 항상 거짓!",
    "expected_output": "5/4는 1! x++는 쓰고 나서 증가! &&는 왼쪽이 거짓이면 오른쪽을 안 봐!"
   },
@@ -2617,7 +2617,7 @@
    "is_exam_required": "True",
    "title": "4. 형변환 · 비트 연산 · 우선순위",
    "summary": "정수 나눗셈, 증감 연산자, 단축 계산, 형변환처럼 출력 예측 문제의 단골을 정리해요.",
-   "full_code": "• 올림 변환: double f = 10; → 10.0 / 내림 변환: int i = 3.14; → 3\n• f = 5 / 4; → 1.0 (정수 나눗셈 먼저!) / f = (double)5 / 4; → 1.25\n• 비트: 0x9 & 0xA = 8, | = 11(0xB), ^ = 3, << 1은 ×2, >> 1은 ÷2\n• 우선순위(높음 → 낮음): 단항 > 산술 > 관계 > 논리 > 대입 > 콤마\n• 헷갈리면 괄호! 괄호가 가장 높아요.",
+   "full_code": "",
    "body_bbcode": "• 올림 변환: [color=#34d399]double f = 10;[/color] → 10.0 / 내림 변환: [color=#34d399]int i = 3.14;[/color] → 3\n• [color=#34d399]f = 5 / 4;[/color] → 1.0 (정수 나눗셈 먼저!) / [color=#34d399]f = (double)5 / 4;[/color] → 1.25\n• 비트: [color=#34d399]0x9 & 0xA[/color] = 8, [color=#34d399]|[/color] = 11(0xB), [color=#34d399]^[/color] = 3, [color=#34d399]<< 1[/color]은 ×2, [color=#34d399]>> 1[/color]은 ÷2\n• 우선순위(높음 → 낮음): [b][color=#f8fafc]단항 > 산술 > 관계 > 논리 > 대입 > 콤마[/color][/b]\n• 헷갈리면 괄호! 괄호가 가장 높아요.",
    "expected_output": "5/4는 1! x++는 쓰고 나서 증가! &&는 왼쪽이 거짓이면 오른쪽을 안 봐!"
   },
@@ -2630,7 +2630,7 @@
    "is_exam_required": "True",
    "title": "1. if · if-else · 복합문",
    "summary": "if-else 체인, dangling else, switch fall-through까지 조건문 함정을 모두 피해요.",
-   "full_code": "• if (조건) 문장; — 조건이 참(0이 아님)일 때만 실행\n• 실행할 문장이 2개 이상이면 반드시 { }로 묶기 (복합문 = 블록)\n• 함정 if (x > 0); — 세미콜론 때문에 if가 빈 문장으로 끝나요.\n• 함정 if (x = 5) — 대입이라 x가 5가 되고 항상 참!\n• 간단한 if-else는 조건 연산자로: printf(x % 2 == 0 ? \"짝수\" : \"홀수\");",
+   "full_code": "",
    "body_bbcode": "• [color=#34d399]if (조건) 문장;[/color] — 조건이 참(0이 아님)일 때만 실행\n• 실행할 문장이 2개 이상이면 반드시 [color=#34d399]{ }[/color]로 묶기 (복합문 = 블록)\n• [b][color=#fb7185]함정[/color][/b] [color=#34d399]if (x > 0);[/color] — 세미콜론 때문에 if가 빈 문장으로 끝나요.\n• [b][color=#fb7185]함정[/color][/b] [color=#34d399]if (x = 5)[/color] — 대입이라 x가 5가 되고 항상 참!\n• 간단한 if-else는 조건 연산자로: [color=#34d399]printf(x % 2 == 0 ? \"짝수\" : \"홀수\");[/color]",
    "expected_output": "else는 가장 가까운 if 짝! switch는 break 만날 때까지 쭉 내려간다!"
   },
@@ -2656,7 +2656,7 @@
    "is_exam_required": "True",
    "title": "3. switch 문",
    "summary": "if-else 체인, dangling else, switch fall-through까지 조건문 함정을 모두 피해요.",
-   "full_code": "• 제어식은 정수(문자 포함) 만 가능, case 뒤에는 상수만\n• 일치하는 case부터 실행해서 break를 만날 때까지 계속 내려가요 (fall-through)\n• 일부러 break를 빼서 여러 case를 묶을 수도 있어요 (4·6·9·11월 → 30일)\n• 아무 case와도 안 맞으면 default",
+   "full_code": "",
    "body_bbcode": "• 제어식은 [b][color=#f8fafc]정수(문자 포함)[/color][/b] 만 가능, case 뒤에는 [b][color=#f8fafc]상수[/color][/b]만\n• 일치하는 case부터 실행해서 [color=#34d399]break[/color]를 만날 때까지 [b][color=#f8fafc]계속 내려가요[/color][/b] (fall-through)\n• 일부러 break를 빼서 여러 case를 묶을 수도 있어요 (4·6·9·11월 → 30일)\n• 아무 case와도 안 맞으면 [color=#34d399]default[/color]",
    "expected_output": "else는 가장 가까운 if 짝! switch는 break 만날 때까지 쭉 내려간다!"
   },
@@ -2669,7 +2669,7 @@
    "is_exam_required": "True",
    "title": "4. 실습 단골 조건식",
    "summary": "if-else 체인, dangling else, switch fall-through까지 조건문 함정을 모두 피해요.",
-   "full_code": "| 문제 | 조건식\n| 짝수/홀수 | x % 2 == 0\n| 윤년 | (y % 4 == 0 && y % 100 != 0) || y % 400 == 0\n| 1사분면 | x > 0 && y > 0\n| 대문자 | c >= 'A' && c <= 'Z'\n| 숫자 문자 | c >= '0' && c <= '9'\n| 세 수의 최댓값 | m = (a > b) ? a : b; m = (m > c) ? m : c;",
+   "full_code": "",
    "body_bbcode": "| 문제 | 조건식\n| 짝수/홀수 | [color=#34d399]x % 2 == 0[/color]\n| 윤년 | [color=#34d399](y % 4 == 0 && y % 100 != 0) || y % 400 == 0[/color]\n| 1사분면 | [color=#34d399]x > 0 && y > 0[/color]\n| 대문자 | [color=#34d399]c >= 'A' && c <= 'Z'[/color]\n| 숫자 문자 | [color=#34d399]c >= '0' && c <= '9'[/color]\n| 세 수의 최댓값 | [color=#34d399]m = (a > b) ? a : b; m = (m > c) ? m : c;[/color]",
    "expected_output": "else는 가장 가까운 if 짝! switch는 break 만날 때까지 쭉 내려간다!"
   },
@@ -2682,7 +2682,7 @@
    "is_exam_required": "True",
    "title": "1. while · do-while",
    "summary": "for의 실행 순서, 중첩 루프, break/continue를 추적하고 실습 단골 반복 패턴을 손에 익혀요.",
-   "full_code": "• while (조건) { ... } — 조건이 참인 동안 반복 (처음부터 거짓이면 0번)\n• do { ... } while (조건); — 몸체를 최소 1번 실행 (끝의 ; 필수!)\n• 센티넬: 끝을 알리는 특수값(예: -1)이 들어올 때까지 입력받기\n• 무한 루프 while (1) + 조건 만족 시 break (메뉴 프로그램 단골)",
+   "full_code": "",
    "body_bbcode": "• [color=#34d399]while (조건) { ... }[/color] — 조건이 참인 [b][color=#f8fafc]동안[/color][/b] 반복 (처음부터 거짓이면 0번)\n• [color=#34d399]do { ... } while (조건);[/color] — 몸체를 [b][color=#f8fafc]최소 1번[/color][/b] 실행 (끝의 [color=#34d399];[/color] 필수!)\n• 센티넬: 끝을 알리는 특수값(예: -1)이 들어올 때까지 입력받기\n• 무한 루프 [color=#34d399]while (1)[/color] + 조건 만족 시 [color=#34d399]break[/color] (메뉴 프로그램 단골)",
    "expected_output": "for 순서는 초기→조건→몸체→증감! break는 가장 안쪽 루프 하나만!"
   },
@@ -2708,7 +2708,7 @@
    "is_exam_required": "True",
    "title": "3. 중첩 루프 · break · continue",
    "summary": "for의 실행 순서, 중첩 루프, break/continue를 추적하고 실습 단골 반복 패턴을 손에 익혀요.",
-   "full_code": "• 바깥 루프 1번에 안쪽 루프가 처음부터 끝까지 돌아요.\n• 별 삼각형: y번째 줄에 y개 → for (x = 1; x <= y; x++)\n• break: 가장 안쪽 루프 하나만 탈출\n• continue: 아래 문장을 건너뛰고 다음 반복으로 (for는 증감식으로 이동)",
+   "full_code": "",
    "body_bbcode": "• 바깥 루프 1번에 안쪽 루프가 [b][color=#f8fafc]처음부터 끝까지[/color][/b] 돌아요.\n• 별 삼각형: y번째 줄에 y개 → [color=#34d399]for (x = 1; x <= y; x++)[/color]\n• [color=#34d399]break[/color]: [b][color=#f8fafc]가장 안쪽 루프 하나만[/color][/b] 탈출\n• [color=#34d399]continue[/color]: 아래 문장을 건너뛰고 [b][color=#f8fafc]다음 반복[/color][/b]으로 (for는 증감식으로 이동)",
    "expected_output": "for 순서는 초기→조건→몸체→증감! break는 가장 안쪽 루프 하나만!"
   },
@@ -2721,7 +2721,7 @@
    "is_exam_required": "True",
    "title": "4. 손코딩 단골 반복 패턴",
    "summary": "for의 실행 순서, 중첩 루프, break/continue를 추적하고 실습 단골 반복 패턴을 손에 익혀요.",
-   "full_code": "| 문제 | 핵심\n| 1~n 합 / 팩토리얼 | sum += i; / fact *= i; (fact는 1로 시작!)\n| a~b 사이 k의 배수 합 | if (i % k == 0) sum += i; (1~100의 3의 배수 합 = 1683)\n| 최대공약수 (유클리드) | while (y != 0) { r = x % y; x = y; y = r; }\n| 카운트다운 타이머 | for (i = n; i >= 1; i--)\n| 숫자 맞히기 게임 | do { 입력, 비교 } while (guess != answer);",
+   "full_code": "",
    "body_bbcode": "| 문제 | 핵심\n| 1~n 합 / 팩토리얼 | [color=#34d399]sum += i;[/color] / [color=#34d399]fact *= i;[/color] (fact는 1로 시작!)\n| a~b 사이 k의 배수 합 | [color=#34d399]if (i % k == 0) sum += i;[/color] (1~100의 3의 배수 합 = 1683)\n| 최대공약수 (유클리드) | [color=#34d399]while (y != 0) { r = x % y; x = y; y = r; }[/color]\n| 카운트다운 타이머 | [color=#34d399]for (i = n; i >= 1; i--)[/color]\n| 숫자 맞히기 게임 | [color=#34d399]do { 입력, 비교 } while (guess != answer);[/color]",
    "expected_output": "for 순서는 초기→조건→몸체→증감! break는 가장 안쪽 루프 하나만!"
   },
@@ -2747,7 +2747,7 @@
    "is_exam_required": "True",
    "title": "2. 함수 원형 (prototype)",
    "summary": "함수를 만들고 부르는 법, 함수 원형, 값에 의한 호출, 수학·난수 함수를 정리해요.",
-   "full_code": "• main 아래에 함수를 정의하면, main 위에 원형을 먼저 알려줘야 해요.\n• 원형 = 함수 헤더 + ; → int get_max(int x, int y);\n• 매개변수 이름은 생략 가능 → int get_max(int, int);\n• 원형이 없으면 컴파일러가 함수를 모른다고 경고/오류를 내요.",
+   "full_code": "",
    "body_bbcode": "• main [b][color=#f8fafc]아래[/color][/b]에 함수를 정의하면, main 위에 원형을 먼저 알려줘야 해요.\n• 원형 = 함수 헤더 + [color=#34d399];[/color] → [color=#34d399]int get_max(int x, int y);[/color]\n• 매개변수 이름은 생략 가능 → [color=#34d399]int get_max(int, int);[/color]\n• 원형이 없으면 컴파일러가 함수를 모른다고 경고/오류를 내요.",
    "expected_output": "원형은 헤더 + 세미콜론! 값으로 넘기면 원본은 안 바뀐다!"
   },
@@ -2773,7 +2773,7 @@
    "is_exam_required": "True",
    "title": "4. 라이브러리 함수",
    "summary": "함수를 만들고 부르는 법, 함수 원형, 값에 의한 호출, 수학·난수 함수를 정리해요.",
-   "full_code": "| 함수 | 헤더 | 설명\n| sqrt(x) / pow(x, y) | math.h | 제곱근 / x의 y제곱\n| fabs(x) | math.h | 실수 절댓값\n| ceil(x) / floor(x) | math.h | 올림 / 내림\n| rand() | stdlib.h | 0 ~ RAND_MAX 난수\n| srand(time(NULL)) | stdlib.h, time.h | 실행마다 다른 난수\n• rand() % 45 + 1 → 1~45 (로또), rand() % 6 + 1 → 주사위",
+   "full_code": "",
    "body_bbcode": "| 함수 | 헤더 | 설명\n| [color=#34d399]sqrt(x)[/color] / [color=#34d399]pow(x, y)[/color] | math.h | 제곱근 / x의 y제곱\n| [color=#34d399]fabs(x)[/color] | math.h | 실수 절댓값\n| [color=#34d399]ceil(x)[/color] / [color=#34d399]floor(x)[/color] | math.h | 올림 / 내림\n| [color=#34d399]rand()[/color] | stdlib.h | 0 ~ RAND_MAX 난수\n| [color=#34d399]srand(time(NULL))[/color] | stdlib.h, time.h | 실행마다 다른 난수\n• [color=#34d399]rand() % 45 + 1[/color] → 1~45 (로또), [color=#34d399]rand() % 6 + 1[/color] → 주사위",
    "expected_output": "원형은 헤더 + 세미콜론! 값으로 넘기면 원본은 안 바뀐다!"
   },
@@ -2786,7 +2786,7 @@
    "is_exam_required": "True",
    "title": "1. 변수의 범위 (scope)",
    "summary": "지역/전역 범위, static 지역 변수, 재귀 호출의 실행 순서까지 중간고사 마지막 단원을 끝내요.",
-   "full_code": "• 지역 변수: 블록 { } 안에서 선언 → 그 블록 안에서만 사용\n• 전역 변수: 함수 밖에서 선언 → 파일 전체에서 사용, 자동으로 0 초기화\n• 이름이 같으면 안쪽(지역)이 바깥(전역)을 가려요.\n• 매개변수도 지역 변수의 일종 (호출 시 인수 값으로 초기화)\n• 여러 함수가 공통으로 쓰는 값만 전역으로, 나머지는 인수로 전달!",
+   "full_code": "",
    "body_bbcode": "• [b][color=#f8fafc]지역 변수[/color][/b]: 블록 [color=#34d399]{ }[/color] 안에서 선언 → 그 블록 안에서만 사용\n• [b][color=#f8fafc]전역 변수[/color][/b]: 함수 밖에서 선언 → 파일 전체에서 사용, 자동으로 0 초기화\n• 이름이 같으면 [b][color=#f8fafc]안쪽(지역)이 바깥(전역)을 가려요[/color][/b].\n• 매개변수도 지역 변수의 일종 (호출 시 인수 값으로 초기화)\n• 여러 함수가 공통으로 쓰는 값만 전역으로, 나머지는 인수로 전달!",
    "expected_output": "static은 딱 한 번만 초기화! 재귀는 종료 조건부터 쓰기!"
   },
@@ -2799,7 +2799,7 @@
    "is_exam_required": "True",
    "title": "2. 저장 유형: auto · static · register · extern",
    "summary": "지역/전역 범위, static 지역 변수, 재귀 호출의 실행 순서까지 중간고사 마지막 단원을 끝내요.",
-   "full_code": "| 종류 | 생존 기간 | 초기값 | 특징\n| auto (일반 지역) | 블록 진입 ~ 종료 | 쓰레기값 | 호출마다 새로 생성\n| static 지역 | 프로그램 끝까지 | 0 (최초 1회만 초기화) | 이전 값 유지\n| 전역 변수 | 프로그램 끝까지 | 0 | 모든 함수가 공유\n| register | 블록 | 쓰레기값 | CPU 레지스터 요청 (주소 & 불가)\n| extern | — | — | 다른 파일의 전역 변수를 가져다 씀",
+   "full_code": "",
    "body_bbcode": "| 종류 | 생존 기간 | 초기값 | 특징\n| [color=#34d399]auto[/color] (일반 지역) | 블록 진입 ~ 종료 | [b][color=#f8fafc]쓰레기값[/color][/b] | 호출마다 새로 생성\n| [color=#34d399]static[/color] 지역 | [b][color=#f8fafc]프로그램 끝까지[/color][/b] | [b][color=#f8fafc]0 (최초 1회만 초기화)[/color][/b] | 이전 값 유지\n| 전역 변수 | 프로그램 끝까지 | 0 | 모든 함수가 공유\n| [color=#34d399]register[/color] | 블록 | 쓰레기값 | CPU 레지스터 요청 (주소 [color=#34d399]&[/color] 불가)\n| [color=#34d399]extern[/color] | — | — | 다른 파일의 전역 변수를 가져다 씀",
    "expected_output": "static은 딱 한 번만 초기화! 재귀는 종료 조건부터 쓰기!"
   },
@@ -2812,7 +2812,7 @@
    "is_exam_required": "True",
    "title": "3. 재귀 함수의 원리",
    "summary": "지역/전역 범위, static 지역 변수, 재귀 호출의 실행 순서까지 중간고사 마지막 단원을 끝내요.",
-   "full_code": "• 함수가 자기 자신을 호출하는 것\n• 반드시 종료 조건(base case)이 있어야 해요 → 없으면 스택이 넘쳐요.\n• 호출할 때마다 매개변수·지역 변수가 새로 만들어져 쌓여요 (스택).\n• 재귀 호출 앞의 printf는 내려가면서 실행, 뒤의 printf는 돌아오면서 역순으로 실행!",
+   "full_code": "",
    "body_bbcode": "• 함수가 [b][color=#f8fafc]자기 자신을 호출[/color][/b]하는 것\n• 반드시 [b][color=#f8fafc]종료 조건[/color][/b](base case)이 있어야 해요 → 없으면 스택이 넘쳐요.\n• 호출할 때마다 매개변수·지역 변수가 새로 만들어져 쌓여요 (스택).\n• 재귀 호출 [b][color=#f8fafc]앞[/color][/b]의 printf는 내려가면서 실행, [b][color=#f8fafc]뒤[/color][/b]의 printf는 돌아오면서 역순으로 실행!",
    "expected_output": "static은 딱 한 번만 초기화! 재귀는 종료 조건부터 쓰기!"
   },
@@ -2851,7 +2851,7 @@
    "is_exam_required": "True",
    "title": "2. 배열 복사·비교·함수 전달 핵심 규칙",
    "summary": "배열 초기화, 함수 전달, 선택정렬과 이진탐색까지 기말 첫 단원을 정리해요.",
-   "full_code": "• 부분 초기화: int a = {31, 63}; → 31 63 0 0 0 / 전체 0: {0}\n\n          • 원소 개수: sizeof(a) / sizeof(a) (함수 매개변수 배열엔 불가!)\n\n          • 원본 수정: 배열을 함수에 넘기면 시작 주소가 전달되어 함수 안 수정이 원본에 반영! 막으려면 const int a.\n\n          • 2차원 배열: int s = {1,2,3,4,5}; → {{1,2,3},{4,5,0}} (열 생략 s 오류!). 행렬곱은 누적 전 c = 0; 필수!",
+   "full_code": "",
    "body_bbcode": "• [b][color=#f8fafc]부분 초기화[/color][/b]: [color=#34d399]int a[5] = {31, 63};[/color] → [color=#34d399]31 63 0 0 0[/color] / 전체 0: [color=#34d399]{0}[/color]\n\n          • [b][color=#f8fafc]원소 개수[/color][/b]: [color=#34d399]sizeof(a) / sizeof(a[0])[/color] (함수 매개변수 배열엔 불가!)\n\n          • [b][color=#f8fafc]원본 수정[/color][/b]: 배열을 함수에 넘기면 [b][color=#f8fafc]시작 주소가 전달[/color][/b]되어 함수 안 수정이 원본에 반영! 막으려면 [color=#34d399]const int a[][/color].\n\n          • [b][color=#f8fafc]2차원 배열[/color][/b]: [color=#34d399]int s[][3] = {1,2,3,4,5};[/color] → [color=#34d399]{{1,2,3},{4,5,0}}[/color] (열 생략 [color=#34d399]s[2][][/color] 오류!). 행렬곱은 누적 전 [b][color=#f8fafc][color=#34d399]c[i][j] = 0;[/color][/color][/b] 필수!",
    "expected_output": "배열 인덱스는 0 ~ n-1! 2차원 배열의 열 크기는 생략 불가!"
   },
@@ -2877,7 +2877,7 @@
    "is_exam_required": "True",
    "title": "4. 학생 실습(Project1~5) 단골 패턴 요약",
    "summary": "배열 초기화, 함수 전달, 선택정렬과 이진탐색까지 기말 첫 단원을 정리해요.",
-   "full_code": "• 빈도수: int freq={0}; ++freq;\n\n          • 전치 행렬: b = a; (행과 열을 맞바꿈!)\n\n          • 6×6 중 3×3 최대 구역: 시작점 i=0..3, j=0..3, 내부 r=i..i+2, c=j..j+2 4중 루프!",
+   "full_code": "",
    "body_bbcode": "• [b][color=#f8fafc]빈도수[/color][/b]: [color=#34d399]int freq[6]={0}; ++freq[rand()%6];[/color]\n\n          • [b][color=#f8fafc]전치 행렬[/color][/b]: [color=#34d399]b[j][i] = a[i][j];[/color] (행과 열을 맞바꿈!)\n\n          • [b][color=#f8fafc]6×6 중 3×3 최대 구역[/color][/b]: 시작점 [color=#34d399]i=0..3, j=0..3[/color], 내부 [color=#34d399]r=i..i+2, c=j..j+2[/color] 4중 루프!",
    "expected_output": "배열 인덱스는 0 ~ n-1! 2차원 배열의 열 크기는 생략 불가!"
   },
@@ -2890,7 +2890,7 @@
    "is_exam_required": "True",
    "title": "1. 포인터 핵심 직관: 상자와 화살표",
    "summary": "상자와 화살표 그림으로 포인터 기초와 *p++ 4형제를 끝내요.",
-   "full_code": "• int x = 10, *p = &x; → p는 x의 주소를 저장 (p → )\n\n          • *p = 30; → 화살표 끝의 x 값이 30으로 변경!\n\n          • p = &y; → 화살표가 y를 가리키도록 방향 전환 (x는 30 유지)\n\n          • 포인터 산술: p + 1은 주소가 sizeof(*p)바이트 증가 (char +1, int +4, double +8). 같은 배열에서 &a - &a은 바이트(8)가 아니라 원소 개수 2!",
+   "full_code": "",
    "body_bbcode": "• [color=#34d399]int x = 10, *p = &x;[/color] → [color=#34d399]p[/color]는 [color=#34d399]x[/color]의 주소를 저장 ([color=#34d399]p[/color] → [color=#34d399][10][/color])\n\n          • [color=#34d399]*p = 30;[/color] → 화살표 끝의 [color=#34d399]x[/color] 값이 [b][color=#f8fafc]30[/color][/b]으로 변경!\n\n          • [color=#34d399]p = &y;[/color] → 화살표가 [color=#34d399]y[/color]를 가리키도록 방향 전환 ([color=#34d399]x[/color]는 30 유지)\n\n          • [b][color=#f8fafc]포인터 산술[/color][/b]: [color=#34d399]p + 1[/color]은 주소가 [b][color=#f8fafc]sizeof(*p)바이트[/color][/b] 증가 ([color=#34d399]char +1, int +4, double +8[/color]). 같은 배열에서 [color=#34d399]&a[3] - &a[1][/color]은 바이트(8)가 아니라 [b][color=#f8fafc]원소 개수 2[/color][/b]!",
    "expected_output": "*p++는 화살표 이동, (*p)++는 값 증가!"
   },
@@ -2903,7 +2903,7 @@
    "is_exam_required": "True",
    "title": "2. 포인터 선언 & 안전 규칙 ([X] vs [O])",
    "summary": "상자와 화살표 그림으로 포인터 기초와 *p++ 4형제를 끝내요.",
-   "full_code": " 치명적 실수\n\n          • int *p1, p2; (p2는 일반 int!)\n\n          • int *p; *p = 10; (미초기화 UB)\n\n          • int *p = NULL; *p = 5; (NULL 역참조)\n\n          • p1 + p2, p * 2 (컴파일 오류)\n\n           정석 패턴\n\n          • int *p1, *p2;\n\n          • int *p = NULL; (대상 없을 때)\n\n          • printf(\"%p\", (void *)p);\n\n          • for(int *q=a+5; q>a;) printf(\"%d \",*--q);",
+   "full_code": "",
    "body_bbcode": "[b][color=#f8fafc][X] 치명적 실수[/color][/b]\n\n          • [color=#34d399]int *p1, p2;[/color] (p2는 일반 int!)\n\n          • [color=#34d399]int *p; *p = 10;[/color] (미초기화 UB)\n\n          • [color=#34d399]int *p = NULL; *p = 5;[/color] (NULL 역참조)\n\n          • [color=#34d399]p1 + p2[/color], [color=#34d399]p * 2[/color] (컴파일 오류)\n\n          [b][color=#f8fafc][O] 정석 패턴[/color][/b]\n\n          • [color=#34d399]int *p1, *p2;[/color]\n\n          • [color=#34d399]int *p = NULL;[/color] (대상 없을 때)\n\n          • [color=#34d399]printf(\"%p\", (void *)p);[/color]\n\n          • [color=#34d399]for(int *q=a+5; q>a;) printf(\"%d \",*--q);[/color]",
    "expected_output": "*p++는 화살표 이동, (*p)++는 값 증가!"
   },
@@ -2916,7 +2916,7 @@
    "is_exam_required": "True",
    "title": "3. *p++ 4형제 절대 비교표 (시험 1순위!)",
    "summary": "상자와 화살표 그림으로 포인터 기초와 *p++ 4형제를 끝내요.",
-   "full_code": "| 수식 | 괄호 해석 | 읽히는 값(v) | p (화살표) | *p (상자 값)\n\n           | v = *p++ | *(p++) | 현재 칸 값 | 다음 칸 이동! | 그대로\n\n           | v = (*p)++ | (*p)++ | 현재 칸 값 | 그대로 | 값 +1 증가!\n\n           | v = *++p | *(++p) | 다음 칸 값 | 다음 칸 이동! | 그대로\n\n           | v = ++*p | ++(*p) | +1된 값 | 그대로 | 값 +1 증가!",
+   "full_code": "",
    "body_bbcode": "| 수식 | 괄호 해석 | 읽히는 값(v) | p (화살표) | *p (상자 값)\n\n           | [color=#34d399]v = *p++[/color] | [color=#34d399]*(p++)[/color] | 현재 칸 값 | [b][color=#f8fafc]다음 칸 이동![/color][/b] | 그대로\n\n           | [color=#34d399]v = (*p)++[/color] | [color=#34d399](*p)++[/color] | 현재 칸 값 | 그대로 | [b][color=#f8fafc]값 +1 증가![/color][/b]\n\n           | [color=#34d399]v = *++p[/color] | [color=#34d399]*(++p)[/color] | [b][color=#f8fafc]다음 칸 값[/color][/b] | [b][color=#f8fafc]다음 칸 이동![/color][/b] | 그대로\n\n           | [color=#34d399]v = ++*p[/color] | [color=#34d399]++(*p)[/color] | [b][color=#f8fafc]+1된 값[/color][/b] | 그대로 | [b][color=#f8fafc]값 +1 증가![/color][/b]",
    "expected_output": "*p++는 화살표 이동, (*p)++는 값 증가!"
   },
@@ -2955,7 +2955,7 @@
    "is_exam_required": "True",
    "title": "2. 배열=포인터 & const 포인터 & 댕글링 함정",
    "summary": "주소 전달로 원본 바꾸기, 배열과 포인터의 관계, 이중 포인터까지 정리해요.",
-   "full_code": "• 등가 공식: a == *(a+i), p == *(p+i). 단, a = p;·a++;는 컴파일 오류!\n\n          • const 포인터: const int *p는 *p 수정 불가(읽기전용 매개변수), int *const p는 p 주소 변경 불가!\n\n          • 매개변수 sizeof: void f(int b) 안에서 sizeof(b)는 포인터 크기(64비트 8B / 32비트 4B)!\n\n          • 지역변수 주소 반환 금지: 함수 끝나면 지역변수 소멸 → 역참조 시 UB!",
+   "full_code": "",
    "body_bbcode": "• [b][color=#f8fafc]등가 공식[/color][/b]: [color=#34d399]a[i] == *(a+i)[/color], [color=#34d399]p[i] == *(p+i)[/color]. 단, [color=#34d399]a = p;[/color]·[color=#34d399]a++;[/color]는 [b][color=#f8fafc]컴파일 오류[/color][/b]!\n\n          • [b][color=#f8fafc]const 포인터[/color][/b]: [color=#34d399]const int *p[/color]는 [b][color=#f8fafc]*p 수정 불가[/color][/b](읽기전용 매개변수), [color=#34d399]int *const p[/color]는 [b][color=#f8fafc]p 주소 변경 불가[/color][/b]!\n\n          • [b][color=#f8fafc]매개변수 sizeof[/color][/b]: [color=#34d399]void f(int b[])[/color] 안에서 [color=#34d399]sizeof(b)[/color]는 포인터 크기(64비트 8B / 32비트 4B)!\n\n          • [b][color=#f8fafc]지역변수 주소 반환 금지[/color][/b]: 함수 끝나면 지역변수 소멸 → 역참조 시 UB!",
    "expected_output": "원본을 바꾸려면 매개변수는 int *px, 호출은 &a!"
   },
@@ -2981,7 +2981,7 @@
    "is_exam_required": "True",
    "title": "1. char s[] vs char *p & sizeof vs strlen",
    "summary": "널문자, char[]와 char*의 차이, string.h 함수와 그 함정을 정리해요.",
-   "full_code": "| 구분 | char s = \"Hello\"; | char *p = \"Hello\";\n\n           | 내용 수정 (='h') |  OK (배열 복사본) |  UB! (읽기전용 리터럴)\n\n           | 재지정 (=\"Bye\") |  컴파일 오류 |  OK (포인터 방향만 변경)\n\n           | sizeof / strlen | 6 / 5 ('\\0' 포함!) | 포인터크기(4/8) / 5\n\n        ※ char s = \"Hello\";는 C에서 허용되지만 '\\0'이 없어 strlen·%s 출력 시 UB!",
+   "full_code": "",
    "body_bbcode": "| 구분 | [color=#34d399]char s[] = \"Hello\";[/color] | [color=#34d399]char *p = \"Hello\";[/color]\n\n           | 내용 수정 ([color=#34d399][0]='h'[/color]) | [b][color=#f8fafc][O] OK[/color][/b] (배열 복사본) | [b][color=#f8fafc][X] UB![/color][/b] (읽기전용 리터럴)\n\n           | 재지정 ([color=#34d399]=\"Bye\"[/color]) | [b][color=#f8fafc][X] 컴파일 오류[/color][/b] | [b][color=#f8fafc][O] OK[/color][/b] (포인터 방향만 변경)\n\n           | [color=#34d399]sizeof[/color] / [color=#34d399]strlen[/color] | [b][color=#f8fafc]6[/color][/b] / 5 ([color=#34d399]'\\0'[/color] 포함!) | 포인터크기(4/8) / 5\n\n        ※ [color=#34d399]char s[5] = \"Hello\";[/color]는 C에서 허용되지만 [b][color=#f8fafc][color=#34d399]'\\0'[/color]이 없어[/color][/b] [color=#34d399]strlen[/color]·[color=#34d399]%s[/color] 출력 시 UB!",
    "expected_output": "문자열 끝엔 '\\0'! 같으면 strcmp는 0!"
   },
@@ -2994,7 +2994,7 @@
    "is_exam_required": "True",
    "title": "2. 필수 라이브러리 함수 한눈에 보기",
    "summary": "널문자, char[]와 char*의 차이, string.h 함수와 그 함정을 정리해요.",
-   "full_code": "| 함수 (헤더) | 역할 & 함정\n\n           | scanf(\"%19s\", s) / gets_s(s, sz) | scanf는 공백에서 끊김 / gets_s(MSVC)는 한 줄 전체!\n\n           | strlen(s) (<string.h>) | '\\0' 제외 문자 수\n\n           | strcpy(d, s) / strcat(d, s) | 복사 / 이어붙이기 (배열 d = s 불가!)\n\n           | strcmp(a, b) | 사전순: a<b 음수, 같으면 0, a>b 양수!\n\n           | strchr(s, c) / strstr(s, t) | 찾은 위치 포인터(없으면 NULL) → 인덱스 p - s\n\n           | strtok(s, sep) | 토큰 분리 (이후 NULL 전달, 원본 파괴!)\n\n           | atoi(s) / atof(s) (<stdlib.h>) | 문자열 → int / double\n\n           | tolower/toupper/isalpha/isdigit | <ctype.h> 문자 판별·변환",
+   "full_code": "",
    "body_bbcode": "| 함수 (헤더) | 역할 & 함정\n\n           | [color=#34d399]scanf(\"%19s\", s)[/color] / [color=#34d399]gets_s(s, sz)[/color] | [color=#34d399]scanf[/color]는 공백에서 끊김 / [color=#34d399]gets_s[/color](MSVC)는 한 줄 전체!\n\n           | [color=#34d399]strlen(s)[/color] ([color=#34d399]<string.h>[/color]) | [color=#34d399]'\\0'[/color] 제외 문자 수\n\n           | [color=#34d399]strcpy(d, s)[/color] / [color=#34d399]strcat(d, s)[/color] | 복사 / 이어붙이기 (배열 [color=#34d399]d = s[/color] 불가!)\n\n           | [color=#34d399]strcmp(a, b)[/color] | 사전순: [color=#34d399]a<b[/color] 음수, [b][color=#f8fafc]같으면 0[/color][/b], [color=#34d399]a>b[/color] 양수!\n\n           | [color=#34d399]strchr(s, c)[/color] / [color=#34d399]strstr(s, t)[/color] | 찾은 위치 포인터(없으면 NULL) → 인덱스 [b][color=#f8fafc][color=#34d399]p - s[/color][/color][/b]\n\n           | [color=#34d399]strtok(s, sep)[/color] | 토큰 분리 (이후 [color=#34d399]NULL[/color] 전달, 원본 파괴!)\n\n           | [color=#34d399]atoi(s)[/color] / [color=#34d399]atof(s)[/color] ([color=#34d399]<stdlib.h>[/color]) | 문자열 → [color=#34d399]int[/color] / [color=#34d399]double[/color]\n\n           | [color=#34d399]tolower[/color]/[color=#34d399]toupper[/color]/[color=#34d399]isalpha[/color]/[color=#34d399]isdigit[/color] | [color=#34d399]<ctype.h>[/color] 문자 판별·변환",
    "expected_output": "문자열 끝엔 '\\0'! 같으면 strcmp는 0!"
   },
@@ -3020,7 +3020,7 @@
    "is_exam_required": "True",
    "title": "4. 단골 함정: strchr/strstr & 시저 암호",
    "summary": "널문자, char[]와 char*의 차이, string.h 함수와 그 함정을 정리해요.",
-   "full_code": "• strchr(\"language\", 'g') - s = 3 / strstr(\"A bird in hand\", \"bird\") - t = 2\n\n          • 시저 암호(+3): \"meet at midnight\" → phhw dw plgqljkw",
+   "full_code": "",
    "body_bbcode": "• [color=#34d399]strchr(\"language\", 'g') - s[/color] = [b][color=#f8fafc]3[/color][/b] / [color=#34d399]strstr(\"A bird in hand\", \"bird\") - t[/color] = [b][color=#f8fafc]2[/color][/b]\n\n          • 시저 암호(+3): [color=#34d399]\"meet at midnight\"[/color] → [b][color=#f8fafc][color=#34d399]phhw dw plgqljkw[/color][/color][/b]",
    "expected_output": "문자열 끝엔 '\\0'! 같으면 strcmp는 0!"
   },
@@ -3033,7 +3033,7 @@
    "is_exam_required": "True",
    "title": "1. 구조체 핵심 규칙 & . vs -> 완벽 구분",
    "summary": "점(.)과 화살표(->)의 구분, 구조체 배열과 함수 전달, union·enum·typedef까지.",
-   "full_code": " 단골 실수\n\n          • struct S { int id; } (; 빠짐)\n\n          • *p.id = 10; (.이 *보다 먼저!)\n\n          • if (s1 == s2) (컴파일 오류!)\n\n          • scanf(\"%s\", &s.name); (배열에 & X)\n\n           정답 문법\n\n          • typedef struct { int id; char name; } S;\n\n          • p->id = 10; ≡ (*p).id = 10;\n\n          • s2 = s1; (대입은 내부 배열까지 복사!)\n\n          • scanf(\"%d %19s\", &s.id, s.name);",
+   "full_code": "",
    "body_bbcode": "[b][color=#f8fafc][X] 단골 실수[/color][/b]\n\n          • [color=#34d399]struct S { int id; }[/color] ([color=#34d399];[/color] 빠짐)\n\n          • [color=#34d399]*p.id = 10;[/color] ([color=#34d399].[/color]이 [color=#34d399]*[/color]보다 먼저!)\n\n          • [color=#34d399]if (s1 == s2)[/color] (컴파일 오류!)\n\n          • [color=#34d399]scanf(\"%s\", &s.name);[/color] (배열에 & X)\n\n          [b][color=#f8fafc][O] 정답 문법[/color][/b]\n\n          • [color=#34d399]typedef struct { int id; char name[20]; } S;[/color]\n\n          • [color=#34d399]p->id = 10;[/color] ≡ [color=#34d399](*p).id = 10;[/color]\n\n          • [color=#34d399]s2 = s1;[/color] (대입은 내부 배열까지 복사!)\n\n          • [color=#34d399]scanf(\"%d %19s\", &s.id, s.name);[/color]",
    "expected_output": "구조체는 s.id, 구조체 포인터는 p->id! 정의 끝 세미콜론!"
   },
@@ -3059,7 +3059,7 @@
    "is_exam_required": "True",
    "title": "3. union · enum · typedef 핵심 요약",
    "summary": "점(.)과 화살표(->)의 구분, 구조체 배열과 함수 전달, union·enum·typedef까지.",
-   "full_code": "• union (공용체): 멤버들이 메모리 공유(크기 = 가장 큰 멤버 이상). 타입 필드(int type)와 함께 struct로 묶어 switch 분기!\n\n          • enum (열거형): enum E { A, B = 5, C, D = 5, F }; → 0 5 6 5 6! (첫 생략 0, 이후 바로 앞+1)\n\n          • typedef: 별명 붙이기 (typedef float VECTOR;처럼 배열도 가능!).",
+   "full_code": "",
    "body_bbcode": "• [b][color=#f8fafc][color=#34d399]union[/color] (공용체)[/color][/b]: 멤버들이 메모리 공유(크기 = 가장 큰 멤버 이상). 타입 필드([color=#34d399]int type[/color])와 함께 [color=#34d399]struct[/color]로 묶어 [color=#34d399]switch[/color] 분기!\n\n          • [b][color=#f8fafc][color=#34d399]enum[/color] (열거형)[/color][/b]: [color=#34d399]enum E { A, B = 5, C, D = 5, F };[/color] → [b][color=#f8fafc][color=#34d399]0 5 6 5 6[/color][/color][/b]! (첫 생략 0, 이후 바로 앞+1)\n\n          • [b][color=#f8fafc][color=#34d399]typedef[/color][/color][/b]: 별명 붙이기 ([color=#34d399]typedef float VECTOR[2];[/color]처럼 배열도 가능!).",
    "expected_output": "구조체는 s.id, 구조체 포인터는 p->id! 정의 끝 세미콜론!"
   },
@@ -3072,7 +3072,7 @@
    "is_exam_required": "True",
    "title": "4. 12주차 실습 핵심 (복소수 · 블랙잭)",
    "summary": "점(.)과 화살표(->)의 구분, 구조체 배열과 함수 전달, union·enum·typedef까지.",
-   "full_code": "• 복소수 곱: (a+bi)(c+di) = (ac-bd) + (ad+bc)i\n\n          • 블랙잭 2장 점수: J/Q/K→10점, A(1)→11점, 합>21이고 A 있으면 -10점! (A+A=12, A+K=21)",
+   "full_code": "",
    "body_bbcode": "• [b][color=#f8fafc]복소수 곱[/color][/b]: [color=#34d399](a+bi)(c+di) = (ac-bd) + (ad+bc)i[/color]\n\n          • [b][color=#f8fafc]블랙잭 2장 점수[/color][/b]: J/Q/K→10점, A(1)→11점, 합>21이고 A 있으면 -10점! (A+A=[b][color=#f8fafc]12[/color][/b], A+K=[b][color=#f8fafc]21[/color][/b])",
    "expected_output": "구조체는 s.id, 구조체 포인터는 p->id! 정의 끝 세미콜론!"
   },
@@ -3085,9 +3085,9 @@
    "is_exam_required": "True",
    "title": "1. fopen 모드표 & 4단계 필수 공식",
    "summary": "열기 → NULL 검사 → 읽기/쓰기 → 닫기 공식과 악명 높은 !feof 함정을 끝내요.",
-   "full_code": "| 모드 | 기능 | 파일 있을 때 | 파일 없을 때\n\n           | \"r\" / \"r+\" | 읽기 / 읽기·쓰기 | 보존 | 열기 실패 (NULL)\n\n           | \"w\" / \"w+\" | 쓰기 / 읽기·쓰기 | 기존 삭제(0B) | 새 파일 생성\n\n           | \"a\" / \"a+\" | 추가 / 읽기·추가 | 보존, 항상 끝 쓰기 | 새 파일 생성",
+   "full_code": "",
    "body_bbcode": "| 모드 | 기능 | 파일 있을 때 | 파일 없을 때\n\n           | [color=#34d399]\"r\"[/color] / [color=#34d399]\"r+\"[/color] | 읽기 / 읽기·쓰기 | 보존 | [b][color=#f8fafc]열기 실패 (NULL)[/color][/b]\n\n           | [color=#34d399]\"w\"[/color] / [color=#34d399]\"w+\"[/color] | 쓰기 / 읽기·쓰기 | [b][color=#f8fafc]기존 삭제(0B)[/color][/b] | 새 파일 생성\n\n           | [color=#34d399]\"a\"[/color] / [color=#34d399]\"a+\"[/color] | 추가 / 읽기·추가 | 보존, [b][color=#f8fafc]항상 끝 쓰기[/color][/b] | 새 파일 생성",
-   "expected_output": "while(!feof(fp))는 마지막 값이 두 번! fgetc는 int로!"
+   "expected_output": "반복 조건은 feof 대신 읽기 성공 여부로! fgetc는 int로!"
   },
   {
    "id": "c_ch7_c2",
@@ -3100,7 +3100,7 @@
    "summary": "열기 → NULL 검사 → 읽기/쓰기 → 닫기 공식과 악명 높은 !feof 함정을 끝내요.",
    "full_code": "// [A] 문자 단위 (반드시 int c!)\nint c;\nwhile ((c = fgetc(fp)) != EOF) putchar(c);\n\n// [B] 한 줄 단위 (복사 & 단어 검색, 최대 n-1자 + '\\0', '\\n' 보존!)\nchar buf[256];\nwhile (fgets(buf, sizeof(buf), fp) != NULL) fputs(buf, out);\n\n// [C] 서식 단위 (성적 집계 — 반환값 == 읽을 항목 개수!)\nwhile (fscanf(fp, \"%d %19s %lf\", &id, name, &score) == 3) { sum += score; cnt++; }",
    "body_bbcode": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
-   "expected_output": "while(!feof(fp))는 마지막 값이 두 번! fgetc는 int로!"
+   "expected_output": "반복 조건은 feof 대신 읽기 성공 여부로! fgetc는 int로!"
   },
   {
    "id": "c_ch7_c3",
@@ -3111,9 +3111,9 @@
    "is_exam_required": "True",
    "title": "3. fgets 분할 & while(!feof) 함정 요약",
    "summary": "열기 → NULL 검사 → 읽기/쓰기 → 닫기 공식과 악명 높은 !feof 함정을 끝내요.",
-   "full_code": "• fgets(b, 4, fp)에 ABCD\\nE 입력 → 최대 3자씩 읽어서 !\n\n          • while(!feof(fp))에 10 30\\n 입력 → 10 30 30 (30 중복 출력! 끝 개행 없으면 10 30)\n\n          • \"a+\" + fseek(0, SEEK_SET) 후 쓰기 → 추가 모드라 무시하고 파일 끝에 기록!",
+   "full_code": "",
    "body_bbcode": "• [b][color=#f8fafc]fgets(b, 4, fp)[/color][/b]에 [color=#34d399]ABCD\\nE[/color] 입력 → 최대 3자씩 읽어서 [color=#34d399][ABC][D\\n][E][/color]!\n\n          • [b][color=#f8fafc]while(!feof(fp))[/color][/b]에 [color=#34d399]10 30\\n[/color] 입력 → [color=#34d399]10 30 30[/color] (30 중복 출력! 끝 개행 없으면 [color=#34d399]10 30[/color])\n\n          • [b][color=#f8fafc]\"a+\" + fseek(0, SEEK_SET)[/color][/b] 후 쓰기 → 추가 모드라 무시하고 [b][color=#f8fafc]파일 끝[/color][/b]에 기록!",
-   "expected_output": "while(!feof(fp))는 마지막 값이 두 번! fgetc는 int로!"
+   "expected_output": "반복 조건은 feof 대신 읽기 성공 여부로! fgetc는 int로!"
   },
   {
    "id": "c_ch8_c1",
@@ -3124,7 +3124,7 @@
    "is_exam_required": "True",
    "title": "1. fread / fwrite / fseek / ftell / rewind 핵심표",
    "summary": "fread/fwrite 인자 순서와 반환값, fseek/ftell/rewind로 커서 다루기.",
-   "full_code": "| 함수 | 핵심 포인트\n\n           | fread(buf, sz, cnt, fp) | 읽은 완전한 항목 수 반환 (sz==1일 때만 바이트 수)\n\n           | fwrite(buf, sz, cnt, fp) | 쓴 항목 수 반환 (이미지 복사 시 마지막 조각 n만 쓰기!)\n\n           | fseek(fp, off, origin) | 성공 0. SEEK_SET(처음)/SEEK_CUR(현재)/SEEK_END(끝)\n\n           | ftell(fp) / rewind(fp) | 현재 바이트 위치(실패 -1L) / 처음으로 이동 + EOF·오류 리셋",
+   "full_code": "",
    "body_bbcode": "| 함수 | 핵심 포인트\n\n           | [color=#34d399]fread(buf, sz, cnt, fp)[/color] | 읽은 [b][color=#f8fafc]완전한 항목 수[/color][/b] 반환 ([color=#34d399]sz==1[/color]일 때만 바이트 수)\n\n           | [color=#34d399]fwrite(buf, sz, cnt, fp)[/color] | 쓴 항목 수 반환 (이미지 복사 시 마지막 조각 [color=#34d399]n[/color]만 쓰기!)\n\n           | [color=#34d399]fseek(fp, off, origin)[/color] | 성공 [b][color=#f8fafc]0[/color][/b]. [color=#34d399]SEEK_SET[/color](처음)/[color=#34d399]SEEK_CUR[/color](현재)/[color=#34d399]SEEK_END[/color](끝)\n\n           | [color=#34d399]ftell(fp)[/color] / [color=#34d399]rewind(fp)[/color] | 현재 바이트 위치(실패 -1L) / 처음으로 이동 + EOF·오류 리셋",
    "expected_output": "fread(어디에, 크기, 개수, fp)! 반환값은 항목 수!"
   },
@@ -3150,7 +3150,7 @@
    "is_exam_required": "True",
    "title": "3. 응용 예제: RLE 압축 & XOR 암호화",
    "summary": "fread/fwrite 인자 순서와 반환값, fseek/ftell/rewind로 커서 다루기.",
-   "full_code": "• 파일 크기 구하기: fseek(fp, 0, SEEK_END); long sz = ftell(fp); rewind(fp);\n\n          • RLE 압축: aaaaaacccccyxx → 6a5c1y2x (문자 바뀔 때 + EOF에 마지막 묶음 출력!)\n\n          • XOR 암호화: buf ^= key; (같은 키로 2번 실행 시 복호화)",
+   "full_code": "",
    "body_bbcode": "• [b][color=#f8fafc]파일 크기 구하기[/color][/b]: [color=#34d399]fseek(fp, 0, SEEK_END); long sz = ftell(fp); rewind(fp);[/color]\n\n          • [b][color=#f8fafc]RLE 압축[/color][/b]: [color=#34d399]aaaaaacccccyxx[/color] → [b][color=#f8fafc][color=#34d399]6a5c1y2x[/color][/color][/b] (문자 바뀔 때 + EOF에 마지막 묶음 출력!)\n\n          • [b][color=#f8fafc]XOR 암호화[/color][/b]: [color=#34d399]buf[i] ^= key[i % 10];[/color] (같은 키로 2번 실행 시 복호화)",
    "expected_output": "fread(어디에, 크기, 개수, fp)! 반환값은 항목 수!"
   },
@@ -3163,8 +3163,8 @@
    "is_exam_required": "True",
    "title": "1. 메모리 4영역 & <stdlib.h> 4대 함수",
    "summary": "malloc/calloc/realloc/free 흐름과 연결 리스트 링크 순서를 익혀요.",
-   "full_code": "메모리 4영역: 코드(명령어) | 데이터(전역·static) | 힙(malloc~free) | 스택(지역·매개변수)\n\n           | 함수 | 초기화 | 핵심 주의\n\n           | malloc(n * sizeof(T)) | 쓰레기값 | 할당 후 NULL 검사 + 입력 필수!\n\n           | calloc(n, sizeof(T)) | 전 비트 0 | 인자 2개(개수, 항목 크기)\n\n           | realloc(p, new_sz) | 기존 유지 | 임시포인터 q로 검사 후 p = q!\n\n           | free(p) | - | free(NULL) 안전, 해제 후 p = NULL;",
-   "body_bbcode": "[b][color=#f8fafc]메모리 4영역[/color][/b]: 코드(명령어) | 데이터(전역·static) | [b][color=#f8fafc]힙(malloc~free)[/color][/b] | 스택(지역·매개변수)\n\n           | 함수 | 초기화 | 핵심 주의\n\n           | [color=#34d399]malloc(n * sizeof(T))[/color] | [b][color=#f8fafc]쓰레기값[/color][/b] | 할당 후 [b][color=#f8fafc]NULL 검사 + 입력[/color][/b] 필수!\n\n           | [color=#34d399]calloc(n, sizeof(T))[/color] | [b][color=#f8fafc]전 비트 0[/color][/b] | 인자 2개(개수, 항목 크기)\n\n           | [color=#34d399]realloc(p, new_sz)[/color] | 기존 유지 | 임시포인터 [color=#34d399]q[/color]로 검사 후 [color=#34d399]p = q[/color]!\n\n           | [color=#34d399]free(p)[/color] | - | [color=#34d399]free(NULL)[/color] 안전, 해제 후 [color=#34d399]p = NULL;[/color]",
+   "full_code": "",
+   "body_bbcode": "[b][color=#f8fafc]메모리 4영역[/color][/b]: 코드(명령어) | 데이터(전역·static) | [b][color=#f8fafc]힙(malloc~free)[/color][/b] | 스택(지역·매개변수)\n\n           | 함수 | 초기화 | 핵심 주의\n\n           | [color=#34d399]malloc(n * sizeof(T))[/color] | [b][color=#f8fafc]쓰레기값[/color][/b] | 할당 후 [b][color=#f8fafc]NULL 검사 + 입력[/color][/b] 필수!\n\n           | [color=#34d399]calloc(n, sizeof(T))[/color] | [b][color=#f8fafc]전 비트 0[/color][/b] | 인자 2개(개수, 항목 크기)\n\n           | [color=#34d399]realloc(p, new_sz)[/color] | 두 크기 중 작은 만큼 보존 | 임시포인터 [color=#34d399]q[/color]로 검사 후 [color=#34d399]p = q[/color]!\n\n           | [color=#34d399]free(p)[/color] | - | [color=#34d399]free(NULL)[/color] 안전, 해제 후 [color=#34d399]p = NULL;[/color]",
    "expected_output": "malloc 뒤엔 NULL 검사와 free! 삽입은 n->link = a->link 먼저!"
   },
   {

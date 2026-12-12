@@ -5,6 +5,8 @@ import { esc, strip, personalize } from './text.js';
 import { setBgm, play, playBlip } from './sound.js';
 import { burstHearts, vibrate, screenFlash } from './fx.js';
 import { openStory } from './story.js';
+import { openReport, openReview, pendingCount } from './progress.js';
+import { openBond, unlocked, unread } from './bond.js';
 import { openPractice, openBoss, openWrong, openCodex } from './screens.js';
 
 let app = document.getElementById('app');
@@ -16,15 +18,24 @@ const toastBox = document.createElement('div');
 toastBox.className = 'toasts';
 document.body.appendChild(toastBox);
 export function toast(msg, cls = '') {
+  if (cls === 'rank' || cls === 'warn') toastBox.querySelector('.' + cls)?.remove();
   const t = document.createElement('div');
   t.className = 'toast ' + cls;
   t.textContent = msg;
   toastBox.appendChild(t);
   setTimeout(() => t.classList.add('out'), 2600);
   setTimeout(() => t.remove(), 3100);
+  return t;
 }
 onChange((ev) => {
-  if (ev.affection) toast('♡ +' + ev.affection, 'heart');
+  if (ev.affection) {
+    const previous = toastBox.querySelector('.heart');
+    const amount = ev.affection + Number(previous?.dataset.amount || 0);
+    previous?.remove();
+    const latest = unlocked().at(-1);
+    const opened = latest.at > state.affection - amount;
+    toast('♡ +' + amount + (opened ? ' · 새 이야기 「' + latest.title + '」' : ''), 'heart').dataset.amount = amount;
+  }
   if (ev.rankUp) { play('rankup'); screenFlash('rankup'); toast('★ 승급! ' + ev.rankUp, 'rank'); }
   if (ev.saveError) toast('저장 공간에 쓸 수 없어요 (개인정보 보호 모드 확인)', 'warn');
 });
@@ -80,8 +91,11 @@ function nameModal(first, then) {
 function saveModal() {
   const render = () => [1, 2, 3].map((n) => {
     const s = slotSummary(n);
+    const location = s && [route(s.routeId)?.meta.code, s.ending ? '엔딩' : chapter(s.routeId, s.chapterId)?.short].filter(Boolean).join(' · ');
     return `<div class="slot">
-      <div class="slot-t"><b>슬롯 ${n}</b><small>${s ? `${esc(s.saved_at)}  ·  ♡ ${s.affection}  ·  단원 ${s.cleared}` : '비어 있음'}</small></div>
+      <div class="slot-t"><b>슬롯 ${n}${s ? ' · ' + esc(s.name || '코더') : ''}</b>
+      ${location ? `<span>${esc(location)}</span>` : ''}
+      <small>${s ? `${esc(s.saved_at)}<br>♡ ${s.affection}  ·  단원 ${s.cleared}` : '비어 있음'}</small></div>
       <button class="btn small" data-save="${n}">저장</button>
       <button class="btn small ghost" data-load="${n}" ${s ? '' : 'disabled'}>불러오기</button></div>`;
   }).join('');
@@ -92,10 +106,15 @@ function saveModal() {
       const s = e.target.closest('[data-save]');
       const l = e.target.closest('[data-load]');
       if (s) {
+        if (slotSummary(+s.dataset.save) && !confirm(`슬롯 ${s.dataset.save}의 기존 기록을 지금 진행 상황으로 덮어쓸까요?`)) return;
         if (saveSlot(+s.dataset.save)) { play('good'); toast(`슬롯 ${s.dataset.save}에 저장했어`); m.querySelector('.slots').innerHTML = render(); }
         else { play('bad'); toast('저장에 실패했어요 (브라우저 저장소 확인)', 'warn'); }
       }
-      if (l) { if (loadSlot(+l.dataset.load)) { play('good'); toast(`슬롯 ${l.dataset.load}을 불러왔어`); close(); route_(); } }
+      if (l) {
+        if (!confirm('불러온 기록으로 자동 저장도 바뀌어요. 계속할까요?')) return;
+        if (loadSlot(+l.dataset.load)) { selected = null; play('good'); toast(`슬롯 ${l.dataset.load}을 불러왔어`); close(); route_(); }
+        else toast('슬롯을 읽을 수 없어요. 현재 진행은 유지했어요.', 'warn');
+      }
     });
   });
 }
@@ -147,8 +166,9 @@ function titleScreen() {
   const progressed = state.has_started || state.cleared_chapters.length > 0;
   const last = chapter(state.last_route_id, state.last_chapter_id);
   const items = [];
-  if (progressed) items.push(['continue', '이어하기', `${last?.short || '지난 단원'}부터`, true]);
-  items.push(['start', progressed ? '루트 선택' : '시작하기', 'C · C++ 중간/기말 4루트', !progressed]);
+  const canResume = progressed && last && !state.story_position?.finished;
+  if (canResume) items.push(['continue', '이어하기', state.story_position?.ending ? '엔딩' : last.short, true]);
+  items.push(['start', progressed ? '루트 선택' : '시작하기', 'C · C++ 중간/기말 4루트', !canResume]);
   items.push(['album', '추억 앨범', `CG ${state.unlocked_cgs.length} / 4  ·  표정 ${state.seen_exprs.length} / ${EXPRESSIONS.length}`, false]);
   items.push(['sound', '사운드 설정', '배경 음악 · 효과음 · 목소리', false]);
   if (state.player_name.trim()) items.push(['rename', '이름 바꾸기', state.player_name, false]);
@@ -156,12 +176,16 @@ function titleScreen() {
   app.innerHTML = `
     <div class="hero"><img src="assets/characters/yeje/hero_yejechan.jpg" alt=""></div>
     <div class="fade"></div>
+    <div class="stardust" aria-hidden="true">${Array.from({length: 16}, (_, i) =>
+      `<i style="left:${(i * 47 + 6) % 98}%;top:${(i * 31 + 5) % 96}%;animation-delay:-${i * .73}s"></i>`).join('')}</div>
     <div class="t-content">
-      <div class="caps">VISUAL NOVEL × C / C++ STUDY</div>
-      <h1 class="logo">C/C++<br>Yeze <span class="heart">♡</span></h1>
+      <h1 class="logo" aria-label="C/C++ Yeze"><small>C / C++</small>Yeze<svg aria-hidden="true" viewBox="0 0 316 88" fill="none">
+        <path d="M6 78 Q100 45 189 60 C239 67 286 77 303 45 C319 14 282 10 270 40 C273 9 237 7 246 34 Q254 53 286 72" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path d="M224 0Q225 14 237 15Q225 17 224 30Q222 17 211 15Q222 14 224 0Z" fill="#fff3ff"/>
+      </svg></h1>
       <p class="tagline">컴파일은 실패해도,<br>우리의 사랑은 예외 처리되지 않아.</p>
-      <nav class="menu">${items.map(([k, l, h, p]) => `<button data-k="${k}" class="${p ? 'primary' : ''}"><i></i><span class="ml">${esc(l)}</span><span class="mh">${esc(h)}</span></button>`).join('')}</nav>
-      <div class="stats">♡ ${state.affection}  ·  단원 ${state.cleared_chapters.length} / ${total}  ·  오답노트 ${state.wrong_ids.length}</div>
+      <nav class="menu">${items.map(([k, l, h, p]) => `<button data-k="${k}" class="${p ? 'primary' : ''}"><span class="ml">${esc(l)}</span><span class="mh">${esc(h)}</span><span aria-hidden="true">›</span></button>`).join('')}</nav>
+      <div class="stats"><span>♡ ${state.affection}</span><span>단원 ${state.cleared_chapters.length} / ${total}</span><span>오답노트 ${state.wrong_ids.length}</span></div>
     </div>`;
   app.querySelector('.menu').addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -195,14 +219,17 @@ function routeCard(r, i) {
   const cleared = state.cleared_routes.includes(r.id);
   const chs = (full.chapters || []).map((c) => {
     const done = state.cleared_chapters.includes(c.id);
+    const solved = c.quizzes.filter(q => state.answered_quizzes[q.id]?.correct).length;
+    const wrong = c.quizzes.filter(q => state.wrong_ids.includes(q.id)).length;
     return `<div class="chrow">
       <span class="mk ${done ? 'done' : ''}">${done ? '✓' : '·'}</span>
-      <span class="ch-t"><b>${esc(c.short || '')}</b><small>${esc(c.subtitle || '')}</small></span>
+      <span class="ch-t"><b>${esc(c.short || '')}</b><small>${esc(c.subtitle || '')}</small>
+        <button class="ch-quiz" data-sim="${r.id}/${c.id}/quiz">퀴즈 ${solved}/${c.quizzes.length}${wrong ? ` <em>오답 ${wrong}</em>` : ''} ›</button></span>
       <button class="tbtn" data-story="${r.id}/${c.id}">스토리</button>
       <button class="tbtn" data-sim="${r.id}/${c.id}/sim">실습</button></div>`;
   }).join('');
   return `<article class="rcard ${open ? 'open' : ''}" data-r="${r.id}" style="--accent:${esc(r.accent || '#9d85f2')}">
-    <button class="rhead" data-sel="${r.id}">
+    <button class="rhead" data-sel="${r.id}" aria-expanded="${open}">
       <span class="num">${String(i + 1).padStart(2, '0')}</span>
       <span class="rt">
         <span class="caps tag">${esc((r.code || '').toUpperCase())}${r.exam ? `  ·  <em>${esc(r.exam)}</em>` : ''}</span>
@@ -225,6 +252,19 @@ function hubScreen() {
   selected = selected || defaultRoute();
   app.className = 'scr hub';
   const books = data.meta.openbooks || [];
+  const finished = state.story_position?.finished;
+  const last = !finished && state.has_started && chapter(state.last_route_id, state.last_chapter_id);
+  const allClear = finished && data.routes.every(r => state.cleared_routes.includes(r.id));
+  if (finished) selected = defaultRoute();
+  const current = last ? route(state.last_route_id) : route(selected);
+  const next = last || current.chapters[0];
+  const label = state.story_position?.ending && last ? '엔딩' : next.short;
+  const missed = next.quizzes.filter(q => state.wrong_ids.includes(q.id)).length;
+  const greeting = allClear ? '우리 벌써 네 루트를 다 끝냈어! 앨범에 가 볼까? 그때 다른 대답을 했다면 어땠을지도 궁금해 ♡'
+    : finished ? `{name}, 다음 이야기는 「${current.meta.title}」이야. 첫 장면부터 같이 볼까?`
+    : missed ? `{name}, 「${next.short}」에서 헷갈렸던 ${missed}문제 기억나? 정답을 가려 뒀어. 같이 다시 풀어 보자 ♡`
+    : last ? `{name}, 다시 왔구나! 「${label}」에서 기다리고 있었어. 우리 이어서 읽을까?`
+    : '{name}, 반가워! 처음이라면 C부터 같이 읽어 보자. 이미 공부한 단원은 퀴즈로 바로 확인할 수 있어 ♡';
   app.innerHTML = `
     <div class="h-hero">
       <img src="assets/characters/yeje/yeje_default.jpg" alt="">
@@ -232,7 +272,7 @@ function hubScreen() {
     </div>
     <header class="h-top">
       <button class="tbtn" data-title>‹ 타이틀</button><span class="sp"></span>
-      <span class="h-heart">♡ ${state.affection}</span>
+      <button class="h-heart" data-bond></button>
       <button class="tbtn" data-save>저장</button>
       <button class="tbtn" data-sound>사운드</button>
     </header>
@@ -241,16 +281,30 @@ function hubScreen() {
       <button class="bubble">
         <img src="${face('soft_smile')}" alt="">
         <span class="bt"><span class="bn">C++ 예제쨩 <small>탭해서 응원받기</small></span>
-        <span class="bl">${esc(personalize('{name}! 오늘은 어디부터 공부할까? 시험 범위대로 차근차근 가도 좋고, 약한 단원부터 골라도 좋아 ♡'))}</span></span>
+        <span class="bl">${esc(personalize(greeting))}</span></span>
       </button>
       <section class="h-list">
-        <div class="caps">ROUTE SELECT</div>
-        <h2>오늘은 어디부터 공부할까?</h2>
-        <div class="rank">${esc(rankTitle())}  ·  ${state.exp} EXP</div>
+        <div class="caps">STUDY ROOM</div>
+        <h2>${last ? '우리의 공부 기록' : '오늘은 어디부터 공부할까?'}</h2>
+        <div class="rank">${esc(rankTitle())}  ·  ${state.exp} EXP  ·  ${state.cleared_chapters.length} / ${data.routes.reduce((n, r) => n + route(r.id).chapters.length, 0)}단원</div>
+        <div class="study-next">
+          ${allClear ? '<button data-album><span><small>MEMORY · 4 / 4</small><b>추억 앨범 다시 보기</b></span>♡</button>' : `<button data-story="${current.meta.id}/${next.id}${last ? '' : '/opening'}">
+            <span><small>${esc(current.meta.code)} · ${last ? '이어서 읽기' : '첫 장면부터'}</small><b>${esc(label)}</b></span><span aria-hidden="true">▶</span>
+          </button>`}
+          ${missed ? `<button data-sim="${current.meta.id}/${next.id}/review">단원 오답 <b>${missed}</b></button>` :
+            `<button data-wrong>오답노트 <b>${state.wrong_ids.length}</b></button>`}
+        </div>
+        <div class="study-links">
+          <button data-report>학습 기록 · 업적 <span>›</span></button>
+          <button data-review>맞춤 복습 <span>›</span></button>
+        </div>
+        <div class="caps sec">ROUTE SELECT</div>
+        <nav class="route-tabs" aria-label="시험 범위 빠른 선택">${data.routes.map((r, i) =>
+          `<button data-sel="${r.id}" style="--accent:${esc(r.accent)}" aria-pressed="${selected === r.id}">${i < 2 ? 'C' : 'C++'} ${i % 2 ? '기말' : '중간'}</button>`).join('')}</nav>
         <div class="routes">${data.routes.map(routeCard).join('')}</div>
         <div class="caps sec">EXAM BOSS</div>
         <div class="bosses">${Object.entries(BOSSES).map(([kind, b]) => `<button class="boss" data-boss="${kind}">
-          <b>${esc(b.name)}</b><small>최고 ${state.boss_best[kind] || 0}점</small></button>`).join('')}</div>
+          <b>${esc(b.name)}</b><small>최고 정답 ${state.boss_best[kind] || 0}개</small></button>`).join('')}</div>
         <div class="caps sec">STUDY TOOLS</div>
         <div class="tools">
           <button class="tool" data-wrong><b>오답노트</b><small>${state.wrong_ids.length}문제</small></button>
@@ -263,6 +317,19 @@ function hubScreen() {
     </div>`;
 
   const bubble = app.querySelector('.bubble');
+  const counter = app.querySelector('[data-review] span');
+  const updateCount = () => pendingCount().then(n => {
+    if (counter.isConnected) counter.textContent = n ? `${n}문제 ›` : '›';
+  }).catch(() => { /* Keep the study room usable when the optional boss data is offline. */ });
+  updateCount();
+  const timer = setInterval(updateCount, 60000);
+  const bond = app.querySelector('[data-bond]');
+  function refreshBond() {
+    const count = unread();
+    bond.innerHTML = `♡ ${state.affection} <span>${unlocked().at(-1).stage}</span>${count ? '<i></i>' : ''} ›`;
+    bond.setAttribute('aria-label', `호감도 ${state.affection}, 예제쨩과의 이야기 ${count}편 읽지 않음`);
+  }
+  refreshBond();
   const top = app.querySelector('.h-top');
   const sc = app.querySelector('.h-scroll');
   sc.addEventListener('scroll', () => top.classList.toggle('solid', sc.scrollTop > (app.querySelector('.h-stage').offsetHeight || 0) + 40), { passive: true });
@@ -270,18 +337,29 @@ function hubScreen() {
     const t = e.target.closest('button, a');
     if (!t) return;
     if (t.dataset.title !== undefined) { play('click'); go('#/'); }
+    else if (t.hasAttribute('data-bond')) { play('click'); openBond(app, refreshBond); }
     else if (t.dataset.save !== undefined) { play('click'); saveModal(); }
     else if (t.dataset.sound !== undefined) { play('click'); audioModal(); }
     else if (t.dataset.sel) {
       play('click');
-      selected = selected === t.dataset.sel ? null : t.dataset.sel;
-      app.querySelectorAll('.rcard').forEach((c) => c.classList.toggle('open', c.dataset.r === selected));
+      const tab = t.closest('.route-tabs');
+      selected = !tab && selected === t.dataset.sel ? null : t.dataset.sel;
+      app.querySelectorAll('.route-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sel === selected)));
+      app.querySelectorAll('.rcard').forEach((c) => {
+        const open = c.dataset.r === selected;
+        c.classList.toggle('open', open);
+        c.querySelector('.rhead').setAttribute('aria-expanded', String(open));
+      });
+      if (tab) app.querySelector('.rcard.open').scrollIntoView({ block: 'start' });
+      else t.scrollIntoView({ block: 'nearest' });
     } else if (t.dataset.story) {
       play('next');
       go('#/story/' + t.dataset.story);
     } else if (t.dataset.sim) { play('click'); go('#/practice/' + t.dataset.sim); }
     else if (t.dataset.boss) { play('next'); go('#/boss/' + t.dataset.boss); }
     else if (t.dataset.wrong !== undefined) { play('click'); go('#/wrong'); }
+    else if (t.hasAttribute('data-report')) { play('click'); go('#/report'); }
+    else if (t.hasAttribute('data-review')) { play('click'); go('#/review'); }
     else if (t.dataset.codex !== undefined) { play('click'); go('#/codex'); }
     else if (t.dataset.album !== undefined) { play('click'); go('#/album'); }
     else if (t === bubble) {
@@ -298,8 +376,8 @@ function hubScreen() {
       bubble.classList.add('pop');
     }
   });
-  const heart = app.querySelector('.h-heart');
-  return onChange(() => { heart.textContent = `♡ ${state.affection}`; });
+  const off = onChange(refreshBond);
+  return () => { off(); clearInterval(timer); };
 }
 
 // ── Album ────────────────────────────────────────────────────
@@ -439,6 +517,7 @@ function route_() {
   cleanup?.();
   cleanup = null;
   const fresh = app.cloneNode(false);
+  fresh.removeAttribute('style');
   app.replaceWith(fresh);
   app = fresh;
   window.scrollTo(0, 0);
@@ -448,9 +527,11 @@ function route_() {
   else if (parts[0] === 'story' && route(parts[1])) {
     cleanup = openStory(app, { routeId: parts[1], chapterId: parts[2], opening: parts[3] === 'opening', endingOnly: parts[3] === 'ending' }, nav);
   } else if (parts[0] === 'practice' && route(parts[1])) {
-    cleanup = openPractice(app, { routeId: parts[1], chapterId: parts[2], tab: parts[3] === 'quiz' ? 'quiz' : 'sim' }, nav);
+    cleanup = openPractice(app, { routeId: parts[1], chapterId: parts[2], tab: parts[3] }, nav);
   } else if (parts[0] === 'boss' && BOSSES[parts[1]]) asyncScreen(openBoss, { kind: parts[1] });
   else if (parts[0] === 'wrong') asyncScreen(openWrong, {});
+  else if (parts[0] === 'report') asyncScreen(openReport, { routeId: parts[1] });
+  else if (parts[0] === 'review') asyncScreen(openReview, { routeId: parts[1] });
   else if (parts[0] === 'codex') asyncScreen(openCodex, { tab: parts[1] }); 
   else titleScreen();
 }

@@ -59,15 +59,16 @@ export async function quizzes() {
   for (const r of data.routes) {
     const full = data.byId[r.id];
     const code = full.code || r.code || r.id;
-    for (const n of full.opening || []) if (n.type === 'choice_quiz' && n.quiz_id) idx[n.quiz_id] = fromNode(n, code + ' 오프닝');
+    for (const n of full.opening || []) if (n.type === 'choice_quiz' && n.quiz_id) idx[n.quiz_id] = { ...fromNode(n, code + ' 오프닝'), routeId: r.id };
     for (const ch of full.chapters || []) {
       const label = `${code} · ${ch.short || ch.title || ''}`;
-      for (const q of ch.quizzes || []) idx[q.id] = { ...q, source_label: label };
-      for (const n of ch.vn_nodes || []) if (n.type === 'choice_quiz' && n.quiz_id && !idx[n.quiz_id]) idx[n.quiz_id] = fromNode(n, label + ' 스토리');
+      const origin = { routeId: r.id, chapterId: ch.id };
+      for (const q of ch.quizzes || []) idx[q.id] = { ...q, ...origin, source_label: label };
+      for (const n of ch.vn_nodes || []) if (n.type === 'choice_quiz' && n.quiz_id && !idx[n.quiz_id]) idx[n.quiz_id] = { ...fromNode(n, label + ' 스토리'), ...origin };
     }
   }
   for (const [kind, list] of Object.entries(boss)) {
-    for (const q of list) idx[q.id] = { ...q, source_label: BOSSES[kind]?.name || '보스전' };
+    for (const q of list) idx[q.id] = { ...q, routeId: BOSSES[kind]?.route, boss: true, source_label: BOSSES[kind]?.name || '보스전' };
   }
   quizIndex = idx;
   return idx;

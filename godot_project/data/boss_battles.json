@@ -21,8 +21,8 @@
   {
    "id": "cmid_02",
    "type": "multiple_choice",
-   "question": "다음 코드의 출력은?",
-   "code": "unsigned short u = 0;\nu = u - 1;\nprintf(\"%u\", u);",
+   "question": "16비트 unsigned short를 쓸 때 다음 코드의 출력은?",
+   "code": "unsigned short u = 0;\nu = u - 1;\nprintf(\"%hu\", u);",
    "choices": [
     "65535",
     "-1",
@@ -31,7 +31,7 @@
    ],
    "answer_index": 0,
    "answer_text": "65535",
-   "explanation": "unsigned short는 음수를 표현할 수 없어서 0 - 1이 최댓값 65535로 넘어가요.",
+   "explanation": "-1을 16비트 unsigned short에 저장하면 65536을 더한 65535가 돼요. %hu는 unsigned short 값을 10진수로 출력해요.",
    "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
    "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!",
    "tag": "Ch.1 자료형"
@@ -329,7 +329,7 @@
   {
    "id": "b07",
    "tag": "Ch.4 함수 sizeof",
-   "question": "64비트 환경에서 void f(int b[]){ printf(\"%zu\", sizeof(b)); } 에 int a[10]; 을 넘겨 f(a); 호출 시 출력은?",
+   "question": "int *의 크기가 8바이트인 환경에서 void f(int b[]){ printf(\"%zu\", sizeof(b)); } 에 int a[10]; 을 넘겨 f(a); 호출 시 출력은?",
    "code": "",
    "choices": [
     "40",
@@ -339,7 +339,7 @@
    ],
    "answer_index": 2,
    "answer_text": "8",
-   "explanation": "함수 매개변수 int b[]는 int *b(포인터)로 변환되므로 64비트 환경에서 sizeof(b)는 8이에요!"
+   "explanation": "함수 매개변수 int b[]는 int *b(포인터)로 변환되므로 이 환경에서 sizeof(b)는 8이에요!"
   },
   {
    "id": "b08",
@@ -375,7 +375,7 @@
    "id": "b10",
    "tag": "Ch.6 구조체",
    "question": "struct S a = {1}, b = {1}; 에서 다음 중 컴파일 오류가 나는 것은?",
-   "code": "",
+   "code": "struct S { int id; };",
    "choices": [
     "a = b;",
     "if (a == b)",
@@ -548,7 +548,7 @@
    ],
    "answer_index": 1,
    "answer_text": "class는 private, struct는 public",
-   "explanation": "class의 기본은 private, struct의 기본은 public이에요. 이게 둘의 유일한 차이!",
+   "explanation": "C++ struct도 멤버 함수와 생성자를 가질 수 있어요. 멤버와 상속의 기본 접근 지정은 struct가 public, class가 private이에요.",
    "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
    "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!",
    "tag": "Ch.2 클래스"
@@ -602,7 +602,7 @@
    ],
    "answer_index": 1,
    "answer_text": "4 Yeze",
-   "explanation": "[color=#34d399]length()[/color]는 글자 수를 돌려줘요. \"Yeze\"는 4글자예요.",
+   "explanation": "[color=#34d399]length()[/color]는 string에 든 char의 개수를 돌려줘요. \"Yeze\"는 4바이트예요. UTF-8 한글처럼 한 글자가 여러 바이트인 경우에는 글자 수와 달라요.",
    "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
    "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!",
    "tag": "Ch.3 string"

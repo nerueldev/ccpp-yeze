@@ -63,8 +63,8 @@ export function openPractice(app, { routeId, chapterId, tab }, nav) {
   const r = route(routeId);
   const chapters = r?.chapters || [];
   let ci = Math.max(0, chapters.findIndex((c) => c.id === chapterId));
-  let active = tab === 'quiz' ? 'quiz' : 'sim';
-  let wrongOnly = false;
+  let wrongOnly = tab === 'review';
+  let active = tab === 'quiz' || wrongOnly ? 'quiz' : 'sim';
   let simCleanup = null;
   setBgm('daily');
   app.className = 'scr sub practice';
@@ -123,13 +123,13 @@ export function openPractice(app, { routeId, chapterId, tab }, nav) {
     const qs = ch.quizzes || [];
     const solved = qs.filter((q) => state.answered_quizzes[q.id]?.correct).length;
     content.insertAdjacentHTML('beforeend', `<div class="ql-top"><b class="ok">단원 퀴즈 정답 ${solved} / ${qs.length}</b><button class="sbtn" data-filter>${wrongOnly ? '전체 문제 보기' : '오답만 모아보기'}</button></div>`);
-    say('determined', `단원 퀴즈 ${qs.length}문항이야! 틀려도 호감도는 안 깎이고 오답노트에 자동 저장되니 편하게 풀어 봐 ♡`);
+    say('determined', wrongOnly ? '정답은 잠시 가려 뒀어. 왜 그 답인지 생각하고 골라 봐!' : `단원 퀴즈 ${qs.length}문항이야! 틀려도 호감도는 안 깎이고 오답노트에 자동 저장되니 편하게 풀어 봐 ♡`);
     let shown = 0;
     qs.forEach((q, i) => {
       const rec = state.answered_quizzes[q.id];
-      const has = rec && 'chosen' in rec;
+      const has = rec && rec.chosen >= 0;
       const ok = !!rec?.correct;
-      if (wrongOnly && (!has || ok)) return;
+      if (wrongOnly && !state.wrong_ids.includes(q.id)) return;
       shown++;
       const card = document.createElement('article');
       card.className = 'qcard' + (ok ? ' solved' : '');
@@ -148,17 +148,21 @@ export function openPractice(app, { routeId, chapterId, tab }, nav) {
         fb.className = 'qfb ' + (good ? 'good' : 'bad');
         fb.innerHTML = `<b>${good ? '✓ 정답!' : '오답 (오답노트에 저장됨)'}</b> ${fmt(q.explanation || '')}`;
       };
-      if (has) { mark(rec.chosen); feedback(ok); }
+      if (has && !wrongOnly) { mark(rec.chosen); feedback(ok); }
       btns.forEach((b, k) => b.addEventListener('click', () => {
         const good = k === ans;
         recordQuiz(q.id, k, good);
         mark(k);
         feedback(good);
         card.classList.toggle('solved', good);
+        if (wrongOnly && good) btns.forEach(x => { x.disabled = true; });
         if (good) { play('good'); juiceGood(b); say(pickOf(['excited', 'proud', 'laugh', 'wink']), q.npc_correct || '정답이야!! ♡'); }
         else { play('bad'); juiceBad(); say(pickOf(['teary', 'welling', 'surprised', 'pout']), q.npc_wrong || '괜찮아, 해설 보고 한 번 더 잡자!'); }
         const s = qs.filter((x) => state.answered_quizzes[x.id]?.correct).length;
         content.querySelector('.ql-top .ok').textContent = `단원 퀴즈 정답 ${s} / ${qs.length}`;
+        if (wrongOnly && !qs.some(x => state.wrong_ids.includes(x.id))) {
+          say('triumph', '이 단원 오답을 모두 해결했어! 오늘도 한 걸음 더 나아갔네 ♡');
+        }
       }));
       content.appendChild(card);
     });
@@ -169,10 +173,16 @@ export function openPractice(app, { routeId, chapterId, tab }, nav) {
     const t = e.target.closest('button');
     if (!t) return;
     if (t.dataset.back !== undefined) { play('click'); nav.hub(); }
-    else if (t.dataset.ci) { play('click'); ci = +t.dataset.ci; nav.replace(`#/practice/${routeId}/${chapters[ci].id}/${active}`); drawChips(); render(); }
-    else if (t.dataset.tab) { play('click'); active = t.dataset.tab; nav.replace(`#/practice/${routeId}/${chapters[ci].id}/${active}`); render(); }
+    else if (t.dataset.ci || t.dataset.tab || t.dataset.filter !== undefined) {
+      play('click');
+      if (t.dataset.ci) ci = +t.dataset.ci;
+      if (t.dataset.tab) active = t.dataset.tab;
+      wrongOnly = t.dataset.filter !== undefined && !wrongOnly;
+      nav.replace(`#/practice/${routeId}/${chapters[ci].id}/${wrongOnly ? 'review' : active}`);
+      drawChips();
+      render();
+    }
     else if (t.dataset.story !== undefined) { play('click'); nav.go(`#/story/${routeId}/${chapters[ci].id}`); }
-    else if (t.dataset.filter !== undefined) { play('click'); wrongOnly = !wrongOnly; render(); }
   });
   drawChips();
   render();
@@ -187,11 +197,12 @@ const LINES_WRONG = ['으앗, 아깝다…! 괜찮아, 오답노트에 저장해
 
 export async function openBoss(app, { kind }, nav) {
   const boss = BOSSES[kind] || BOSSES.cpp_boss;
-  const qs = (await loadBoss())[kind] || [];
+  const exam = (await loadBoss())[kind] || [];
+  const target = Math.ceil(exam.length * 0.7);
+  let qs, total, missed, reviewing, order;
   let idx = 0, score = 0, combo = 0, maxCombo = 0, wrongRun = 0, answered = false, recorded = false;
-  setBgm('boss');
   app.className = 'scr sub bossfight';
-  app.innerHTML = `${header(boss.name, `${qs.length}문제 · 70점 이상이면 루트 클리어`)}
+  app.innerHTML = `${header(boss.name, 'EXAM BOSS')}
     <div class="sub-scroll"><div class="bt-wrap">
       <div class="bt-side">
         <section class="bosscard">
@@ -211,12 +222,13 @@ export async function openBoss(app, { kind }, nav) {
     <section class="result" hidden></section></div>`;
   const $ = (s) => app.querySelector(s);
   const say = yeje(app, '.boss-yeje', 'determined', LINES_START[0]);
-  const total = qs.length;
 
   function status() {
-    const hp = total ? Math.round((100 * (total - score)) / total) : 100;
-    $('.hp-t').textContent = `HP ${hp}%`;
-    $('.hp i').style.width = hp + '%';
+    const goal = reviewing ? total : target;
+    const left = Math.max(0, goal - score);
+    const hp = goal ? Math.round(100 * left / goal) : 100;
+    $('.hp-t').textContent = reviewing ? `복습 ${score}/${total}` : `HP ${hp}%`;
+    $('.hp i').style.width = (reviewing ? 100 - hp : hp) + '%';
     $('.prog-t').textContent = `문제 ${Math.min(idx + 1, Math.max(1, total))} / ${total}  ·  정답 ${score}`;
     $('.combo').textContent = combo > 0 ? `★ ${combo} 콤보` : '콤보 0';
     $('.combo').classList.toggle('hot', combo > 0);
@@ -230,8 +242,15 @@ export async function openBoss(app, { kind }, nav) {
     $('.tags').innerHTML = `<span class="badge red">Q${idx + 1}</span>${q.tag ? `<span class="badge">${esc(q.tag)}</span>` : ''}`;
     $('.qq').innerHTML = fmt(q.question);
     $('.qcode').innerHTML = q.code?.trim() ? codeBlock(q.code) : '';
-    $('.bchoices').innerHTML = (q.choices || []).map((c, i) => `<button class="qchoice" data-i="${i}"><span class="qn">${LETTERS[i] || i + 1}</span><span>${fmt(String(c))}</span></button>`).join('');
-    if (idx > 0) say(['focus', 'determined', 'smug', 'thinking'][idx % 4], LINES_START[idx % LINES_START.length]);
+    // Keep original indices in saves even when review choices move.
+    order = q.choices.map((_, i) => i);
+    if (reviewing && order.length > 1) {
+      const offset = 1 + Math.floor(Math.random() * (order.length - 1));
+      order.push(...order.splice(0, offset));
+    }
+    $('.bchoices').innerHTML = order.map((k, i) => `<button class="qchoice" data-i="${i}"><span class="qn">${LETTERS[i] || i + 1}</span><span>${fmt(String(q.choices[k]))}</span></button>`).join('');
+    if (reviewing) say('focus', '이번엔 보기 순서를 바꿨어. 답을 고르기 전에 왜 그런지 나한테 설명해 볼래?');
+    else if (idx > 0) say(['focus', 'determined', 'smug', 'thinking'][idx % 4], LINES_START[idx % LINES_START.length]);
     status();
     $('.sub-scroll').scrollTop = 0;
   }
@@ -241,14 +260,14 @@ export async function openBoss(app, { kind }, nav) {
     answered = true;
     const q = qs[idx];
     const ans = +q.answer_index || 0;
-    const ok = chosen === ans;
+    const ok = order[chosen] === ans;
     app.querySelectorAll('.bchoices .qchoice').forEach((b, i) => {
       b.disabled = true;
-      if (i === ans) b.classList.add('correct');
+      if (order[i] === ans) b.classList.add('correct');
       else if (i === chosen) b.classList.add('wrong');
       else b.classList.add('dim');
     });
-    recordQuiz(q.id, chosen, ok);
+    recordQuiz(q.id, order[chosen], ok);
     const ex = $('.explain');
     if (ok) {
       score++; combo++; maxCombo = Math.max(maxCombo, combo);
@@ -256,7 +275,8 @@ export async function openBoss(app, { kind }, nav) {
       let line = q.npc_correct || LINES_CORRECT[score % LINES_CORRECT.length];
       if (combo >= 3) line = `${combo} 콤보!! ` + line;
       say(['excited', 'triumph', 'proud', 'laugh'][score % 4], personalize(line));
-      $('.ex-t').textContent = '✓ 정답! 보스에게 데미지!';
+      $('.ex-t').textContent = reviewing ? '✓ 정답! 오답노트에서 졸업했어!' :
+        score === target ? '✓ 목표 달성! 시험을 끝까지 마치면 클리어야!' : '✓ 정답!';
       ex.className = 'explain good';
       $('.hp').classList.remove('hit');
       void $('.hp').offsetWidth;
@@ -268,6 +288,7 @@ export async function openBoss(app, { kind }, nav) {
       juiceGood(app.querySelector(`.bchoices [data-i="${chosen}"]`));
     } else {
       combo = 0; wrongRun++;
+      missed.push(q);
       play('bad');
       juiceBad();
       say(['teary', 'welling', 'pout', 'surprised'][wrongRun % 4], q.npc_wrong || LINES_WRONG[wrongRun % LINES_WRONG.length]);
@@ -290,11 +311,11 @@ export async function openBoss(app, { kind }, nav) {
   function result() {
     const prevBest = state.boss_best[kind] || 0;
     let freshCg = false;
-    if (!recorded) { recorded = true; freshCg = recordBossScore(kind, score, total, boss.route); }
+    if (!reviewing && !recorded) { recorded = true; freshCg = recordBossScore(kind, score, total, boss.route); }
     const rank = rankFor();
     const mood = rank === 'S' ? 'triumph' : rank === 'A' ? 'proud' : rank === 'B' ? 'relieved' : 'teary';
     const comment = {
-      S: '완벽 그 자체! 이 실력이면 시험도 예외 없이 A+이야 ♡',
+      S: missed.length ? '딱 한 문제 남았어! 같이 마무리해 볼까? ♡' : '전부 맞혔어! 우리 같이 공부한 보람이 있다 ♡',
       A: '대단해! 조금만 더 다듬으면 S랭크도 금방이야. 틀린 문제만 오답노트로 확인하자!',
       B: '좋은 흐름이야! 오답노트에서 틀린 문제를 다시 풀면 확 올라갈 거야.',
       C: '괜찮아, 보스는 원래 강한 법이야! 오답노트로 복습하고 다시 도전하자 ♡ (호감도는 그대로야!)',
@@ -302,22 +323,41 @@ export async function openBoss(app, { kind }, nav) {
     $('.bt-wrap').hidden = true;
     const res = $('.result');
     res.hidden = false;
-    res.innerHTML = `<div class="rs-top"><div class="yj-face big"><img src="${face(mood)}" alt=""></div>
-      <div class="rs-info"><h2>${esc(boss.name)} 결과</h2>
+    const topics = new Map();
+    for (const q of missed) topics.set(q.tag, (topics.get(q.tag) || 0) + 1);
+    const cleared = score >= target;
+    const expression = reviewing ? (missed.length ? 'determined' : 'triumph') : mood;
+    markExprSeen(expression);
+    res.innerHTML = `<div class="rs-top"><div class="yj-face big"><img src="${face(expression)}" alt=""></div>
+      <div class="rs-info"><h2>${esc(boss.name)} ${reviewing ? '복습' : '결과'}</h2>
+        ${reviewing ? `<p class="rs-score">이번 복습에서 ${score} / ${total}문제 해결</p>
+          <p>${missed.length ? '해설을 떠올리면서 남은 문제를 다시 풀어 보자!' : '우리, 이번 시험에서 틀렸던 문제를 전부 해결했어! ♡'}</p>
+          <p class="muted small">복습은 보스전 기록과 루트 클리어에 반영되지 않아요.</p>` : `
         <div class="rank r-${rank}">RANK ${rank}</div>
-        <p class="rs-score">점수 ${score} / ${total}  ·  최대 콤보 ${maxCombo}</p>
+        <p class="rs-score">정답 ${score} / ${total} (${Math.round(score * 100 / total)}%) · 최대 콤보 ${maxCombo}</p>
         <p class="muted">최고 기록 ${state.boss_best[kind] || 0} / ${total}${score > prevBest ? '  <b class="gold">★ 신기록!</b>' : ''}</p>
         <p>${esc(comment)}</p>
-        ${total && score / total >= 0.7 ? `<p class="ok small">★ 70% 이상 달성! ${esc(route(boss.route)?.meta?.code || '')} 루트 클리어 & 추억 CG 해금 조건 충족!</p>` : ''}
-        ${wrongRun ? `<p class="muted small">이번 보스전에서 틀린 ${wrongRun}문제가 오답노트에 저장됐어요.</p>` : ''}
+        <p class="small ${cleared ? 'ok' : 'muted'}">${cleared ? '★ 70% 이상 달성! 루트 클리어' : `클리어까지 정답 ${target - score}개 부족 · 목표 ${target} / ${total}`}</p>`}
       </div></div>
-      <div class="rs-btns"><button class="btn primary" data-retry>↺ 다시 도전</button><button class="btn" data-wrong>◆ 오답노트 (${state.wrong_ids.length})</button><button class="btn ghost" data-back>허브로</button></div>`;
+      ${missed.length ? `<section class="rs-topics"><b>다시 볼 개념 · 오답 ${missed.length}개</b>
+        <div class="tags">${[...topics].sort((a, b) => b[1] - a[1]).map(([tag, count]) =>
+          `<span class="badge purple">${esc(tag || '기타')} × ${count}</span>`).join('')}</div></section>` : ''}
+      <div class="rs-btns">
+        ${missed.length ? `<button class="btn primary" data-review>오답 ${missed.length}개 다시 풀기</button>` : ''}
+        <button class="btn ${missed.length ? '' : 'primary'}" data-retry>↺ 전체 재도전</button><button class="btn" data-wrong>오답노트 (${state.wrong_ids.length})</button><button class="btn ghost" data-back>허브로</button></div>`;
     play(rank === 'S' || rank === 'A' ? 'unlock' : 'good');
     if (freshCg) nav.toast('추억 CG 해금! 앨범에서 볼 수 있어 ♡');
     $('.sub-scroll').scrollTop = 0;
   }
 
-  function start() {
+  function start(review = false) {
+    reviewing = review;
+    qs = review ? missed : exam;
+    total = qs.length;
+    missed = [];
+    $('.st-t small').textContent = review ? '오답 복습 · 기록 제외' : `${total}문제 · 70% 이상 클리어`;
+    $('.bc-top b').textContent = review ? '오답 복습' : `★ 클리어 목표 ${target}개`;
+    setBgm(review ? 'daily' : 'boss');
     idx = 0; score = 0; combo = 0; maxCombo = 0; wrongRun = 0; recorded = false;
     $('.bt-wrap').hidden = false;
     $('.result').hidden = true;
@@ -331,11 +371,17 @@ export async function openBoss(app, { kind }, nav) {
     if (!t) return;
     if (t.dataset.back !== undefined) { play('click'); nav.hub(); }
     else if (t.dataset.i !== undefined) choose(+t.dataset.i);
-    else if (t.dataset.next !== undefined) { if (!answered) return; play('next'); idx++; idx >= total ? result() : show(); }
+    else if (t.dataset.next !== undefined) { if (!answered || idx >= total) return; play('next'); idx++; idx >= total ? result() : show(); }
+    else if (t.dataset.review !== undefined) { play('next'); start(true); }
     else if (t.dataset.retry !== undefined) { play('next'); start(); }
     else if (t.dataset.wrong !== undefined) { play('click'); nav.go('#/wrong'); }
   });
   const onKey = (e) => {
+    if (idx >= total || e.isComposing) return;
+    if (e.repeat) {
+      if (e.key === 'Enter' || e.key === ' ') e.preventDefault();
+      return;
+    }
     if (/^[1-6]$/.test(e.key) && !answered) app.querySelector(`.bchoices [data-i="${+e.key - 1}"]`)?.click();
     else if ((e.key === 'Enter' || e.key === ' ') && answered && !$('.explain').hidden) { e.preventDefault(); $('[data-next]').click(); }
   };
@@ -349,12 +395,15 @@ export async function openBoss(app, { kind }, nav) {
 export async function openWrong(app, _opts, nav) {
   const idx = await quizzes();
   let solvedVisit = 0;
+  let filter = '';
+  const matches = (id, key) => !key || (key === 'boss' ? idx[id]?.boss : idx[id]?.routeId === key);
   setBgm('daily');
   app.className = 'scr sub wrong';
   app.innerHTML = `${header('오답노트', 'WRONG NOTE')}
     <div class="sub-scroll"><div class="wn-wrap">
       <section class="yeje wn-yeje"></section>
       <div class="wn-bar"><b class="wn-count"></b><button class="sbtn" data-refresh>목록 새로고침</button></div>
+      <div class="chips wn-filters" aria-label="오답 범위"></div>
       <div class="wn-list"></div>
     </div></div>`;
   const say = yeje(app, '.wn-yeje', 'determined', '');
@@ -362,20 +411,28 @@ export async function openWrong(app, _opts, nav) {
 
   function headerLine() {
     const n = state.wrong_ids.length;
+    const filters = app.querySelector('.wn-filters');
+    filters.hidden = !n;
+    const scopes = [['', '전체'], ...data.routes.map(r => [r.id, r.code]), ['boss', '보스전']];
+    filters.innerHTML = scopes.map(([key, label]) => {
+      const count = state.wrong_ids.filter(id => matches(id, key)).length;
+      return `<button data-scope="${key}" class="${filter === key ? 'on' : ''}" aria-pressed="${filter === key}" ${count ? '' : 'disabled'}>${esc(label)} ${count}</button>`;
+    }).join('');
     app.querySelector('.wn-count').textContent = `남은 오답 ${n}개`;
     if (!n) say('triumph', personalize('오답노트가 텅 비었어! {name}, 진짜 대단해 ♡'));
     else if (solvedVisit) say('proud', `벌써 ${solvedVisit}문제나 졸업시켰어! 남은 ${n}문제도 같이 정복하자 ♡`);
-    else say('determined', '틀렸던 문제를 바로 여기서 다시 풀 수 있어. 맞히면 오답노트에서 졸업하고 EXP와 호감도도 올라가! (틀려도 호감도는 안 깎여 ♡)');
+    else say('determined', '시험 범위별로 골라서 다시 풀어 봐. 맞히면 오답노트에서 졸업하고, 처음 맞힌 문제라면 보상도 받아! ♡');
   }
 
   function rebuild() {
     list.innerHTML = '';
+    if (!state.wrong_ids.some(id => matches(id, filter))) filter = '';
     headerLine();
     if (!state.wrong_ids.length) {
       list.innerHTML = `<article class="qcard empty"><img src="${face('excited')}" alt=""><div><p>틀린 문제가 하나도 없어! 이대로면 시험도 예외 없이 A+이야.<br>새로운 단원이나 보스전에 도전해서 실력을 더 뽐내 볼까? ♡</p><button class="btn primary" data-back>허브로 돌아가기</button></div></article>`;
       return;
     }
-    state.wrong_ids.slice().forEach((qid, n) => {
+    state.wrong_ids.filter(id => matches(id, filter)).forEach((qid, n) => {
       const q = idx[qid];
       const card = document.createElement('article');
       card.className = 'qcard';
@@ -386,6 +443,7 @@ export async function openWrong(app, _opts, nav) {
       }
       const ans = +q.answer_index || 0;
       card.innerHTML = `<div class="tags"><span class="badge red">오답 #${n + 1}</span>${q.source_label ? `<span class="badge">${esc(q.source_label)}</span>` : ''}${q.tag ? `<span class="badge sky">${esc(q.tag)}</span>` : ''}</div>
+        ${q.chapterId ? `<button class="sbtn" data-lab="${q.routeId}/${q.chapterId}">관련 실습 열기 ›</button>` : ''}
         <h4>${fmt(q.question)}</h4>${q.code?.trim() ? codeBlock(q.code) : ''}
         <div class="qchoices">${(q.choices || []).map((c, k) => `<button class="qchoice" data-k="${k}"><span class="qn">${LETTERS[k] || k + 1}</span><span>${fmt(String(c))}</span></button>`).join('')}</div>
         <div class="qfb" hidden></div>`;
@@ -423,6 +481,8 @@ export async function openWrong(app, _opts, nav) {
     if (t.dataset.back !== undefined) { play('click'); nav.hub(); }
     else if (t.dataset.refresh !== undefined) { play('click'); rebuild(); app.querySelector('.sub-scroll').scrollTop = 0; }
     else if (t.dataset.drop) { dropWrong(t.dataset.drop); rebuild(); }
+    else if (t.dataset.scope !== undefined) { filter = t.dataset.scope; rebuild(); }
+    else if (t.dataset.lab) { play('click'); nav.go('#/practice/' + t.dataset.lab + '/sim'); }
   });
   rebuild();
   return liveHeart(app, nav);
