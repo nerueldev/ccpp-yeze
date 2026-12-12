@@ -1,8 +1,8 @@
-import { state, setFlag, markExprSeen } from './state.js?v=b74dfaf229';
-import { drawPortrait, speak } from './portrait.js?v=b74dfaf229';
-import { face } from './data.js?v=b74dfaf229';
-import { personalize } from './text.js?v=b74dfaf229';
-import { play } from './sound.js?v=b74dfaf229';
+import { state, setFlag, markExprSeen } from './state.js?v=55b6cf1af0';
+import { drawPortrait, speak } from './portrait.js?v=55b6cf1af0';
+import { face } from './data.js?v=55b6cf1af0';
+import { personalize } from './text.js?v=55b6cf1af0';
+import { play } from './sound.js?v=55b6cf1af0';
 
 // Unlocks depend only on affection, so older saves get their scenes immediately.
 export const memories = [
@@ -36,6 +36,37 @@ export const memories = [
 export const unlocked = () => memories.filter(m => state.affection >= m.at);
 export const unread = () => unlocked().filter(m => !state.bond_read.includes(String(m.at))).length;
 
+// Each reply carries an immediate reaction and a shorter callback for the hub.
+const replies = {
+  0: [
+    ['내가 오른쪽에 앉을게.', 'soft_smile', '그러면 노트도 반씩 나눠 쓰자. 가운데 선은… 굳이 안 그어도 되겠지?', '네 자리 비워 뒀어. 내 오른쪽, 기억하지?'],
+    ['가방한테 먼저 양해를 구해야겠네.', 'laugh', '잠깐만. …가방이 그러는데, 오늘부터 자기는 바닥에 앉겠대!', '내 가방이 또 네 자리 맡아 줬어. 얘도 널 꽤 좋아하나 봐.'],
+  ],
+  35: [
+    ['두 고양이 이름은 뭘로 할까?', 'thinking', '하나는 포인터, 하나는 참조. 늘 붙어 다니는데 부르면 둘 다 돌아볼 것 같아.', '포인터랑 참조가 오늘은 노트 맨 뒤에서 자고 있어. 살살 넘겨 줘.'],
+    ['다음 장에선 둘이 뭘 하고 있을까?', 'mischief', '한 마리가 키보드를 밟고 있어. 있잖아, 어제 코드에 찍힌 세미콜론 세 개… 범인 찾았다.', '고양이가 키보드에 올라왔어. 오늘도 세미콜론은 충분하겠네.'],
+  ],
+  55: [
+    ['한 잔은 창가에서 마시자.', 'relieved', '응. 햇빛 드는 쪽으로 의자 두 개만 옮기자. 저기 운동장에 고양이도 나왔어.', '오늘도 창가에 햇빛 들어왔어. 코코아는 이번엔 내가 살게.'],
+    ['한 잔이 식을 때까지 비밀 하나씩.', 'shy', '그럼 나부터. 사실 나, 코코아보다 네가 컵을 두 손으로 감싸 쥐는 모습이 더 좋아.', '비밀 하나 더 생겼는데… 코코아 마시러 갈 때 말해 줄게.'],
+  ],
+  75: [
+    ['어쩐지 문장 끝이 한 칸 비었더라.', 'surprised', '그걸 어떻게 알았어? …그럼 오늘은 그 빈칸에 꼭 채워서 보낼게. 휴대폰 확인해 봐.', '오늘 보낸 메시지는 마지막 한 칸까지 읽어 줘. ♡'],
+    ['먼저 보내기엔 나도 좀 떨려. ♡', 'bashful', '방금 그거, 지우면 안 돼. 나 지금 화면 캡처하는 법이 생각이 안 나서 그래.', '네가 먼저 보내 준 하트, 아직도 대화창 맨 위에 고정해 뒀어.'],
+  ],
+  100: [
+    ['나도 좋아해. 내 글씨로 적을래.', 'lovestruck', '자, 펜. …잠깐만, 다음 장에 써 줘. 이 페이지는 내가 너무 세게 끌어안아서 구겨졌어.', '가끔 노트를 아무 데나 펼치는 척해. 사실 네 글씨 보려고.'],
+    ['오늘은 노트 덮고 조금 걸을까?', 'soft_smile', '응. 손은 이쪽이 비어 있어. …멀리 돌아가도 괜찮지? 오늘은 서두르고 싶지 않아.', '공부 끝나면 그 길로 또 걸어가자. 이번엔 내가 먼저 손 잡을게.'],
+  ],
+};
+
+export function rememberedLines() {
+  return unlocked().flatMap(m => {
+    const chosen = replies[m.at][state.bond_choices?.[m.at]];
+    return chosen ? [{ expr:chosen[1], text:chosen[3] }] : [];
+  }).reverse();
+}
+
 export function openBond(root, refresh) {
   const dialog = document.createElement('dialog');
   dialog.className = 'bond';
@@ -44,7 +75,7 @@ export function openBond(root, refresh) {
   const available = unlocked();
   const level = available.length;
   const next = memories[level];
-  let active = null, line = 0;
+  let active = null, line = 0, choice = null;
   function list() {
     active = null;
     dialog.innerHTML = `
@@ -57,22 +88,27 @@ export function openBond(root, refresh) {
           <small>0${i + 1}</small><b>${m.title}</b>
           <span>${i >= level ? '♡ ' + m.at : state.bond_read.includes(String(m.at)) ? '다시 보기' : 'NEW'} ›</span>
         </button>`).join('')}</div>
-      <p>퀴즈 첫 정답과 단원 클리어로 호감도를 쌓아요. 이야기는 몇 번이든 다시 읽을 수 있어요.</p>`;
+      <p>퀴즈 첫 정답과 단원 클리어로 호감도를 쌓아요. 마지막에 고른 답은 허브에서 예제쨩을 누르면 떠올려요.</p>`;
   }
   function show() {
-    const [expr, text] = active.lines[line];
+    const options = replies[active.at];
+    const [expr, text] = line === 3 ? options[choice].slice(1) : active.lines[line];
+    const prior = state.bond_choices?.[active.at];
     markExprSeen(expr);
     dialog.innerHTML = `
-      <div class="bond-head"><span>${active.title} · ${line + 1} / 3</span><button class="tbtn" data-list>목록</button></div>
+      <div class="bond-head"><span>${active.title} · ${line + 1} / 4</span><button class="tbtn" data-list>목록</button></div>
       <div class="bond-scene"><span class="bond-face"><img src="${face(expr)}" alt=""></span><div><b>C++ 예제쨩</b><p class="bond-line"></p></div></div>
-      <button class="btn primary" data-more>${line === 2 ? '이야기 목록' : '다음 대사 ▸'}</button>`;
+      ${line === 2 ? `<div class="bond-options">${options.map(([label], i) =>
+          `<button data-choice="${i}">${prior === i ? '<small>지난 선택</small>' : ''}${label}</button>`).join('')}</div>` :
+          `<button class="btn primary" data-more>${line === 3 ? '이야기 목록' : '다음 대사 ▸'}</button>`}`;
     const frame = dialog.querySelector('.bond-face');
     drawPortrait(frame, expr);
     speak(frame, 3);
     dialog.querySelector('.bond-line').textContent = personalize(text);
-    dialog.querySelector('[data-more]').focus({ preventScroll: true });
-    if (line === 2 && !state.bond_read.includes(String(active.at))) {
-      setFlag('bond_read', [...state.bond_read, String(active.at)]);
+    dialog.querySelector('[data-more], [data-choice]').focus({ preventScroll: true });
+    if (line === 3) {
+      if (!state.bond_read.includes(String(active.at))) setFlag('bond_read', [...state.bond_read, String(active.at)]);
+      setFlag('bond_choices', { ...state.bond_choices, [active.at]:choice });
       refresh();
     }
   }
@@ -84,6 +120,11 @@ export function openBond(root, refresh) {
     else if (b.hasAttribute('data-memory')) {
       active = available[+b.dataset.memory];
       line = 0;
+      choice = null;
+      show();
+    } else if (b.hasAttribute('data-choice') && line === 2) {
+      choice = Number(b.dataset.choice);
+      line++;
       show();
     } else if (b.hasAttribute('data-more') && line < 2) {
       line++;

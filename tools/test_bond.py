@@ -83,12 +83,35 @@ def check_layout(browser, base, width, height):
             more.click()
             expect(line).to_be_visible()
             assert line.inner_text().strip() != first
+            choices = dialog.locator("[data-choice]")
+            expect(choices).to_have_count(2)
+            if i == 0 and affection == 0:
+                dialog.locator("[data-list]").click()
+                expect(button).to_contain_text("NEW")
+                button.click()
+                more.click()
+                more.click()
+            choices.first.click()
+            reaction = line.inner_text()
+            more.click()
+            button.click()
+            more.click()
+            more.click()
+            expect(choices.first).to_contain_text("지난 선택")
+            choices.last.click()
+            assert line.inner_text() != reaction
+            assert page.evaluate("JSON.parse(localStorage.yeze_save_v1).bond_choices")[str(minimum)] == 1
             more.click()
             expect(memories).to_have_count(len(THRESHOLDS))
             expect(memories.first).to_be_visible()
             assert progress() == [affection, 42]
         page.keyboard.press("Escape")
         expect(dialog).to_be_hidden()
+        if affection == 100:
+            page.reload()
+            page.click(".bubble")
+            expect(page.locator(".bubble .bl")).to_contain_text("그 길로")
+            assert len(page.evaluate("JSON.parse(localStorage.yeze_save_v1).bond_choices")) == 5
         assert progress() == [affection, 42]
         assert not errors, errors
     page.close()

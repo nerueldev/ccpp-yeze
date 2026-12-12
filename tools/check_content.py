@@ -166,6 +166,15 @@ def validate(built):
     for key, item in cpp.items():
         require(item["chapter_id"] == examples[key] and item["line_explanations"],
                 f"{key}: inconsistent C++ example")
+        if "input_cases" in item:
+            cases = item["input_cases"]
+            require(not item.get("predict_output") and isinstance(cases, list) and cases,
+                    f"{key}: choose exactly one prediction mode")
+            require(all(isinstance(c, dict) and all(isinstance(c.get(k), str) and c[k].strip()
+                        for k in ("stdin", "output", "hint")) and "\n" not in c["output"] for c in cases),
+                    f"{key}: missing input, one-line result or hint")
+            require(len({c["stdin"] for c in cases}) == len(cases), f"{key}: duplicate practice input")
+            counts["input cases"] += len(cases)
         size = len(item["full_code"].splitlines())
         for note in item["line_explanations"]:
             for span in note["lines"].split(","):

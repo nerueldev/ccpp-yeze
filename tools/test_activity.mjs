@@ -25,14 +25,16 @@ test('activity survives backup and clears on legacy load', () => {
   globalThis.localStorage = { getItem:k=>store.get(k)??null, setItem:(k,v)=>store.set(k,v), removeItem:k=>store.delete(k) };
   const log = decodeActivity({ goal:10, title:titles[0] });
   noteAttempt(log,'abc');
-  fromDict({ activity: log, ending_replies:['c_part1_0','c_part1_0','cpp_part2_1','bad'] });
+  fromDict({ activity: log, bond_choices:{0:0, 35:1, 55:8, 105:1}, ending_replies:['c_part1_0','c_part1_0','cpp_part2_1','bad'] });
   saveAuto();
   const backup = createBackup();
   fromDict({exp:10});
   assert.equal(state.activity,undefined);
   assert.equal(state.ending_replies,undefined);
+  assert.equal(state.bond_choices,undefined);
   restoreBackup(backup);
   assert.deepEqual(state.ending_replies,['c_part1_0','cpp_part2_1']);
   assert.deepEqual(state.activity,log);
+  assert.deepEqual(state.bond_choices,{0:0,35:1});
   assert.deepEqual(decodeActivity({goal:-1,title:'bad'}),decodeActivity());
 });

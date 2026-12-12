@@ -7,7 +7,8 @@ function tidy(value) {
 }
 
 export function mountPrediction(host, sample) {
-  const lines = sample.expected_output.split(/\r?\n/).filter(line => line.trim());
+  const cases = sample.input_cases;
+  const lines = cases ? cases.map(c => c.output) : sample.expected_output.split(/\r?\n/).filter(line => line.trim());
   // 11-12 describes the BEL sound in a final parenthetical caption.
   if (sample.id === '11-12') lines.pop();
   if (!lines.length) return;
@@ -17,6 +18,7 @@ export function mountPrediction(host, sample) {
       <img alt="" src="${face('thinking')}"><div><b>출력 한 줄 맞히기</b>
       <small>연습용 · 공백 개수는 무시해요</small></div><span></span>
     </div>
+    <div class="predict-case" hidden><small>표준 입력</small><code></code><span></span></div>
     <form><label></label>
       <div class="predict-entry"><input type="text" autocomplete="off" autocapitalize="off"
         spellcheck="false" aria-label="예상 출력" placeholder="이 줄에 무엇이 출력될까?">
@@ -33,7 +35,14 @@ export function mountPrediction(host, sample) {
   const counter = host.querySelector('.predict-head span');
   const submit = host.querySelector('form button');
   function show() {
-    host.querySelector('label').textContent = `${index+1}번째 출력 · 전체 ${lines.length}줄`;
+    if (cases) {
+      const panel = host.querySelector('.predict-case');
+      panel.hidden = false;
+      panel.querySelector('code').textContent = cases[index].stdin;
+      panel.querySelector('span').textContent = cases[index].hint;
+    }
+    host.querySelector('label').textContent = cases ?
+      `입력 ${index+1} / ${lines.length} · 입력 안내를 뺀 첫 결과 한 줄` : `${index+1}번째 출력 · 전체 ${lines.length}줄`;
     field.value = '';
     feedback.textContent = '';
     field.readOnly = false;
@@ -42,7 +51,7 @@ export function mountPrediction(host, sample) {
     reveal.textContent = '답 보기';
     portrait.src = face('thinking');
     counter.textContent = `${solved.size} / ${lines.length} 성공`;
-    next.textContent = index + 1 < lines.length ? '다음 줄 ›' : '처음부터 ↻';
+    next.textContent = index + 1 < lines.length ? (cases ? '다음 입력 ›' : '다음 줄 ›') : '처음부터 ↻';
   }
   next.onclick = () => {
     index = (index+1) % lines.length;

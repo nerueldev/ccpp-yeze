@@ -1,7 +1,7 @@
 // Player progress, rewards, checkpoints, audio settings and saves (localStorage).
 // Rules: affection never goes down, first-ever correct answer rewards ONCE.
-import { nextReview } from './review.js?v=b74dfaf229';
-import { decodeActivity, noteAttempt } from './activity.js?v=b74dfaf229';
+import { nextReview } from './review.js?v=55b6cf1af0';
+import { decodeActivity, noteAttempt } from './activity.js?v=55b6cf1af0';
 
 const AUTO_KEY = 'yeze_save_v1';
 const SLOT_KEY = (n) => `yeze_slot_${n}`;
@@ -138,6 +138,10 @@ function decodeSave(d) {
   }
   next.read_scenes = strArr(d.read_scenes);
   next.bond_read = strArr(d.bond_read);
+  if (isDict(d.bond_choices)) {
+    next.bond_choices = Object.fromEntries(Object.entries(d.bond_choices)
+      .filter(([k, v]) => /^(0|35|55|75|100)$/.test(k) && (v === 0 || v === 1)));
+  }
   if ([0, 28, 48, 76].includes(d.text_speed)) next.text_speed = d.text_speed;
   if ([1500, 2400, 4000].includes(d.auto_delay)) next.auto_delay = d.auto_delay;
   next.sfx_enabled = d.sfx_enabled !== false;
@@ -162,6 +166,7 @@ export function fromDict(d) {
   // Loading a save without history must not keep the previous save's records.
   if (!Object.hasOwn(next, 'exam_history')) delete state.exam_history;
   if (!Object.hasOwn(next, 'activity')) delete state.activity;
+  if (!Object.hasOwn(next, 'bond_choices')) delete state.bond_choices;
   if (!Object.hasOwn(next, 'ending_replies')) delete state.ending_replies;
   Object.assign(state, next);
   emit();

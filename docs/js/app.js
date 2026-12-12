@@ -1,19 +1,19 @@
-import { drawPortrait, speak } from './portrait.js?v=b74dfaf229';
-import { epilogues } from './epilogues.js?v=b74dfaf229';
-import { activityStats } from './activity.js?v=b74dfaf229';
+import { drawPortrait, speak } from './portrait.js?v=55b6cf1af0';
+import { epilogues } from './epilogues.js?v=55b6cf1af0';
+import { activityStats } from './activity.js?v=55b6cf1af0';
 // App shell: screens (title, hub, story, album), modals, toasts, routing.
-import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=b74dfaf229';
-import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=b74dfaf229';
-import { esc, strip, personalize } from './text.js?v=b74dfaf229';
-import { setBgm, play, playBlip } from './sound.js?v=b74dfaf229';
-import { burstHearts, vibrate, screenFlash } from './fx.js?v=b74dfaf229';
-import { openStory } from './story.js?v=b74dfaf229';
-import { openExam } from './exam.js?v=b74dfaf229';
-import { openDaily, dailyTitle } from './daily.js?v=b74dfaf229';
-import { mountBackup } from './backup.js?v=b74dfaf229';
-import { openReport, openReview, pendingCount } from './progress.js?v=b74dfaf229';
-import { openBond, unlocked, unread } from './bond.js?v=b74dfaf229';
-import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=b74dfaf229';
+import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=55b6cf1af0';
+import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=55b6cf1af0';
+import { esc, strip, personalize } from './text.js?v=55b6cf1af0';
+import { setBgm, play, playBlip } from './sound.js?v=55b6cf1af0';
+import { burstHearts, vibrate, screenFlash } from './fx.js?v=55b6cf1af0';
+import { openStory } from './story.js?v=55b6cf1af0';
+import { openExam } from './exam.js?v=55b6cf1af0';
+import { openDaily, dailyTitle } from './daily.js?v=55b6cf1af0';
+import { mountBackup } from './backup.js?v=55b6cf1af0';
+import { openReport, openReview, pendingCount } from './progress.js?v=55b6cf1af0';
+import { openBond, unlocked, unread, rememberedLines } from './bond.js?v=55b6cf1af0';
+import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=55b6cf1af0';
 
 let app = document.getElementById('app');
 const BASE = ''; // site root (openbook/, legacy/)
@@ -216,7 +216,6 @@ function titleScreen() {
 
 // ── Hub ──────────────────────────────────────────────────────
 let selected = null;
-let petIdx = 0;
 
 function defaultRoute() {
   const last = state.last_route_id;
@@ -338,7 +337,9 @@ function hubScreen() {
   updateCount();
   const timer = setInterval(updateCount, 60000);
   const bond = app.querySelector('[data-bond]');
-  function refreshBond() {
+  let petIdx = 0;
+  function refreshBond(event) {
+    if (event?.flag === 'bond_choices') petIdx = 0;
     const count = unread();
     bond.innerHTML = `♡ ${state.affection} <span>${unlocked().at(-1).stage}</span>${count ? '<i></i>' : ''} ›`;
     bond.setAttribute('aria-label', `호감도 ${state.affection}, 예제쨩과의 이야기 ${count}편 읽지 않음`);
@@ -379,7 +380,7 @@ function hubScreen() {
     else if (t.dataset.codex !== undefined) { play('click'); go('#/codex'); }
     else if (t.dataset.album !== undefined) { play('click'); go('#/album'); }
     else if (t === bubble) {
-      const lines = data.meta.pet_lines || [];
+      const lines = [...rememberedLines(), ...(data.meta.pet_lines || [])];
       const pick = lines[petIdx++ % lines.length];
       play('pet');
       burstHearts(bubble, 5);

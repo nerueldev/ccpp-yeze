@@ -153,6 +153,11 @@ def check_presentation(browser, base):
     page.goto(base+"codex")
     page.wait_for_selector(".cx-item")
     before = page.evaluate("localStorage.yeze_save_v1")
+    page.fill(".cx-search input", "입력 연습")
+    expect(page.locator(".cx-item")).to_have_count(11)
+    page.fill(".cx-search input", "출력 연습")
+    expect(page.locator(".cx-item")).to_have_count(35)
+    page.fill(".cx-search input", "")
     page.click('[data-id="7-4"]')
     page.fill(".predict input", "kick=4,punch=5")
     page.press(".predict input", "Enter")
@@ -168,27 +173,32 @@ def check_presentation(browser, base):
     assert before == page.evaluate("localStorage.yeze_save_v1")
     result = page.evaluate("""async () => {
         const {cpp_examples} = await (await fetch("data/codex.json")).json();
-        let count = 0;
+        let count = 0, scenarios = 0;
         for (const sample of cpp_examples) {
             const card = [...document.querySelectorAll('.cx-item')].find(b=>b.dataset.id===sample.id);
             card.click();
             const form = document.querySelector('.predict form');
-            if (!!form !== !!sample.predict_output) throw Error(sample.id);
+            if (!!form !== !!(sample.predict_output || sample.input_cases)) throw Error(sample.id);
             if (!form) continue;
-            count++;
-            const lines = sample.expected_output.split(String.fromCharCode(10)).filter(s=>s.trim());
+            if (sample.predict_output) count++;
+            const lines = sample.input_cases?.map(c=>c.output) || sample.expected_output.split(String.fromCharCode(10)).filter(s=>s.trim());
             if (sample.id === '11-12') lines.pop();
-            for (const line of lines) {
+            for (const [i,line] of lines.entries()) {
+                if (sample.input_cases) {
+                    const code = document.querySelector('.predict-case code');
+                    if (code.textContent !== sample.input_cases[i].stdin) throw Error(sample.id);
+                    scenarios++;
+                }
                 form.querySelector('input').value = line;
                 form.requestSubmit();
                 if (!form.querySelector('input').readOnly) throw Error(sample.id + ' ' + line);
                 document.querySelector('[data-output-next]').click();
             }
         }
-        return count;
+        return [count,scenarios];
     }""")
-    assert result == 35 and before == page.evaluate("localStorage.yeze_save_v1")
-    print("All 35 output exercises, retry, feedback and unchanged saves OK")
+    assert result == [35,22] and before == page.evaluate("localStorage.yeze_save_v1")
+    print("All 35 fixed examples, 22 input cases, retry, feedback and unchanged saves OK")
     print("Portrait blink / voice, reduced motion, album keyboard, study cards OK")
     page.close()
 

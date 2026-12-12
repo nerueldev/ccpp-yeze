@@ -81,6 +81,14 @@ def check(sample, compiler, msvc, run):
             raise ValueError(result.stdout.decode("mbcs" if os.name == "nt" else "utf8", errors="replace")[:700])
         if not run:
             return
+        for case in sample.get("input_cases", []):
+            proc = subprocess.run([program], cwd=tmp, input=(case["stdin"] + "\n").encode(),
+                                  capture_output=True, timeout=10, check=True)
+            # Redirected keyboard input does not echo. Strip prompts on the first line.
+            line = proc.stdout.decode("utf8").splitlines()[0]
+            output = line.rsplit("지수:" if key == "Prac11-8" else ">>", 1)[-1]
+            if normalize(output) != normalize(case["output"]):
+                raise ValueError(f"input {case['stdin']!r}: {output!r} != {case['output']!r}")
         for stdin, expected in cases(sample):
             result = subprocess.run([program], cwd=tmp, input=(stdin+"\n").encode() if stdin else b"", capture_output=True, timeout=10, check=True)
             actual = result.stdout.decode("utf8")

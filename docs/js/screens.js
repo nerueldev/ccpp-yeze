@@ -1,12 +1,12 @@
 // Study screens: practice (simulators + chapter quizzes), boss battle,
 // wrong-answer note and code codex. Same rules as the Godot build.
-import { mountPrediction } from './prediction.js?v=b74dfaf229';
-import { data, route, face, resolveExpr, BOSSES, loadBoss, loadCodex, quizzes, EXPRESSIONS } from './data.js?v=b74dfaf229';
-import { state, recordQuiz, recordBossScore, dropWrong, markExprSeen } from './state.js?v=b74dfaf229';
-import { fmt, strip, esc, personalize, codeBlock, codeLine, noteBody } from './text.js?v=b74dfaf229';
-import { play, setBgm } from './sound.js?v=b74dfaf229';
-import { burstHearts, vibrate } from './fx.js?v=b74dfaf229';
-import { buildSim } from './sims.js?v=b74dfaf229';
+import { mountPrediction } from './prediction.js?v=55b6cf1af0';
+import { data, route, face, resolveExpr, BOSSES, loadBoss, loadCodex, quizzes, EXPRESSIONS } from './data.js?v=55b6cf1af0';
+import { state, recordQuiz, recordBossScore, dropWrong, markExprSeen } from './state.js?v=55b6cf1af0';
+import { fmt, strip, esc, personalize, codeBlock, codeLine, noteBody } from './text.js?v=55b6cf1af0';
+import { play, setBgm } from './sound.js?v=55b6cf1af0';
+import { burstHearts, vibrate } from './fx.js?v=55b6cf1af0';
+import { buildSim } from './sims.js?v=55b6cf1af0';
 
 const EXPR = new Set(EXPRESSIONS);
 const pickOf = (a) => a[Math.floor(Math.random() * a.length)];
@@ -547,7 +547,8 @@ export async function openCodex(app, { tab }, nav) {
   const matches = (it) => {
     if (examOnly && cur === 'cpp' && !truthy(it.is_exam_required)) return false;
     if (!query) return true;
-    const hay = [it.id, it.title, it.summary, it.week, it.category, it.chapter_title, it.full_code, it.body_bbcode,
+    const practice = it.input_cases?.length ? '입력 연습' : it.predict_output ? '출력 연습' : '';
+    const hay = [practice, it.id, it.title, it.summary, it.week, it.category, it.chapter_title, it.full_code, it.body_bbcode,
       ...(it.line_explanations || []).map((n) => `${n.code_hint} ${n.explanation}`)].join(' ').toLowerCase();
     return hay.includes(query);
   };
@@ -571,7 +572,7 @@ export async function openCodex(app, { tab }, nav) {
     const items = src.filter(matches);
     app.querySelector('.cx-count').textContent = `${cur === 'cpp' ? 'C++ 통코드' : 'C 핵심 카드'} ${items.length} / ${src.length}개 표시`;
     list.innerHTML = items.length ? items.map((it) => `<button class="cx-item${it.id === selected ? ' on' : ''}" data-id="${esc(it.id)}">
-      <b>${truthy(it.is_exam_required) && cur === 'cpp' ? '<span class="gold">★</span> ' : ''}${esc(it.title)}</b><small>${esc(it.week || '')} · ${esc(it.category || '')}</small></button>`).join('')
+      <b>${truthy(it.is_exam_required) && cur === 'cpp' ? '<span class="gold">★</span> ' : ''}${esc(it.title)}</b><small>${it.input_cases?.length ? '<strong class="mint">입력 연습</strong> · ' : it.predict_output ? '<strong>출력 연습</strong> · ' : ''}${esc(it.week || '')} · ${esc(it.category || '')}</small></button>`).join('')
       : '<p class="muted cx-empty">검색 결과가 없어요.<br>다른 키워드로 찾아볼까?</p>';
     const sel = items.find((it) => it.id === selected);
     if (sel) showDetail(sel, false);
@@ -595,7 +596,7 @@ export async function openCodex(app, { tab }, nav) {
     if (cur === 'cpp') {
       h += header_(it, 'purple');
       if (it.full_code?.trim()) h += `<h4 class="sec">전체 코드 (MSVC)</h4><div class="cx-code">${numberedCode(it.full_code)}</div>`;
-      if (it.predict_output) h += '<section class="predict"></section>';
+      if (it.predict_output || it.input_cases?.length) h += '<section class="predict"></section>';
       const notes = it.line_explanations || [];
       if (notes.length) {
         h += '<h4 class="sec pink">줄별 해설 — 카드를 누르면 해당 줄이 강조돼요</h4><div class="lnotes">';
@@ -621,7 +622,7 @@ export async function openCodex(app, { tab }, nav) {
       if (tip) h += `<div class="cx-tip"><img src="${face('wink')}" alt=""><div><b>예제쨩의 한 줄 팁 ♡</b><p>${esc(tip)}</p></div></div>`;
     }
     detail.innerHTML = h + '</div>';
-    if (cur === 'cpp' && it.predict_output) mountPrediction(detail.querySelector('.predict'), it);
+    if (cur === 'cpp' && (it.predict_output || it.input_cases?.length)) mountPrediction(detail.querySelector('.predict'), it);
     if (scrollTop) { detail.scrollTop = 0; window.scrollTo(0, 0); }
   }
 

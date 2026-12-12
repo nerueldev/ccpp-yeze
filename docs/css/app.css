@@ -1188,3 +1188,16 @@ button.cgimg { width: 100%; }
   .predict-head b { font-size:15px; }
   .predict-head small { font-size:11px; }
 }
+
+.predict-case { display:grid; gap:6px; margin-top:12px; padding:12px; border-radius:10px; background:#110f1c; }
+.predict-case small { color:var(--mint); }
+.predict-case code { font:16px var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; }
+.predict-case span { color:#d4c6ef; line-height:1.5; font-size:13px; word-break:keep-all; }
+.bond-options { display:grid; gap:8px; }
+.bond-options button { min-height:46px; padding:12px 14px; text-align:left; font-size:15px; line-height:1.4; word-break:keep-all; border-radius:12px; border:1px solid #c9a6ff55; background:linear-gradient(110deg,#332447,#241c35); }
+.bond-options button:hover,.bond-options button:focus-visible { background:#513871; }
+.bond-options small { display:block; color:var(--pink); }
+@media (max-height:430px) and (min-width:560px) {
+  .bond-options { grid-template-columns:1fr 1fr; }
+  .bond-options button { padding:8px; font-size:14px; }
+}

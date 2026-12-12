@@ -12,7 +12,7 @@ import { openExam } from './exam.js';
 import { openDaily, dailyTitle } from './daily.js';
 import { mountBackup } from './backup.js';
 import { openReport, openReview, pendingCount } from './progress.js';
-import { openBond, unlocked, unread } from './bond.js';
+import { openBond, unlocked, unread, rememberedLines } from './bond.js';
 import { openPractice, openBoss, openWrong, openCodex } from './screens.js';
 
 let app = document.getElementById('app');
@@ -216,7 +216,6 @@ function titleScreen() {
 
 // ── Hub ──────────────────────────────────────────────────────
 let selected = null;
-let petIdx = 0;
 
 function defaultRoute() {
   const last = state.last_route_id;
@@ -338,7 +337,9 @@ function hubScreen() {
   updateCount();
   const timer = setInterval(updateCount, 60000);
   const bond = app.querySelector('[data-bond]');
-  function refreshBond() {
+  let petIdx = 0;
+  function refreshBond(event) {
+    if (event?.flag === 'bond_choices') petIdx = 0;
     const count = unread();
     bond.innerHTML = `♡ ${state.affection} <span>${unlocked().at(-1).stage}</span>${count ? '<i></i>' : ''} ›`;
     bond.setAttribute('aria-label', `호감도 ${state.affection}, 예제쨩과의 이야기 ${count}편 읽지 않음`);
@@ -379,7 +380,7 @@ function hubScreen() {
     else if (t.dataset.codex !== undefined) { play('click'); go('#/codex'); }
     else if (t.dataset.album !== undefined) { play('click'); go('#/album'); }
     else if (t === bubble) {
-      const lines = data.meta.pet_lines || [];
+      const lines = [...rememberedLines(), ...(data.meta.pet_lines || [])];
       const pick = lines[petIdx++ % lines.length];
       play('pet');
       burstHearts(bubble, 5);
