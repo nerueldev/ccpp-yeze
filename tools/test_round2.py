@@ -119,6 +119,7 @@ def check_presentation(browser, base):
     page.wait_for_function('voices>0')
     assert page.locator('.blink').evaluate('el=>el.getAnimations().length')==1
     page.emulate_media(reduced_motion='reduce')
+    page.wait_for_function("!document.querySelector('.portrait-ink').getAnimations({subtree:true}).length")
     page.reload()
     page.wait_for_selector('.portrait-ink')
     assert page.evaluate("voices===0 && !document.querySelector('.blink').getAnimations().length")
@@ -139,6 +140,22 @@ def check_presentation(browser, base):
         seen.add(frame.locator("img").get_attribute("src"))
         page.keyboard.press("ArrowRight")
     assert len(seen) == 32
+    page.keyboard.press("Escape")
+    page.emulate_media(reduced_motion='no-preference')
+    page.locator('[data-ex=soft_smile]').click()
+    if not page.locator('.spotlight').is_visible():
+        page.locator('.ep-face').click()
+    page.wait_for_selector('.spot-art .detailed', state='attached')
+    page.click('[data-repeat]')
+    page.wait_for_function("document.querySelector('.spot-art .voice').getAnimations().length")
+    page.emulate_media(reduced_motion='reduce')
+    page.wait_for_function("!document.querySelector('.spot-art svg').getAnimations({subtree:true}).length")
+    page.emulate_media(reduced_motion='no-preference')
+    page.wait_for_timeout(120)
+    assert not page.locator('.spot-art svg').evaluate('e=>e.getAnimations({subtree:true}).length')
+    page.click('[data-repeat]')
+    page.wait_for_function("document.querySelector('.spot-art .voice').getAnimations().length")
+    page.emulate_media(reduced_motion='reduce')
     page.keyboard.press("Escape")
     page.check("[data-seen-only]")
     assert page.locator(".expr-card:visible").count() == page.locator(".expr-card.seen").count()
@@ -203,12 +220,68 @@ def check_presentation(browser, base):
     page.close()
 
 
+def check_mobile(browser, base):
+    page = browser.new_page(viewport={'width':320,'height':568}, is_mobile=True, has_touch=True, reduced_motion='reduce')
+    page.set_default_timeout(5000)
+    page.goto(base)
+    sizes = [(320,568), (360,640), (390,844), (568,320), (667,375)]
+    hit = """els => els.length && els.every(e => {
+        const r = e.getBoundingClientRect();
+        return r.width >= 44 && r.height >= 44 && r.bottom <= innerHeight &&
+            [r.left+4,r.right-4].every(x => e.contains(document.elementFromPoint(x,r.top+r.height/2)));
+    })"""
+    def title():
+        page.wait_for_selector('.logo')
+        for w,h in sizes:
+            page.set_viewport_size({'width':w,'height':h})
+            assert page.locator('.menu button').evaluate_all(hit), (w,h)
+            if h > w:
+                assert page.locator('.logo').bounding_box()['y'] >= h*.30
+    title()
+    for trigger in ('[data-k=sound]', '[data-k=start]'):
+        page.locator(trigger).focus()
+        page.keyboard.press('Enter')
+        page.wait_for_selector('dialog.modal:modal')
+        for _ in range(8):
+            page.keyboard.press('Tab')
+            assert not page.evaluate("!!document.activeElement.closest('.menu')")
+        page.keyboard.press('Escape')
+        expect(page.locator(trigger)).to_be_focused()
+    page.click('[data-k=start]')
+    page.fill('[name=nm]', '가나다라마바사아자차')
+    page.press('[name=nm]', 'Enter')
+    page.wait_for_selector('.h-list')
+    page.locator('[data-bond] span').evaluate("e=>e.textContent='가장 길게 표시하는 단계 이름'")
+    for w,h in sizes:
+        page.set_viewport_size({'width':w,'height':h})
+        assert page.locator('.h-top button').evaluate_all(hit), (w,h)
+        assert page.locator('.study-next button').evaluate_all(hit), (w,h)
+    page.focus('[data-save]')
+    page.keyboard.press('Enter')
+    page.wait_for_selector('dialog.modal:modal')
+    page.keyboard.press('Escape')
+    expect(page.locator('[data-save]')).to_be_focused()
+    page.click('.study-next [data-story]')
+    page.wait_for_selector('.story')
+    page.goto(base)
+    page.wait_for_selector('[data-k=continue]')
+    title()
+    page.click('[data-k=rename]')
+    page.wait_for_selector('dialog.modal:modal')
+    page.goto(base+'hub')
+    page.wait_for_selector('.h-list')
+    expect(page.locator('dialog.modal')).to_have_count(0)
+    page.close()
+    print("Mobile title, hub hit targets, modal isolation and focus OK")
+
+
 if __name__ == '__main__':
     with ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(DOCS))) as server, sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.getenv('YEZE_BROWSER'))
         Thread(target=server.serve_forever,daemon=True).start()
         try:
             base = f'http://127.0.0.1:{server.server_port}/#/'
+            check_mobile(browser, base)
             check(browser, base)
             check_presentation(browser, base)
         finally:

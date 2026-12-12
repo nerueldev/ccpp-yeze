@@ -1,12 +1,12 @@
 // Study screens: practice (simulators + chapter quizzes), boss battle,
 // wrong-answer note and code codex. Same rules as the Godot build.
-import { mountPrediction } from './prediction.js?v=a514ef5526';
-import { data, route, face, resolveExpr, BOSSES, loadBoss, loadCodex, quizzes, EXPRESSIONS } from './data.js?v=a514ef5526';
-import { state, recordQuiz, recordBossScore, dropWrong, markExprSeen } from './state.js?v=a514ef5526';
-import { fmt, strip, esc, personalize, codeBlock, codeLine, noteBody } from './text.js?v=a514ef5526';
-import { play, setBgm } from './sound.js?v=a514ef5526';
-import { burstHearts, vibrate } from './fx.js?v=a514ef5526';
-import { buildSim } from './sims.js?v=a514ef5526';
+import { mountPrediction } from './prediction.js?v=e72cab4313';
+import { data, route, face, resolveExpr, BOSSES, loadBoss, loadCodex, quizzes, EXPRESSIONS } from './data.js?v=e72cab4313';
+import { state, recordQuiz, recordBossScore, dropWrong, markExprSeen } from './state.js?v=e72cab4313';
+import { fmt, strip, esc, personalize, codeBlock, codeLine, noteBody } from './text.js?v=e72cab4313';
+import { play, setBgm } from './sound.js?v=e72cab4313';
+import { burstHearts, vibrate } from './fx.js?v=e72cab4313';
+import { buildSim } from './sims.js?v=e72cab4313';
 
 const EXPR = new Set(EXPRESSIONS);
 const pickOf = (a) => a[Math.floor(Math.random() * a.length)];

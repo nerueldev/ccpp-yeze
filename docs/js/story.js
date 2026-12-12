@@ -1,12 +1,12 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
-import { drawPortrait, speak } from './portrait.js?v=a514ef5526';
-import { data, route, face, resolveExpr, asset } from './data.js?v=a514ef5526';
-import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=a514ef5526';
-import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=a514ef5526';
-import { play, playBlip, setBgm } from './sound.js?v=a514ef5526';
-import { burstHearts, vibrate } from './fx.js?v=a514ef5526';
-import { epilogues } from './epilogues.js?v=a514ef5526';
+import { drawPortrait, speak } from './portrait.js?v=e72cab4313';
+import { data, route, face, resolveExpr, asset } from './data.js?v=e72cab4313';
+import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=e72cab4313';
+import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=e72cab4313';
+import { play, playBlip, setBgm } from './sound.js?v=e72cab4313';
+import { burstHearts, vibrate } from './fx.js?v=e72cab4313';
+import { epilogues } from './epilogues.js?v=e72cab4313';
 
 const PAGE_CHARS = 70;
 const PAGE_CHARS_PORTRAIT = 52;
@@ -456,7 +456,7 @@ export function openStory(root, opts, nav) {
     const times = spans.map((s, i) => {
       time += 1000 / (state.text_speed || 48);
       const at = time;
-      if (!s.closest('code, .c-code') && spans[i + 1]?.textContent === ' ') {
+      if (!s.closest('code, .c-code') && !/^[.!?…]$/.test(spans[i + 1]?.textContent || '')) {
         if (s.textContent === '…') time += 240;
         else if (/[.!?]/.test(s.textContent)) time += 135;
         else if (s.textContent === ',') time += 70;
@@ -503,13 +503,19 @@ export function openStory(root, opts, nav) {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(function tick(now) {
       if (typing) {
-        let blip = false;
+        let blip = false, syllable = false;
         while (typing.shown < typing.spans.length && typing.times[typing.shown] <= now - typing.start) {
           const s = typing.spans[typing.shown++];
           s.classList.add('on');
           if (s.textContent.trim() && ++typing.blips % 3 === 0) blip = true;
+          if (!s.closest('code, .c-code') && /[가-힣a-z0-9]/i.test(s.textContent)) syllable = true;
+          if (/[,.!?…]/.test(s.textContent)) {
+            syllable = false;
+            typing.pauseUntil = now + 110;
+            el.face.querySelector('.voice')?.getAnimations().forEach(a => a.cancel());
+          }
         }
-        if (blip && !document.hidden && el.backlog.hidden && !prefs.open && !still.open && !petTimer && !mqReduce.matches) {
+        if (syllable && now >= (typing.pauseUntil || 0) && !document.hidden && el.backlog.hidden && !prefs.open && !still.open && !petTimer && !mqReduce.matches) {
           speak(el.face);
         }
         if (blip && !document.hidden && el.backlog.hidden && !prefs.open) playBlip(mood);
@@ -530,6 +536,10 @@ export function openStory(root, opts, nav) {
 
   // ── Input ──────────────────────────────────────────────────
   function resetDelay() { if (!typing) autoTimer = performance.now(); }
+  function updateMotion() {
+    if (mqReduce.matches) finishTyping();
+  }
+  mqReduce.addEventListener('change', updateMotion);
   document.addEventListener('visibilitychange', resetDelay);
   el.nscroll.addEventListener('scroll', resetDelay);
   prefs.addEventListener('close', resetDelay);
@@ -698,6 +708,7 @@ export function openStory(root, opts, nav) {
     cancelAnimationFrame(raf);
     clearTimeout(petTimer);
     document.removeEventListener('keydown', onKey);
+    mqReduce.removeEventListener('change', updateMotion);
     document.removeEventListener('visibilitychange', resetDelay);
     window.removeEventListener('resize', onResize);
     offState();

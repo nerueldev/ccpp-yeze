@@ -1,10 +1,10 @@
 // Optional Korean daily story dialog: 6 short self-contained scenes,
 // deterministic recommendation from local time & progress, no save writes.
-import { state } from './state.js?v=a514ef5526';
-import { drawPortrait, speak } from './portrait.js?v=a514ef5526';
-import { face } from './data.js?v=a514ef5526';
-import { personalize } from './text.js?v=a514ef5526';
-import { play } from './sound.js?v=a514ef5526';
+import { state } from './state.js?v=e72cab4313';
+import { drawPortrait, speak } from './portrait.js?v=e72cab4313';
+import { face } from './data.js?v=e72cab4313';
+import { personalize } from './text.js?v=e72cab4313';
+import { play } from './sound.js?v=e72cab4313';
 
 const BOSS_LABELS = {
   c_mid: 'C 중간 보스전',

@@ -1,19 +1,19 @@
-import { drawPortrait, speak } from './portrait.js?v=a514ef5526';
-import { epilogues } from './epilogues.js?v=a514ef5526';
-import { activityStats } from './activity.js?v=a514ef5526';
+import { drawPortrait, speak } from './portrait.js?v=e72cab4313';
+import { epilogues } from './epilogues.js?v=e72cab4313';
+import { activityStats } from './activity.js?v=e72cab4313';
 // App shell: screens (title, hub, story, album), modals, toasts, routing.
-import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=a514ef5526';
-import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=a514ef5526';
-import { esc, strip, personalize } from './text.js?v=a514ef5526';
-import { setBgm, play, playBlip } from './sound.js?v=a514ef5526';
-import { burstHearts, vibrate, screenFlash } from './fx.js?v=a514ef5526';
-import { openStory } from './story.js?v=a514ef5526';
-import { openExam } from './exam.js?v=a514ef5526';
-import { openDaily, dailyTitle } from './daily.js?v=a514ef5526';
-import { mountBackup } from './backup.js?v=a514ef5526';
-import { openReport, openReview, pendingCount } from './progress.js?v=a514ef5526';
-import { openBond, unlocked, unread, rememberedLines } from './bond.js?v=a514ef5526';
-import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=a514ef5526';
+import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=e72cab4313';
+import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=e72cab4313';
+import { esc, strip, personalize } from './text.js?v=e72cab4313';
+import { setBgm, play, playBlip } from './sound.js?v=e72cab4313';
+import { burstHearts, vibrate, screenFlash } from './fx.js?v=e72cab4313';
+import { openStory } from './story.js?v=e72cab4313';
+import { openExam } from './exam.js?v=e72cab4313';
+import { openDaily, dailyTitle } from './daily.js?v=e72cab4313';
+import { mountBackup } from './backup.js?v=e72cab4313';
+import { openReport, openReview, pendingCount } from './progress.js?v=e72cab4313';
+import { openBond, unlocked, unread, rememberedLines } from './bond.js?v=e72cab4313';
+import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=e72cab4313';
 
 let app = document.getElementById('app');
 const BASE = ''; // site root (openbook/, legacy/)
@@ -57,15 +57,30 @@ const nav = {
 };
 
 // ── Modal ────────────────────────────────────────────────────
+let closeSheet = null;
 function modal(html, onMount) {
-  const m = document.createElement('div');
+  closeSheet?.();
+  const opener = document.activeElement;
+  const m = document.createElement('dialog');
   m.className = 'modal';
-  m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;
+  m.innerHTML = `<div class="sheet">${html}</div>`;
+  m.setAttribute('aria-label', m.querySelector('h2')?.textContent || '이름 설정');
   document.body.appendChild(m);
-  requestAnimationFrame(() => m.classList.add('in'));
-  const close = () => { m.classList.remove('in'); setTimeout(() => m.remove(), 220); };
-  m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-close]')) close(); });
+  m.appendChild(toastBox);
+  const close = () => {
+    if (!m.isConnected) return;
+    closeSheet = null;
+    m.close();
+    document.body.appendChild(toastBox);
+    m.remove();
+    if (opener?.isConnected) opener.focus({preventScroll:true});
+  };
+  closeSheet = close;
+  m.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) close(); });
   onMount?.(m, close);
+  m.showModal();
+  requestAnimationFrame(() => m.classList.add('in'));
   return close;
 }
 
@@ -74,7 +89,7 @@ function nameModal(first, then) {
     <div class="caps">${first ? 'NICE TO MEET YOU' : 'RENAME'}</div>
     <div class="nm-head"><img src="${face(first ? 'shy' : 'soft_smile')}" alt=""><p>${first ? '저기… 같이 공부하기 전에 이름 알려줄래? 대사에 이름을 넣어서 불러줄게!' : '새 이름으로 불러줄게. 뭐라고 부를까?'}</p></div>
     <form class="nm-form">
-      <input name="nm" maxlength="10" autocomplete="nickname" enterkeyhint="done" placeholder="이름 (최대 10자)" value="${esc(state.player_name)}">
+      <input aria-label="이름" name="nm" maxlength="10" autocomplete="nickname" enterkeyhint="done" placeholder="이름 (최대 10자)" value="${esc(state.player_name)}">
       <div class="mrow">
         ${first ? '<button type="button" class="btn ghost" data-skip>건너뛰기</button>' : '<button type="button" class="btn ghost" data-close>취소</button>'}
         <button class="btn primary">좋아!</button>
@@ -82,7 +97,7 @@ function nameModal(first, then) {
       <p class="muted small">비워 두면 "코더"라고 부를게요.</p>
     </form>`, (m, close) => {
     const input = m.querySelector('input');
-    setTimeout(() => input.focus(), 250);
+    input.autofocus = true;
     m.querySelector('form').addEventListener('submit', (e) => {
       e.preventDefault();
       setName(input.value);
@@ -273,9 +288,9 @@ function hubScreen() {
   const missed = next.quizzes.filter(q => state.wrong_ids.includes(q.id)).length;
   const greeting = allClear ? '우리 벌써 네 루트를 다 끝냈어! 앨범에 가 볼까? 그때 다른 대답을 했다면 어땠을지도 궁금해 ♡'
     : finished ? `{name}, 다음 이야기는 「${current.meta.title}」이야. 첫 장면부터 같이 볼까?`
-    : missed ? `{name}, 「${next.short}」에서 헷갈렸던 ${missed}문제 기억나? 정답을 가려 뒀어. 같이 다시 풀어 보자 ♡`
-    : last ? `{name}, 다시 왔구나! 「${label}」에서 기다리고 있었어. 우리 이어서 읽을까?`
-    : '{name}, 반가워! 처음이라면 C부터 같이 읽어 보자. 이미 공부한 단원은 퀴즈로 바로 확인할 수 있어 ♡';
+    : missed ? `{name}, 지난번에 헷갈렸던 ${missed}문제 기억나? 정답을 가려 뒀어. 같이 다시 풀어 보자 ♡`
+    : last ? `{name}, 다시 왔구나! 읽던 곳에 책갈피를 꽂아 뒀어 ♡`
+    : '{name}, 반가워! 첫 수업은 C부터 같이 시작해 볼까?';
   app.innerHTML = `
     <div class="h-hero">
       <img src="assets/characters/yeje/yeje_default.jpg" alt="">
@@ -325,7 +340,7 @@ function hubScreen() {
           <button class="tool" data-album><b>추억 앨범</b><small>CG ${state.unlocked_cgs.length} / 4</small></button>
           ${books.map((b) => `<a class="tool" href="${BASE}${esc(b.url)}" target="_blank" rel="noopener"><b>오픈북</b><small>${esc(b.title)}</small></a>`).join('')}
         </div>
-        <p class="foot muted small">Yeze v${esc(document.querySelector('meta[name="yeze-version"]').content)} · 빌드 a514ef5526<br><a href="${BASE}legacy/">이전(Godot) 버전 열기</a></p>
+        <p class="foot muted small">Yeze v${esc(document.querySelector('meta[name="yeze-version"]').content)} · 빌드 e72cab4313<br><a href="${BASE}legacy/">이전(Godot) 버전 열기</a></p>
       </section>
     </div>`;
 
@@ -341,8 +356,8 @@ function hubScreen() {
   function refreshBond(event) {
     if (event?.flag === 'bond_choices') petIdx = 0;
     const count = unread();
-    bond.innerHTML = `♡ ${state.affection} <span>${unlocked().at(-1).stage}</span>${count ? '<i></i>' : ''} ›`;
-    bond.setAttribute('aria-label', `호감도 ${state.affection}, 예제쨩과의 이야기 ${count}편 읽지 않음`);
+    bond.innerHTML = `<strong>♡ ${state.affection}</strong> <span>${unlocked().at(-1).stage}</span>${count ? '<i></i>' : ''} ›`;
+    bond.setAttribute('aria-label', `호감도 ${state.affection}, ${unlocked().at(-1).stage}, 예제쨩과의 이야기 ${count}편 읽지 않음`);
   }
   refreshBond();
   const top = app.querySelector('.h-top');
@@ -598,6 +613,7 @@ function go(hash) {
 
 // Each screen gets a fresh root node, so old listeners never pile up.
 function route_() {
+  closeSheet?.();
   cleanup?.();
   cleanup = null;
   const fresh = app.cloneNode(false);

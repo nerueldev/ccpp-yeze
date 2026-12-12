@@ -1,10 +1,10 @@
-import { activityStats, decodeActivity, goals, titles } from './activity.js?v=a514ef5526';
-import { data, route, quizzes, face, BOSSES } from './data.js?v=a514ef5526';
-import { state, setFlag, recordQuiz, markExprSeen } from './state.js?v=a514ef5526';
-import { reviewQueue } from './review.js?v=a514ef5526';
-import { esc, fmt, codeBlock, noteBody, personalize } from './text.js?v=a514ef5526';
-import { setBgm, play } from './sound.js?v=a514ef5526';
-import { burstHearts } from './fx.js?v=a514ef5526';
+import { activityStats, decodeActivity, goals, titles } from './activity.js?v=e72cab4313';
+import { data, route, quizzes, face, BOSSES } from './data.js?v=e72cab4313';
+import { state, setFlag, recordQuiz, markExprSeen } from './state.js?v=e72cab4313';
+import { reviewQueue } from './review.js?v=e72cab4313';
+import { esc, fmt, codeBlock, noteBody, personalize } from './text.js?v=e72cab4313';
+import { setBgm, play } from './sound.js?v=e72cab4313';
+import { burstHearts } from './fx.js?v=e72cab4313';
 
 const dateLabel = time => new Date(time).toLocaleString('ko-KR', {
   month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
