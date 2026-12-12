@@ -92,8 +92,8 @@
     {
      "id": "chap10_q1",
      "type": "short_answer",
-     "question": "외부에서 cp.set(3,4)를 호출할 수 있는 이유는 무엇인가요?",
-     "code": "class ColorPoint : public Point {};",
+     "question": "main에서 cp.set(3, 4)를 호출할 수 있는 이유는?",
+     "code": "class Point {\npublic:\n    void set(int x, int y);\n};\nclass ColorPoint : public Point {};\nColorPoint cp;",
      "choices": [
       "set이 Point의 public 함수라서",
       "x가 private라서",
@@ -104,12 +104,12 @@
      "answer_text": "set이 Point의 public 함수라서",
      "explanation": "public 상속은 기본 클래스의 공개 함수를 파생 객체에서도 공개해요.",
      "npc_correct": "맞았어! 상속 방식과 원래 함수의 접근 등급을 같이 봐.",
-     "npc_wrong": "다시 한번 볼까? 상속 방식과 원래 함수의 접근 등급을 같이 봐."
+     "npc_wrong": "상속 방식과 원래 함수의 접근 등급을 같이 봐."
     },
     {
      "id": "chap10_q2",
      "type": "ox",
-     "question": "private 상속이면 Derived의 멤버 함수에서도 Base의 protected 함수를 부를 수 없다.",
+     "question": "O/X 확인! private 상속이면 Derived의 멤버 함수에서도 Base의 protected 함수를 부를 수 없다.",
      "code": "class Derived : private Base {};",
      "choices": [
       "O",
@@ -119,7 +119,7 @@
      "answer_text": "X",
      "explanation": "Derived 내부에서는 Base의 보호 함수를 사용할 수 있어요.",
      "npc_correct": "맞았어! 호출 위치가 main인지 Derived 내부인지 표시해.",
-     "npc_wrong": "다시 한번 볼까? 호출 위치가 main인지 Derived 내부인지 표시해."
+     "npc_wrong": "호출 위치가 main인지 Derived 내부인지 표시해."
     },
     {
      "id": "chap10_q3",
@@ -136,12 +136,12 @@
      "answer_text": "Point(x, y)",
      "explanation": "기본 클래스 생성자를 초기화 목록에서 지정해요.",
      "npc_correct": "맞았어! 좌표를 소유한 클래스 이름을 떠올려.",
-     "npc_wrong": "다시 한번 볼까? 좌표를 소유한 클래스 이름을 떠올려."
+     "npc_wrong": "좌표를 소유한 클래스 이름을 떠올려."
     },
     {
      "id": "chap10_q4",
      "type": "short_answer",
-     "question": "비어 있는 선입선출 큐에 두 값을 넣고 하나를 꺼내면 무엇이 출력될까?",
+     "question": "빈 선입선출 큐에서 시작해. dequeue()가 꺼낸 값을 반환하면 출력은?",
      "code": "MyQueue q;\nq.enqueue(4); q.enqueue(7);\ncout << q.dequeue();",
      "choices": [
       "4",
@@ -153,12 +153,12 @@
      "answer_text": "4",
      "explanation": "큐는 먼저 들어온 4를 먼저 꺼내요.",
      "npc_correct": "맞았어! 줄 맨 앞에 선 숫자를 골라 봐.",
-     "npc_wrong": "다시 한번 볼까? 줄 맨 앞에 선 숫자를 골라 봐."
+     "npc_wrong": "줄 맨 앞에 선 숫자를 골라 봐."
     },
     {
      "id": "chap10_q5",
      "type": "fill_blank",
-     "question": "들어 있는 원소 수를 확인할 함수를 채우세요.",
+     "question": "이 큐는 capacity()로 최대 용량을, length()로 현재 원소 수를 알려 줘. 큐를 비우는 조건을 완성해 봐.",
      "code": "while (q.____() != 0) q.dequeue();",
      "choices": [
       "capacity",
@@ -170,7 +170,7 @@
      "answer_text": "length",
      "explanation": "원소를 제거하면 length가 줄고 capacity는 유지돼요.",
      "npc_correct": "맞았어! 다 꺼냈을 때 0이 되는 값을 찾아.",
-     "npc_wrong": "다시 한번 볼까? 다 꺼냈을 때 0이 되는 값을 찾아."
+     "npc_wrong": "다 꺼냈을 때 0이 되는 값을 찾아."
     },
     {
      "id": "chap10_q6",
@@ -185,7 +185,7 @@
      "answer_text": "O",
      "explanation": "성공한 호출 한 번에 availableToner--가 한 번 실행돼요.",
      "npc_correct": "맞았어! 토너를 줄이는 줄이 반복되는지 확인해.",
-     "npc_wrong": "다시 한번 볼까? 토너를 줄이는 줄이 반복되는지 확인해."
+     "npc_wrong": "토너를 줄이는 줄이 반복되는지 확인해."
     }
    ],
    "vn_nodes": [
@@ -233,9 +233,9 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "바로 확인해 보자! 외부에서 cp.set(3,4)를 호출할 수 있는 이유는 무엇인가요?",
+     "prompt": "main에서 cp.set(3, 4)를 호출할 수 있는 이유는?",
      "quiz_id": "chap10_q1",
-     "code": "class ColorPoint : public Point {};",
+     "code": "class Point {\npublic:\n    void set(int x, int y);\n};\nclass ColorPoint : public Point {};\nColorPoint cp;",
      "choices": [
       "set이 Point의 public 함수라서",
       "x가 private라서",
@@ -245,7 +245,7 @@
      "answer_index": 0,
      "explanation": "public 상속은 기본 클래스의 공개 함수를 파생 객체에서도 공개해요.",
      "react_correct": "맞았어! 상속 방식과 원래 함수의 접근 등급을 같이 봐.",
-     "react_wrong": "다시 한번 볼까? 상속 방식과 원래 함수의 접근 등급을 같이 봐.",
+     "react_wrong": "상속 방식과 원래 함수의 접근 등급을 같이 봐.",
      "expr": "thinking",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -264,7 +264,7 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "private 상속이면 Derived의 멤버 함수에서도 Base의 protected 함수를 부를 수 없다.",
+     "prompt": "O/X 확인! private 상속이면 Derived의 멤버 함수에서도 Base의 protected 함수를 부를 수 없다.",
      "quiz_id": "chap10_q2",
      "code": "class Derived : private Base {};",
      "choices": [
@@ -274,7 +274,7 @@
      "answer_index": 1,
      "explanation": "Derived 내부에서는 Base의 보호 함수를 사용할 수 있어요.",
      "react_correct": "맞았어! 호출 위치가 main인지 Derived 내부인지 표시해.",
-     "react_wrong": "다시 한번 볼까? 호출 위치가 main인지 Derived 내부인지 표시해.",
+     "react_wrong": "호출 위치가 main인지 Derived 내부인지 표시해.",
      "expr": "mischief",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -358,7 +358,7 @@
     {
      "id": "chap11_q1",
      "type": "short_answer",
-     "question": "9-1에서 base->f()와 base->g()는 순서대로 어느 구현을 호출합니까?",
+     "question": "Derived가 두 함수를 모두 다시 정의했어. 아래 두 호출은 차례로 어느 클래스의 함수를 쓸까?",
      "code": "Derived d;\nBase* base = &d;\nbase->f(); // Base::f는 비가상\nbase->g(); // Base::g는 가상",
      "choices": [
       "Base::f, Derived::g",
@@ -370,7 +370,7 @@
      "answer_text": "Base::f, Derived::g",
      "explanation": "비가상 f는 포인터의 선언 타입 Base를 따릅니다. 가상 g는 실제 객체 Derived의 구현을 실행합니다.",
      "npc_correct": "맞아! f와 g의 호출 기준을 잘 나눴어.",
-     "npc_wrong": "Base 선언에서 virtual이 어느 함수에 붙었는지 봐 봐."
+     "npc_wrong": "두 함수 중 Base에서 virtual로 선언한 쪽을 찾아봐."
     },
     {
      "id": "chap11_q2",
@@ -407,8 +407,8 @@
     {
      "id": "chap11_q4",
      "type": "short_answer",
-     "question": "달러당 1,400원일 때 WonToDollar가 반환하는 2만 원의 환산값은 무엇입니까?",
-     "code": "WonToDollar w2d(\"원\", \"달러\", 1400);",
+     "question": "원화 금액을 환율로 나누는 run()에 20000을 입력했어. 환산 결과는?",
+     "code": "WonToDollar w2d(\"원\", \"달러\", 1400);\nw2d.run();  // 입력: 20000",
      "choices": [
       "약 14.2857달러",
       "28,000,000달러",
@@ -458,7 +458,7 @@
     {
      "id": "chap11_q7",
      "type": "short_answer",
-     "question": "다음 코드에서 성공한 pop 뒤 n과 s.size()는 각각 얼마입니까?",
+     "question": "용량이 2인 빈 스택이야. 꽉 차면 push는 아무것도 넣지 않고 false를 반환해. pop 직후 n과 s.size()는?",
      "code": "IntStack s(2);\ns.push(4);\ns.push(8);\ns.push(9);\nint n;\ns.pop(n);",
      "choices": [
       "n = 8, size = 1",
@@ -518,7 +518,7 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "바로 확인해 보자! 9-1에서 base->f()와 base->g()는 순서대로 어느 구현을 호출합니까?",
+     "prompt": "Derived가 두 함수를 모두 다시 정의했어. 아래 두 호출은 차례로 어느 클래스의 함수를 쓸까?",
      "quiz_id": "chap11_q1",
      "code": "Derived d;\nBase* base = &d;\nbase->f(); // Base::f는 비가상\nbase->g(); // Base::g는 가상",
      "choices": [
@@ -530,7 +530,7 @@
      "answer_index": 0,
      "explanation": "비가상 f는 포인터의 선언 타입 Base를 따릅니다. 가상 g는 실제 객체 Derived의 구현을 실행합니다.",
      "react_correct": "맞아! f와 g의 호출 기준을 잘 나눴어.",
-     "react_wrong": "Base 선언에서 virtual이 어느 함수에 붙었는지 봐 봐.",
+     "react_wrong": "두 함수 중 Base에서 virtual로 선언한 쪽을 찾아봐.",
      "expr": "thinking",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -648,8 +648,8 @@
     {
      "id": "chap12_q1",
      "type": "short_answer",
-     "question": "myswap 호출 시 T는 어떤 타입으로 구체화됩니까?",
-     "code": "Circle donut(5), pizza(20);\nmyswap(donut, pizza);",
+     "question": "두 객체를 교환할 때 T는 어떤 타입으로 정해질까?",
+     "code": "template<class T> void myswap(T& a, T& b);\nint main() {\n    Circle donut(5), pizza(20);\n    myswap(donut, pizza);\n}",
      "choices": [
       "Circle",
       "int",
@@ -660,7 +660,7 @@
      "answer_text": "Circle",
      "explanation": "두 인자가 Circle 객체이므로 `myswap(T&, T&)`의 T는 Circle입니다.",
      "npc_correct": "맞아! 반지름 타입 대신 넘긴 객체 타입을 읽었네.",
-     "npc_wrong": "myswap에 실제로 넘기는 두 변수의 선언을 봐 봐."
+     "npc_wrong": "myswap에 넘긴 두 변수는 어떤 타입으로 선언했지?"
     },
     {
      "id": "chap12_q2",
@@ -806,9 +806,9 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "바로 확인해 보자! myswap 호출 시 T는 어떤 타입으로 구체화됩니까?",
+     "prompt": "두 객체를 교환할 때 T는 어떤 타입으로 정해질까?",
      "quiz_id": "chap12_q1",
-     "code": "Circle donut(5), pizza(20);\nmyswap(donut, pizza);",
+     "code": "template<class T> void myswap(T& a, T& b);\nint main() {\n    Circle donut(5), pizza(20);\n    myswap(donut, pizza);\n}",
      "choices": [
       "Circle",
       "int",
@@ -818,7 +818,7 @@
      "answer_index": 0,
      "explanation": "두 인자가 Circle 객체이므로 `myswap(T&, T&)`의 T는 Circle입니다.",
      "react_correct": "맞아! 반지름 타입 대신 넘긴 객체 타입을 읽었네.",
-     "react_wrong": "myswap에 실제로 넘기는 두 변수의 선언을 봐 봐.",
+     "react_wrong": "myswap에 넘긴 두 변수는 어떤 타입으로 선언했지?",
      "expr": "thinking",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -938,7 +938,7 @@
     {
      "id": "chap13_q1",
      "type": "short_answer",
-     "question": "Point 클래스 객체를 cout << p << endl; 처럼 연속 출력하려면 사용자 정의 << 연산자 함수의 리턴 타입은?",
+     "question": "cout << p << endl처럼 이어서 출력하려면 빈칸에 어떤 반환형이 필요할까?",
      "code": "friend ______ operator << (ostream& stream, Point a);",
      "choices": [
       "ostream&",
@@ -950,7 +950,7 @@
      "answer_text": "ostream&",
      "explanation": "출력 스트림 참조를 리턴해야 (cout << p)의 결과에 다시 << endl을 적용할 수 있다.",
      "npc_correct": "정답! ostream& 리턴이 연속 출력의 비밀이야~",
-     "npc_wrong": "앗, 아깝다! cout은 ostream 타입이었지? 그걸 참조로 돌려줘야 해."
+     "npc_wrong": "첫 출력의 결과가 다음 <<의 왼쪽에 와야 해."
     },
     {
      "id": "chap13_q2",
@@ -967,7 +967,7 @@
      "answer_text": "Point&",
      "explanation": "입력받은 값을 원래 객체에 저장해야 하므로 참조(Point&)로 받는다. 값(Point)으로 받으면 복사본에만 저장된다.",
      "npc_correct": "완벽해! 입력은 참조로 받아야 원본이 바뀌지~",
-     "npc_wrong": "음... 값으로 받으면 복사본만 바뀌잖아. 원본을 바꾸려면 & 가 필요해!"
+     "npc_wrong": "함수 안에서 읽은 좌표가 밖에서도 남아야 해."
     },
     {
      "id": "chap13_q3",
@@ -982,7 +982,7 @@
      "answer_text": "X",
      "explanation": "cout << fivestar;처럼 함수 이름을 넘기면 스트림이 인수로 전달돼요. fivestar()는 필요한 ostream& 인수가 빠져 컴파일되지 않아요.",
      "npc_correct": "맞아, X! endl() 이라고 안 쓰는 거랑 똑같아~",
-     "npc_wrong": "헉, 함정에 걸렸네! endl도 괄호 없이 쓰잖아? 조작자는 이름만!"
+     "npc_wrong": "평소 endl을 스트림에 넘길 때 괄호를 붙였나?"
     },
     {
      "id": "chap13_q4",
@@ -999,7 +999,7 @@
      "answer_text": "EOF",
      "explanation": "파일 끝에서 get()은 EOF(음수 매크로 상수, 보통 -1)를 리턴한다. char로 받으면 0xFF와 구분이 안 되므로 int로 선언한다.",
      "npc_correct": "딩동댕! EOF = End Of File, 음수 상수(보통 -1)야.",
-     "npc_wrong": "흠, 문자열 끝('\\0')이랑 파일 끝은 달라! 파일 끝은 EOF야."
+     "npc_wrong": "문자열의 끝과 파일 읽기 실패를 구별해 볼까?"
     },
     {
      "id": "chap13_q5",
@@ -1016,7 +1016,7 @@
      "answer_text": "getline(fin, line)",
      "explanation": "string에 라인 단위로 읽을 때는 전역 함수 getline(istream&, string&)를 쓴다(cin과 ifstream 모두 가능). fin >> line은 공백 단위로 끊긴다.",
      "npc_correct": "최고야! 라인 단위 읽기 핵심을 정확히 알고 있네~",
-     "npc_wrong": "아쉽다~ string은 전역 함수 getline(fin, line)이야. fin.getline은 char 배열용!"
+     "npc_wrong": "담을 곳이 char 배열인지 string인지 먼저 봐."
     },
     {
      "id": "chap13_q6",
@@ -1030,8 +1030,8 @@
      "answer_index": 0,
      "answer_text": "O",
      "explanation": "ios::binary가 없으면 텍스트 모드예요. Windows의 일반적인 텍스트 모드에서는 '\\r\\n'을 '\\n' 하나로 읽어요.",
-     "npc_correct": "정답! 그래서 12-3에서 219가 아니라 206이 나온 거야~",
-     "npc_wrong": "아니야~ binary를 따로 써야 바이너리 모드야. 기본은 텍스트!"
+     "npc_correct": "기본은 텍스트 모드야. 줄바꿈 변환은 환경에 따라 달라.",
+     "npc_wrong": "줄바꿈 변환을 막으려면 모드를 따로 지정했지?"
     },
     {
      "id": "chap13_q7",
@@ -1048,7 +1048,7 @@
      "answer_text": "ios::out | ios::app",
      "explanation": "ios::app(append)은 파일 끝에 덧붙여 쓰는 모드이고, ios::trunc는 기존 내용을 지우고 새로 쓴다. 여러 모드는 | 로 조합한다.",
      "npc_correct": "굿! app = append = 덧붙이기. 파일 복사 예제에서도 썼지~",
-     "npc_wrong": "어라? 덧붙이기는 append, 즉 ios::app이야. 쓰기니까 ios::out도 함께!"
+     "npc_wrong": "기존 내용을 지우지 않고 맨 뒤에 쓰는 모드를 찾아봐."
     }
    ],
    "vn_nodes": [
@@ -1096,7 +1096,7 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "바로 확인해 보자! Point 클래스 객체를 cout << p << endl; 처럼 연속 출력하려면 사용자 정의 << 연산자 함수의 리턴 타입은?",
+     "prompt": "cout << p << endl처럼 이어서 출력하려면 빈칸에 어떤 반환형이 필요할까?",
      "quiz_id": "chap13_q1",
      "code": "friend ______ operator << (ostream& stream, Point a);",
      "choices": [
@@ -1108,7 +1108,7 @@
      "answer_index": 0,
      "explanation": "출력 스트림 참조를 리턴해야 (cout << p)의 결과에 다시 << endl을 적용할 수 있다.",
      "react_correct": "정답! ostream& 리턴이 연속 출력의 비밀이야~",
-     "react_wrong": "앗, 아깝다! cout은 ostream 타입이었지? 그걸 참조로 돌려줘야 해.",
+     "react_wrong": "첫 출력의 결과가 다음 <<의 왼쪽에 와야 해.",
      "expr": "thinking",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -1139,7 +1139,7 @@
      "answer_index": 0,
      "explanation": "입력받은 값을 원래 객체에 저장해야 하므로 참조(Point&)로 받는다. 값(Point)으로 받으면 복사본에만 저장된다.",
      "react_correct": "완벽해! 입력은 참조로 받아야 원본이 바뀌지~",
-     "react_wrong": "음... 값으로 받으면 복사본만 바뀌잖아. 원본을 바꾸려면 & 가 필요해!",
+     "react_wrong": "함수 안에서 읽은 좌표가 밖에서도 남아야 해.",
      "expr": "mischief",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -1226,7 +1226,7 @@
     {
      "id": "chap14_q1",
      "type": "short_answer",
-     "question": "try 블록 안에서 예외가 발생했음을 알리는 키워드는?",
+     "question": "try 블록에서 예외를 직접 던질 때 쓰는 키워드는?",
      "code": "",
      "choices": [
       "throw",
@@ -1236,9 +1236,9 @@
      ],
      "answer_index": 0,
      "answer_text": "throw",
-     "explanation": "throw 예외값; 으로 예외를 던지면 실행이 즉시 해당 타입의 catch 블록으로 점프한다.",
+     "explanation": "throw로 예외를 던지면 그 예외를 처리할 수 있는 가장 가까운 catch를 찾아. 일치하는 처리기가 없으면 std::terminate()가 호출돼.",
      "npc_correct": "정답! 던진다 = throw, 받는다 = catch~",
-     "npc_wrong": "아쉬워! 받는 쪽이 catch고, 알리는(던지는) 쪽은 throw야."
+     "npc_wrong": "예외를 알리는 곳과 받아서 처리하는 곳을 나눠 봐."
     },
     {
      "id": "chap14_q2",
@@ -1255,7 +1255,7 @@
      "answer_text": "const char*",
      "explanation": "문자열 리터럴은 원래 const char[N] 배열이지만 throw 시 포인터(const char*)로 변환되므로 catch(const char* s)로 받는다.",
      "npc_correct": "완벽! const 붙인 거 아주 칭찬해~",
-     "npc_wrong": "흠, 문자열 리터럴을 throw하면 const char*로 전달돼. 강의 슬라이드에서도 const char*로 받았지?"
+     "npc_wrong": "문자열 리터럴이 가리키는 문자를 바꿀 수 있을까?"
     },
     {
      "id": "chap14_q3",
@@ -1272,7 +1272,7 @@
      "answer_text": "예외 발생!! -3으로 나눌 수 없음",
      "explanation": "n <= 0 이므로 throw n; → catch(int x)에서 x=-3을 출력하고 continue로 평균 출력은 건너뛴다.",
      "npc_correct": "딱 맞췄어! 조건이 n <= 0 이라 음수도 예외야~",
-     "npc_wrong": "앗, 조건을 다시 봐! n == 0 이 아니라 n <= 0 이야. -3도 예외로 던져져."
+     "npc_wrong": "조건에 등호만 있는지 부등호도 있는지 살펴봐."
     },
     {
      "id": "chap14_q4",
@@ -1285,9 +1285,9 @@
      ],
      "answer_index": 0,
      "answer_text": "O",
-     "explanation": "함수가 직접 try 블록 안에 있지 않더라도 호출한 쪽(caller)의 try-catch가 받아 줄 수 있다. 반대로 어디에도 일치하는 catch가 없으면 std::terminate()(기본적으로 abort())가 호출되어 강제 종료된다.",
-     "npc_correct": "맞아! 받아줄 사람 없이 던지면 프로그램이 쓰러져~",
-     "npc_wrong": "아니야~ 예외는 받아줄 catch가 꼭 있어야 해. 없으면 abort()로 강제 종료!"
+     "explanation": "호출 스택 어디에도 일치하는 catch가 없으면 std::terminate()가 호출돼. 현재 함수에 catch가 없어도 호출한 쪽에서 잡으면 계속 실행할 수 있어.",
+     "npc_correct": "끝까지 처리기를 못 찾으면 std::terminate()가 호출돼.",
+     "npc_wrong": "호출한 쪽까지 모두 찾아도 처리기가 없다면 어떻게 될까?"
     },
     {
      "id": "chap14_q5",
@@ -1304,7 +1304,7 @@
      "answer_text": "MyException",
      "explanation": "사용자가 만든 기본 예외 클래스 MyException을 public 상속한다. 초기화 리스트의 MyException(...)과 이름이 같아야 한다.",
      "npc_correct": "굿! 부모 생성자 이름이랑 똑같이 맞췄네~",
-     "npc_wrong": "힌트: 바로 아래 초기화 리스트에서 누구 생성자를 부르고 있지?"
+     "npc_wrong": "초기화 목록에서 부르는 기본 클래스 생성자를 찾아봐."
     },
     {
      "id": "chap14_q6",
@@ -1321,7 +1321,7 @@
      "answer_text": "extern \"C\"",
      "explanation": "C++은 이름 규칙(name mangling)으로 매개변수 타입 정보까지 이름에 붙이고, C는 플랫폼/ABI 규칙(예: MSVC x86의 _f 등)에 따라 단순한 심볼 이름을 만든다. extern \"C\"는 C 링크 규칙을 적용해 링크가 성공하게 한다.",
      "npc_correct": "정답! 이름 규칙 맞춰 주는 extern \"C\"~",
-     "npc_wrong": "앗! 링크 오류의 원인은 이름 규칙 차이야. C 방식으로 맞추는 키워드는 extern \"C\"!"
+     "npc_wrong": "같은 함수 이름을 두 언어가 어떻게 연결할지 생각해 봐."
     },
     {
      "id": "chap14_q7",
@@ -1336,7 +1336,7 @@
      "answer_text": "O",
      "explanation": "join()은 스레드 종료를 기다린다. join()이나 detach() 없이 joinable 상태의 thread 객체가 소멸되면 std::terminate()로 프로그램이 비정상 종료된다.",
      "npc_correct": "맞았어! join = 끝날 때까지 기다려 주기~",
-     "npc_wrong": "어라? join은 '합류'라는 뜻이야. 스레드가 끝날 때까지 기다려 줘!"
+     "npc_wrong": "호출한 쪽이 다음 줄로 넘어가는 시점을 짚어 봐."
     }
    ],
    "vn_nodes": [
@@ -1374,7 +1374,7 @@
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "text": "지정 예제은 예외 처리 [b][color=#f8fafc]전[/color][/b] 코드야. 음수 지수가 들어오면 for문이 0번 돌아서 2의 -3승을 1이라고 잘못 계산해.",
+     "text": "잠깐, [color=#34d399]2의 -3승[/color]이 1이라고? 음수 지수를 넣으면 이 반복문은 한 번도 돌지 않아. 처음 넣은 1이 그대로 나온 거야.",
      "card_title": "2. getExp() 오류 처리 방식의 발전",
      "card_body": "예상 출력:\n2의 3승은 8입니다.\n2의 -3승은 1입니다.",
      "code": "#include <iostream>\nusing namespace std;\n\nint getExp(int base, int exp) { // base의 exp 지수승을 계산하여 리턴\n    int value = 1;\n    for (int n = 0; n < exp; n++)\n        value = value * base; // base를 exp번 곱하여 지수 값 계산\n    return value;\n}\n\nint main() {\n    int v = getExp(2, 3); // 2의 3승 = 8\n    cout << \"2의 3승은 \" << v << \"입니다.\" << endl;\n    int e = getExp(2, -3); // 2의 -3승은?\n    cout << \"2의 -3승은 \" << e << \"입니다.\" << endl;\n}\n",
@@ -1384,7 +1384,7 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "바로 확인해 보자! try 블록 안에서 예외가 발생했음을 알리는 키워드는?",
+     "prompt": "try 블록에서 예외를 직접 던질 때 쓰는 키워드는?",
      "quiz_id": "chap14_q1",
      "code": "",
      "choices": [
@@ -1394,9 +1394,9 @@
       "return"
      ],
      "answer_index": 0,
-     "explanation": "throw 예외값; 으로 예외를 던지면 실행이 즉시 해당 타입의 catch 블록으로 점프한다.",
+     "explanation": "throw로 예외를 던지면 그 예외를 처리할 수 있는 가장 가까운 catch를 찾아. 일치하는 처리기가 없으면 std::terminate()가 호출돼.",
      "react_correct": "정답! 던진다 = throw, 받는다 = catch~",
-     "react_wrong": "아쉬워! 받는 쪽이 catch고, 알리는(던지는) 쪽은 throw야.",
+     "react_wrong": "예외를 알리는 곳과 받아서 처리하는 곳을 나눠 봐.",
      "expr": "thinking",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -1427,7 +1427,7 @@
      "answer_index": 0,
      "explanation": "문자열 리터럴은 원래 const char[N] 배열이지만 throw 시 포인터(const char*)로 변환되므로 catch(const char* s)로 받는다.",
      "react_correct": "완벽! const 붙인 거 아주 칭찬해~",
-     "react_wrong": "흠, 문자열 리터럴을 throw하면 const char*로 전달돼. 강의 슬라이드에서도 const char*로 받았지?",
+     "react_wrong": "문자열 리터럴이 가리키는 문자를 바꿀 수 있을까?",
      "expr": "mischief",
      "expr_correct": "excited",
      "expr_wrong": "teary"

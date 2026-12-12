@@ -1,12 +1,12 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
-import { drawPortrait, speak } from './portrait.js?v=d589295ae4';
-import { data, route, face, resolveExpr, asset } from './data.js?v=d589295ae4';
-import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=d589295ae4';
-import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=d589295ae4';
-import { play, playBlip, setBgm } from './sound.js?v=d589295ae4';
-import { burstHearts, vibrate } from './fx.js?v=d589295ae4';
-import { epilogues } from './epilogues.js?v=d589295ae4';
+import { drawPortrait, speak } from './portrait.js?v=53e02a0fa4';
+import { data, route, face, resolveExpr, asset } from './data.js?v=53e02a0fa4';
+import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=53e02a0fa4';
+import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=53e02a0fa4';
+import { play, playBlip, setBgm } from './sound.js?v=53e02a0fa4';
+import { burstHearts, vibrate } from './fx.js?v=53e02a0fa4';
+import { epilogues } from './epilogues.js?v=53e02a0fa4';
 
 // Save slots store a scene and page number. Keep sentence boundaries stable
 // across rotation, reload and changing the player's displayed name.
@@ -72,6 +72,7 @@ export function openStory(root, opts, nav) {
       <article class="note">
         <div class="nbar">
           <span class="caps">NOTE</span><span class="sp"></span>
+          <button class="tbtn n-choices">보기로 이동 ↓</button>
           <button class="tbtn n-big">크게 보기</button>
           <button class="tbtn dim n-close">접기 ›</button>
         </div>
@@ -363,15 +364,15 @@ export function openStory(root, opts, nav) {
     const code = String(node.code || '').trim();
     const exp = String(node.explanation || '');
     setNote(ok ? '정답!  해설 한 줄 정리' : '아깝다!  오답노트에 저장했어',
-      (code ? codeBlock(code) : '') + (exp.trim() ? noteBody(exp) : '') +
+      (exp.trim() ? noteBody(exp) : '') + (code ? codeBlock(code) : '') +
       (ok ? '' : '<p class="nfoot">틀려도 호감도는 깎이지 않아요.</p>'));
     noteHas = true;
     noteHidden = false;
     updateNote();
     updateNext();
     if (!btn.isConnected) return;
-    // keep the explanation in view on a short phone
-    requestAnimationFrame(() => el.note.scrollIntoView({ block: 'nearest', behavior: mqReduce.matches ? 'auto' : 'smooth' }));
+    // The note can be taller than the viewport on a phone. Reveal the explanation first.
+    el.stage.scrollTop = 0;
   }
 
   function updateNext() {
@@ -628,6 +629,12 @@ export function openStory(root, opts, nav) {
   });
   el.noteBtn.addEventListener('click', () => { play('click'); noteHidden = !noteHidden; updateNote(); });
   $('.n-close').addEventListener('click', () => { play('click'); noteHidden = true; updateNote(); });
+  $('.n-choices').addEventListener('click', () => {
+    const first = el.choices.querySelector('button');
+    if (!first) return;
+    first.focus({preventScroll:true});
+    el.choices.scrollIntoView({block:'start'});
+  });
   el.nBig.addEventListener('click', () => { play('click'); noteBig = !noteBig; updateNote(); });
   const practice = (tab) => () => { play('click'); nav.go(`#/practice/${rid}/${chapters[chapterIdx]?.id || ''}/${tab}`); };
   $('.q-sim').addEventListener('click', practice('sim'));

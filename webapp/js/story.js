@@ -72,6 +72,7 @@ export function openStory(root, opts, nav) {
       <article class="note">
         <div class="nbar">
           <span class="caps">NOTE</span><span class="sp"></span>
+          <button class="tbtn n-choices">보기로 이동 ↓</button>
           <button class="tbtn n-big">크게 보기</button>
           <button class="tbtn dim n-close">접기 ›</button>
         </div>
@@ -363,15 +364,15 @@ export function openStory(root, opts, nav) {
     const code = String(node.code || '').trim();
     const exp = String(node.explanation || '');
     setNote(ok ? '정답!  해설 한 줄 정리' : '아깝다!  오답노트에 저장했어',
-      (code ? codeBlock(code) : '') + (exp.trim() ? noteBody(exp) : '') +
+      (exp.trim() ? noteBody(exp) : '') + (code ? codeBlock(code) : '') +
       (ok ? '' : '<p class="nfoot">틀려도 호감도는 깎이지 않아요.</p>'));
     noteHas = true;
     noteHidden = false;
     updateNote();
     updateNext();
     if (!btn.isConnected) return;
-    // keep the explanation in view on a short phone
-    requestAnimationFrame(() => el.note.scrollIntoView({ block: 'nearest', behavior: mqReduce.matches ? 'auto' : 'smooth' }));
+    // The note can be taller than the viewport on a phone. Reveal the explanation first.
+    el.stage.scrollTop = 0;
   }
 
   function updateNext() {
@@ -628,6 +629,12 @@ export function openStory(root, opts, nav) {
   });
   el.noteBtn.addEventListener('click', () => { play('click'); noteHidden = !noteHidden; updateNote(); });
   $('.n-close').addEventListener('click', () => { play('click'); noteHidden = true; updateNote(); });
+  $('.n-choices').addEventListener('click', () => {
+    const first = el.choices.querySelector('button');
+    if (!first) return;
+    first.focus({preventScroll:true});
+    el.choices.scrollIntoView({block:'start'});
+  });
   el.nBig.addEventListener('click', () => { play('click'); noteBig = !noteBig; updateNote(); });
   const practice = (tab) => () => { play('click'); nav.go(`#/practice/${rid}/${chapters[chapterIdx]?.id || ''}/${tab}`); };
   $('.q-sim').addEventListener('click', practice('sim'));

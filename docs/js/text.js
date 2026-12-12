@@ -1,6 +1,6 @@
 // Text helpers: the data's [b]/[color]/[code] markup → HTML, Korean josa,
 // VN pagination, structured notes and C/C++ highlighting.
-import { state } from './state.js?v=d589295ae4';
+import { state } from './state.js?v=53e02a0fa4';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

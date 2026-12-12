@@ -1,19 +1,19 @@
-import { drawPortrait, speak } from './portrait.js?v=d589295ae4';
-import { epilogues } from './epilogues.js?v=d589295ae4';
-import { activityStats } from './activity.js?v=d589295ae4';
+import { drawPortrait, speak } from './portrait.js?v=53e02a0fa4';
+import { epilogues } from './epilogues.js?v=53e02a0fa4';
+import { activityStats } from './activity.js?v=53e02a0fa4';
 // App shell: screens (title, hub, story, album), modals, toasts, routing.
-import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=d589295ae4';
-import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=d589295ae4';
-import { esc, strip, personalize } from './text.js?v=d589295ae4';
-import { setBgm, play, playBlip } from './sound.js?v=d589295ae4';
-import { burstHearts, vibrate, screenFlash } from './fx.js?v=d589295ae4';
-import { openStory } from './story.js?v=d589295ae4';
-import { openExam } from './exam.js?v=d589295ae4';
-import { openDaily, dailyTitle } from './daily.js?v=d589295ae4';
-import { mountBackup } from './backup.js?v=d589295ae4';
-import { openReport, openReview, pendingCount } from './progress.js?v=d589295ae4';
-import { openBond, unlocked, unread, rememberedLines } from './bond.js?v=d589295ae4';
-import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=d589295ae4';
+import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=53e02a0fa4';
+import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=53e02a0fa4';
+import { esc, strip, personalize } from './text.js?v=53e02a0fa4';
+import { setBgm, play, playBlip } from './sound.js?v=53e02a0fa4';
+import { burstHearts, vibrate, screenFlash } from './fx.js?v=53e02a0fa4';
+import { openStory } from './story.js?v=53e02a0fa4';
+import { openExam } from './exam.js?v=53e02a0fa4';
+import { openDaily, dailyTitle } from './daily.js?v=53e02a0fa4';
+import { mountBackup } from './backup.js?v=53e02a0fa4';
+import { openReport, openReview, pendingCount } from './progress.js?v=53e02a0fa4';
+import { openBond, unlocked, unread, rememberedLines } from './bond.js?v=53e02a0fa4';
+import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=53e02a0fa4';
 
 let app = document.getElementById('app');
 const BASE = ''; // site root (openbook/, legacy/)
@@ -340,7 +340,7 @@ function hubScreen() {
           <button class="tool" data-album><b>추억 앨범</b><small>CG ${state.unlocked_cgs.length} / 4</small></button>
           ${books.map((b) => `<a class="tool" href="${BASE}${esc(b.url)}" target="_blank" rel="noopener"><b>오픈북</b><small>${esc(b.title)}</small></a>`).join('')}
         </div>
-        <p class="foot muted small">Yeze v${esc(document.querySelector('meta[name="yeze-version"]').content)} · 빌드 d589295ae4<br><a href="${BASE}legacy/">이전(Godot) 버전 열기</a></p>
+        <p class="foot muted small">Yeze v${esc(document.querySelector('meta[name="yeze-version"]').content)} · 빌드 53e02a0fa4<br><a href="${BASE}legacy/">이전(Godot) 버전 열기</a></p>
       </section>
     </div>`;
 

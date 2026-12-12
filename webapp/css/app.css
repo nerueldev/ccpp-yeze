@@ -1279,3 +1279,28 @@ button.cgimg { width: 100%; }
   .hub .h-list h2 { font-size:18px; }
   .hub .study-next { margin-top:10px; }
 }
+
+/* The quiz code and answers share one vertical scroll area on phones. */
+.n-choices { display:none; }
+@media (max-aspect-ratio:100/103), (orientation:landscape) and (max-height:560px) {
+  .story.quiz:not(.reply) .note { flex:none; min-height:0; padding:10px 12px 12px; }
+  .story.quiz:not(.reply) .nscroll { flex:none; overflow:visible; }
+  .story.quiz:not(.reply) pre.code { white-space:pre-wrap; overflow-wrap:anywhere; }
+  .story.quiz:not(.reply) .nbar { margin:-6px -4px 0 0; }
+  .story.quiz:not(.reply) .nbar .tbtn { min-height:44px; }
+  .story.quiz:not(.answered):not(.reply) .n-choices { display:block; color:var(--purple-soft); }
+  .story.quiz:not(.answered):not(.reply) .ntitle { display:none; }
+  .story.quiz:not(.reply) .choices { gap:7px; }
+  .story.quiz:not(.reply) .choice { min-height:44px; padding:9px 12px; }
+  .story.quiz:not(.reply) .stage { gap:8px; }
+}
+@media (max-aspect-ratio:100/103) and (max-height:760px) {
+  .story.quiz:not(.reply) {
+    --stage-pb:26px; --face-w:clamp(56px,18vw,76px); --tb-h:171px;
+    --tb-pl:12px; --tb-pt:15px; --dlg-fs:16px;
+  }
+  .story.quiz:not(.reply) .face { top:18px; bottom:auto; left:12px; }
+  .story.quiz:not(.reply) .tbox { padding-right:12px; }
+  .story.quiz:not(.reply) .nameplate { top:-14px; padding:4px 13px; font-size:14px; }
+  .story.quiz:not(.reply) .say { margin-left:calc(var(--face-w) + 12px); line-height:1.45; padding-top:2px; }
+}

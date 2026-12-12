@@ -26,16 +26,16 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 | 빌드 결과 대조 | `python tools/check_content.py --built` | 원본과 빌드 JSON 대조, 이미지 경로 확인 |
 | 빠른 회귀 검사 | `python tools/verify.py --quick` | 원본 검사, JS 구문과 Node 테스트, 빌드 및 결과 대조 |
 | 브라우저까지 검사 | `python tools/verify.py` | 위 절차와 Chromium 검사 8종 |
-| 예제까지 검사 | `python tools/verify.py --examples` | 위 절차와 C++17 예제 컴파일·실행 |
+| 예제까지 검사 | `python tools/verify.py --examples` | 위 절차와 C17·C++17 퀴즈 81개 및 도감 예제 51개 컴파일·실행 |
 | 예제 구문만 검사 | `python tools/check_examples.py` | C++17 구문 검사. 링크와 실행은 생략 |
 
 `verify.py`는 처음 실패한 명령에서 중단합니다. 출력에 표시된 명령을 다시 실행해 원인을 좁히세요. 검사 중에 다른 터미널에서 빌드하면 파일 교체 도중 글꼴이나 모듈 요청이 실패할 수 있습니다. 테스트는 임시 브라우저 프로필과 로컬 서버를 씁니다.
 
-### C++ 실행 환경
+### C와 C++ 실행 환경
 
-Windows에서는 Visual Studio의 C++ 개발자 셸에서 실행하세요. 다른 환경에서는 `c++` 또는 환경 변수 `CXX`에 지정한 컴파일러를 사용합니다. `CXX`에는 옵션을 제외한 실행 파일 경로를 넣습니다. Windows MSVC에서 검증했습니다.
+Windows에서는 Visual Studio의 C++ 개발자 셸에서 실행하세요. 다른 환경에서는 `cc`와 `c++` 또는 환경 변수 `CC`와 `CXX`에 지정한 컴파일러를 사용합니다. 두 변수에는 옵션을 제외한 실행 파일 경로를 넣습니다. Windows MSVC에서 검증했습니다.
 
-`--examples`와 `check_examples.py --run`은 도감 소스에서 만든 실행 파일을 실행합니다. 검토한 소스에만 사용하세요. 임시 작업 폴더는 보안 샌드박스가 아닙니다. [입력과 출력 비교 기준](CONTENT.md#실행-예제)을 참고하세요.
+`--examples`는 `check_quiz_outputs.py`와 `check_examples.py --run`을 차례로 호출합니다. 두 검사 모두 저장소의 소스 조각을 컴파일하고 실행합니다. 검토한 소스에만 사용하세요. 임시 작업 폴더는 보안 샌드박스가 아닙니다. [입력과 출력 비교 기준](CONTENT.md#실행-예제)을 참고하세요.
 
 ## 코드에서 찾는 위치
 

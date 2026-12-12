@@ -163,13 +163,13 @@
      "answer_index": 1,
      "answer_text": "10 26 10",
      "explanation": "앞에 [color=#34d399]0[/color]이 붙으면 8진수(012 = 8+2 = 10), [color=#34d399]0x[/color]면 16진수(0x1A = 16+10 = 26)예요. [color=#34d399]%d[/color]는 전부 10진수로 출력해요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "012가 8진수인 걸 놓치지 않았네.",
+     "npc_wrong": "앞에 0이나 0x가 붙으면 몇 진수일까?"
     },
     {
      "id": "cm1_2",
      "type": "multiple_choice",
-     "question": "다음 코드의 출력은? (GCC, 16비트 short와 32비트 int 기준)",
+     "question": "다음 코드의 출력은? (GCC 또는 MSVC, 16비트 short와 32비트 int 기준)",
      "code": "short s = 32767;\ns = s + 1;\nprintf(\"%d\", s);",
      "choices": [
       "32768",
@@ -179,9 +179,9 @@
      ],
      "answer_index": 1,
      "answer_text": "-32768",
-     "explanation": "덧셈은 [color=#34d399]int[/color]로 계산해서 32768이 돼요. 이 값을 16비트 [color=#34d399]short[/color]에 다시 저장할 때 GCC에서는 -32768로 변환해요. 범위를 벗어난 부호 있는 정수 변환은 구현에 따라 달라요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "explanation": "덧셈은 [color=#34d399]int[/color]로 계산해서 32768이 돼요. 이 값을 16비트 [color=#34d399]short[/color]에 다시 저장할 때 GCC와 MSVC에서는 -32768로 변환해요. 범위를 벗어난 부호 있는 정수 변환은 구현에 따라 달라요.",
+     "npc_correct": "32768은 여기서 short의 범위를 한 칸 넘어가.",
+     "npc_wrong": "덧셈 결과가 short에 들어갈 때를 눈여겨봐."
     },
     {
      "id": "cm1_3",
@@ -197,8 +197,8 @@
      "answer_index": 2,
      "answer_text": "scanf(\"%lf\", &d);",
      "explanation": "double 입력은 반드시 [color=#34d399]%lf[/color], 그리고 일반 변수에는 주소 연산자 [color=#34d399]&[/color]가 필요해요. printf로 출력할 때는 [color=#34d399]%f[/color]도 괜찮아요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "%lf랑 &를 둘 다 챙겼네, 잘했어.",
+     "npc_wrong": "double은 입력할 때 어떤 서식이었더라?"
     },
     {
      "id": "cm1_4",
@@ -214,8 +214,8 @@
      "answer_index": 0,
      "answer_text": "C 32",
      "explanation": "ASCII에서는 문자마다 정숫값이 있어요. 'A'(65)+2 = 67 = 'C'이고, 'a'(97) - 'A'(65) = 32예요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "ASCII에서 대문자와 소문자는 32만큼 떨어져 있어.",
+     "npc_wrong": "문자에 숨은 정숫값부터 떠올려 봐. 'A'가 몇인지 다시 세어 보자."
     },
     {
      "id": "cm1_5",
@@ -231,8 +231,8 @@
      "answer_index": 2,
      "answer_text": "13",
      "explanation": "char 1 + int 4 + double 8 = 13바이트예요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "세 자료형의 크기를 바이트 단위로 잘 더했어.",
+     "npc_wrong": "각 자료형이 차지하는 바이트를 하나씩 적어 보고 더해 볼래?"
     }
    ],
    "vn_nodes": [
@@ -294,8 +294,8 @@
      ],
      "answer_index": 2,
      "explanation": "double 입력은 반드시 [color=#34d399]%lf[/color], 그리고 일반 변수에는 주소 연산자 [color=#34d399]&[/color]가 필요해요. printf로 출력할 때는 [color=#34d399]%f[/color]도 괜찮아요.",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "react_correct": "%lf랑 &를 둘 다 챙겼네, 잘했어.",
+     "react_wrong": "double은 입력할 때 어떤 서식이었더라?"
     },
     {
      "type": "dialogue",
@@ -325,8 +325,8 @@
      ],
      "answer_index": 1,
      "explanation": "앞에 [color=#34d399]0[/color]이 붙으면 8진수(012 = 8+2 = 10), [color=#34d399]0x[/color]면 16진수(0x1A = 16+10 = 26)예요. [color=#34d399]%d[/color]는 전부 10진수로 출력해요.",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "react_correct": "012가 8진수인 걸 놓치지 않았네.",
+     "react_wrong": "앞에 0이나 0x가 붙으면 몇 진수일까?"
     },
     {
      "type": "dialogue",
@@ -345,7 +345,7 @@
      "expr": "puzzled",
      "expr_correct": "excited",
      "expr_wrong": "teary",
-     "prompt": "그럼 이 코드는? 다음 코드의 출력은? (GCC, 16비트 short와 32비트 int 기준)",
+     "prompt": "그럼 이 코드는? 다음 코드의 출력은? (GCC 또는 MSVC, 16비트 short와 32비트 int 기준)",
      "quiz_id": "cm1_2",
      "code": "short s = 32767;\ns = s + 1;\nprintf(\"%d\", s);",
      "choices": [
@@ -355,9 +355,9 @@
       "0"
      ],
      "answer_index": 1,
-     "explanation": "덧셈은 [color=#34d399]int[/color]로 계산해서 32768이 돼요. 이 값을 16비트 [color=#34d399]short[/color]에 다시 저장할 때 GCC에서는 -32768로 변환해요. 범위를 벗어난 부호 있는 정수 변환은 구현에 따라 달라요.",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "explanation": "덧셈은 [color=#34d399]int[/color]로 계산해서 32768이 돼요. 이 값을 16비트 [color=#34d399]short[/color]에 다시 저장할 때 GCC와 MSVC에서는 -32768로 변환해요. 범위를 벗어난 부호 있는 정수 변환은 구현에 따라 달라요.",
+     "react_correct": "32768은 여기서 short의 범위를 한 칸 넘어가.",
+     "react_wrong": "덧셈 결과가 short에 들어갈 때를 눈여겨봐."
     },
     {
      "type": "dialogue",
@@ -511,8 +511,8 @@
      "answer_index": 0,
      "answer_text": "3 2 3.40",
      "explanation": "17/5는 정수 나눗셈이라 3, 17%5는 나머지 2, 17/5.0은 한쪽이 실수라 3.4예요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "정수 나눗셈과 실수 나눗셈을 잘 갈랐네.",
+     "npc_wrong": "17/5와 17/5.0은 뭐가 다를까?"
     },
     {
      "id": "cm2_2",
@@ -528,8 +528,8 @@
      "answer_index": 1,
      "answer_text": "6 10",
      "explanation": "[color=#34d399]x++[/color]는 현재 값 5를 먼저 식에 쓰고 나서 증가해요. 그래서 y = 5*2 = 10, x는 6이에요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "y를 계산할 땐 증가 전의 x를 쓰지.",
+     "npc_wrong": "곱셈에 쓰이는 건 증가 전의 값일까, 후의 값일까?"
     },
     {
      "id": "q1_2",
@@ -545,8 +545,8 @@
      "answer_index": 0,
      "answer_text": "r1 = 0, x = 1",
      "explanation": "&&의 단축계산(Short-circuit)! 왼쪽 (2 > 3)이 이미 거짓(0)이므로 오른쪽 (++x < 5)은 아예 실행되지 않아 x는 1 그대로예요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "왼쪽이 거짓이라 x가 안 변하는 걸 봤구나.",
+     "npc_wrong": "왼쪽이 거짓이면 오른쪽은 실행될까?"
     },
     {
      "id": "cm2_4",
@@ -562,8 +562,8 @@
      "answer_index": 1,
      "answer_text": "9",
      "explanation": "복합 대입은 오른쪽 전체가 먼저예요. [color=#34d399]x *= 2 + 1[/color]은 [color=#34d399]x = x * (2 + 1)[/color] → 3 × 3 = 9.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "대입 연산자가 오른쪽을 먼저 묶는다는 걸 잘 봤네.",
+     "npc_wrong": "*= 오른쪽 식이 어디까지 묶이는지 괄호를 쳐서 다시 계산해 봐."
     },
     {
      "id": "cm2_5",
@@ -579,8 +579,8 @@
      "answer_index": 1,
      "answer_text": "1.000000",
      "explanation": "[color=#34d399]5 / 4[/color]가 정수 나눗셈으로 먼저 1이 된 뒤 double에 저장돼서 1.0이에요. 1.25를 원하면 [color=#34d399](double)5 / 4[/color]!",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "나눗셈이 먼저 끝난다는 순서를 놓치지 않았네. 눈썰미 좋다.",
+     "npc_wrong": "double에 담기 전에 5 / 4가 어떻게 계산될지 먼저 생각해 봐."
     }
    ],
    "vn_nodes": [
@@ -622,8 +622,8 @@
      ],
      "answer_index": 0,
      "explanation": "17/5는 정수 나눗셈이라 3, 17%5는 나머지 2, 17/5.0은 한쪽이 실수라 3.4예요.",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "react_correct": "정수 나눗셈과 실수 나눗셈을 잘 갈랐네.",
+     "react_wrong": "17/5와 17/5.0은 뭐가 다를까?"
     },
     {
      "type": "dialogue",
@@ -653,8 +653,8 @@
      ],
      "answer_index": 1,
      "explanation": "[color=#34d399]x++[/color]는 현재 값 5를 먼저 식에 쓰고 나서 증가해요. 그래서 y = 5*2 = 10, x는 6이에요.",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "react_correct": "y를 계산할 땐 증가 전의 x를 쓰지.",
+     "react_wrong": "곱셈에 쓰이는 건 증가 전의 값일까, 후의 값일까?"
     },
     {
      "type": "dialogue",
@@ -684,15 +684,15 @@
      ],
      "answer_index": 0,
      "explanation": "&&의 단축계산(Short-circuit)! 왼쪽 (2 > 3)이 이미 거짓(0)이므로 오른쪽 (++x < 5)은 아예 실행되지 않아 x는 1 그대로예요!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "react_correct": "왼쪽이 거짓이라 x가 안 변하는 걸 봤구나.",
+     "react_wrong": "왼쪽이 거짓이면 오른쪽은 실행될까?"
     },
     {
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
      "expr": "puzzled",
-     "text": "형변환은 '계산이 먼저, 저장은 나중'이야. [color=#34d399]double f = 5 / 4;[/color]는 이미 1로 잘린 뒤에 저장돼서 1.0이 돼.",
+     "text": "[color=#34d399]double f = 5 / 4;[/color]에서 나눗셈은 정수끼리 해. 결과가 1이 된 뒤에야 1.0으로 바뀌지. 1.25를 얻으려면 먼저 [color=#34d399]5.0 / 4[/color]로 바꿔 봐.",
      "card_title": "4. 형변환 · 비트 연산 · 우선순위 [3주차]",
      "card_body": "• 올림 변환: [color=#34d399]double f = 10;[/color] → 10.0 / 내림 변환: [color=#34d399]int i = 3.14;[/color] → 3\n• [color=#34d399]f = 5 / 4;[/color] → 1.0 (정수 나눗셈 먼저!) / [color=#34d399]f = (double)5 / 4;[/color] → 1.25\n• 비트: [color=#34d399]0x9 & 0xA[/color] = 8, [color=#34d399]|[/color] = 11(0xB), [color=#34d399]^[/color] = 3, [color=#34d399]<< 1[/color]은 ×2, [color=#34d399]>> 1[/color]은 ÷2\n• 우선순위(높음 → 낮음): [b][color=#f8fafc]단항 > 산술 > 관계 > 논리 > 대입 > 콤마[/color][/b]\n• 헷갈리면 괄호! 괄호가 가장 높아요.",
      "code": ""
@@ -945,8 +945,8 @@
      "answer_index": 1,
      "answer_text": "BC",
      "explanation": "n이 2라서 [color=#34d399]case 2[/color]부터 실행돼요. break가 없으니 [color=#34d399]case 3[/color]까지 내려가 C를 찍고, 그 뒤 break에서 멈춰요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "break가 없어서 아래로 흐르는 걸 짚었네.",
+     "npc_wrong": "case 2 다음에 멈추는 곳이 있을까?"
     },
     {
      "id": "cm3_2",
@@ -962,8 +962,8 @@
      "answer_index": 1,
      "answer_text": "B",
      "explanation": "else는 들여쓰기와 상관없이 [b][color=#f8fafc]가장 가까운 if[/color][/b], 즉 [color=#34d399]if (y > 0)[/color]의 짝이에요. x>0은 참, y>0은 거짓이라 B가 출력돼요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "else가 가까운 if에 붙는 걸 정확히 봤네.",
+     "npc_wrong": "else는 어느 if의 짝일지 다시 볼래?"
     },
     {
      "id": "cm3_3",
@@ -979,8 +979,8 @@
      "answer_index": 1,
      "answer_text": "T5",
      "explanation": "[color=#34d399]x = 5[/color]는 비교가 아니라 [b][color=#f8fafc]대입[/color][/b]이에요. 식의 값이 5(참)라서 if가 실행되고, x는 이미 5가 됐어요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "=가 비교가 아니라 대입인 걸 알아챘네.",
+     "npc_wrong": "if 안에서 x는 무슨 값이 될까?"
     },
     {
      "id": "cm3_4",
@@ -996,8 +996,8 @@
      "answer_index": 1,
      "answer_text": "(y % 4 == 0 && y % 100 != 0) || y % 400 == 0",
      "explanation": "4로 나누어떨어지되 100으로는 안 나누어떨어지는 해, 또는 400으로 나누어떨어지는 해가 윤년이에요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "100으로 나누어떨어져도 400의 배수면 윤년이지.",
+     "npc_wrong": "100의 배수는 윤년일까? 400의 배수까지 함께 따져 보자."
     }
    ],
    "vn_nodes": [
@@ -1039,8 +1039,8 @@
      ],
      "answer_index": 1,
      "explanation": "[color=#34d399]x = 5[/color]는 비교가 아니라 [b][color=#f8fafc]대입[/color][/b]이에요. 식의 값이 5(참)라서 if가 실행되고, x는 이미 5가 됐어요.",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "react_correct": "=가 비교가 아니라 대입인 걸 알아챘네.",
+     "react_wrong": "if 안에서 x는 무슨 값이 될까?"
     },
     {
      "type": "dialogue",
@@ -1070,8 +1070,8 @@
      ],
      "answer_index": 1,
      "explanation": "else는 들여쓰기와 상관없이 [b][color=#f8fafc]가장 가까운 if[/color][/b], 즉 [color=#34d399]if (y > 0)[/color]의 짝이에요. x>0은 참, y>0은 거짓이라 B가 출력돼요.",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "react_correct": "else가 가까운 if에 붙는 걸 정확히 봤네.",
+     "react_wrong": "else는 어느 if의 짝일지 다시 볼래?"
     },
     {
      "type": "dialogue",
@@ -1101,8 +1101,8 @@
      ],
      "answer_index": 1,
      "explanation": "n이 2라서 [color=#34d399]case 2[/color]부터 실행돼요. break가 없으니 [color=#34d399]case 3[/color]까지 내려가 C를 찍고, 그 뒤 break에서 멈춰요.",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "react_correct": "break가 없어서 아래로 흐르는 걸 짚었네.",
+     "react_wrong": "case 2 다음에 멈추는 곳이 있을까?"
     },
     {
      "type": "dialogue",
@@ -1301,8 +1301,8 @@
      "answer_index": 1,
      "answer_text": "0 3 6 9 | 12",
      "explanation": "i가 0, 3, 6, 9일 때 출력하고, 12가 되는 순간 조건(12 < 10)이 거짓이라 종료돼요. 루프 밖의 i에는 12가 남아요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "맞아. i가 12일 때 처음으로 조건이 거짓이 돼.",
+     "npc_wrong": "9에서 한 번 더 증가한 i로 조건을 검사해 봐."
     },
     {
      "id": "cm4_2",
@@ -1318,8 +1318,8 @@
      "answer_index": 1,
      "answer_text": "11 21 31",
      "explanation": "[color=#34d399]break[/color]는 [b][color=#f8fafc]안쪽 for만[/color][/b] 빠져나가요. 그래서 j가 2가 될 때마다 안쪽만 끝나고, 바깥 i는 3까지 계속 돌아요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "break가 안쪽 for만 끊는 걸 잘 봤네.",
+     "npc_wrong": "break가 끊는 반복문은 어느 쪽일까?"
     },
     {
      "id": "cm4_3",
@@ -1335,8 +1335,8 @@
      "answer_index": 1,
      "answer_text": "12457810",
      "explanation": "3의 배수(0, 3, 6, 9)일 때는 [color=#34d399]continue[/color]로 printf를 건너뛰어요. 나머지 1,2,4,5,7,8,10만 출력돼요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "continue가 아래 출력만 건너뛴다는 걸 정확히 이해했네.",
+     "npc_wrong": "i가 0일 때부터 하나씩 따라가며 어떤 값이 건너뛰어지는지 봐."
     },
     {
      "id": "cm4_4",
@@ -1352,8 +1352,8 @@
      "answer_index": 1,
      "answer_text": "1",
      "explanation": "do-while은 조건을 [b][color=#f8fafc]나중에[/color][/b] 검사해서 몸체가 최소 1번 실행돼요. n이 1이 된 뒤 [color=#34d399]1 < 0[/color]이 거짓이라 종료.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "조건을 나중에 보니 한 번은 돈다는 걸 알았네.",
+     "npc_wrong": "do-while은 조건을 언제 검사할까?"
     },
     {
      "id": "cm4_5",
@@ -1369,8 +1369,8 @@
      "answer_index": 0,
      "answer_text": "1683",
      "explanation": "3 + 6 + … + 99 = 3 × (1 + 2 + … + 33) = 3 × 561 = 1683. 실습 문제 그대로예요!",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "마지막 항이 99라는 걸 잘 챙겼네.",
+     "npc_wrong": "3의 배수가 몇 개인지 먼저 세고, 합을 차근차근 구해 봐."
     }
    ],
    "vn_nodes": [
@@ -1412,8 +1412,8 @@
      ],
      "answer_index": 1,
      "explanation": "do-while은 조건을 [b][color=#f8fafc]나중에[/color][/b] 검사해서 몸체가 최소 1번 실행돼요. n이 1이 된 뒤 [color=#34d399]1 < 0[/color]이 거짓이라 종료.",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "react_correct": "조건을 나중에 보니 한 번은 돈다는 걸 알았네.",
+     "react_wrong": "do-while은 조건을 언제 검사할까?"
     },
     {
      "type": "dialogue",
@@ -1443,8 +1443,8 @@
      ],
      "answer_index": 1,
      "explanation": "i가 0, 3, 6, 9일 때 출력하고, 12가 되는 순간 조건(12 < 10)이 거짓이라 종료돼요. 루프 밖의 i에는 12가 남아요.",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "react_correct": "맞아. i가 12일 때 처음으로 조건이 거짓이 돼.",
+     "react_wrong": "9에서 한 번 더 증가한 i로 조건을 검사해 봐."
     },
     {
      "type": "dialogue",
@@ -1474,8 +1474,8 @@
      ],
      "answer_index": 1,
      "explanation": "[color=#34d399]break[/color]는 [b][color=#f8fafc]안쪽 for만[/color][/b] 빠져나가요. 그래서 j가 2가 될 때마다 안쪽만 끝나고, 바깥 i는 3까지 계속 돌아요.",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "react_correct": "break가 안쪽 for만 끊는 걸 잘 봤네.",
+     "react_wrong": "break가 끊는 반복문은 어느 쪽일까?"
     },
     {
      "type": "dialogue",
@@ -1654,8 +1654,8 @@
      "answer_index": 1,
      "answer_text": "5",
      "explanation": "값에 의한 호출이라 [color=#34d399]x[/color]는 [color=#34d399]a[/color]의 [b][color=#f8fafc]복사본[/color][/b]이에요. 복사본을 바꿔도 main의 a는 5 그대로예요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "복사본만 바뀐다는 점을 정확히 짚었네.",
+     "npc_wrong": "inc 안의 x와 main의 a는 같은 변수일까?"
     },
     {
      "id": "cm5_2",
@@ -1671,13 +1671,13 @@
      "answer_index": 1,
      "answer_text": "1 ~ 6",
      "explanation": "[color=#34d399]rand() % 6[/color]은 0~5이고, 여기에 1을 더하면 1~6이에요. 주사위 시뮬레이션의 정석!",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "0~5에 1을 더하는 흐름을 놓치지 않았네.",
+     "npc_wrong": "rand() % 6의 범위부터 적어 볼래?"
     },
     {
      "id": "cm5_3",
      "type": "multiple_choice",
-     "question": "main 아래에 정의된 함수 [color=#34d399]get_max[/color]의 올바른 함수 원형은?",
+     "question": "C17에서 int 두 개를 받아 int를 반환하는 get_max의 올바른 함수 원형은?",
      "code": "",
      "choices": [
       "int get_max(int x, int y)",
@@ -1687,9 +1687,9 @@
      ],
      "answer_index": 1,
      "answer_text": "int get_max(int x, int y);",
-     "explanation": "원형은 함수 헤더에 [b][color=#f8fafc]세미콜론[/color][/b]을 붙인 것이에요. 매개변수 이름은 생략해도 되지만 자료형은 꼭 필요해요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "explanation": "int get_max(int x, int y);처럼 반환형, 매개변수형과 끝의 세미콜론이 필요해. 매개변수 이름은 생략할 수 있지만 C99부터 반환형은 생략할 수 없어.",
+     "npc_correct": "끝의 세미콜론까지 빠뜨리지 않았네.",
+     "npc_wrong": "원형 끝에 꼭 붙는 기호가 뭐였지?"
     },
     {
      "id": "cm5_4",
@@ -1705,8 +1705,8 @@
      "answer_index": 1,
      "answer_text": "16",
      "explanation": "안쪽부터 계산해요. [color=#34d399]f(2)[/color] = 4, 그다음 [color=#34d399]f(4)[/color] = 16.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "안쪽 호출부터 풀어 나간 순서가 정확했어. 흐름을 잘 읽었네.",
+     "npc_wrong": "바깥 f의 인자가 되는 안쪽 호출 값부터 먼저 구해 보자."
     },
     {
      "id": "cm5_5",
@@ -1722,8 +1722,8 @@
      "answer_index": 1,
      "answer_text": "3.0 -3.0",
      "explanation": "[color=#34d399]ceil[/color]은 올림이라 2.1 → 3.0, [color=#34d399]floor[/color]는 내림이라 -2.1 → -3.0이에요. 음수의 내림은 더 작은 쪽!",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "올림과 내림이 음수에서 어떻게 다른지 잘 짚었네.",
+     "npc_wrong": "음수에서 내림이 어느 쪽으로 움직이는지 수직선에 그려 봐."
     }
    ],
    "vn_nodes": [
@@ -1764,7 +1764,7 @@
      "expr": "determined",
      "expr_correct": "excited",
      "expr_wrong": "teary",
-     "prompt": "원형 확인! main 아래에 정의된 함수 [color=#34d399]get_max[/color]의 올바른 함수 원형은?",
+     "prompt": "C17에서 int 두 개를 받아 int를 반환하는 get_max의 올바른 함수 원형은?",
      "quiz_id": "cm5_3",
      "code": "",
      "choices": [
@@ -1774,9 +1774,9 @@
       "int get_max(x, y);"
      ],
      "answer_index": 1,
-     "explanation": "원형은 함수 헤더에 [b][color=#f8fafc]세미콜론[/color][/b]을 붙인 것이에요. 매개변수 이름은 생략해도 되지만 자료형은 꼭 필요해요.",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "explanation": "int get_max(int x, int y);처럼 반환형, 매개변수형과 끝의 세미콜론이 필요해. 매개변수 이름은 생략할 수 있지만 C99부터 반환형은 생략할 수 없어.",
+     "react_correct": "끝의 세미콜론까지 빠뜨리지 않았네.",
+     "react_wrong": "원형 끝에 꼭 붙는 기호가 뭐였지?"
     },
     {
      "type": "dialogue",
@@ -1806,8 +1806,8 @@
      ],
      "answer_index": 1,
      "explanation": "값에 의한 호출이라 [color=#34d399]x[/color]는 [color=#34d399]a[/color]의 [b][color=#f8fafc]복사본[/color][/b]이에요. 복사본을 바꿔도 main의 a는 5 그대로예요.",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "react_correct": "복사본만 바뀐다는 점을 정확히 짚었네.",
+     "react_wrong": "inc 안의 x와 main의 a는 같은 변수일까?"
     },
     {
      "type": "dialogue",
@@ -1837,8 +1837,8 @@
      ],
      "answer_index": 1,
      "explanation": "[color=#34d399]rand() % 6[/color]은 0~5이고, 여기에 1을 더하면 1~6이에요. 주사위 시뮬레이션의 정석!",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "react_correct": "0~5에 1을 더하는 흐름을 놓치지 않았네.",
+     "react_wrong": "rand() % 6의 범위부터 적어 볼래?"
     },
     {
      "type": "dialogue",
@@ -1915,8 +1915,8 @@
      "answer_index": 1,
      "answer_text": "0-0 1-0 2-0",
      "explanation": "static int s = 0은 최초 1회만 초기화되고 값이 유지(0→1→2)돼요! 반면 일반 지역변수 a는 호출마다 0으로 새로 태어나서 항상 0이 출력됩니다.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "static만 값이 이어지는 걸 구분해 냈네.",
+     "npc_wrong": "호출할 때마다 a는 새로 만들어질까?"
     },
     {
      "id": "cm6_2",
@@ -1932,8 +1932,8 @@
      "answer_index": 1,
      "answer_text": "321123",
      "explanation": "재귀 호출 [b][color=#f8fafc]앞[/color][/b]의 printf는 내려가면서 3, 2, 1을 찍고, [b][color=#f8fafc]뒤[/color][/b]의 printf는 돌아오면서 1, 2, 3을 찍어요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "내려갈 때와 돌아올 때를 나눠서 봤구나.",
+     "npc_wrong": "재귀 호출 뒤의 printf는 언제 실행될까?"
     },
     {
      "id": "cm6_3",
@@ -1949,8 +1949,8 @@
      "answer_index": 2,
      "answer_text": "20 10",
      "explanation": "f 안의 [color=#34d399]int x = 20;[/color]은 전역 x를 [b][color=#f8fafc]가리는[/color][/b] 지역 변수예요. f가 끝나면 사라지고, main에서는 전역 x(10)가 보여요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "지역 변수가 전역을 가린다는 걸 잘 봤네.",
+     "npc_wrong": "f 안에서 x는 어느 쪽 값일까?"
     },
     {
      "id": "q1_3",
@@ -1966,8 +1966,8 @@
      "answer_index": 0,
      "answer_text": "1001",
      "explanation": "9→4→2→1→0 순으로 내려갔다가 복귀하면서 1%2(1) → 2%2(0) → 4%2(0) → 9%2(1) 순으로 출력되어 1001(9의 2진수)이 나와요!",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "복귀하며 출력되는 순서를 정확히 따라갔네. 재귀 흐름이 보여.",
+     "npc_wrong": "호출이 끝나고 돌아올 때 출력된다는 점을 순서대로 적어 봐."
     },
     {
      "id": "cm6_5",
@@ -1983,8 +1983,8 @@
      "answer_index": 1,
      "answer_text": "55",
      "explanation": "sum(10) = 10 + sum(9) = … = 10 + 9 + … + 1 + sum(0) = 55. 종료 조건 [color=#34d399]n <= 0[/color]에서 0을 반환해요.",
-     "npc_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "npc_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "npc_correct": "종료 조건에서 0을 돌려주는 끝점을 잘 챙겼네.",
+     "npc_wrong": "sum(0)부터 거꾸로 쌓아 올리면서 값을 하나씩 더해 보자."
     }
    ],
    "vn_nodes": [
@@ -2026,8 +2026,8 @@
      ],
      "answer_index": 2,
      "explanation": "f 안의 [color=#34d399]int x = 20;[/color]은 전역 x를 [b][color=#f8fafc]가리는[/color][/b] 지역 변수예요. f가 끝나면 사라지고, main에서는 전역 x(10)가 보여요.",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "react_correct": "지역 변수가 전역을 가린다는 걸 잘 봤네.",
+     "react_wrong": "f 안에서 x는 어느 쪽 값일까?"
     },
     {
      "type": "dialogue",
@@ -2057,8 +2057,8 @@
      ],
      "answer_index": 1,
      "explanation": "static int s = 0은 최초 1회만 초기화되고 값이 유지(0→1→2)돼요! 반면 일반 지역변수 a는 호출마다 0으로 새로 태어나서 항상 0이 출력됩니다.",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "react_correct": "static만 값이 이어지는 걸 구분해 냈네.",
+     "react_wrong": "호출할 때마다 a는 새로 만들어질까?"
     },
     {
      "type": "dialogue",
@@ -2098,8 +2098,8 @@
      ],
      "answer_index": 1,
      "explanation": "재귀 호출 [b][color=#f8fafc]앞[/color][/b]의 printf는 내려가면서 3, 2, 1을 찍고, [b][color=#f8fafc]뒤[/color][/b]의 printf는 돌아오면서 1, 2, 3을 찍어요.",
-     "react_correct": "정답! 이 감각 그대로 시험장까지 가져가자 ♡",
-     "react_wrong": "괜찮아, 지금 틀려본 게 시험장에선 안 틀리는 비결이야. 오답노트에 챙겨둘게!"
+     "react_correct": "내려갈 때와 돌아올 때를 나눠서 봤구나.",
+     "react_wrong": "재귀 호출 뒤의 printf는 언제 실행될까?"
     },
     {
      "type": "dialogue",

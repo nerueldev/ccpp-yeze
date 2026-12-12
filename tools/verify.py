@@ -17,7 +17,7 @@ def run(*args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--quick", action="store_true", help="skip Chromium tests")
-    parser.add_argument("--examples", action="store_true", help="also compile and execute trusted C++ examples")
+    parser.add_argument("--examples", action="store_true", help="also compile and execute trusted C/C++ examples and quiz snippets")
     options = parser.parse_args()
     node = shutil.which("node")
     if not node:
@@ -30,6 +30,7 @@ def main():
         run(node, "--check", path.relative_to(ROOT))
     run(node, "--test", *sorted((ROOT / "tools").glob("test_*.mjs")))
     if options.examples:
+        run(python, "-B", "tools/check_quiz_outputs.py")
         run(python, "-B", "tools/check_examples.py", "--run")
     run(python, "-B", "tools/build_webapp.py")
     run(python, "-B", "tools/check_content.py", "--built")

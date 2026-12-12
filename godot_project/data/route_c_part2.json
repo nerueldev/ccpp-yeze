@@ -34,8 +34,8 @@
    ],
    "answer_index": 1,
    "explanation": "p가 heart의 주소(&heart)를 가리키므로 *p = 20은 곧 heart의 원본 값을 20으로 직접 변경합니다!",
-   "react_correct": "정답이야!! 후훗, 내 마음의 주소를 정확히 찾아냈네 ♡",
-   "react_wrong": "아쉽지만 *p = 20은 p가 가리키는 원본 변수 heart를 직접 바꾸는 거라서 20이 출력돼! 기억해 둬 ♡",
+   "react_correct": "내 마음도 20이 됐어. 같은 칸을 바꿨으니까 ♡",
+   "react_wrong": "p에 적힌 주소를 따라가면 어떤 변수가 있지?",
    "expr": "mischief"
   }
  ],
@@ -103,8 +103,8 @@
     {
      "id": "q2_1",
      "type": "multiple_choice",
-     "question": "int s[5] = {10, 20}; 으로 선언했을 때 s[4]의 값은?",
-     "code": "",
+     "question": "초깃값은 두 개뿐이야. 다섯 번째 칸 s[4]에는 어떤 값이 들어갈까?",
+     "code": "int s[5] = {10, 20};",
      "choices": [
       "쓰레기값",
       "0",
@@ -114,8 +114,8 @@
      "answer_index": 1,
      "answer_text": "0",
      "explanation": "일부라도 중괄호로 초기화하면 나머지 칸은 전부 0으로 자동 채워져요! ({10, 20, 0, 0, 0})",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "중괄호에 두 개만 넣어도 나머지가 0이 된다는 걸 알고 있었구나.",
+     "npc_wrong": "초기값을 안 준 뒷칸들이 어떻게 채워지는지 떠올려 봐."
     },
     {
      "id": "q2_2",
@@ -131,8 +131,8 @@
      "answer_index": 2,
      "answer_text": "int a[2][] = {{1,2},{3,4}};",
      "explanation": "2차원 배열은 행 크기는 생략할 수 있지만, 열 크기(한 행의 길이)는 메모리를 계산해야 하므로 절대 생략할 수 없어요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "열 크기를 비워 둔 선언을 정확히 골라냈어.",
+     "npc_wrong": "행과 열 중 어느 쪽이 생략 가능한지 비교해 봐."
     },
     {
      "id": "q2_3",
@@ -148,8 +148,8 @@
      "answer_index": 0,
      "answer_text": "{1, 2, 9, 7, 3}",
      "explanation": "i=0에서 전체 최솟값 1(인덱스 4)을 찾아 맨 앞 3(인덱스 0)과 1:1 교환하므로 {1, 2, 9, 7, 3}이 됩니다!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "최솟값 1을 맨 앞으로 보내는 교환이 핵심이었어.",
+     "npc_wrong": "1회전에 정확히 무슨 일이 생기는지 다시 떠올려 봐."
     }
    ],
    "vn_nodes": [
@@ -187,9 +187,9 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "바로 확인해 보자! int s[5] = {10, 20}; 으로 선언했을 때 s[4]의 값은?",
+     "prompt": "초깃값은 두 개뿐이야. 다섯 번째 칸 s[4]에는 어떤 값이 들어갈까?",
      "quiz_id": "q2_1",
-     "code": "",
+     "code": "int s[5] = {10, 20};",
      "choices": [
       "쓰레기값",
       "0",
@@ -198,8 +198,8 @@
      ],
      "answer_index": 1,
      "explanation": "일부라도 중괄호로 초기화하면 나머지 칸은 전부 0으로 자동 채워져요! ({10, 20, 0, 0, 0})",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "react_correct": "중괄호에 두 개만 넣어도 나머지가 0이 된다는 걸 알고 있었구나.",
+     "react_wrong": "초기값을 안 준 뒷칸들이 어떻게 채워지는지 떠올려 봐.",
      "expr": "thinking",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -239,8 +239,8 @@
      ],
      "answer_index": 2,
      "explanation": "2차원 배열은 행 크기는 생략할 수 있지만, 열 크기(한 행의 길이)는 메모리를 계산해야 하므로 절대 생략할 수 없어요!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "react_correct": "열 크기를 비워 둔 선언을 정확히 골라냈어.",
+     "react_wrong": "행과 열 중 어느 쪽이 생략 가능한지 비교해 봐.",
      "expr": "mischief",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -299,7 +299,7 @@
     {
      "id": "q3_1",
      "type": "multiple_choice",
-     "question": "int a[3] = {10, 20, 30}, *p = a; 일 때 v = *p++; 실행 직후 v와 *p의 값은?",
+     "question": "마지막 줄까지 실행한 뒤 v와 *p의 값은 각각 얼마일까?",
      "code": "int a[3] = {10, 20, 30}, *p = a;\nint v = *p++;",
      "choices": [
       "v = 10, *p = 20",
@@ -310,8 +310,8 @@
      "answer_index": 0,
      "answer_text": "v = 10, *p = 20",
      "explanation": "*p++는 *(p++)! 현재 p(a[0])의 값 10을 v에 넣은 뒤, p가 다음 칸 a[1]로 이동하므로 이후 *p는 20이에요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "맞아! *p++는 *(p++)로 묶여.",
+     "npc_wrong": "괄호를 넣어 볼까? ++는 p에 붙을까, *p에 붙을까?"
     },
     {
      "id": "q3_2",
@@ -327,8 +327,8 @@
      "answer_index": 1,
      "answer_text": "3",
      "explanation": "같은 배열 포인터끼리의 뺄셈은 바이트 차이(12)가 아니라 \"원소 개수 차이(4 - 1 = 3)\"를 반환해요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "포인터 뺄셈이 바이트가 아닌 원소 개수라는 걸 놓치지 않았네.",
+     "npc_wrong": "인덱스 4와 1 사이에 원소가 몇 칸 떨어졌는지 세어 봐."
     },
     {
      "id": "q3_3",
@@ -344,8 +344,8 @@
      "answer_index": 1,
      "answer_text": "10",
      "explanation": "*pi++는 *(pi++)로 해석해요. i는 그대로 10이고, pi는 int 한 칸 뒤를 가리켜요. 그 위치는 역참조하면 안 돼요! i를 올리려면 (*pi)++를 써요.",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "후위 ++가 포인터에 붙는다는 걸 잘 짚었어.",
+     "npc_wrong": "*와 ++ 중 누가 먼저 적용될지 따져 봐."
     }
    ],
    "vn_nodes": [
@@ -383,7 +383,7 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "바로 확인해 보자! int a[3] = {10, 20, 30}, *p = a; 일 때 v = *p++; 실행 직후 v와 *p의 값은?",
+     "prompt": "마지막 줄까지 실행한 뒤 v와 *p의 값은 각각 얼마일까?",
      "quiz_id": "q3_1",
      "code": "int a[3] = {10, 20, 30}, *p = a;\nint v = *p++;",
      "choices": [
@@ -394,8 +394,8 @@
      ],
      "answer_index": 0,
      "explanation": "*p++는 *(p++)! 현재 p(a[0])의 값 10을 v에 넣은 뒤, p가 다음 칸 a[1]로 이동하므로 이후 *p는 20이에요!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "react_correct": "맞아! *p++는 *(p++)로 묶여.",
+     "react_wrong": "괄호를 넣어 볼까? ++는 p에 붙을까, *p에 붙을까?",
      "expr": "thinking",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -404,7 +404,7 @@
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "text": "시험 단골 [b][color=#f8fafc][color=#34d399]*p++[/color] 4형제[/color][/b]! 후위 [color=#34d399]++[/color]가 [color=#34d399]*[/color]보다 먼저라 [color=#34d399]*p++[/color]는 화살표가 다음 칸으로 이동해. 값을 올리려면 [color=#34d399](*p)++[/color]!",
+     "text": "[color=#34d399]*p++[/color]에 괄호를 넣어 볼까? [color=#34d399]*(p++)[/color]라서 지금 칸의 값을 쓰고 p는 다음 칸으로 가. 지금 칸의 값 자체를 올리려면 [color=#34d399](*p)++[/color]야.",
      "card_title": "3. *p++ 4형제 절대 비교표 (시험 1순위!)",
      "card_body": "| 수식 | 괄호 해석 | 읽히는 값(v) | p (화살표) | *p (상자 값)\n\n           | [color=#34d399]v = *p++[/color] | [color=#34d399]*(p++)[/color] | 현재 칸 값 | [b][color=#f8fafc]다음 칸 이동![/color][/b] | 그대로\n\n           | [color=#34d399]v = (*p)++[/color] | [color=#34d399](*p)++[/color] | 현재 칸 값 | 그대로 | [b][color=#f8fafc]값 +1 증가![/color][/b]\n\n           | [color=#34d399]v = *++p[/color] | [color=#34d399]*(++p)[/color] | [b][color=#f8fafc]다음 칸 값[/color][/b] | [b][color=#f8fafc]다음 칸 이동![/color][/b] | 그대로\n\n           | [color=#34d399]v = ++*p[/color] | [color=#34d399]++(*p)[/color] | [b][color=#f8fafc]+1된 값[/color][/b] | 그대로 | [b][color=#f8fafc]값 +1 증가![/color][/b]",
      "code": "",
@@ -435,8 +435,8 @@
      ],
      "answer_index": 1,
      "explanation": "같은 배열 포인터끼리의 뺄셈은 바이트 차이(12)가 아니라 \"원소 개수 차이(4 - 1 = 3)\"를 반환해요!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "react_correct": "포인터 뺄셈이 바이트가 아닌 원소 개수라는 걸 놓치지 않았네.",
+     "react_wrong": "인덱스 4와 1 사이에 원소가 몇 칸 떨어졌는지 세어 봐.",
      "expr": "mischief",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -487,8 +487,8 @@
     {
      "id": "q4_1",
      "type": "multiple_choice",
-     "question": "void swapV(int x, int y){ int t=x; x=y; y=t; } 호출 후 a=100, b=200의 결과는?",
-     "code": "",
+     "question": "swapV를 호출한 뒤 main의 a와 b는 각각 얼마일까?",
+     "code": "void swapV(int x, int y) {\n    int t = x; x = y; y = t;\n}\nint main(void) {\n    int a = 100, b = 200;\n    swapV(a, b);\n}",
      "choices": [
       "a=200, b=100",
       "a=100, b=200",
@@ -498,14 +498,14 @@
      "answer_index": 1,
      "answer_text": "a=100, b=200",
      "explanation": "값 전달(Call by Value)은 복사본 x, y만 바꾸기 때문에 원본 a, b는 전혀 변하지 않아요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "복사본만 바뀌고 원본은 그대로라는 점을 정확히 봤구나.",
+     "npc_wrong": "함수 안의 x, y가 a, b와 같은 변수인지 따져 봐."
     },
     {
      "id": "q4_2",
      "type": "multiple_choice",
-     "question": "const int *p = &x; 로 선언했을 때 컴파일 오류가 나는 문장은?",
-     "code": "",
+     "question": "다음 선언 뒤에 각 보기를 하나씩 넣으면 어느 문장에서 컴파일 오류가 날까?",
+     "code": "int x = 10, y = 20;\nconst int *p = &x;",
      "choices": [
       "p = &y;",
       "printf(\"%d\", *p);",
@@ -515,8 +515,8 @@
      "answer_index": 2,
      "answer_text": "*p = 50;",
      "explanation": "const int *p는 \"p가 가리키는 값(*p)을 수정하지 마!\"라는 뜻이에요. 주소 p를 다른 곳(&y)으로 옮기는 건 가능하지만 *p = 50은 컴파일 오류!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "const가 가리키는 값의 수정을 막는다는 걸 잘 구분했어.",
+     "npc_wrong": "const가 p 자체를 막는지 *p를 막는지 다시 읽어 봐."
     },
     {
      "id": "q4_3",
@@ -532,8 +532,8 @@
      "answer_index": 1,
      "answer_text": "77",
      "explanation": "p와 a는 똑같은 배열 메모리를 가리키고 있고, p[1]은 *(p+1) 즉 a[1]과 완전히 같은 칸이에요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "p[1]이 a[1]과 같은 칸이라는 걸 알아봤구나.",
+     "npc_wrong": "p[1]이 어느 칸을 가리키는지 생각해 봐."
     }
    ],
    "vn_nodes": [
@@ -571,9 +571,9 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "바로 확인해 보자! void swapV(int x, int y){ int t=x; x=y; y=t; } 호출 후 a=100, b=200의 결과는?",
+     "prompt": "swapV를 호출한 뒤 main의 a와 b는 각각 얼마일까?",
      "quiz_id": "q4_1",
-     "code": "",
+     "code": "void swapV(int x, int y) {\n    int t = x; x = y; y = t;\n}\nint main(void) {\n    int a = 100, b = 200;\n    swapV(a, b);\n}",
      "choices": [
       "a=200, b=100",
       "a=100, b=200",
@@ -582,8 +582,8 @@
      ],
      "answer_index": 1,
      "explanation": "값 전달(Call by Value)은 복사본 x, y만 바꾸기 때문에 원본 a, b는 전혀 변하지 않아요!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "react_correct": "복사본만 바뀌고 원본은 그대로라는 점을 정확히 봤구나.",
+     "react_wrong": "함수 안의 x, y가 a, b와 같은 변수인지 따져 봐.",
      "expr": "thinking",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -612,9 +612,9 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "const int *p = &x; 로 선언했을 때 컴파일 오류가 나는 문장은?",
+     "prompt": "다음 선언 뒤에 각 보기를 하나씩 넣으면 어느 문장에서 컴파일 오류가 날까?",
      "quiz_id": "q4_2",
-     "code": "",
+     "code": "int x = 10, y = 20;\nconst int *p = &x;",
      "choices": [
       "p = &y;",
       "printf(\"%d\", *p);",
@@ -623,8 +623,8 @@
      ],
      "answer_index": 2,
      "explanation": "const int *p는 \"p가 가리키는 값(*p)을 수정하지 마!\"라는 뜻이에요. 주소 p를 다른 곳(&y)으로 옮기는 건 가능하지만 *p = 50은 컴파일 오류!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "react_correct": "const가 가리키는 값의 수정을 막는다는 걸 잘 구분했어.",
+     "react_wrong": "const가 p 자체를 막는지 *p를 막는지 다시 읽어 봐.",
      "expr": "mischief",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -683,8 +683,8 @@
     {
      "id": "q5_1",
      "type": "multiple_choice",
-     "question": "char s[10] = \"Hi\"; 일 때 sizeof(s), strlen(s), strcmp(s, \"Hi\")의 결과는?",
-     "code": "",
+     "question": "세 식의 결과를 위에서부터 차례로 골라 봐.",
+     "code": "char s[10] = \"Hi\";\nsizeof(s);\nstrlen(s);\nstrcmp(s, \"Hi\");",
      "choices": [
       "3, 2, 1",
       "10, 2, 0",
@@ -694,14 +694,14 @@
      "answer_index": 1,
      "answer_text": "10, 2, 0",
      "explanation": "sizeof(s)는 배열 전체 크기 10, strlen(s)는 널문자 제외 길이 2, strcmp는 같을 때 0을 반환해요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "배열 크기와 문자열 길이를 따로 계산해 낸 게 좋아.",
+     "npc_wrong": "sizeof는 전체 칸, strlen은 널문자 전까지임을 구분해 봐."
     },
     {
      "id": "q5_2",
      "type": "multiple_choice",
-     "question": "문자열에서 공백을 제거해 dst에 복사하는 루프 종료 후 반드시 넣어야 하는 문장은?",
-     "code": "",
+     "question": "공백을 뺀 dst를 C 문자열로 출력하려면 반복문 뒤에 어떤 문장을 넣어야 할까?",
+     "code": "char src[] = \"A B C\";\nchar dst[sizeof src];\nint j = 0;\nfor (int i = 0; src[i]; ++i)\n    if (src[i] != ' ') dst[j++] = src[i];",
      "choices": [
       "dst[j] = 0xFF;",
       "dst[j] = '\\0';",
@@ -711,8 +711,8 @@
      "answer_index": 1,
      "answer_text": "dst[j] = '\\0';",
      "explanation": "새 문자열 끝에는 반드시 널문자 dst[j] = '\\0'; 를 넣어야 문자열로 정상 출력돼요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "마지막 글자 다음에 널 문자를 넣어 줬네.",
+     "npc_wrong": "복사가 끝난 j번째 칸에는 아직 아무것도 안 썼어."
     },
     {
      "id": "q5_3",
@@ -728,8 +728,8 @@
      "answer_index": 2,
      "answer_text": "p[0] = 'h';",
      "explanation": "char *p = \"Hello\"는 읽기 전용 문자열 리터럴을 가리키므로 p[0] = 'h'로 내용을 수정하면 UB가 발생해요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "문자열 리터럴을 수정하면 동작이 정의되지 않아.",
+     "npc_wrong": "문자열이 저장된 메모리 성격을 떠올려 봐."
     }
    ],
    "vn_nodes": [
@@ -767,9 +767,9 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "바로 확인해 보자! char s[10] = \"Hi\"; 일 때 sizeof(s), strlen(s), strcmp(s, \"Hi\")의 결과는?",
+     "prompt": "세 식의 결과를 위에서부터 차례로 골라 봐.",
      "quiz_id": "q5_1",
-     "code": "",
+     "code": "char s[10] = \"Hi\";\nsizeof(s);\nstrlen(s);\nstrcmp(s, \"Hi\");",
      "choices": [
       "3, 2, 1",
       "10, 2, 0",
@@ -778,8 +778,8 @@
      ],
      "answer_index": 1,
      "explanation": "sizeof(s)는 배열 전체 크기 10, strlen(s)는 널문자 제외 길이 2, strcmp는 같을 때 0을 반환해요!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "react_correct": "배열 크기와 문자열 길이를 따로 계산해 낸 게 좋아.",
+     "react_wrong": "sizeof는 전체 칸, strlen은 널문자 전까지임을 구분해 봐.",
      "expr": "thinking",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -808,9 +808,9 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "문자열에서 공백을 제거해 dst에 복사하는 루프 종료 후 반드시 넣어야 하는 문장은?",
+     "prompt": "공백을 뺀 dst를 C 문자열로 출력하려면 반복문 뒤에 어떤 문장을 넣어야 할까?",
      "quiz_id": "q5_2",
-     "code": "",
+     "code": "char src[] = \"A B C\";\nchar dst[sizeof src];\nint j = 0;\nfor (int i = 0; src[i]; ++i)\n    if (src[i] != ' ') dst[j++] = src[i];",
      "choices": [
       "dst[j] = 0xFF;",
       "dst[j] = '\\0';",
@@ -819,8 +819,8 @@
      ],
      "answer_index": 1,
      "explanation": "새 문자열 끝에는 반드시 널문자 dst[j] = '\\0'; 를 넣어야 문자열로 정상 출력돼요!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "react_correct": "마지막 글자 다음에 널 문자를 넣어 줬네.",
+     "react_wrong": "복사가 끝난 j번째 칸에는 아직 아무것도 안 썼어.",
      "expr": "mischief",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -879,8 +879,8 @@
     {
      "id": "q6_1",
      "type": "multiple_choice",
-     "question": "Student *p = &s; 일 때 s의 멤버 id에 접근하는 올바른 방법이 아닌 것은?",
-     "code": "",
+     "question": "s의 멤버 id를 읽을 수 없는 표현을 찾아볼래?",
+     "code": "typedef struct { int id; } Student;\nStudent s = { 7 };\nStudent *p = &s;",
      "choices": [
       "s.id",
       "p->id",
@@ -890,8 +890,8 @@
      "answer_index": 3,
      "answer_text": "*p.id",
      "explanation": "점(.) 연산자가 간접참조(*)보다 우선순위가 높아서 *p.id는 *(p.id)로 해석되어 컴파일 오류예요! 반드시 (*p).id 또는 p->id!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "*p.id가 *(p.id)로 읽힌다는 우선순위를 제대로 봤어.",
+     "npc_wrong": "점 연산자와 *의 우선순위 중 어느 쪽이 먼저인지 비교해 봐."
     },
     {
      "id": "q6_2",
@@ -907,8 +907,8 @@
      "answer_index": 0,
      "answer_text": "0, 6, 6",
      "explanation": "enum은 첫 생략값이 0, 지정 후 생략값은 바로 앞 값+1이며 같은 값 중복도 허용돼요! A=0, B=5, C=6, D=5, F=6!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "생략된 enum 값이 앞 값에 1을 더한다는 규칙을 잘 적용했네.",
+     "npc_wrong": "D=5 다음에 오는 F는 몇이 되는지 이어서 세어 봐."
     },
     {
      "id": "q6_3",
@@ -924,8 +924,8 @@
      "answer_index": 1,
      "answer_text": "Kim Lim",
      "explanation": "배열 단독은 대입이 안 되지만, 구조체 대입(b = a)은 내부 char 배열 멤버까지 통째로 독립 복사돼요! 그래서 a는 Kim, b는 Lim!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "구조체 대입이 배열 멤버까지 복사한다는 걸 짚었네.",
+     "npc_wrong": "b = a 때 name이 어떻게 되는지 다시 봐."
     }
    ],
    "vn_nodes": [
@@ -963,9 +963,9 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "바로 확인해 보자! Student *p = &s; 일 때 s의 멤버 id에 접근하는 올바른 방법이 아닌 것은?",
+     "prompt": "s의 멤버 id를 읽을 수 없는 표현을 찾아볼래?",
      "quiz_id": "q6_1",
-     "code": "",
+     "code": "typedef struct { int id; } Student;\nStudent s = { 7 };\nStudent *p = &s;",
      "choices": [
       "s.id",
       "p->id",
@@ -974,8 +974,8 @@
      ],
      "answer_index": 3,
      "explanation": "점(.) 연산자가 간접참조(*)보다 우선순위가 높아서 *p.id는 *(p.id)로 해석되어 컴파일 오류예요! 반드시 (*p).id 또는 p->id!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "react_correct": "*p.id가 *(p.id)로 읽힌다는 우선순위를 제대로 봤어.",
+     "react_wrong": "점 연산자와 *의 우선순위 중 어느 쪽이 먼저인지 비교해 봐.",
      "expr": "thinking",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -1015,8 +1015,8 @@
      ],
      "answer_index": 0,
      "explanation": "enum은 첫 생략값이 0, 지정 후 생략값은 바로 앞 값+1이며 같은 값 중복도 허용돼요! A=0, B=5, C=6, D=5, F=6!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "react_correct": "생략된 enum 값이 앞 값에 1을 더한다는 규칙을 잘 적용했네.",
+     "react_wrong": "D=5 다음에 오는 F는 몇이 되는지 이어서 세어 봐.",
      "expr": "mischief",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -1067,8 +1067,8 @@
     {
      "id": "q7_1",
      "type": "multiple_choice",
-     "question": "파일 내용이 \"ABCD\\nE\"일 때 char b[4]; while(fgets(b, 4, fp)) printf(\"[%s]\", b); 의 출력은?",
-     "code": "",
+     "question": "첫 줄은 ABCD, 둘째 줄은 E야. E 뒤에는 줄바꿈이 없어. 출력에서 줄바꿈을 \\n으로 표시하면?",
+     "code": "char b[4];\nwhile (fgets(b, 4, fp))\n    printf(\"[%s]\", b);",
      "choices": [
       "[ABCD][E]",
       "[ABC][D\\n][E]",
@@ -1078,8 +1078,8 @@
      "answer_index": 1,
      "answer_text": "[ABC][D\\n][E]",
      "explanation": "fgets(b, 4, fp)는 널문자 자리 1칸을 빼고 최대 3자만 읽으며, 줄바꿈(\\n)을 만나면 포함하고 멈춰요! 그래서 [ABC] → [D\\n] → [E]!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "널문자 자리를 빼고 세 글자씩 끊어 읽은 점이 정확해.",
+     "npc_wrong": "fgets가 크기 4에서 실제로 몇 글자까지 읽는지 먼저 세어 봐."
     },
     {
      "id": "q7_2",
@@ -1095,8 +1095,8 @@
      "answer_index": 1,
      "answer_text": "int",
      "explanation": "정상 바이트(0~255)와 음수 상수 EOF(-1)를 구분하려면 반드시 int형 변수에 받아야 해요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "int라서 정상 바이트와 EOF를 구별할 수 있어.",
+     "npc_wrong": "바이트 값 255와 EOF를 둘 다 표현할 수 있을까?"
     },
     {
      "id": "q7_3",
@@ -1112,8 +1112,8 @@
      "answer_index": 2,
      "answer_text": "ABX",
      "explanation": "추가 모드(\"a\", \"a+\")에서는 fseek으로 커서를 앞으로 옮겨도 모든 쓰기 연산은 무조건 파일 맨 끝에 덧붙여져요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "추가 모드에선 쓰기가 항상 끝에 간다는 걸 알았구나.",
+     "npc_wrong": "\"a+\" 모드가 쓰기 위치를 어떻게 다루는지 봐."
     }
    ],
    "vn_nodes": [
@@ -1151,9 +1151,9 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "바로 확인해 보자! 파일 내용이 \"ABCD\\nE\"일 때 char b[4]; while(fgets(b, 4, fp)) printf(\"[%s]\", b); 의 출력은?",
+     "prompt": "첫 줄은 ABCD, 둘째 줄은 E야. E 뒤에는 줄바꿈이 없어. 출력에서 줄바꿈을 \\n으로 표시하면?",
      "quiz_id": "q7_1",
-     "code": "",
+     "code": "char b[4];\nwhile (fgets(b, 4, fp))\n    printf(\"[%s]\", b);",
      "choices": [
       "[ABCD][E]",
       "[ABC][D\\n][E]",
@@ -1162,8 +1162,8 @@
      ],
      "answer_index": 1,
      "explanation": "fgets(b, 4, fp)는 널문자 자리 1칸을 빼고 최대 3자만 읽으며, 줄바꿈(\\n)을 만나면 포함하고 멈춰요! 그래서 [ABC] → [D\\n] → [E]!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "react_correct": "널문자 자리를 빼고 세 글자씩 끊어 읽은 점이 정확해.",
+     "react_wrong": "fgets가 크기 4에서 실제로 몇 글자까지 읽는지 먼저 세어 봐.",
      "expr": "thinking",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -1172,7 +1172,7 @@
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "error",
-     "text": "왜냐면, 파일이 [color=#34d399]10 30\\n[/color]처럼 줄바꿈으로 끝나면 30을 읽은 직후엔 아직 EOF가 아니라서 한 번 더 돌고 30을 두 번 찍어. 읽기 함수의 반환값으로 검사하는 게 정석이야.",
+     "text": "파일이 [color=#34d399]10 30\\n[/color]으로 끝난다고 해 봐. 30을 읽고도 줄바꿈이 남아 있어. 다음 읽기가 실패했는데도 그대로 출력하면 30이 또 나와. 읽기에 성공했을 때만 출력하자.",
      "card_title": "3. fgets 분할 & while(!feof) 함정 요약",
      "card_body": "• [b][color=#f8fafc]fgets(b, 4, fp)[/color][/b]에 [color=#34d399]ABCD\\nE[/color] 입력 → 최대 3자씩 읽어서 [color=#34d399][ABC][D\\n][E][/color]!\n\n          • [b][color=#f8fafc]while(!feof(fp))[/color][/b]에 [color=#34d399]10 30\\n[/color] 입력 → [color=#34d399]10 30 30[/color] (30 중복 출력! 끝 개행 없으면 [color=#34d399]10 30[/color])\n\n          • [b][color=#f8fafc]\"a+\" + fseek(0, SEEK_SET)[/color][/b] 후 쓰기 → 추가 모드라 무시하고 [b][color=#f8fafc]파일 끝[/color][/b]에 기록!",
      "code": "",
@@ -1203,8 +1203,8 @@
      ],
      "answer_index": 1,
      "explanation": "정상 바이트(0~255)와 음수 상수 EOF(-1)를 구분하려면 반드시 int형 변수에 받아야 해요!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "react_correct": "int라서 정상 바이트와 EOF를 구별할 수 있어.",
+     "react_wrong": "바이트 값 255와 EOF를 둘 다 표현할 수 있을까?",
      "expr": "mischief",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -1255,8 +1255,8 @@
     {
      "id": "q8_1",
      "type": "multiple_choice",
-     "question": "파일 크기가 6바이트일 때 unsigned char b[8]; size_t n = fread(b, 4, 2, fp); 의 반환값 n은?",
-     "code": "",
+     "question": "6바이트짜리 이진 파일을 처음부터 읽고 있어. 오류가 없다면 n은 얼마일까?",
+     "code": "unsigned char b[8];\nsize_t n = fread(b, 4, 2, fp);",
      "choices": [
       "6",
       "2",
@@ -1266,14 +1266,14 @@
      "answer_index": 2,
      "answer_text": "1",
      "explanation": "4바이트 단위 항목을 2개 요청했지만 6바이트에는 완전한 4바이트 항목이 1개뿐이라 반환값은 1이에요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "6바이트에 4바이트 항목이 한 개만 들어간다는 걸 잘 계산했어.",
+     "npc_wrong": "남는 2바이트가 완전한 항목으로 세어지는지 따져 봐."
     },
     {
      "id": "q8_2",
      "type": "multiple_choice",
-     "question": "내용이 \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"인 이진 파일에서 fseek(fp, -2, SEEK_END); int c = fgetc(fp); 후 c와 ftell(fp)는?",
-     "code": "",
+     "question": "이진 파일에 A부터 Z까지 26바이트가 있어. 아래 호출이 모두 성공하면 c와 pos는?",
+     "code": "fseek(fp, -2L, SEEK_END);\nint c = fgetc(fp);\nlong pos = ftell(fp);",
      "choices": [
       "'Y', 25",
       "'Z', 26",
@@ -1283,8 +1283,8 @@
      "answer_index": 0,
      "answer_text": "'Y', 25",
      "explanation": "길이 26에서 끝-2는 인덱스 24('Y')! fgetc로 'Y'를 읽으면 커서가 1칸 전진해 ftell은 25가 됩니다!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "끝에서 둘째가 인덱스 24라는 계산과 커서 이동까지 챙겼네.",
+     "npc_wrong": "fseek 위치가 어디이고 fgetc 뒤에 커서가 얼마나 가는지 봐."
     },
     {
      "id": "q8_3",
@@ -1300,8 +1300,8 @@
      "answer_index": 2,
      "answer_text": "\"r+b\"",
      "explanation": "\"w+b\"는 기존 파일을 0바이트로 지워버리고, \"a+b\"는 끝에만 추가돼요! 제자리 수정은 반드시 \"r+b\"!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "기존 내용을 지키는 모드를 잘 골랐네.",
+     "npc_wrong": "각 모드가 열 때 파일을 어떻게 하는지 비교해 봐."
     }
    ],
    "vn_nodes": [
@@ -1329,7 +1329,7 @@
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "error",
-     "text": "6바이트 파일에 [color=#34d399]fread(b, 4, 2, fp)[/color]를 부르면? 4바이트짜리 항목은 1개만 완전하니까 반환값은 1이야. [color=#34d399]fread(b, 1, 8, fp)[/color]라면 6!",
+     "text": "10바이트 파일을 처음부터 [color=#34d399]fread(b, 4, 3, fp)[/color]로 읽으면 몇 개일까? 4바이트를 다 채운 항목은 2개야. 처음부터 [color=#34d399]fread(b, 1, 12, fp)[/color]로 읽으면 10개지!",
      "card_title": "2. 이진 저장·읽기·이미지 복사·레코드 수정 완성 코드",
      "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
      "code": "// ① 구조체 1개씩 끝까지 읽기 (\"rb\")\nStudent s;\nwhile (fread(&s, sizeof(s), 1, fp) == 1) printf(\"%d %s\\n\", s.id, s.name);\n\n// ② 이미지(바이너리) 복사 — 마지막 조각 n바이트만 쓰기!\nwhile ((n = fread(buf, 1, sizeof(buf), in)) > 0) fwrite(buf, 1, n, out);\n\n// ③ i번째 레코드 제자리 수정 (\"r+b\", 0-based!)\nfseek(fp, (long)(i * sizeof(Student)), SEEK_SET);\nfwrite(&updated, sizeof(Student), 1, fp);",
@@ -1339,9 +1339,9 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "바로 확인해 보자! 파일 크기가 6바이트일 때 unsigned char b[8]; size_t n = fread(b, 4, 2, fp); 의 반환값 n은?",
+     "prompt": "6바이트짜리 이진 파일을 처음부터 읽고 있어. 오류가 없다면 n은 얼마일까?",
      "quiz_id": "q8_1",
-     "code": "",
+     "code": "unsigned char b[8];\nsize_t n = fread(b, 4, 2, fp);",
      "choices": [
       "6",
       "2",
@@ -1350,8 +1350,8 @@
      ],
      "answer_index": 2,
      "explanation": "4바이트 단위 항목을 2개 요청했지만 6바이트에는 완전한 4바이트 항목이 1개뿐이라 반환값은 1이에요!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "react_correct": "6바이트에 4바이트 항목이 한 개만 들어간다는 걸 잘 계산했어.",
+     "react_wrong": "남는 2바이트가 완전한 항목으로 세어지는지 따져 봐.",
      "expr": "thinking",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -1380,9 +1380,9 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "내용이 \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"인 이진 파일에서 fseek(fp, -2, SEEK_END); int c = fgetc(fp); 후 c와 ftell(fp)는?",
+     "prompt": "이진 파일에 A부터 Z까지 26바이트가 있어. 아래 호출이 모두 성공하면 c와 pos는?",
      "quiz_id": "q8_2",
-     "code": "",
+     "code": "fseek(fp, -2L, SEEK_END);\nint c = fgetc(fp);\nlong pos = ftell(fp);",
      "choices": [
       "'Y', 25",
       "'Z', 26",
@@ -1391,8 +1391,8 @@
      ],
      "answer_index": 0,
      "explanation": "길이 26에서 끝-2는 인덱스 24('Y')! fgetc로 'Y'를 읽으면 커서가 1칸 전진해 ftell은 25가 됩니다!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "react_correct": "끝에서 둘째가 인덱스 24라는 계산과 커서 이동까지 챙겼네.",
+     "react_wrong": "fseek 위치가 어디이고 fgetc 뒤에 커서가 얼마나 가는지 봐.",
      "expr": "mischief",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -1443,7 +1443,7 @@
     {
      "id": "q9_1",
      "type": "multiple_choice",
-     "question": "sz > 0일 때 realloc이 실패해도 기존 메모리 주소를 잃지 않는 패턴은?",
+     "question": "동적 할당한 int 배열 p를 realloc으로 바꿀 때, 성공하면 새 주소를 쓰고 실패하면 기존 주소를 지키는 코드는? (sz > 0)",
      "code": "",
      "choices": [
       "p = realloc(p, sz);",
@@ -1453,9 +1453,9 @@
      ],
      "answer_index": 1,
      "answer_text": "int *q = realloc(p, sz); if(q) p = q;",
-     "explanation": "p = realloc(p, sz)는 실패해 NULL이 오면 기존 p 주소를 덮어써 메모리 누수가 생겨요! 반드시 임시 포인터 q로 받아 검사 후 대입!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "explanation": "실패하면 NULL이 돌아와도 기존 블록은 살아 있어. 결과를 q에 받아 성공할 때만 p를 바꿔. 반환값을 버리면 성공했을 때 새 주소를 잃을 수 있어.",
+     "npc_correct": "성공한 뒤에만 p를 바꾸면 원본을 잃지 않아.",
+     "npc_wrong": "실패할 때와 주소가 바뀔 때를 따로 따라가 보자."
     },
     {
      "id": "q9_2",
@@ -1471,8 +1471,8 @@
      "answer_index": 1,
      "answer_text": "n->link = a->link; a->link = n;",
      "explanation": "먼저 n->link = a->link로 15가 20을 가리키게 보존한 뒤, a->link = n으로 10이 15를 가리키게 연결해야 해요!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "새 노드가 뒷부분을 먼저 잡아 줬네!",
+     "npc_wrong": "a의 링크를 먼저 바꾸면 20은 어디서 찾지?"
     },
     {
      "id": "q9_3",
@@ -1488,8 +1488,8 @@
      "answer_index": 1,
      "answer_text": "각 free(img[i]) 후 마지막에 free(img)",
      "explanation": "free(img)를 먼저 해버리면 img[i] 주소들에 접근할 수 없어요(UB + 누수)! 반드시 각 행을 먼저 해제하고 마지막에 free(img)!",
-     "npc_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "npc_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게."
+     "npc_correct": "접근 경로를 잃기 전에 해제하는 순서를 잘 봤어.",
+     "npc_wrong": "img를 먼저 놓으면 행 주소는 어떻게 될까?"
     }
    ],
    "vn_nodes": [
@@ -1527,7 +1527,7 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "바로 확인해 보자! sz > 0일 때 realloc이 실패해도 기존 메모리 주소를 잃지 않는 패턴은?",
+     "prompt": "동적 할당한 int 배열 p를 realloc으로 바꿀 때, 성공하면 새 주소를 쓰고 실패하면 기존 주소를 지키는 코드는? (sz > 0)",
      "quiz_id": "q9_1",
      "code": "",
      "choices": [
@@ -1537,9 +1537,9 @@
       "realloc(p, sz);"
      ],
      "answer_index": 1,
-     "explanation": "p = realloc(p, sz)는 실패해 NULL이 오면 기존 p 주소를 덮어써 메모리 누수가 생겨요! 반드시 임시 포인터 q로 받아 검사 후 대입!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "explanation": "실패하면 NULL이 돌아와도 기존 블록은 살아 있어. 결과를 q에 받아 성공할 때만 p를 바꿔. 반환값을 버리면 성공했을 때 새 주소를 잃을 수 있어.",
+     "react_correct": "성공한 뒤에만 p를 바꾸면 원본을 잃지 않아.",
+     "react_wrong": "실패할 때와 주소가 바뀔 때를 따로 따라가 보자.",
      "expr": "thinking",
      "expr_correct": "excited",
      "expr_wrong": "teary"
@@ -1579,8 +1579,8 @@
      ],
      "answer_index": 1,
      "explanation": "먼저 n->link = a->link로 15가 20을 가리키게 보존한 뒤, a->link = n으로 10이 15를 가리키게 연결해야 해요!",
-     "react_correct": "정답이야!! 완벽하게 이해했네, 역시 {name} 최고야! ♡",
-     "react_wrong": "괜찮아, 지금 틀린 건 시험장에서 안 틀리려고 미리 예방주사 맞은 거야! 해설 보고 오답노트에 챙겨둘게.",
+     "react_correct": "새 노드가 뒷부분을 먼저 잡아 줬네!",
+     "react_wrong": "a의 링크를 먼저 바꾸면 20은 어디서 찾지?",
      "expr": "mischief",
      "expr_correct": "excited",
      "expr_wrong": "teary"

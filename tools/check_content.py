@@ -69,11 +69,17 @@ def validate(built):
         require(isinstance(options, list) and len(options) >= 2 and all(x.strip() for x in options)
                 and len(set(options)) == len(options), f"{context}: invalid choices")
         require(type(index) is int and 0 <= index < len(options), f"{context}: invalid answer index")
+        for result in ("correct", "wrong"):
+            field = ("react_" if story else "npc_") + result
+            require(q.get(field, "").strip(), f"{context}: missing {field}")
         if not story:
             require(q["answer_text"] == options[index], f"{context}: answer mismatch")
         if key in questions:
             chapter, original = questions[key]
             require(story and chapter == owner and "id" in original, f"{context}: duplicate question ID")
+            for result in ("correct", "wrong"):
+                require(q["react_" + result] == original["npc_" + result],
+                        f"{context}: story mismatch in {result} feedback")
             for field in ("choices", "answer_index", "code", "explanation"):
                 require(q.get(field) == original.get(field), f"{context}: story mismatch in {field}")
         else:

@@ -9,6 +9,42 @@ from playwright.sync_api import sync_playwright
 from test_boss_review import DOCS, QuietHandler
 
 
+def check_quiz_layout(browser, base):
+    page = browser.new_page(viewport={"width":320, "height":568}, is_mobile=True,
+                            has_touch=True, reduced_motion="reduce")
+    page.set_default_timeout(5000)
+    page.goto(base + "story/c_part2/c_ch5")
+    page.wait_for_selector(".say")
+    page.evaluate("""() => {
+        const $ = s => document.querySelector(s);
+        for (let i=0; i<20; i++) {
+            if ($('.quiz:not(.answered)')) {
+                if ($('.say').textContent.includes('dst')) return;
+                $('.choice').click();
+            }
+            $('.say').click();
+        }
+        throw Error('String copy quiz not found');
+    }""")
+    for w,h in [(568,320), (320,568)]:
+        page.set_viewport_size({"width":w,"height":h})
+        page.locator(".stage").evaluate("e=>e.scrollTop=0")
+        assert page.locator(".nscroll pre").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+        assert page.locator(".nscroll").evaluate("e=>e.scrollHeight<=e.clientHeight+1")
+        page.click(".n-choices")
+        assert page.locator(".choice").evaluate_all("""buttons => buttons.length === 4 && buttons.every(b => {
+            const r=b.getBoundingClientRect();
+            return r.height>=44 && b.contains(document.elementFromPoint(r.x+12, r.y+r.height/2));
+        })""")
+    page.locator(".choice").first.click()
+    page.wait_for_selector(".answered")
+    assert page.locator(".stage").evaluate("e=>e.scrollTop===0")
+    assert "널문자" in page.locator(".nscroll").text_content()
+    assert not page.locator(".n-choices").is_visible()
+    page.close()
+    print("Mobile quiz code, answer jump and feedback OK")
+
+
 def check_rotation(browser, base):
     for rid, chapter, phrase in [('c_part2', 'c_ch2', 'for문'), ('cpp_part1', 'cpp_m1', 'getline')]:
         page = browser.new_page(viewport={'width':320, 'height':568}, is_mobile=True, has_touch=True, reduced_motion='reduce')
@@ -45,6 +81,7 @@ def check_rotation(browser, base):
 
 
 def run(browser, base):
+    check_quiz_layout(browser, base)
     check_rotation(browser, base)
     errors = []
     page = browser.new_page(viewport={"width": 375, "height": 812}, reduced_motion="reduce")

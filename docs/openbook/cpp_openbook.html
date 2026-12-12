@@ -701,8 +701,8 @@ kick=3,punch=5</pre>
 </div></article>
 <div class="selfcheck-head"><h3>연습문제 단답형·빈칸·OX 자가점검 (6문항)</h3><button class="ans-toggle no-print" type="button">정답 숨기기</button></div>
 <div class="quiz" id="q-chap9-1">
-<div class="qh"><span class="qt">빈칸</span>Q1-1. equals만 Rect의 비공개 멤버에 접근하도록 빈칸을 채우세요.</div>
-<pre class="code" data-nl="0"><code><span class="l"><span class="k">friend</span> <span class="t">bool</span> ____::equals(Rect r, Rect s);</span></code></pre>
+<div class="qh"><span class="qt">빈칸</span>Q1-1. Rect에서 아래 equals 함수 하나만 friend로 지정하려면 빈칸에 어떤 이름을 넣어야 할까?</div>
+<pre class="code" data-nl="0"><code><span class="l">class Rect;</span><span class="l">class RectManager {</span><span class="l">public:</span><span class="l">    bool equals(Rect r, Rect s);</span><span class="l">};</span><span class="l">class Rect {</span><span class="l">    friend bool ____::equals(Rect r, Rect s);</span><span class="l">};</span></code></pre>
 <ul class="choices"><li>① <span class="mono">Rect</span></li><li>② <span class="mono">RectManager</span></li><li>③ <span class="mono">Power</span></li><li>④ <span class="mono">friend</span></li></ul>
 <div class="ans"><span class="a">정답: <code>RectManager</code></span><br>해설: 함수가 원래 소속된 클래스 이름을 범위 지정 연산자 앞에 써요.</div>
 </div>
@@ -857,13 +857,13 @@ SCX-6x45, 삼성전자, 남은 종이 1장, 남은 토너 19</pre>
 </div></article>
 <div class="selfcheck-head"><h3>연습문제 단답형·빈칸·OX 자가점검 (6문항)</h3><button class="ans-toggle no-print" type="button">정답 숨기기</button></div>
 <div class="quiz" id="q-chap10-1">
-<div class="qh"><span class="qt">단답형</span>Q2-1. 외부에서 cp.set(3,4)를 호출할 수 있는 이유는 무엇인가요?</div>
-<pre class="code" data-nl="0"><code><span class="l"><span class="k">class</span> ColorPoint : <span class="k">public</span> Point {};</span></code></pre>
+<div class="qh"><span class="qt">단답형</span>Q2-1. main에서 cp.set(3, 4)를 호출할 수 있는 이유는?</div>
+<pre class="code" data-nl="0"><code><span class="l">class Point {</span><span class="l">public:</span><span class="l">    void set(int x, int y);</span><span class="l">};</span><span class="l">class ColorPoint : public Point {};</span><span class="l">ColorPoint cp;</span></code></pre>
 <ul class="choices"><li>① <span class="mono">set이 Point의 public 함수라서</span></li><li>② <span class="mono">x가 private라서</span></li><li>③ <span class="mono">생성자가 두 개라서</span></li><li>④ <span class="mono">색이 문자열이라서</span></li></ul>
 <div class="ans"><span class="a">정답: <code>set이 Point의 public 함수라서</code></span><br>해설: public 상속은 기본 클래스의 공개 함수를 파생 객체에서도 공개해요.</div>
 </div>
 <div class="quiz" id="q-chap10-2">
-<div class="qh"><span class="qt">OX</span>Q2-2. private 상속이면 Derived의 멤버 함수에서도 Base의 protected 함수를 부를 수 없다.</div>
+<div class="qh"><span class="qt">OX</span>Q2-2. O/X 확인! private 상속이면 Derived의 멤버 함수에서도 Base의 protected 함수를 부를 수 없다.</div>
 <pre class="code" data-nl="0"><code><span class="l"><span class="k">class</span> Derived : <span class="k">private</span> Base {};</span></code></pre>
 <ul class="choices"><li>① <span class="mono">O</span></li><li>② <span class="mono">X</span></li></ul>
 <div class="ans"><span class="a">정답: <code>X</code></span><br>해설: Derived 내부에서는 Base의 보호 함수를 사용할 수 있어요.</div>
@@ -875,13 +875,13 @@ SCX-6x45, 삼성전자, 남은 종이 1장, 남은 토너 19</pre>
 <div class="ans"><span class="a">정답: <code>Point(x, y)</code></span><br>해설: 기본 클래스 생성자를 초기화 목록에서 지정해요.</div>
 </div>
 <div class="quiz" id="q-chap10-4">
-<div class="qh"><span class="qt">단답형</span>Q2-4. 비어 있는 선입선출 큐에 두 값을 넣고 하나를 꺼내면 무엇이 출력될까?</div>
+<div class="qh"><span class="qt">단답형</span>Q2-4. 빈 선입선출 큐에서 시작해. dequeue()가 꺼낸 값을 반환하면 출력은?</div>
 <pre class="code" data-nl="0"><code><span class="l">MyQueue q;</span><span class="l">q.enqueue(<span class="n">4</span>); q.enqueue(<span class="n">7</span>);</span><span class="l"><span class="d">cout</span> &lt;&lt; q.dequeue();</span></code></pre>
 <ul class="choices"><li>① <span class="mono">4</span></li><li>② <span class="mono">7</span></li><li>③ <span class="mono">2</span></li><li>④ <span class="mono">100</span></li></ul>
 <div class="ans"><span class="a">정답: <code>4</code></span><br>해설: 큐는 먼저 들어온 4를 먼저 꺼내요.</div>
 </div>
 <div class="quiz" id="q-chap10-5">
-<div class="qh"><span class="qt">빈칸</span>Q2-5. 들어 있는 원소 수를 확인할 함수를 채우세요.</div>
+<div class="qh"><span class="qt">빈칸</span>Q2-5. 이 큐는 capacity()로 최대 용량을, length()로 현재 원소 수를 알려 줘. 큐를 비우는 조건을 완성해 봐.</div>
 <pre class="code" data-nl="0"><code><span class="l"><span class="k">while</span> (q.____() != <span class="n">0</span>) q.dequeue();</span></code></pre>
 <ul class="choices"><li>① <span class="mono">capacity</span></li><li>② <span class="mono">getCapacity</span></li><li>③ <span class="mono">length</span></li><li>④ <span class="mono">get</span></li></ul>
 <div class="ans"><span class="a">정답: <code>length</code></span><br>해설: 원소를 제거하면 length가 줄고 capacity는 유지돼요.</div>
@@ -1163,7 +1163,7 @@ Derived::g() called</pre>
 </div></article>
 <div class="selfcheck-head"><h3>연습문제 단답형·빈칸·OX 자가점검 (7문항)</h3><button class="ans-toggle no-print" type="button">정답 숨기기</button></div>
 <div class="quiz" id="q-chap11-1">
-<div class="qh"><span class="qt">단답형</span>Q3-1. 9-1에서 base-&gt;f()와 base-&gt;g()는 순서대로 어느 구현을 호출합니까?</div>
+<div class="qh"><span class="qt">단답형</span>Q3-1. Derived가 두 함수를 모두 다시 정의했어. 아래 두 호출은 차례로 어느 클래스의 함수를 쓸까?</div>
 <pre class="code" data-nl="0"><code><span class="l">Derived d;</span><span class="l">Base* base = &amp;d;</span><span class="l">base-&gt;f(); <span class="c">// Base::f는 비가상</span></span><span class="l">base-&gt;g(); <span class="c">// Base::g는 가상</span></span></code></pre>
 <ul class="choices"><li>① <span class="mono">Base::f, Derived::g</span></li><li>② <span class="mono">Derived::f, Base::g</span></li><li>③ <span class="mono">Base::f, Base::g</span></li><li>④ <span class="mono">Derived::f, Derived::g</span></li></ul>
 <div class="ans"><span class="a">정답: <code>Base::f, Derived::g</code></span><br>해설: 비가상 f는 포인터의 선언 타입 Base를 따릅니다. 가상 g는 실제 객체 Derived의 구현을 실행합니다.</div>
@@ -1181,8 +1181,8 @@ Derived::g() called</pre>
 <div class="ans"><span class="a">정답: <code>O</code></span><br>해설: 추상 클래스의 객체는 직접 생성할 수 없지만 해당 타입의 포인터로 파생 객체를 가리킬 수 있습니다.</div>
 </div>
 <div class="quiz" id="q-chap11-4">
-<div class="qh"><span class="qt">단답형</span>Q3-4. 달러당 1,400원일 때 WonToDollar가 반환하는 2만 원의 환산값은 무엇입니까?</div>
-<pre class="code" data-nl="0"><code><span class="l">WonToDollar w2d(<span class="s">&quot;원&quot;</span>, <span class="s">&quot;달러&quot;</span>, <span class="n">1400</span>);</span></code></pre>
+<div class="qh"><span class="qt">단답형</span>Q3-4. 원화 금액을 환율로 나누는 run()에 20000을 입력했어. 환산 결과는?</div>
+<pre class="code" data-nl="0"><code><span class="l">WonToDollar w2d(<span class="s">&quot;원&quot;</span>, <span class="s">&quot;달러&quot;</span>, <span class="n">1400</span>);</span><span class="l">w2d.run();  // 입력: 20000</span></code></pre>
 <ul class="choices"><li>① <span class="mono">약 14.2857달러</span></li><li>② <span class="mono">28,000,000달러</span></li><li>③ <span class="mono">1,400달러</span></li><li>④ <span class="mono">약 0.07달러</span></li></ul>
 <div class="ans"><span class="a">정답: <code>약 14.2857달러</code></span><br>해설: 원화 금액 20000을 달러당 원화 금액 1400으로 나누면 약 14.2857달러입니다.</div>
 </div>
@@ -1199,7 +1199,7 @@ Derived::g() called</pre>
 <div class="ans"><span class="a">정답: <code>~GoodCalc() → ~Calculator()</code></span><br>해설: 먼저 실제 객체의 GoodCalc 소멸자가 실행되고 이어서 Calculator 소멸자가 실행됩니다.</div>
 </div>
 <div class="quiz" id="q-chap11-7">
-<div class="qh"><span class="qt">단답형</span>Q3-7. 다음 코드에서 성공한 pop 뒤 n과 s.size()는 각각 얼마입니까?</div>
+<div class="qh"><span class="qt">단답형</span>Q3-7. 용량이 2인 빈 스택이야. 꽉 차면 push는 아무것도 넣지 않고 false를 반환해. pop 직후 n과 s.size()는?</div>
 <pre class="code" data-nl="0"><code><span class="l">IntStack s(<span class="n">2</span>);</span><span class="l">s.push(<span class="n">4</span>);</span><span class="l">s.push(<span class="n">8</span>);</span><span class="l">s.push(<span class="n">9</span>);</span><span class="l"><span class="t">int</span> n;</span><span class="l">s.pop(n);</span></code></pre>
 <ul class="choices"><li>① <span class="mono">n = 8, size = 1</span></li><li>② <span class="mono">n = 9, size = 2</span></li><li>③ <span class="mono">n = 4, size = 1</span></li><li>④ <span class="mono">n = 8, size = 2</span></li></ul>
 <div class="ans"><span class="a">정답: <code>n = 8, size = 1</code></span><br>해설: 용량이 2이므로 9의 삽입은 실패합니다. 마지막으로 들어간 8을 꺼낸 뒤 남은 원소는 4 하나입니다.</div>
@@ -1484,8 +1484,8 @@ Vector after sorting in descending order
 </div></article>
 <div class="selfcheck-head"><h3>연습문제 단답형·빈칸·OX 자가점검 (7문항)</h3><button class="ans-toggle no-print" type="button">정답 숨기기</button></div>
 <div class="quiz" id="q-chap12-1">
-<div class="qh"><span class="qt">단답형</span>Q4-1. myswap 호출 시 T는 어떤 타입으로 구체화됩니까?</div>
-<pre class="code" data-nl="0"><code><span class="l">Circle donut(<span class="n">5</span>), pizza(<span class="n">20</span>);</span><span class="l">myswap(donut, pizza);</span></code></pre>
+<div class="qh"><span class="qt">단답형</span>Q4-1. 두 객체를 교환할 때 T는 어떤 타입으로 정해질까?</div>
+<pre class="code" data-nl="0"><code><span class="l">template&lt;class T&gt; void myswap(T&amp; a, T&amp; b);</span><span class="l">int main() {</span><span class="l">    Circle donut(5), pizza(20);</span><span class="l">    myswap(donut, pizza);</span><span class="l">}</span></code></pre>
 <ul class="choices"><li>① <span class="mono">Circle</span></li><li>② <span class="mono">int</span></li><li>③ <span class="mono">double</span></li><li>④ <span class="mono">Circle*</span></li></ul>
 <div class="ans"><span class="a">정답: <code>Circle</code></span><br>해설: 두 인자가 Circle 객체이므로 `myswap(T&amp;, T&amp;)`의 T는 Circle입니다.</div>
 </div>
@@ -1811,7 +1811,7 @@ Hello C++</pre>
 </div></article>
 <div class="selfcheck-head"><h3>연습문제 단답형·빈칸·OX 자가점검 (7문항)</h3><button class="ans-toggle no-print" type="button">정답 숨기기</button></div>
 <div class="quiz" id="q-chap13-1">
-<div class="qh"><span class="qt">단답형</span>Q5-1. Point 클래스 객체를 cout &lt;&lt; p &lt;&lt; endl; 처럼 연속 출력하려면 사용자 정의 &lt;&lt; 연산자 함수의 리턴 타입은?</div>
+<div class="qh"><span class="qt">단답형</span>Q5-1. cout &lt;&lt; p &lt;&lt; endl처럼 이어서 출력하려면 빈칸에 어떤 반환형이 필요할까?</div>
 <pre class="code" data-nl="0"><code><span class="l"><span class="k">friend</span> ______ <span class="k">operator</span> &lt;&lt; (<span class="t">ostream</span>&amp; stream, Point a);</span></code></pre>
 <ul class="choices"><li>① <span class="mono">ostream&amp;</span></li><li>② <span class="mono">istream&amp;</span></li><li>③ <span class="mono">void</span></li><li>④ <span class="mono">Point</span></li></ul>
 <div class="ans"><span class="a">정답: <code>ostream&amp;</code></span><br>해설: 출력 스트림 참조를 리턴해야 (cout &lt;&lt; p)의 결과에 다시 &lt;&lt; endl을 적용할 수 있다.</div>
@@ -2137,9 +2137,9 @@ E
 </div></article>
 <div class="selfcheck-head"><h3>연습문제 단답형·빈칸·OX 자가점검 (7문항)</h3><button class="ans-toggle no-print" type="button">정답 숨기기</button></div>
 <div class="quiz" id="q-chap14-1">
-<div class="qh"><span class="qt">단답형</span>Q6-1. try 블록 안에서 예외가 발생했음을 알리는 키워드는?</div>
+<div class="qh"><span class="qt">단답형</span>Q6-1. try 블록에서 예외를 직접 던질 때 쓰는 키워드는?</div>
 <ul class="choices"><li>① <span class="mono">throw</span></li><li>② <span class="mono">catch</span></li><li>③ <span class="mono">try</span></li><li>④ <span class="mono">return</span></li></ul>
-<div class="ans"><span class="a">정답: <code>throw</code></span><br>해설: throw 예외값; 으로 예외를 던지면 실행이 즉시 해당 타입의 catch 블록으로 점프한다.</div>
+<div class="ans"><span class="a">정답: <code>throw</code></span><br>해설: throw로 예외를 던지면 그 예외를 처리할 수 있는 가장 가까운 catch를 찾아. 일치하는 처리기가 없으면 std::terminate()가 호출돼.</div>
 </div>
 <div class="quiz" id="q-chap14-2">
 <div class="qh"><span class="qt">빈칸</span>Q6-2. 문자열 예외를 받는 catch의 빈칸에 알맞은 것은?</div>
@@ -2156,7 +2156,7 @@ E
 <div class="quiz" id="q-chap14-4">
 <div class="qh"><span class="qt">OX</span>Q6-4. 던져진 예외를 처리할 catch 블록이 호출 스택 어디에도 없으면 프로그램이 강제 종료된다.</div>
 <ul class="choices"><li>① <span class="mono">O</span></li><li>② <span class="mono">X</span></li></ul>
-<div class="ans"><span class="a">정답: <code>O</code></span><br>해설: 함수가 직접 try 블록 안에 있지 않더라도 호출한 쪽(caller)의 try-catch가 받아 줄 수 있다. 반대로 어디에도 일치하는 catch가 없으면 std::terminate()(기본적으로 abort())가 호출되어 강제 종료된다.</div>
+<div class="ans"><span class="a">정답: <code>O</code></span><br>해설: 호출 스택 어디에도 일치하는 catch가 없으면 std::terminate()가 호출돼. 현재 함수에 catch가 없어도 호출한 쪽에서 잡으면 계속 실행할 수 있어.</div>
 </div>
 <div class="quiz" id="q-chap14-5">
 <div class="qh"><span class="qt">빈칸</span>Q6-5. 0으로 나누는 예외 클래스 선언의 빈칸은?</div>
