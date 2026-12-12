@@ -488,11 +488,18 @@ test('document.hidden, mute toggles, and volume sliders stop/start and scale aud
 
   setAudioPref({ sfx_volume: 0.2 });
   play('click');
-  const gainLow = ctx.gains.at(-1).gain.events[0].value;
+  function clickPeak() {
+    const [start, peak] = ctx.gains.at(-1).gain.events;
+    assert.equal(start.value, 0);
+    assert.equal(peak.type, 'linear');
+    assert.ok(Math.abs(peak.time - start.time - 0.004) < 0.00001);
+    return peak.value;
+  }
+  const gainLow = clickPeak();
 
   setAudioPref({ sfx_volume: 0.8 });
   play('click');
-  const gainHigh = ctx.gains.at(-1).gain.events[0].value;
+  const gainHigh = clickPeak();
   assert.ok(Math.abs(gainHigh / gainLow - 4) < 0.001);
 
   clock.advance(60);

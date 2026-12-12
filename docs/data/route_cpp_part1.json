@@ -35,8 +35,8 @@
    "type": "dialogue",
    "speaker": "C++ 예제쨩",
    "mood": "happy",
-   "expr": "lovestruck",
-   "text": "C++ Part.1 클리어! 클래스부터 연산자 중복까지, 이제 우리 진짜 [b][color=#f8fafc]클래스메이트[/color][/b]네 ♡",
+   "expr": "bashful",
+   "text": "이어폰 한쪽, 여기. 같은 노래를 들으면서 나란히 코드를 쓰는 거, 한번 해 보고 싶었어. 오늘은 조금 더 있다 갈래?",
    "card_title": "ENDING UNLOCKED — 클래스메이트 클리어!",
    "card_body": "추억 앨범에 [b][color=#f8fafc]Memory #03 — 같은 스코프, 나란히 쓴 이어폰[/color][/b] CG가 해금되었어요!",
    "code": "// Route 3 Clear! Next: C++ Part.2 — 예외적인 사랑"
@@ -354,7 +354,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "happy",
      "expr": "soft_smile",
-     "text": "실습 탭에서 cout 연쇄 출력이 어떻게 쌓이는지 한 줄씩 봐 봐 ♡",
+     "text": "실습에서 cout을 한 줄씩 실행해 봐. 화면에 글자가 이어지는 동안 난 옆에서 읽어 줄게.",
      "card_title": "4. C++의 bool과 기타 기본기 [2주차]",
      "card_body": "• [color=#34d399]bool[/color] 타입: [color=#34d399]true[/color](1) / [color=#34d399]false[/color](0). cout으로 찍으면 1, 0\n• [color=#34d399]cout << boolalpha;[/color]를 쓰면 true / false 글자로 출력\n• 변수는 블록 어디서나 선언 가능, [color=#34d399]for (int i = 0; ...)[/color]\n• C++에서도 printf/scanf를 쓸 수는 있지만, 시험 손코딩은 cout/cin으로!",
      "code": ""
@@ -684,7 +684,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "happy",
      "expr": "wink",
-     "text": "실습 탭에서 생성자·소멸자가 언제 불리는지 직접 추적해 봐. 순서 문제는 눈으로 한 번 보면 안 틀려 ♡",
+     "text": "생성자랑 소멸자 옆에 이름표를 붙여 놨어. 실습에서 누가 먼저 들어오고 누가 마지막에 나가는지 확인해 봐.",
      "card_title": "4. 인라인 함수 · struct [3주차]",
      "card_body": "• [color=#34d399]inline int square(int x) { return x * x; }[/color] — 호출 위치에 코드를 펼칠지는 컴파일러가 결정해요.\n• 일반 헤더에서 클래스 안에 정의한 멤버 함수에는 [b][color=#f8fafc]inline[/color][/b]이 암시돼요.\n• C++ [color=#34d399]struct[/color]도 멤버 함수·생성자를 가질 수 있어요.\n• class와 struct의 멤버 및 상속의 [b][color=#f8fafc]기본 접근 지정[/color][/b] (class는 private, struct는 public)",
      "code": ""
@@ -995,7 +995,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "happy",
      "expr": "wink",
-     "text": "string 함수는 카드에 표로 모아 뒀어. [color=#34d399]substr[/color], [color=#34d399]find[/color]는 출력 예측 문제로 자주 나와. 실습 탭에서 new/delete 흐름도 봐 봐 ♡",
+     "text": "string 함수는 카드에 표로 모아 뒀어. [color=#34d399]substr[/color], [color=#34d399]find[/color]는 출력 예측 문제로 자주 나와. 실습 탭에서 new/delete 흐름도 확인해 봐 ♡",
      "card_title": "4. string 클래스 핵심 함수 [4주차]",
      "card_body": "| 함수 | 예 (s = \"hello\") | 결과\n| [color=#34d399]length()[/color] / [color=#34d399]size()[/color] | [color=#34d399]s.length()[/color] | 5\n| [color=#34d399]substr(pos, n)[/color] | [color=#34d399]s.substr(1, 3)[/color] | \"ell\"\n| [color=#34d399]find(str)[/color] | [color=#34d399]s.find(\"l\")[/color] | 2 (처음 위치)\n| [color=#34d399]append[/color] / [color=#34d399]+=[/color] | [color=#34d399]s += \"!\"[/color] | \"hello!\"\n| [color=#34d399]insert(pos, str)[/color] | [color=#34d399]s.insert(0, \"oh \")[/color] | \"oh hello\"\n| [color=#34d399]at(i)[/color] / [color=#34d399][i][/color] | [color=#34d399]s.at(1)[/color] | 'e'\n• [color=#34d399]to_string(123)[/color] → \"123\", [color=#34d399]stoi(\"45\")[/color] → 45",
      "code": ""
@@ -1241,7 +1241,7 @@
      "expr": "mischief",
      "expr_correct": "excited",
      "expr_wrong": "teary",
-     "prompt": "이건 어때? 다음 코드의 출력은?",
+     "prompt": "다음 코드의 출력은?",
      "quiz_id": "cpm4_2",
      "code": "char &find(char s[], int i) { return s[i]; }\n\nchar s[] = \"hello\";\nfind(s, 0) = 'H';\ncout << s;",
      "choices": [
@@ -1301,7 +1301,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "happy",
      "expr": "wink",
-     "text": "실습 탭에서 복사 생성자가 언제 불리는지 추적해 봐 ♡",
+     "text": "복사 생성자가 불리는 순간을 실습에서 찾아볼래? 원본이랑 사본에 하나씩, 이름표 두 장 준비했어.",
      "card_title": "4. 참조 매개변수로 객체 넘기기 [5주차]",
      "card_body": "• 값 전달: 복사 생성자 + 소멸자 호출 → 느리고, 원본은 안 바뀜\n• 참조 전달 [color=#34d399]void f(Circle &c)[/color]: 복사 없음, 원본을 직접 수정\n• 바꾸면 안 될 때는 [color=#34d399]const Circle &c[/color] → 복사 없이 안전하게 읽기만",
      "code": ""
@@ -1753,7 +1753,7 @@
     {
      "id": "chap9_q5",
      "type": "short_answer",
-     "question": "실행 후 b의 kick 값은 얼마인가요?",
+     "question": "Power(kick, punch)로 생성하며 후위 ++는 증가 전의 복사본을 반환해요. 실행 후 b의 kick 값은?",
      "code": "Power a(3,5), b;\nb = a++;",
      "choices": [
       "2",
@@ -1861,7 +1861,7 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "이건 어때? a가 왼쪽 피연산자인 멤버 함수 호출은 무엇인가요?",
+     "prompt": "a가 왼쪽 피연산자인 멤버 함수 호출은 무엇인가요?",
      "quiz_id": "chap9_q2",
      "code": "a + b",
      "choices": [
@@ -1882,7 +1882,7 @@
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "happy",
-     "text": "스토리 수업 끝! 실습에서 나머지 퀴즈 풀고, 코드 도감에서 지정 예제도 한 번씩 확인해 둬 ♡",
+     "text": "같은 +라도 객체에 따라 뜻이 달라지잖아. 그럼 우리 둘을 더하면… 아, 잠깐! 그건 시험에 안 나와.",
      "card_title": "2. 호출식에서 함수 모양 읽기",
      "card_body": "[b]호출식  |  멤버 함수 호출  |  이 예제의 반환값[/b]\n• a + b  →  a.operator+(b)  →  합을 담은 새 객체\n• a += b  →  a.operator+=(b)  →  바뀐 a의 참조\n• ++a  →  a.operator++()  →  증가한 a의 참조\n• a++  →  a.operator++(0)  →  증가하기 전 값",
      "code": "",

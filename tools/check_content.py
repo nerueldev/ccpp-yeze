@@ -140,11 +140,17 @@ def validate(built):
                                 f"{sid}: trace line {line} outside code")
                         counts["trace steps"] += 1
 
+    def signature(item):
+        return (item.get("question") or item.get("prompt"), item.get("code") or "", tuple(item["choices"]))
+
+    seen_items = {signature(item) for _, item in questions.values()}
     exams = read("boss_battles.json")
     require(exams.keys() == bosses.keys(), "Boss list mismatch")
     for kind, items in exams.items():
         for q in unique(items, kind).values():
             quiz(q, kind)
+            require(signature(q) not in seen_items, f"{q['id']}: repeated boss question")
+            seen_items.add(signature(q))
             counts["boss questions"] += 1
 
     codex = read("codex.json")

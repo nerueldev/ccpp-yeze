@@ -9,6 +9,12 @@ PC 가로 화면은 물론 모바일(iPhone Safari 등) **가로·세로 반응�
 - **웹 플레이**: https://nerueldev.github.io/ccpp-yeze/
 - **이전 Godot 버전**: https://nerueldev.github.io/ccpp-yeze/legacy/
 
+## 출시 후보에서 달라진 점
+
+- C++ 기말 보스전 15문항을 새로 썼습니다. 기존 보스 최고 점수와 문제 ID별 학습 기록은 유지됩니다. 이전 버전과 문제 내용이 달라 점수를 직접 비교하기는 어렵습니다.
+- 엔딩 선택지에 따른 답장 8개를 추억 앨범에서 다시 읽을 수 있습니다. 업데이트 전에 고른 답장은 회상에서 다시 선택하면 저장됩니다.
+- 대화 중 일부 표정에 눈 깜빡임과 발화 동작을 추가했습니다. 기기의 모션 줄이기 설정을 따릅니다.
+
 ## 주요 기능
 - **시험 범위별 4개 루트 (총 25단원)**: 교재는 C익스프레스와 명품 C++이에요.
 
@@ -58,6 +64,8 @@ python -m pip install fonttools brotli playwright
 python -m playwright install chromium
 python tools/build_webapp.py
 python tools/check_content.py --built
+# 선택 사항. Visual Studio 개발자 셸 또는 C++17 컴파일러가 있는 환경에서 실행합니다.
+python tools/check_examples.py
 node --test tools/test_state.mjs tools/test_review.mjs tools/test_audio.mjs tools/test_history.mjs tools/test_activity.mjs
 python -B tools/test_progress.py
 python -B tools/test_backup.py

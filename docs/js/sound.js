@@ -1,7 +1,7 @@
 // Synthesized VN audio engine: UI SFX, expression-tuned voice blips, and
 // 4 gentle Web Audio ambient BGM loops (title, daily, boss, ending) with
 // per-track crossfade gain buses and lookahead voice scheduling (0KB assets).
-import { state, onChange } from './state.js?v=9dc7b0c952';
+import { state, onChange } from './state.js?v=216b167c2e';
 
 const FADE_IN_SEC = 0.75;
 const CROSSFADE_SEC = 1.1;
@@ -34,6 +34,8 @@ const SOUNDS = {
   good: [[[523.25, 0.07], [659.25, 0.07], [783.99, 0.14]], 'triangle', 0.3],
   bad: [[[240, 0.1], [175, 0.16]], 'sawtooth', 0.16],
   pet: [[[880, 0.06], [1046.5, 0.1]], 'sine', 0.25],
+  letter: [[[659.25, 0.10], [987.77, 0.12], [1318.51, 0.32]], 'sine', 0.20],
+  chapter: [[[392, 0.09], [523.25, 0.11], [659.25, 0.23]], 'sine', 0.23],
   unlock: [[[523.25, 0.08], [659.25, 0.08], [783.99, 0.08], [1046.5, 0.22]], 'sine', 0.32],
   rankup: [[[587.33, 0.08], [739.99, 0.08], [880.0, 0.09], [1174.66, 0.26]], 'triangle', 0.32],
 };
@@ -670,8 +672,9 @@ export function play(key) {
       o.type = wave;
       o.frequency.value = freq;
       setParamAt(o.frequency, freq, t);
-      g.gain.value = peak;
-      setParamAt(g.gain, peak, t);
+      g.gain.value = 0;
+      setParamAt(g.gain, 0, t);
+      linearRampParam(g.gain, peak, t + 0.004);
       expRampParam(g.gain, 0.0001, t + dur);
       linearRampParam(g.gain, 0, stopAt);
       o.connect(g);

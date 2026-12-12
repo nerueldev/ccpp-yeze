@@ -1,7 +1,7 @@
 // Player progress, rewards, checkpoints, audio settings and saves (localStorage).
 // Rules: affection never goes down, first-ever correct answer rewards ONCE.
-import { nextReview } from './review.js?v=9dc7b0c952';
-import { decodeActivity, noteAttempt } from './activity.js?v=9dc7b0c952';
+import { nextReview } from './review.js?v=216b167c2e';
+import { decodeActivity, noteAttempt } from './activity.js?v=216b167c2e';
 
 const AUTO_KEY = 'yeze_save_v1';
 const SLOT_KEY = (n) => `yeze_slot_${n}`;
@@ -149,6 +149,10 @@ function decodeSave(d) {
   if (typeof d.player_name === 'string') next.player_name = d.player_name;
   // Absent stays absent so legacy saves and backups round-trip unchanged.
   if (Object.hasOwn(d, 'exam_history') && d.exam_history !== undefined) next.exam_history = examHistory(d.exam_history);
+  if (Array.isArray(d.ending_replies)) {
+    next.ending_replies = [...new Set(d.ending_replies.filter(k =>
+      typeof k === 'string' && /^(c|cpp)_part[12]_[01]$/.test(k)))];
+  }
   if (Object.hasOwn(d, 'activity')) next.activity = decodeActivity(d.activity);
   return next;
 }
@@ -158,6 +162,7 @@ export function fromDict(d) {
   // Loading a save without history must not keep the previous save's records.
   if (!Object.hasOwn(next, 'exam_history')) delete state.exam_history;
   if (!Object.hasOwn(next, 'activity')) delete state.activity;
+  if (!Object.hasOwn(next, 'ending_replies')) delete state.ending_replies;
   Object.assign(state, next);
   emit();
 }

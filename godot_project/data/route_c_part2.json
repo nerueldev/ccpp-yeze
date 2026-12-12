@@ -16,7 +16,8 @@
    "text": "{name}, 내 마음을 직접 수정하고 싶어? 그렇다면… [b][color=#38bdf8]내 주소(&heart)[/color][/b]부터 알아야겠지?",
    "card_title": "C Part.2 — 너의 주소를 알고 싶어",
    "card_body": "C언어의 꽃이자 기말고사 핵심: 포인터, 문자열, 구조체, 파일 입출력, 동적 할당과 연결 리스트!",
-   "code": "int heart = 10;\nint *p = &heart;\n*p = 20;\nprintf(\"%d\", heart); // 20!"
+   "code": "int heart = 10;\nint *p = &heart;\n*p = 20;\nprintf(\"%d\", heart); // 20!",
+   "expr": "soft_smile"
   },
   {
    "type": "choice_quiz",
@@ -34,7 +35,8 @@
    "answer_index": 1,
    "explanation": "p가 heart의 주소(&heart)를 가리키므로 *p = 20은 곧 heart의 원본 값을 20으로 직접 변경합니다!",
    "react_correct": "정답이야!! 후훗, 내 마음의 주소를 정확히 찾아냈네 ♡",
-   "react_wrong": "아쉽지만 *p = 20은 p가 가리키는 원본 변수 heart를 직접 바꾸는 거라서 20이 출력돼! 기억해 둬 ♡"
+   "react_wrong": "아쉽지만 *p = 20은 p가 가리키는 원본 변수 heart를 직접 바꾸는 거라서 20이 출력돼! 기억해 둬 ♡",
+   "expr": "mischief"
   }
  ],
  "ending": [
@@ -42,10 +44,11 @@
    "type": "dialogue",
    "speaker": "C++ 예제쨩",
    "mood": "happy",
-   "text": "포인터부터 파일 입출력, 연결 리스트까지 전부 정복했어! 이제 {name}은 메모리 누수 없는 진짜 C 마스터야. 보스전도 자신 있지? ♡",
+   "text": "포인터를 설명하려고 그렸던 화살표들 기억나? 노트를 덮으려는데 마지막 화살표가 네 이름을 가리키고 있더라. …그건 지우지 말아 줘.",
    "card_title": "ENDING UNLOCKED — 너의 주소를 알고 싶어 클리어!",
    "card_body": "추억 앨범에 [Memory #02 — 내 마음을 가리키는 단 하나의 포인터] CG가 해금되었어요!",
-   "code": "// C Route Complete! free(worry); worry = NULL;"
+   "code": "// C Route Complete! free(worry); worry = NULL;",
+   "expr": "shy"
   }
  ],
  "chapters": [
@@ -215,7 +218,7 @@
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "happy",
-     "text": "정렬·탐색 2대장! [b][color=#f8fafc]선택정렬[/color][/b]은 최솟값을 골라 맨 앞과 교환, [b][color=#f8fafc]이진탐색[/color][/b]은 정렬된 배열의 가운데와 비교해. '실습하러 가기'에서 한 스텝씩 눌러 봐 ♡",
+     "text": "정렬·탐색 2대장! [b][color=#f8fafc]선택정렬[/color][/b]은 최솟값을 골라 맨 앞과 교환, [b][color=#f8fafc]이진탐색[/color][/b]은 정렬된 배열의 가운데와 비교해. 실습에서 한 스텝씩 눌러 봐 ♡",
      "card_title": "4. 학생 실습(Project1~5) 단골 패턴 요약",
      "card_body": "• [b][color=#f8fafc]빈도수[/color][/b]: [color=#34d399]int freq[6]={0}; ++freq[rand()%6];[/color]\n\n          • [b][color=#f8fafc]전치 행렬[/color][/b]: [color=#34d399]b[j][i] = a[i][j];[/color] (행과 열을 맞바꿈!)\n\n          • [b][color=#f8fafc]6×6 중 3×3 최대 구역[/color][/b]: 시작점 [color=#34d399]i=0..3, j=0..3[/color], 내부 [color=#34d399]r=i..i+2, c=j..j+2[/color] 4중 루프!",
      "code": "",
@@ -225,7 +228,7 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "이건 어때? 다음 중 2차원 배열 선언·초기화로 컴파일 오류가 발생하는 것은?",
+     "prompt": "다음 중 2차원 배열 선언·초기화로 컴파일 오류가 발생하는 것은?",
      "quiz_id": "q2_2",
      "code": "",
      "choices": [
@@ -411,7 +414,7 @@
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "happy",
-     "text": "글로만 보면 헷갈리지? '실습하러 가기'에서 버튼 4개를 눌러 화살표가 움직이는 걸 직접 봐 봐 ♡",
+     "text": "글로만 보면 헷갈리지? 실습에서 버튼 4개를 눌러 화살표가 움직이는 걸 직접 확인해 봐 ♡",
      "card_title": "4. 리틀엔디언 & 바이트 관찰",
      "card_body": "손코딩 템플릿이야. 주석에 적어 둔 함정까지 같이 외워 두자!",
      "code": "int data = 0x0A0B0C0D;\nunsigned char *pc = (unsigned char *)&data;\nfor (int i = 0; i < 4; i++) printf(\"%02X \", (unsigned)pc[i]);\n// Windows(x86) 리틀엔디언 출력: 0D 0C 0B 0A (하위 바이트가 낮은 주소!)",
@@ -421,7 +424,7 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "이건 어때? int a[5] = {0}; 일 때 (&a[4] - &a[1])의 결과는? (int는 4바이트)",
+     "prompt": "int a[5] = {0}; 일 때 (&a[4] - &a[1])의 결과는? (int는 4바이트)",
      "quiz_id": "q3_2",
      "code": "",
      "choices": [
@@ -609,7 +612,7 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "이건 어때? const int *p = &x; 로 선언했을 때 컴파일 오류가 나는 문장은?",
+     "prompt": "const int *p = &x; 로 선언했을 때 컴파일 오류가 나는 문장은?",
      "quiz_id": "q4_2",
      "code": "",
      "choices": [
@@ -805,7 +808,7 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "이건 어때? 문자열에서 공백을 제거해 dst에 복사하는 루프 종료 후 반드시 넣어야 하는 문장은?",
+     "prompt": "문자열에서 공백을 제거해 dst에 복사하는 루프 종료 후 반드시 넣어야 하는 문장은?",
      "quiz_id": "q5_2",
      "code": "",
      "choices": [
@@ -991,7 +994,7 @@
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "happy",
-     "text": "실습에 나온 복소수 계산과 블랙잭 카드도 구조체 대표 문제야. '실습하러 가기'에서 직접 돌려 봐 ♡",
+     "text": "실습에 나온 복소수 계산과 블랙잭 카드도 구조체 대표 문제야. 실습에서 직접 돌려 봐 ♡",
      "card_title": "4. 12주차 실습 핵심 (복소수 · 블랙잭)",
      "card_body": "• [b][color=#f8fafc]복소수 곱[/color][/b]: [color=#34d399](a+bi)(c+di) = (ac-bd) + (ad+bc)i[/color]\n\n          • [b][color=#f8fafc]블랙잭 2장 점수[/color][/b]: J/Q/K→10점, A(1)→11점, 합>21이고 A 있으면 -10점! (A+A=[b][color=#f8fafc]12[/color][/b], A+K=[b][color=#f8fafc]21[/color][/b])",
      "code": "",
@@ -1001,7 +1004,7 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "이건 어때? enum E { A, B = 5, C, D = 5, F }; 일 때 A, C, F의 값은?",
+     "prompt": "enum E { A, B = 5, C, D = 5, F }; 일 때 A, C, F의 값은?",
      "quiz_id": "q6_2",
      "code": "",
      "choices": [
@@ -1179,7 +1182,7 @@
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "happy",
-     "text": "'실습하러 가기'에서 fgets가 3글자씩 끊어 읽는 모습이랑 feof 중복 출력 버그를 직접 실행해 봐 ♡",
+     "text": "실습에서 fgets가 3글자씩 끊어 읽는 모습이랑 feof 중복 출력 버그를 직접 실행해 봐 ♡",
      "card_title": "3. fgets 분할 & while(!feof) 함정 요약",
      "card_body": "• [b][color=#f8fafc]fgets(b, 4, fp)[/color][/b]에 [color=#34d399]ABCD\\nE[/color] 입력 → 최대 3자씩 읽어서 [color=#34d399][ABC][D\\n][E][/color]!\n\n          • [b][color=#f8fafc]while(!feof(fp))[/color][/b]에 [color=#34d399]10 30\\n[/color] 입력 → [color=#34d399]10 30 30[/color] (30 중복 출력! 끝 개행 없으면 [color=#34d399]10 30[/color])\n\n          • [b][color=#f8fafc]\"a+\" + fseek(0, SEEK_SET)[/color][/b] 후 쓰기 → 추가 모드라 무시하고 [b][color=#f8fafc]파일 끝[/color][/b]에 기록!",
      "code": "",
@@ -1189,7 +1192,7 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "이건 어때? fgetc(fp)의 반환값을 저장할 변수 타입으로 올바른 것은?",
+     "prompt": "fgetc(fp)의 반환값을 저장할 변수 타입으로 올바른 것은?",
      "quiz_id": "q7_2",
      "code": "",
      "choices": [
@@ -1367,7 +1370,7 @@
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "happy",
-     "text": "'실습하러 가기'에서 A~Z 파일 위로 커서를 직접 움직여 봐. fseek이랑 ftell이 한 번에 이해될 거야 ♡",
+     "text": "실습에서 A~Z 파일 위로 커서를 직접 움직여 봐. fseek이랑 ftell이 한 번에 이해될 거야 ♡",
      "card_title": "3. 응용 예제: RLE 압축 & XOR 암호화",
      "card_body": "• [b][color=#f8fafc]파일 크기 구하기[/color][/b]: [color=#34d399]fseek(fp, 0, SEEK_END); long sz = ftell(fp); rewind(fp);[/color]\n\n          • [b][color=#f8fafc]RLE 압축[/color][/b]: [color=#34d399]aaaaaacccccyxx[/color] → [b][color=#f8fafc][color=#34d399]6a5c1y2x[/color][/color][/b] (문자 바뀔 때 + EOF에 마지막 묶음 출력!)\n\n          • [b][color=#f8fafc]XOR 암호화[/color][/b]: [color=#34d399]buf[i] ^= key[i % 10];[/color] (같은 키로 2번 실행 시 복호화)",
      "code": "",
@@ -1377,7 +1380,7 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "이건 어때? 내용이 \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"인 이진 파일에서 fseek(fp, -2, SEEK_END); int c = fgetc(fp); 후 c와 ftell(fp)는?",
+     "prompt": "내용이 \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"인 이진 파일에서 fseek(fp, -2, SEEK_END); int c = fgetc(fp); 후 c와 ftell(fp)는?",
      "quiz_id": "q8_2",
      "code": "",
      "choices": [
@@ -1565,7 +1568,7 @@
      "type": "choice_quiz",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "prompt": "이건 어때? 연결 리스트 10(a) -> 20 -> NULL 에서 노드 a 뒤에 새 노드 15(n)를 삽입할 때 올바른 순서는?",
+     "prompt": "연결 리스트 10(a) -> 20 -> NULL 에서 노드 a 뒤에 새 노드 15(n)를 삽입할 때 올바른 순서는?",
      "quiz_id": "q9_2",
      "code": "",
      "choices": [

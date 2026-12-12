@@ -35,8 +35,8 @@
    "type": "dialogue",
    "speaker": "C++ 예제쨩",
    "mood": "happy",
-   "expr": "lovestruck",
-   "text": "C Part.1 완료!! 자료형부터 재귀까지, 중간고사 범위를 이렇게 깔끔하게 통과하다니. 생각보다 훨씬 든든한걸? ♡",
+   "expr": "soft_smile",
+   "text": "{name}, 모니터에 노을 비치는 거 보여? 아까는 오류가 날 때마다 시계를 봤는데, 지금은 시간이 조금만 천천히 갔으면 좋겠어.",
    "card_title": "ENDING UNLOCKED — 첫 만남 클리어!",
    "card_body": "추억 앨범에 [b][color=#f8fafc]Memory #01 — 노을 진 실습실의 첫 컴파일[/color][/b] CG가 해금되었어요!",
    "code": "// Route 1 Clear! Next: C Part.2 — 너의 주소를 알고 싶어"
@@ -364,7 +364,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "happy",
      "expr": "soft_smile",
-     "text": "실습 탭에서 코드 추적기로 한 줄씩 따라가 봐. 변수 상자 안의 값이 바뀌는 게 눈에 보일 거야 ♡",
+     "text": "실습에서 한 줄씩 넘겨 볼래? 변수 값이 바뀌는 순간에 멈춰 줘. 내가 먼저 맞혀 볼게.",
      "card_title": "",
      "card_body": "",
      "code": ""
@@ -702,7 +702,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "happy",
      "expr": "wink",
-     "text": "비트 연산은 2진수로 바꿔서 한 자리씩 비교하면 끝! 실습 탭 추적기에서 증감 연산자 흐름도 확인해 봐 ♡",
+     "text": "종이에 0이랑 1을 나란히 적으니까 금방 보이지? 이번엔 네가 연산자를 골라 줘. 난 옆에서 한 칸씩 짚어 줄게.",
      "card_title": "4. 형변환 · 비트 연산 · 우선순위 [3주차]",
      "card_body": "• 올림 변환: [color=#34d399]double f = 10;[/color] → 10.0 / 내림 변환: [color=#34d399]int i = 3.14;[/color] → 3\n• [color=#34d399]f = 5 / 4;[/color] → 1.0 (정수 나눗셈 먼저!) / [color=#34d399]f = (double)5 / 4;[/color] → 1.25\n• 비트: [color=#34d399]0x9 & 0xA[/color] = 8, [color=#34d399]|[/color] = 11(0xB), [color=#34d399]^[/color] = 3, [color=#34d399]<< 1[/color]은 ×2, [color=#34d399]>> 1[/color]은 ÷2\n• 우선순위(높음 → 낮음): [b][color=#f8fafc]단항 > 산술 > 관계 > 논리 > 대입 > 콤마[/color][/b]\n• 헷갈리면 괄호! 괄호가 가장 높아요.",
      "code": ""
@@ -1119,7 +1119,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "happy",
      "expr": "wink",
-     "text": "실습 탭에서 switch 추적기를 돌려 봐. 2월, 4월, 7월이 각각 어느 case로 들어가는지 보이지? ♡",
+     "text": "달력 좀 빌려줘. 2월, 4월, 7월에 동그라미 쳐 놨어. 실습에서 각각 어느 case로 들어가는지 찾아보자.",
      "card_title": "",
      "card_body": "",
      "code": ""
@@ -1492,7 +1492,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "happy",
      "expr": "soft_smile",
-     "text": "실습 탭에서 팩토리얼 루프를 한 줄씩 돌려 봐. i랑 fact가 같이 바뀌는 리듬이 느껴질 거야 ♡",
+     "text": "잠깐, 다음 줄은 아직 누르지 마! i가 하나 늘어나면 fact는 얼마가 될까? 우리 동시에 말해 보는 거야.",
      "card_title": "",
      "card_body": "",
      "code": ""
@@ -1845,7 +1845,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "happy",
      "expr": "wink",
-     "text": "실습 탭에서 함수 호출 추적기를 돌려 봐. 인수가 매개변수로 복사되고 return으로 돌아오는 길이 보일 거야 ♡",
+     "text": "함수에 값을 건네고, 결과를 들고 돌아오는 길까지 따라왔네. 실습에서는 돌아갈 줄을 손가락으로 짚어 두면 편해.",
      "card_title": "",
      "card_body": "",
      "code": ""
@@ -2106,7 +2106,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "happy",
      "expr": "proud",
-     "text": "이걸로 중간고사 범위 끝! 실습 탭에서 static이랑 재귀 시뮬레이터 돌려 보고, 보스전으로 실력 확인하자 ♡",
+     "text": "벌써 중간고사 범위 끝이야. 처음엔 한 줄씩 같이 읽었는데, 이제 네가 먼저 다음 값을 말하네. 보스전도 같이 갈까?",
      "card_title": "4. 핵심 재귀 3종 [7주차]",
      "card_body": "• 팩토리얼: `n * fact(n - 1)`, 종료 조건 `n <= 1`\n• 최대공약수: `gcd(y, x % y)`, 종료 조건 `y == 0`\n• 2진수 출력: 재귀 호출 **뒤**에 printf → 역순 출력 (9 → 1001)",
      "code": "int fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); } // 5! = 120\nint gcd(int x, int y) { return (y == 0) ? x : gcd(y, x % y); }   // gcd(30,20) = 10\nvoid print_bin(int x) {\n  if (x > 0) {\n    print_bin(x / 2);      // ① 먼저 끝까지 내려간 뒤\n    printf(\"%d\", x % 2);   // ② 올라오면서 역순 출력 → 9는 1001!\n  }\n}"

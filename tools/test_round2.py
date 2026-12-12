@@ -110,12 +110,41 @@ def check(browser, url):
     p.close()
 
 
+def check_presentation(browser, base):
+    page = browser.new_page(viewport={"width":375,"height":812}, reduced_motion="no-preference")
+    page.set_default_timeout(6000)
+    page.add_init_script("""window.voices=0;const animate=Element.prototype.animate;Element.prototype.animate=function(...args){if(this.classList.contains('voice')) voices++;return animate.apply(this,args)}""")
+    page.goto(base+'story/c_part2/c_ch2/opening')
+    page.wait_for_selector('.portrait-ink')
+    page.wait_for_function('voices>0')
+    assert page.locator('.blink').evaluate('el=>el.getAnimations().length')==1
+    page.emulate_media(reduced_motion='reduce')
+    page.reload()
+    page.wait_for_selector('.portrait-ink')
+    assert page.evaluate("voices===0 && !document.querySelector('.blink').getAnimations().length")
+    page.goto(base+'album')
+    page.locator('[data-tab=cg]').press('ArrowRight')
+    page.wait_for_selector('[data-pane=expr]')
+    page.locator('[data-tab=expr]').press('Home')
+    page.wait_for_selector('[data-pane=cg]')
+    page.goto(base+'hub')
+    page.wait_for_selector('[data-report]')
+    for w,h in [(320,568),(390,844),(667,320),(1366,768)]:
+        page.set_viewport_size({'width':w,'height':h})
+        page.wait_for_timeout(120)
+        assert page.locator('.study-links button').evaluate_all("els=>els.every(e=>e.scrollWidth<=e.clientWidth+1 && e.offsetHeight>=44)")
+    print("Portrait blink / voice, reduced motion, album keyboard, study cards OK")
+    page.close()
+
+
 if __name__ == '__main__':
     with ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(DOCS))) as server, sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.getenv('YEZE_BROWSER'))
         Thread(target=server.serve_forever,daemon=True).start()
         try:
-            check(browser,f'http://127.0.0.1:{server.server_port}/#/')
+            base = f'http://127.0.0.1:{server.server_port}/#/'
+            check(browser, base)
+            check_presentation(browser, base)
         finally:
             browser.close()
             server.shutdown()

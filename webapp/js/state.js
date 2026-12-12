@@ -149,6 +149,10 @@ function decodeSave(d) {
   if (typeof d.player_name === 'string') next.player_name = d.player_name;
   // Absent stays absent so legacy saves and backups round-trip unchanged.
   if (Object.hasOwn(d, 'exam_history') && d.exam_history !== undefined) next.exam_history = examHistory(d.exam_history);
+  if (Array.isArray(d.ending_replies)) {
+    next.ending_replies = [...new Set(d.ending_replies.filter(k =>
+      typeof k === 'string' && /^(c|cpp)_part[12]_[01]$/.test(k)))];
+  }
   if (Object.hasOwn(d, 'activity')) next.activity = decodeActivity(d.activity);
   return next;
 }
@@ -158,6 +162,7 @@ export function fromDict(d) {
   // Loading a save without history must not keep the previous save's records.
   if (!Object.hasOwn(next, 'exam_history')) delete state.exam_history;
   if (!Object.hasOwn(next, 'activity')) delete state.activity;
+  if (!Object.hasOwn(next, 'ending_replies')) delete state.ending_replies;
   Object.assign(state, next);
   emit();
 }

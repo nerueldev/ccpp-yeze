@@ -1,5 +1,6 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
+import { drawPortrait } from './portrait.js';
 import { data, route, face, resolveExpr, asset } from './data.js';
 import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js';
 import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js';
@@ -238,6 +239,7 @@ export function openStory(root, opts, nav) {
     mood = m;
     markExprSeen(m);
     el.faceImg.src = face(m);
+    drawPortrait(el.face, m);
     el.face.querySelector('.outgoing')?.remove();
     el.face.classList.remove('pop', 'shake');
     if (mqReduce.matches) return;
@@ -300,6 +302,13 @@ export function openStory(root, opts, nav) {
           e.stopPropagation();
           if (type !== 'reply') { answer(node, i, ans, b); return; }
           reply = i;
+          const key = `${rid}_${i}`;
+          const collected = state.ending_replies || [];
+          if (!collected.includes(key)) {
+            setFlag('ending_replies', [...collected, key]);
+            play('letter');
+            nav.toast('추억 앨범에 새로운 답장을 남겼어 ♡');
+          }
           logLine('나', esc(c));
           buildEnding();
           advance();
@@ -399,7 +408,7 @@ export function openStory(root, opts, nav) {
     const hadCg = state.unlocked_cgs.includes(rid);
     if (ch) markChapterCleared(ch.id, rid);
     if (chapterIdx < chapters.length - 1) {
-      play('good');
+      play('chapter');
       nav.toast(`${ch.short} 클리어! 다음 단원으로 ♡`);
       loadChapter(chapterIdx + 1, false);
     } else {
@@ -467,6 +476,7 @@ export function openStory(root, opts, nav) {
     if (!typing) return;
     typing.spans.forEach((s) => s.classList.add('on'));
     typing = null;
+    el.face.querySelector('.voice')?.getAnimations().forEach(animation => animation.cancel());
     root.classList.remove('typing');
     autoTimer = performance.now();
     // Let brief reactions settle while the player reads a longer note.
@@ -498,6 +508,12 @@ export function openStory(root, opts, nav) {
           const s = typing.spans[typing.shown++];
           s.classList.add('on');
           if (s.textContent.trim() && ++typing.blips % 3 === 0) blip = true;
+        }
+        if (blip && !document.hidden && el.backlog.hidden && !prefs.open && !still.open && !petTimer && !mqReduce.matches) {
+          const mouth = el.face.querySelector('.voice');
+          if (mouth && !mouth.getAnimations().length) {
+            mouth.animate([{opacity:0}, {opacity:1, offset:.25}, {opacity:.95, offset:.65}, {opacity:0}], 132);
+          }
         }
         if (blip && !document.hidden && el.backlog.hidden && !prefs.open) playBlip(mood);
         if (typing.shown >= typing.spans.length) finishTyping();

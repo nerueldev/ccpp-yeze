@@ -1,17 +1,18 @@
-import { activityStats } from './activity.js?v=9dc7b0c952';
+import { epilogues } from './epilogues.js?v=216b167c2e';
+import { activityStats } from './activity.js?v=216b167c2e';
 // App shell: screens (title, hub, story, album), modals, toasts, routing.
-import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=9dc7b0c952';
-import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=9dc7b0c952';
-import { esc, strip, personalize } from './text.js?v=9dc7b0c952';
-import { setBgm, play, playBlip } from './sound.js?v=9dc7b0c952';
-import { burstHearts, vibrate, screenFlash } from './fx.js?v=9dc7b0c952';
-import { openStory } from './story.js?v=9dc7b0c952';
-import { openExam } from './exam.js?v=9dc7b0c952';
-import { openDaily, dailyTitle } from './daily.js?v=9dc7b0c952';
-import { mountBackup } from './backup.js?v=9dc7b0c952';
-import { openReport, openReview, pendingCount } from './progress.js?v=9dc7b0c952';
-import { openBond, unlocked, unread } from './bond.js?v=9dc7b0c952';
-import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=9dc7b0c952';
+import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=216b167c2e';
+import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=216b167c2e';
+import { esc, strip, personalize } from './text.js?v=216b167c2e';
+import { setBgm, play, playBlip } from './sound.js?v=216b167c2e';
+import { burstHearts, vibrate, screenFlash } from './fx.js?v=216b167c2e';
+import { openStory } from './story.js?v=216b167c2e';
+import { openExam } from './exam.js?v=216b167c2e';
+import { openDaily, dailyTitle } from './daily.js?v=216b167c2e';
+import { mountBackup } from './backup.js?v=216b167c2e';
+import { openReport, openReview, pendingCount } from './progress.js?v=216b167c2e';
+import { openBond, unlocked, unread } from './bond.js?v=216b167c2e';
+import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=216b167c2e';
 
 let app = document.getElementById('app');
 const BASE = ''; // site root (openbook/, legacy/)
@@ -190,6 +191,11 @@ function titleScreen() {
       </svg></h1>
       <p class="tagline">컴파일은 실패해도,<br>우리의 사랑은 예외 처리되지 않아.</p>
       <nav class="menu">${items.map(([k, l, h, p]) => `<button data-k="${k}" class="${p ? 'primary' : ''}"><span class="ml">${esc(l)}</span><span class="mh">${esc(h)}</span><span aria-hidden="true">›</span></button>`).join('')}</nav>
+      <div class="title-track" aria-label="전체 학습 진도">${data.routes.map(r => {
+        const chs = route(r.id).chapters;
+        const done = chs.filter(ch => state.cleared_chapters.includes(ch.id)).length;
+        return `<span title="${esc(r.code)} · ${done}/${chs.length}"><i style="width:${100*done/chs.length}%"></i></span>`;
+      }).join('')}</div>
       <div class="stats"><span>♡ ${state.affection}</span><span>단원 ${state.cleared_chapters.length} / ${total}</span><span>오답노트 ${state.wrong_ids.length}</span></div>
     </div>`;
   app.querySelector('.menu').addEventListener('click', (e) => {
@@ -300,8 +306,8 @@ function hubScreen() {
             `<button data-wrong>오답노트 <b>${state.wrong_ids.length}</b></button>`}
         </div>
         <div class="study-links">
-          <button data-report>학습 기록 · 업적 <span>오늘 ${activityStats(state.activity).count}/${state.activity?.goal ?? 5} ›</span></button>
-          <button data-review>맞춤 복습 <span>›</span></button>
+          <button data-report>학습 기록 · 업적 <span>오늘 ${activityStats(state.activity).count}/${state.activity?.goal ?? 5}문제</span></button>
+          <button data-review>맞춤 복습 <span>복습 대기 없음</span></button>
         </div>
         <button class="exam-link" data-exam><b>실전 모의고사</b><span>10·20문항 · 성적 기록 ›</span></button>
         <button class="exam-link daily-link" data-daily><b>오늘의 일상</b><span>${esc(dailyTitle())} ›</span></button>
@@ -326,7 +332,7 @@ function hubScreen() {
   const bubble = app.querySelector('.bubble');
   const counter = app.querySelector('[data-review] span');
   const updateCount = () => pendingCount().then(n => {
-    if (counter.isConnected) counter.textContent = n ? `${n}문제 ›` : '›';
+    if (counter.isConnected) counter.textContent = n ? `${n}문제 대기 중` : '복습 대기 없음';
   }).catch(() => { /* Keep the study room usable when the optional boss data is offline. */ });
   updateCount();
   const timer = setInterval(updateCount, 60000);
@@ -443,6 +449,7 @@ function albumScreen() {
     </div>
     <section class="al-pane" data-pane="cg">
       <p class="muted">루트를 끝까지 보거나 보스전에서 70점 이상을 받으면 CG가 열려요.</p>
+      <p class="reply-total">모은 답장 ${state.ending_replies?.length || 0} / 8 · 엔딩에서 다른 대답도 골라 봐.</p>
       <div class="al-grid">${data.routes.map((r) => {
         const on = state.unlocked_cgs.includes(r.id);
         const chs = route(r.id)?.chapters || [];
@@ -450,6 +457,10 @@ function albumScreen() {
         return `<article class="cgcard ${on ? '' : 'locked'}">
           <button class="cgimg" data-cg="${on ? r.id : ''}" ${on ? 'aria-label="크게 보기"' : 'data-locked'}>${on ? `<img src="${esc(asset(r.cg))}" alt="" loading="lazy">` : '<span class="lock">🔒</span>'}</button>
           <span class="cgt"><small class="caps">${esc(r.code)}</small><b>${on ? esc(r.cg_title || '') : '아직 잠겨 있어요'}</b></span>
+          ${on ? `<div class="letters">${epilogues[r.id].replies.map(([line, , answer], i) =>
+            state.ending_replies?.includes(`${r.id}_${i}`) ?
+            `<details><summary>♡ ${esc(line)}</summary><p>${esc(personalize(answer))}</p></details>` :
+            `<small>◇ 아직 읽지 않은 답장 ${i + 1}</small>`).join('')}</div>` : ''}
           ${on ? `<span class="cg-actions">
             <button class="sbtn" data-cg="${r.id}">크게 보기</button>
             <button class="sbtn a-pink" data-replay="${r.id}/${lastCh}">엔딩 회상 ▶</button>
@@ -468,7 +479,7 @@ function albumScreen() {
           <img src="${face(ex)}" alt="" loading="lazy"><span class="ec-n">${esc((EXPR_INFO[ex] || [ex])[0])}</span>${on ? '<span class="ec-badge">발견 ✓</span>' : ''}</button>`;
       }).join('')}</div>
     </section></div>
-    <div class="viewer" hidden><img alt=""><button class="tbtn" data-close-v>닫기 ✕</button></div>`;
+    <dialog class="viewer" aria-label="추억 크게 보기"><img alt=""><button class="tbtn" data-close-v>닫기 ✕</button></dialog>`;
   const viewer = app.querySelector('.viewer');
   const preview = app.querySelector('.expr-preview');
 
@@ -477,6 +488,7 @@ function albumScreen() {
     app.querySelectorAll('.al-tabs [data-tab]').forEach((b) => {
       b.classList.toggle('on', b.dataset.tab === tab);
       b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+      b.tabIndex = b.dataset.tab === tab ? 0 : -1;
     });
     app.querySelectorAll('.al-pane').forEach((p) => { p.hidden = p.dataset.pane !== tab; });
   };
@@ -490,9 +502,18 @@ function albumScreen() {
   };
   showExpr(firstSeen);
   showTab(albumTab);
+  app.querySelector('.al-tabs').addEventListener('keydown', e => {
+    const tabs = [...app.querySelectorAll('[data-tab]')];
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+    e.preventDefault();
+    const idx = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 :
+      (tabs.indexOf(e.target) + (e.key === 'ArrowLeft' ? -1 : 1) + tabs.length) % tabs.length;
+    showTab(tabs[idx].dataset.tab);
+    tabs[idx].focus();
+  });
 
   app.addEventListener('click', (e) => {
-    if (e.target.closest('.viewer')) { viewer.hidden = true; return; }
+    if (e.target.closest('.viewer')) { viewer.close(); return; }
     const t = e.target.closest('button');
     if (!t) return;
     if (t.dataset.back !== undefined) { play('click'); history.length > 1 ? history.back() : go('#/'); }
@@ -501,7 +522,8 @@ function albumScreen() {
     else if (t.dataset.cg) {
       play('pet');
       viewer.querySelector('img').src = asset(route(t.dataset.cg).meta.cg);
-      viewer.hidden = false;
+      viewer.querySelector('img').alt = route(t.dataset.cg).meta.cg_title;
+      viewer.showModal();
     } else if (t.dataset.ex) {
       const ex = t.dataset.ex;
       showExpr(ex);

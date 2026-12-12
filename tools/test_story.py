@@ -112,6 +112,11 @@ def run(browser, base):
             before = save()
             assert before["story_position"]["finished"] and before["story_position"]["reply"] == 0
             page.goto(base + "album")
+            assert rid + "_0" in before["ending_replies"]
+            page.click(f'.cgimg[data-cg="{rid}"]')
+            page.wait_for_selector('.viewer[open]')
+            page.keyboard.press("Escape")
+            page.wait_for_selector('.viewer', state='hidden')
             page.click(f'[data-replay^="{rid}/"]')
             page.wait_for_selector(".cg-on")
             page.click(".view-cg")
@@ -133,6 +138,8 @@ def run(browser, base):
               }
             }""")
             page.wait_for_selector('[data-pane="cg"]')
+            assert rid + "_1" in save()["ending_replies"]
+            assert page.locator(".letters details").count() == len(save()["ending_replies"])
             for key in ["exp", "affection", "story_position", "wrong_ids"]:
                 assert before[key] == save()[key], key
             for ch in chapters:
