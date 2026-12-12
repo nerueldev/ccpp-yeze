@@ -59,3 +59,13 @@
   .exam-nav .exam-numbers button { padding-block:4px; }
   .exam-nav [data-missing] { grid-row:3; }
 }
+
+.exam-plan { padding:16px; border-radius:14px; background:linear-gradient(125deg,#29203d,#191827); }
+.exam-plan h3 { margin:0; font-size:18px; }
+.exam-plan p { color:var(--muted); margin:6px 0 14px; font-size:14px; word-break:keep-all; }
+.exam-topic { display:flex; align-items:center; gap:4px 8px; flex-wrap:wrap; border-top:1px solid #ffffff1f; padding:12px 0 4px; }
+.exam-topic b { flex:1 1 170px; word-break:keep-all; font-size:15px; }
+.exam-topic small { color:var(--pink); white-space:nowrap; }
+.exam-topic a { padding:10px 0; font-size:14px; color:var(--mint); }
+.exam-topic div { display:flex; gap:6px; flex-wrap:wrap; flex-basis:100%; }
+.exam-topic button { font:700 14px var(--mono); padding:9px 12px; min-height:40px; border:1px solid #cdb1ff40; border-radius:10px; background:#42335a; color:#f3eaff; }

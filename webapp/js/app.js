@@ -325,7 +325,7 @@ function hubScreen() {
           <button class="tool" data-album><b>추억 앨범</b><small>CG ${state.unlocked_cgs.length} / 4</small></button>
           ${books.map((b) => `<a class="tool" href="${BASE}${esc(b.url)}" target="_blank" rel="noopener"><b>오픈북</b><small>${esc(b.title)}</small></a>`).join('')}
         </div>
-        <p class="foot muted small"><a href="${BASE}legacy/">이전(Godot) 버전 열기</a></p>
+        <p class="foot muted small">Yeze v${esc(document.querySelector('meta[name="yeze-version"]').content)} · 빌드 __BUILD__<br><a href="${BASE}legacy/">이전(Godot) 버전 열기</a></p>
       </section>
     </div>`;
 

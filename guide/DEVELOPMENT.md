@@ -51,7 +51,7 @@ Windows에서는 Visual Studio의 C++ 개발자 셸에서 실행하세요. 다�
 
 ### 저장 호환성
 
-자동 저장 키는 `yeze_save_v1`, 수동 슬롯은 `yeze_slot_1`부터 `yeze_slot_3`까지입니다. 새 필드를 추가할 때는 예전 데이터에 필드가 없어도 로드되는지 확인하세요. 다른 슬롯을 열었을 때 이전 슬롯의 `activity`, `exam_history`, `ending_replies`가 남지 않아야 합니다. 정답 보상과 오답 기록은 `state.js`에서 처리합니다.
+자동 저장 키는 `yeze_save_v1`, 수동 슬롯은 `yeze_slot_1`부터 `yeze_slot_3`까지입니다. 새 필드를 추가할 때는 예전 데이터에 필드가 없어도 로드되는지 확인하세요. 다른 슬롯을 열었을 때 이전 슬롯의 `activity`, `exam_history`, `ending_replies`, `bond_choices`가 남지 않아야 합니다. 정답 보상과 오답 기록은 `state.js`에서 처리합니다.
 
 ## 빌드 시 주의할 점
 

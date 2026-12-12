@@ -1,4 +1,4 @@
-import { quizzes, BOSSES, face } from './data.js';
+import { quizzes, BOSSES, face, route } from './data.js';
 import { state, recordExam, saveExamResult } from './state.js';
 import { fmt, esc, codeBlock, noteBody } from './text.js';
 import { play, setBgm } from './sound.js';
@@ -194,6 +194,28 @@ export async function openExam(app, opts, nav) {
     target.scrollIntoView({block:'start'});
   }
 
+  function reviewPlan() {
+    if (!missed.length) return '';
+    const chapters = route(scope.route).chapters;
+    const groups = new Map();
+    for (const q of missed) {
+      const chapter = chapters.find(ch => ch.id === q.chapterId);
+      const label = chapter?.short || q.tag || q.source_label;
+      const key = chapter?.id || label;
+      if (!groups.has(key)) groups.set(key, { label, chapter, numbers:[] });
+      groups.get(key).numbers.push(paper.indexOf(q) + 1);
+    }
+    const rows = [...groups.values()].sort((a,b) => b.numbers.length - a.numbers.length);
+    return `<section class="exam-plan"><h3>이번 시험에서 다시 볼 내용</h3>
+      <p>오답이 많은 순서야. 번호를 누르면 해당 문제의 해설로 이동해.</p>
+      ${rows.map(({label, chapter, numbers}) => `<div class="exam-topic">
+        <b>${esc(label)} <small>오답 ${numbers.length}개</small></b>
+        ${chapter ? `<a target="_blank" rel="noopener" href="#/practice/${esc(scope.route)}/${esc(chapter.id)}/sim">단원 실습 ↗<span class="sr-only"> 새 탭</span></a>` : ''}
+        <div>${numbers.map(n => `<button data-explain="${n}" aria-label="${n}번 해설 보기">Q${n}</button>`).join('')}</div>
+      </div>`).join('')}
+    </section>`;
+  }
+
   // Single grading path for manual submit and timeout; guarded against races.
   function finish(timedOut) {
     if (phase !== 'taking' || finishing) return;
@@ -224,6 +246,7 @@ export async function openExam(app, opts, nav) {
       ${missed.length ? `<button class="btn primary small" data-retry>오답 ${missed.length}개 다시 풀기</button>` : ''}
       <button class="btn small" data-new>새 시험</button><button class="btn small" data-report>학습 기록</button>
       </div></section>` +
+      reviewPlan() +
       paper.map((q,i) => answers.has(q.id) ? card(q,i,true) : '').join('') +
       (skipped.length ? `<div class="exam-skipped"><h3>풀지 못한 문제 ${skipped.length}개</h3>
         <p>오답노트와 복습 일정에는 반영되지 않아요.</p>
@@ -263,6 +286,12 @@ export async function openExam(app, opts, nav) {
       else dialog.showModal();
     } else if ('cancel' in d) dialog.close();
     else if ('confirm' in d) finish(false);
+    else if (d.explain && phase === 'graded') {
+      const q = paper[Number(d.explain)-1];
+      const target = [...main.querySelectorAll('[data-qid]')].find(row => row.dataset.qid === q.id);
+      target.focus({preventScroll:true});
+      target.querySelector('.qfb').scrollIntoView({block:'center'});
+    }
     else if ('retry' in d) begin(missed, true);
     else if ('new' in d) setup();
     else if ('report' in d) nav.go('#/report/' + scope.route);

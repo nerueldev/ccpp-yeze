@@ -85,6 +85,13 @@ def check(browser, base, rid, width, height, mistakes):
         expect(score).to_contain_text(re.compile(rf"\b{count - len(wrong)}\s*/\s*{count}\b"))
         results = page.locator("article")
         expect(results).to_have_count(count)
+        links = page.locator("[data-explain]")
+        assert set(links.evaluate_all("xs=>xs.map(b=>+b.dataset.explain)")) == {
+            n for n, qid in enumerate(batch, 1) if qid in wrong}
+        if wrong:
+            n = int(links.first.get_attribute("data-explain"))
+            links.first.click()
+            expect(page.locator("article:focus")).to_have_attribute("data-qid", batch[n-1])
         explanations = [normalized(t) for t in results.all_inner_texts()]
         for qid in batch:
             explanation = normalized(index[qid].get("explanation", ""))
