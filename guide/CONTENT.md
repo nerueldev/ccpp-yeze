@@ -1,0 +1,56 @@
+# 콘텐츠 편집 가이드
+
+[문서 홈](../README.md) · [개발 환경과 검사](DEVELOPMENT.md)
+
+## 어느 파일을 수정할까요?
+
+| 바꿀 내용 | 원본 |
+|---|---|
+| 루트명, 커버, CG, 오픈북 연결 | [routes.json](../godot_project/data/routes.json) |
+| C 단원과 본편 대사 | [중간](../godot_project/data/route_c_part1.json) · [기말](../godot_project/data/route_c_part2.json) |
+| C++ 단원과 본편 대사 | [중간](../godot_project/data/route_cpp_part1.json) · [기말](../godot_project/data/route_cpp_part2.json) |
+| 보스전과 도감 | [boss_battles.json](../godot_project/data/boss_battles.json) · [codex.json](../godot_project/data/codex.json) |
+| 일상, 호감도, 엔딩의 추가 선택지 | [daily.js](../webapp/js/daily.js) · [bond.js](../webapp/js/bond.js) · [epilogues.js](../webapp/js/epilogues.js) |
+
+`tools/author/`의 생성 스크립트는 일부 원본 JSON을 덮어씁니다. 일반 수정은 위 파일에서 시작하세요. 예전 로컬 자료용 `tools/build_game_data.mjs`는 현재 빌드 경로에서 사용하지 않습니다.
+
+## 대사 한 줄 바꾸기
+
+1. 해당 루트의 `chapters`에서 단원 `id`를 찾고 `vn_nodes`의 장면을 고릅니다. 도입과 엔딩은 각각 `opening`과 `ending`에 있습니다.
+2. `text`에 대사를, `expr`에 [표정 목록](../webapp/js/data.js)의 식별자를 넣습니다. 플레이어 이름은 `{name}`으로 표시합니다. 강조는 `[b]강조[/b]`, 코드 조각은 `[code]int n[/code]`처럼 씁니다.
+3. `python tools/verify.py --quick`을 실행하고 로컬 게임에서 해당 장면을 확인합니다. 짧은 이름과 긴 이름, 좁은 가로 화면에서 조사와 줄바꿈을 확인하세요.
+4. 장면 순서를 바꿨다면 이전 저장 파일로 이어 읽기와 이미 읽은 대사 건너뛰기도 확인합니다. 저장된 장면 위치가 달라질 수 있습니다.
+
+## 문항과 보상
+
+- `id`는 학습 기록을 연결하는 키입니다. 같은 문제를 본편에서 재사용할 때는 `quiz_id`로 참조합니다. 보기, 정답 인덱스, 코드, 해설이 실제로 일치해야 합니다.
+- `answer_index`는 0부터 시작합니다. `answer_text`는 해당 보기와 일치해야 합니다. 같은 질문·코드·보기를 보스전에 다시 넣으면 검사기가 실패합니다.
+- 문제를 새로 만들 때는 정답의 근거가 문제 안에 있어야 합니다. 생략한 함수의 동작이나 컴파일러 전제가 필요하면 본문에 적으세요.
+- 정답을 맞힌 기록, 첫 보상, 오답 해소, 복습 예정일은 서로 다릅니다. 같은 문제를 두 번 맞혀도 첫 보상이 한 번만 들어오는지 확인하세요.
+
+## 실행 예제
+
+`codex.json`의 `cpp_examples`에서 `full_code`, `expected_output`, `line_explanations`를 함께 관리합니다. 설명의 줄 번호는 첫 줄이 1입니다. 코드가 바뀌면 줄 번호와 `code_hint`도 확인하세요.
+
+```sh
+python tools/check_content.py
+python tools/check_examples.py --run
+```
+
+출력이 고정된 예제에 `predict_output`을 `true`로 설정하면 [출력 예측 연습](../webapp/js/prediction.js)이 표시됩니다. 빈 줄을 제외하고 한 줄씩 비교합니다. `11-12`의 마지막 벨 소리 안내는 채점에서 뺍니다. 대상 개수가 달라지면 `tools/test_round2.py`의 개수와 문서 수치도 갱신하세요.
+
+실행 검사는 [check_examples.py](../tools/check_examples.py)의 입력표를 사용합니다. 콘솔에 표시되는 사용자 입력과 부가 설명을 분리한 뒤 공백·줄바꿈을 정규화해 비교합니다. 공백 개수가 학습 목표인 예제는 별도 확인하세요.
+
+| 예제 | 검증 방식 |
+|---|---|
+| `13-8` | 정상 나눗셈, 음수, 0 나눗셈을 각각 실행합니다. `__LINE__` 값이 소스 위치와 맞아야 합니다. |
+| `Prac13-3` | 기본 입력 외에 문자 입력 후 연산 복귀와 입력 종료도 확인합니다. |
+| `12-3`, `Prac13-4` | 임시 소스의 시스템 파일 경로를 고정된 테스트 파일로 교체합니다. 실제 PC의 파일 크기는 다를 수 있습니다. |
+| `12-6` | 검색어를 포함하는 단어와 포함하지 않는 단어가 있는 임시 `words.txt`를 준비합니다. |
+| `14주차` 스레드 | 두 구간의 완료 문구와 출력 문자 구성을 확인합니다. 스레드 간 출력 순서는 고정하지 않습니다. |
+
+## 표정 연출
+
+원화 폴더는 `godot_project/assets/characters/yeje/expr/`입니다. [portrait.js](../webapp/js/portrait.js)는 원본 픽셀 기준으로 입의 중심과 폭, 눈의 위치를 정의합니다. SVG와 원화의 자르기 기준이 같아야 합니다. 감은 눈과 특수 표정은 원화의 표현을 우선합니다.
+
+추억 앨범에서 **표정 도감 → 전체 화면으로 감상**을 열고 앞뒤로 넘겨 확인하세요. `python -B tools/test_round2.py`는 기본 빌드의 표정 32종에서 이미지 크기와 SVG 좌표계가 일치하는지, 모션 줄이기에서 발화가 멈추는지 확인합니다. 눈·입이 그림에 자연스럽게 맞는지는 별도 시각 검토가 필요합니다.
