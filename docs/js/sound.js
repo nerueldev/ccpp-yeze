@@ -1,6 +1,6 @@
 // Synthesized VN audio engine: UI SFX, expression-tuned voice blips, and
 // 4 gentle Web Audio ambient BGM loops (title, daily, boss, ending) with 0KB asset cost.
-import { state, onChange } from './state.js?v=164771b245';
+import { state, onChange } from './state.js?v=9dfd7ab133';
 
 let ctx = null;
 let bgmMaster = null;

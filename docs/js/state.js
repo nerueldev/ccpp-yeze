@@ -1,6 +1,6 @@
 // Player progress, rewards, checkpoints, audio settings and saves (localStorage).
 // Rules: affection never goes down, first-ever correct answer rewards ONCE.
-import { nextReview } from './review.js?v=164771b245';
+import { nextReview } from './review.js?v=9dfd7ab133';
 
 const AUTO_KEY = 'yeze_save_v1';
 const SLOT_KEY = (n) => `yeze_slot_${n}`;
@@ -268,8 +268,7 @@ export function addReward(exp, aff) {
   emit({ affection: gain, rankUp });
 }
 
-export function recordQuiz(qid, chosen, ok) {
-  if (!qid) return;
+function applyAnswer(qid, chosen, ok) {
   const prev = state.answered_quizzes[qid];
   const alreadyRewarded = !!prev?.rewarded;
   const recovered = !!prev?.recovered || (ok && prev?.correct === false);
@@ -277,12 +276,32 @@ export function recordQuiz(qid, chosen, ok) {
   state.has_started = true;
   if (ok) {
     state.wrong_ids = state.wrong_ids.filter((x) => x !== qid);
-    if (!alreadyRewarded) return addReward(15, 3);
   } else if (!state.wrong_ids.includes(qid)) {
     state.wrong_ids.push(qid);
   }
+  return ok && !alreadyRewarded;
+}
+
+export function recordQuiz(qid, chosen, ok) {
+  if (!qid) return;
+  if (applyAnswer(qid, chosen, ok)) return addReward(15, 3);
   saveAuto();
   emit();
+}
+
+// Validate the whole paper before recording any answer. Save and notify once.
+export function recordExam(paper, answers) {
+  if (!paper.length || new Set(paper.map(q => q.id)).size !== paper.length ||
+      paper.some(q => !q.id || !Number.isInteger(answers.get(q.id)) ||
+        answers.get(q.id) < 0 || answers.get(q.id) >= q.choices.length)) {
+    throw new Error('Invalid or incomplete paper');
+  }
+  let earned = 0;
+  for (const q of paper) {
+    const chosen = answers.get(q.id);
+    if (applyAnswer(q.id, chosen, chosen === +q.answer_index)) earned++;
+  }
+  addReward(15 * earned, 3 * earned);
 }
 
 export function canUnlockRoute(rid) {

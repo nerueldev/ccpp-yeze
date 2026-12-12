@@ -1059,3 +1059,31 @@ button.cgimg { width: 100%; }
 .backup ul { list-style:none; padding:0; }
 .backup li { font-size:14px; padding:6px 0; border-bottom:1px solid var(--border); }
 .backup li small { display:block; color:var(--purple-soft); }
+
+/* Practice exams */
+.exam-link { display:flex; justify-content:space-between; align-items:center; width:100%; padding:14px; gap:6px; background:linear-gradient(115deg,#262043,#201a30); border-radius:10px; margin-top:8px; color:#e7dcff; }
+.exam-link span { font-size:12px; color:var(--purple-soft); }
+.exam-scopes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.exam-scopes button { display:grid; gap:8px; padding:20px 14px; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+.exam-scopes button:hover,.exam-link:hover { background:#33274d; }
+.exam-scopes .caps { letter-spacing:.06em; color:var(--purple-soft); }
+.exam .qcard { word-break:keep-all; line-height:1.65; }
+.exam .badge { white-space:normal; }
+.exam .qchoice:enabled[aria-pressed=true] { background:#392b62; border-color:#b798ff; }
+.exam .qchoice:enabled[aria-pressed=true] .qn { color:white; background:var(--purple-deep); }
+.exam-nav { padding:4px calc(12px + var(--sar)) 10px calc(12px + var(--sal)); box-shadow:0 10px 18px #09071560; z-index:1; }
+.exam-nav>div { max-width:820px; margin:auto; }
+.exam-row,.exam-numbers { display:flex; align-items:center; gap:4px; justify-content:space-between; }
+.exam-row { margin-bottom:6px; font-size:14px; }
+.exam-numbers button { flex:1; text-align:center; padding:6px 0; border-radius:7px; background:var(--surface-alt); font-size:14px; color:#cfc5e6; }
+.exam-numbers button.filled { color:#18112c; background:var(--purple-soft); }
+.exam [data-missing] { margin:6px 0 0; font-size:13px; color:#ffadba; }
+.exam-submit { width:min(390px,93vw); border:1px solid var(--border); background:var(--surface); color:white; border-radius:16px; padding:20px; word-break:keep-all; }
+.exam-submit h3 { margin:0; }
+.exam-submit::backdrop { background:#050413bd; }
+.exam-submit .btn { padding-inline:6px; }
+@media(orientation:landscape) and (max-height:480px) {
+  .exam-nav>div { display:grid; grid-template-columns:auto 1fr; gap:8px; align-items:center; }
+  .exam-row { margin:0; gap:10px; }
+  .exam [data-missing] { grid-column:1/-1; margin:0; }
+}
