@@ -1,3 +1,4 @@
+import { activityStats } from './activity.js';
 // App shell: screens (title, hub, story, album), modals, toasts, routing.
 import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js';
 import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js';
@@ -6,6 +7,7 @@ import { setBgm, play, playBlip } from './sound.js';
 import { burstHearts, vibrate, screenFlash } from './fx.js';
 import { openStory } from './story.js';
 import { openExam } from './exam.js';
+import { openDaily, dailyTitle } from './daily.js';
 import { mountBackup } from './backup.js';
 import { openReport, openReview, pendingCount } from './progress.js';
 import { openBond, unlocked, unread } from './bond.js';
@@ -289,7 +291,7 @@ function hubScreen() {
       <section class="h-list">
         <div class="caps">STUDY ROOM</div>
         <h2>${last ? '우리의 공부 기록' : '오늘은 어디부터 공부할까?'}</h2>
-        <div class="rank">${esc(rankTitle())}  ·  ${state.exp} EXP  ·  ${state.cleared_chapters.length} / ${data.routes.reduce((n, r) => n + route(r.id).chapters.length, 0)}단원</div>
+        <div class="rank">${esc(state.activity?.title || rankTitle())}  ·  ${state.exp} EXP  ·  ${state.cleared_chapters.length} / ${data.routes.reduce((n, r) => n + route(r.id).chapters.length, 0)}단원</div>
         <div class="study-next">
           ${allClear ? '<button data-album><span><small>MEMORY · 4 / 4</small><b>추억 앨범 다시 보기</b></span>♡</button>' : `<button data-story="${current.meta.id}/${next.id}${last ? '' : '/opening'}">
             <span><small>${esc(current.meta.code)} · ${last ? '이어서 읽기' : '첫 장면부터'}</small><b>${esc(label)}</b></span><span aria-hidden="true">▶</span>
@@ -298,10 +300,11 @@ function hubScreen() {
             `<button data-wrong>오답노트 <b>${state.wrong_ids.length}</b></button>`}
         </div>
         <div class="study-links">
-          <button data-report>학습 기록 · 업적 <span>›</span></button>
+          <button data-report>학습 기록 · 업적 <span>오늘 ${activityStats(state.activity).count}/${state.activity?.goal ?? 5} ›</span></button>
           <button data-review>맞춤 복습 <span>›</span></button>
         </div>
-        <button class="exam-link" data-exam><b>실전 모의고사</b><span>범위별 10문항 · 제출 후 채점 ›</span></button>
+        <button class="exam-link" data-exam><b>실전 모의고사</b><span>10·20문항 · 성적 기록 ›</span></button>
+        <button class="exam-link daily-link" data-daily><b>오늘의 일상</b><span>${esc(dailyTitle())} ›</span></button>
         <div class="caps sec">ROUTE SELECT</div>
         <nav class="route-tabs" aria-label="시험 범위 빠른 선택">${data.routes.map((r, i) =>
           `<button data-sel="${r.id}" style="--accent:${esc(r.accent)}" aria-pressed="${selected === r.id}">${i < 2 ? 'C' : 'C++'} ${i % 2 ? '기말' : '중간'}</button>`).join('')}</nav>
@@ -365,6 +368,7 @@ function hubScreen() {
     else if (t.hasAttribute('data-report')) { play('click'); go('#/report'); }
     else if (t.hasAttribute('data-review')) { play('click'); go('#/review'); }
     else if (t.hasAttribute('data-exam')) { play('click'); go('#/exam'); }
+    else if (t.hasAttribute('data-daily')) { play('click'); openDaily(app); }
     else if (t.dataset.codex !== undefined) { play('click'); go('#/codex'); }
     else if (t.dataset.album !== undefined) { play('click'); go('#/album'); }
     else if (t === bubble) {

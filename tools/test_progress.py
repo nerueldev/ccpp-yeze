@@ -63,6 +63,14 @@ def check(browser, base):
     page.click('[data-range=""]')
     page.wait_for_selector('[data-range=""][aria-pressed="true"]')
     assert page.locator(".earned").count() == 2
+    page.click('[data-goal="10"]')
+    page.click('[data-equip="0"]')
+    assert save()["activity"]["goal"] == 10
+    assert save()["activity"]["title"] == "첫 컴파일"
+    page.reload()
+    page.wait_for_selector('[data-equip="0"][aria-pressed="true"]')
+    page.click('[data-equip="0"]')
+    assert not save()["activity"]["title"]
     page.click("[data-round]")
     answer(boss, True)
     before = save()

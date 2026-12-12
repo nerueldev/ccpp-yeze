@@ -1,5 +1,6 @@
+import { activityStats, decodeActivity, goals, titles } from './activity.js';
 import { data, route, quizzes, face, BOSSES } from './data.js';
-import { state, recordQuiz, markExprSeen } from './state.js';
+import { state, setFlag, recordQuiz, markExprSeen } from './state.js';
 import { reviewQueue } from './review.js';
 import { esc, fmt, codeBlock, noteBody, personalize } from './text.js';
 import { setBgm, play } from './sound.js';
@@ -42,6 +43,17 @@ function shell(app, title) {
   return app.querySelector('main');
 }
 
+function dailyGoals() {
+  const { count, goal, streak, best, days } = activityStats(state.activity);
+  return `<section class="study-days"><h3>오늘의 목표 <small>${count} / ${goal}문제 ${count >= goal ? '✓ 달성' : ''}</small></h3>
+    <progress aria-label="오늘 푼 문제" value="${Math.min(count,goal)}" max="${goal}"></progress>
+    <div class="goal-options">${goals.map(n => `<button data-goal="${n}" aria-pressed="${n === goal}">${n}문제</button>`).join('')}</div>
+    <b>연속 ${streak}일 · 최고 ${best}일</b>
+    <div class="week">${days.map(({label,n},i) => `<span class="${n ? 'active' : ''}">${i === 6 ? '오늘' : label}<strong>${n}</strong></span>`).join('')}</div>
+    <small>기기 날짜 기준으로 같은 문제는 하루 한 번만 세요. 목표와 관계없이 한 문제만 풀어도 연속 학습이 이어져요.</small>
+  </section>`;
+}
+
 function badges(questions) {
   const solved = questions.filter(q => rec(q)?.rewarded);
   const chapterCount = data.routes.flatMap(r => route(r.id).chapters)
@@ -51,16 +63,19 @@ function badges(questions) {
     return total && state.boss_best[kind] / total >= .7;
   }).length;
   const awards = [
-    ['첫 컴파일', '첫 문제 정답', solved.length, 1],
-    ['디버거', '틀린 뒤 맞힌 문제', solved.filter(q => rec(q).recovered).length, 5],
-    ['코드 수집가', '서로 다른 문제 정답', solved.length, 50],
-    ['끝까지 읽는 힘', '스토리 단원 완료', chapterCount, 25],
-    ['시험장 정복', '보스전 70% 이상', passed, 4],
-    ['우리의 앨범', '추억 CG 수집', state.unlocked_cgs.length, 4],
+    [titles[0], '첫 문제 정답', solved.length, 1],
+    [titles[1], '틀린 뒤 맞힌 문제', solved.filter(q => rec(q).recovered).length, 5],
+    [titles[2], '서로 다른 문제 정답', solved.length, 50],
+    [titles[3], '스토리 단원 완료', chapterCount, 25],
+    [titles[4], '보스전 70% 이상', passed, 4],
+    [titles[5], '추억 CG 수집', state.unlocked_cgs.length, 4],
+    [titles[6], '연속 학습 일수', state.activity?.best || 0, 3],
+    [titles[7], '연속 학습 일수', state.activity?.best || 0, 7],
   ];
   return `<section class="awards"><h3>업적 <small>${awards.filter(([, , n, goal]) => n >= goal).length} / ${awards.length}</small></h3>
-    <div>${awards.map(([name, goal, n, max]) => `<article class="${n >= max ? 'earned' : ''}">
+    <div>${awards.map(([name, goal, n, max], i) => `<article class="${n >= max ? 'earned' : ''}">
       <b>${n >= max ? '★' : '☆'} ${name}</b><small>${goal} · ${Math.min(n, max)} / ${max}</small>
+      ${n >= max ? `<button data-equip="${i}" aria-pressed="${state.activity?.title === name}">${state.activity?.title === name ? '칭호 해제' : '칭호 장착'}</button>` : ''}
     </article>`).join('')}</div></section>`;
 }
 
@@ -96,7 +111,7 @@ export async function openReport(app, opts, nav) {
       ${weak ? `<button class="btn small" data-practice="${weak.r.id}/${weak.ch.id}/review">단원 오답 풀기</button>` : ''}
       ${!due.length && !weak ? `<button class="btn small" data-practice="${rows[0].r.id}/${rows[0].ch.id}/quiz">단원 퀴즈 열기</button>` : ''}
     </div></section>
-    ${!scope ? badges(questions) : ''}
+    ${!scope ? dailyGoals() + badges(questions) : ''}
     <section class="breakdown"><h3>단원 퀴즈 <small>정답 / 전체 · 단원을 누르면 퀴즈로 이동</small></h3>
     ${rows.map(({ch,r,right,total,wrong}) => `<button data-practice="${r.id}/${ch.id}/quiz">
       <span><small>${esc(r.code)}</small>${esc(ch.short)}</span>
@@ -106,7 +121,20 @@ export async function openReport(app, opts, nav) {
     const b = e.target.closest('button');
     if (!b) return;
     play('click');
-    if (b.hasAttribute('data-range')) nav.go('#/report' + (b.dataset.range ? '/' + b.dataset.range : ''));
+    if (b.dataset.goal || b.dataset.equip) {
+      const log = state.activity ?? decodeActivity();
+      const goal = Number(b.dataset.goal);
+      if (goals.includes(goal)) {
+        setFlag('activity', { ...log, goal });
+        main.querySelector('.study-days').outerHTML = dailyGoals();
+        main.querySelector(`[data-goal="${goal}"]`).focus({ preventScroll:true });
+      } else if (b.closest('.earned')) {
+        const title = titles[Number(b.dataset.equip)];
+        setFlag('activity', { ...log, title:log.title === title ? '' : title });
+        main.querySelector('.awards').outerHTML = badges(questions);
+        main.querySelector(`[data-equip="${b.dataset.equip}"]`).focus({ preventScroll:true });
+      }
+    } else if (b.hasAttribute('data-range')) nav.go('#/report' + (b.dataset.range ? '/' + b.dataset.range : ''));
     else if (b.hasAttribute('data-round')) nav.go('#/review' + (scope ? '/' + scope.id : ''));
     else if (b.dataset.practice) nav.go('#/practice/' + b.dataset.practice);
   };
@@ -152,7 +180,7 @@ export async function openReview(app, opts, nav) {
         <div class="qchoices">${q.choices.map((c,i) =>
           `<button class="qchoice" data-answer="${i}"><span class="qn">${i + 1}</span><span>${fmt(String(c))}</span></button>`).join('')}</div>
         <div class="qfb" aria-live="polite" hidden></div>
-      </article>`;
+    </article>`;
     scroller.scrollTop = 0;
   }
 

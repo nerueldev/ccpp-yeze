@@ -1,11 +1,11 @@
 // Study screens: practice (simulators + chapter quizzes), boss battle,
 // wrong-answer note and code codex. Same rules as the Godot build.
-import { data, route, face, resolveExpr, BOSSES, loadBoss, loadCodex, quizzes, EXPRESSIONS } from './data.js?v=9dfd7ab133';
-import { state, recordQuiz, recordBossScore, dropWrong, markExprSeen } from './state.js?v=9dfd7ab133';
-import { fmt, strip, esc, personalize, codeBlock, codeLine, noteBody } from './text.js?v=9dfd7ab133';
-import { play, setBgm } from './sound.js?v=9dfd7ab133';
-import { burstHearts, vibrate } from './fx.js?v=9dfd7ab133';
-import { buildSim } from './sims.js?v=9dfd7ab133';
+import { data, route, face, resolveExpr, BOSSES, loadBoss, loadCodex, quizzes, EXPRESSIONS } from './data.js?v=9dc7b0c952';
+import { state, recordQuiz, recordBossScore, dropWrong, markExprSeen } from './state.js?v=9dc7b0c952';
+import { fmt, strip, esc, personalize, codeBlock, codeLine, noteBody } from './text.js?v=9dc7b0c952';
+import { play, setBgm } from './sound.js?v=9dc7b0c952';
+import { burstHearts, vibrate } from './fx.js?v=9dc7b0c952';
+import { buildSim } from './sims.js?v=9dc7b0c952';
 
 const EXPR = new Set(EXPRESSIONS);
 const pickOf = (a) => a[Math.floor(Math.random() * a.length)];

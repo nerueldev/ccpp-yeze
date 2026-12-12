@@ -1,6 +1,7 @@
 // Player progress, rewards, checkpoints, audio settings and saves (localStorage).
 // Rules: affection never goes down, first-ever correct answer rewards ONCE.
-import { nextReview } from './review.js?v=9dfd7ab133';
+import { nextReview } from './review.js?v=9dc7b0c952';
+import { decodeActivity, noteAttempt } from './activity.js?v=9dc7b0c952';
 
 const AUTO_KEY = 'yeze_save_v1';
 const SLOT_KEY = (n) => `yeze_slot_${n}`;
@@ -53,10 +54,44 @@ const clamp01 = (v, fb) => {
   return Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : fb;
 };
 
+// Exam history is OPTIONAL: saves and v1 backups made before it existed have no
+// `exam_history` key, and must keep that exact shape (parseBackup compares strictly).
+const EXAM_ROUTES = ['c_part1', 'c_part2', 'cpp_part1', 'cpp_part2'];
+const EXAM_HISTORY_MAX = 40;
+const EXAM_MIN_AT = 1e12; // milliseconds (2001-09-09); rejects second-based timestamps
+const EXAM_MAX_AT = 8640000000000000; // largest valid Date
+const examKey = (r) => `${r.routeId}@${r.at}`;
+
+// Returns a normalized copy, or null when any field is out of range.
+function examRecord(r) {
+  if (!isDict(r)) return null;
+  const { routeId, at, correct, total, answered, seconds } = r;
+  if (!EXAM_ROUTES.includes(routeId)) return null;
+  if (!Number.isSafeInteger(at) || at < EXAM_MIN_AT || at > EXAM_MAX_AT) return null;
+  if (total !== 10 && total !== 20) return null;
+  if (!Number.isSafeInteger(correct) || !Number.isSafeInteger(answered) ||
+      correct < 0 || correct > answered || answered > total) return null;
+  if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds < 0) return null;
+  return { routeId, at, correct, total, answered, seconds: seconds || 0 };
+}
+
+// Valid records only, first copy of each (route, time) kept, newest first, capped.
+function examHistory(list) {
+  const seen = new Set();
+  const out = [];
+  for (const raw of Array.isArray(list) ? list : []) {
+    const rec = examRecord(raw);
+    if (!rec || seen.has(examKey(rec))) continue;
+    seen.add(examKey(rec));
+    out.push(rec);
+  }
+  return out.sort((a, b) => b.at - a.at).slice(0, EXAM_HISTORY_MAX);
+}
+
 // Decode before touching live progress. Godot v1 lacks several web-only fields.
 function decodeSave(d) {
   const next = fresh();
-  if (!isDict(d) || !Object.keys(next).some((key) => Object.hasOwn(d, key))) {
+  if (!isDict(d) || ![...Object.keys(next), 'exam_history', 'activity'].some((key) => Object.hasOwn(d, key))) {
     throw new Error('Invalid Yeze save');
   }
   next.affection = Math.min(100, count(d.affection, next.affection));
@@ -112,11 +147,18 @@ function decodeSave(d) {
   next.bgm_volume = clamp01(d.bgm_volume, next.bgm_volume);
   next.auto_advance = d.auto_advance === true;
   if (typeof d.player_name === 'string') next.player_name = d.player_name;
+  // Absent stays absent so legacy saves and backups round-trip unchanged.
+  if (Object.hasOwn(d, 'exam_history') && d.exam_history !== undefined) next.exam_history = examHistory(d.exam_history);
+  if (Object.hasOwn(d, 'activity')) next.activity = decodeActivity(d.activity);
   return next;
 }
 
 export function fromDict(d) {
-  Object.assign(state, decodeSave(d));
+  const next = decodeSave(d);
+  // Loading a save without history must not keep the previous save's records.
+  if (!Object.hasOwn(next, 'exam_history')) delete state.exam_history;
+  if (!Object.hasOwn(next, 'activity')) delete state.activity;
+  Object.assign(state, next);
   emit();
 }
 
@@ -269,6 +311,7 @@ export function addReward(exp, aff) {
 }
 
 function applyAnswer(qid, chosen, ok) {
+  noteAttempt(state.activity ??= decodeActivity(), qid);
   const prev = state.answered_quizzes[qid];
   const alreadyRewarded = !!prev?.rewarded;
   const recovered = !!prev?.recovered || (ok && prev?.correct === false);
@@ -302,6 +345,24 @@ export function recordExam(paper, answers) {
     if (applyAnswer(q.id, chosen, chosen === +q.answer_index)) earned++;
   }
   addReward(15 * earned, 3 * earned);
+}
+
+/**
+ * Appends one finished exam to the optional history (newest first, max 40).
+ * Throws on invalid input; returns false for a duplicate (same route and time)
+ * or a record older than everything kept. Never changes rewards, bosses or CGs.
+ */
+export function saveExamResult(result) {
+  const rec = examRecord(result);
+  if (!rec) throw new Error('Invalid exam result');
+  const list = examHistory(state.exam_history);
+  if (list.some((r) => examKey(r) === examKey(rec))) return false;
+  const next = examHistory([rec, ...list]);
+  if (!next.some((r) => examKey(r) === examKey(rec))) return false;
+  state.exam_history = next;
+  saveAuto();
+  emit({ examResult: { ...rec } });
+  return true;
 }
 
 export function canUnlockRoute(rid) {
