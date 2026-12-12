@@ -4,6 +4,7 @@ import { beforeEach, test } from 'node:test';
 import {
   state, fromDict, onChange, addReward, recordQuiz, markChapterCleared, setRouteLookup,
   setLast, setCheckpoint, loadAuto, saveAuto, saveSlot, loadSlot, slotSummary, importGodotSave,
+  createBackup, restoreBackup, parseBackup,
 } from '../webapp/js/state.js';
 
 const store = new Map();
@@ -11,9 +12,11 @@ const auto = 'yeze_save_v1';
 const slot = 'yeze_slot_1';
 beforeEach(() => {
   store.clear();
+  setRouteLookup(() => null);
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
     getItem: key => store.get(key) ?? null,
     setItem: (key, value) => store.set(key, value),
+    removeItem: key => store.delete(key),
   } });
   fromDict({ exp: 0 });
 });
@@ -140,4 +143,35 @@ test('Godot migration reads exact byte ranges and leaves existing web saves inta
   store.delete(auto);
   assert.ok(await importGodotSave(false));
   assert.equal(state.exp, 50);
+});
+
+test('quota error in any backup write rolls back previous writes and live state', () => {
+  recordQuiz('test', 2, true);
+  for (const n of [1,2,3]) saveSlot(n);
+  const backup = createBackup();
+  fromDict({ player_name: 'original', exp: 88 });
+  saveAuto();
+  store.delete('yeze_slot_2');
+  saveSlot(1);
+  const original = new Map(store);
+  const write = localStorage.setItem;
+  for (let at = 1; at <= 4; at++) {
+    let writes = 0;
+    localStorage.setItem = (key, value) => {
+      if (++writes === at) throw new Error('full');
+      write(key, value);
+    };
+    assert.throws(() => restoreBackup(backup), /full/);
+    assert.deepEqual(store, original);
+    assert.equal(state.exp, 88);
+  }
+});
+
+test('backup rejects partial progress and invalid review fields', () => {
+  recordQuiz('q', 2, true);
+  const file = createBackup();
+  file.auto.answered_quizzes.q.due = 'bad';
+  assert.throws(() => parseBackup(JSON.stringify(file)));
+  file.auto = { exp: 22 };
+  assert.throws(() => parseBackup(JSON.stringify(file)));
 });

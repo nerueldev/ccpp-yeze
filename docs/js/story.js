@@ -1,11 +1,11 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
-import { data, route, face, resolveExpr, asset } from './data.js?v=0802091320';
-import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=0802091320';
-import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=0802091320';
-import { play, playBlip, setBgm } from './sound.js?v=0802091320';
-import { burstHearts, vibrate } from './fx.js?v=0802091320';
-import { epilogues } from './epilogues.js?v=0802091320';
+import { data, route, face, resolveExpr, asset } from './data.js?v=164771b245';
+import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=164771b245';
+import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=164771b245';
+import { play, playBlip, setBgm } from './sound.js?v=164771b245';
+import { burstHearts, vibrate } from './fx.js?v=164771b245';
+import { epilogues } from './epilogues.js?v=164771b245';
 
 const PAGE_CHARS = 70;
 const PAGE_CHARS_PORTRAIT = 52;

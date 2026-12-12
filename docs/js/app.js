@@ -1,13 +1,14 @@
 // App shell: screens (title, hub, story, album), modals, toasts, routing.
-import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=0802091320';
-import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=0802091320';
-import { esc, strip, personalize } from './text.js?v=0802091320';
-import { setBgm, play, playBlip } from './sound.js?v=0802091320';
-import { burstHearts, vibrate, screenFlash } from './fx.js?v=0802091320';
-import { openStory } from './story.js?v=0802091320';
-import { openReport, openReview, pendingCount } from './progress.js?v=0802091320';
-import { openBond, unlocked, unread } from './bond.js?v=0802091320';
-import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=0802091320';
+import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=164771b245';
+import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=164771b245';
+import { esc, strip, personalize } from './text.js?v=164771b245';
+import { setBgm, play, playBlip } from './sound.js?v=164771b245';
+import { burstHearts, vibrate, screenFlash } from './fx.js?v=164771b245';
+import { openStory } from './story.js?v=164771b245';
+import { mountBackup } from './backup.js?v=164771b245';
+import { openReport, openReview, pendingCount } from './progress.js?v=164771b245';
+import { openBond, unlocked, unread } from './bond.js?v=164771b245';
+import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=164771b245';
 
 let app = document.getElementById('app');
 const BASE = ''; // site root (openbook/, legacy/)
@@ -101,7 +102,8 @@ function saveModal() {
   }).join('');
   modal(`<div class="caps">SAVE · LOAD</div><h2>세이브 슬롯</h2>
     <p class="muted small">진행은 자동 저장돼요. 슬롯은 따로 보관하고 싶을 때만 쓰면 돼요.</p>
-    <div class="slots">${render()}</div><div class="mrow"><button class="btn primary" data-close>닫기</button></div>`, (m, close) => {
+    <div class="slots">${render()}</div><div class="backup"></div><div class="mrow"><button class="btn primary" data-close>닫기</button></div>`, (m, close) => {
+    mountBackup(m, () => { selected = null; close(); route_(); play('good'); toast('백업 기록을 복원했어요.'); });
     m.addEventListener('click', (e) => {
       const s = e.target.closest('[data-save]');
       const l = e.target.closest('[data-load]');

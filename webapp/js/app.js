@@ -5,6 +5,7 @@ import { esc, strip, personalize } from './text.js';
 import { setBgm, play, playBlip } from './sound.js';
 import { burstHearts, vibrate, screenFlash } from './fx.js';
 import { openStory } from './story.js';
+import { mountBackup } from './backup.js';
 import { openReport, openReview, pendingCount } from './progress.js';
 import { openBond, unlocked, unread } from './bond.js';
 import { openPractice, openBoss, openWrong, openCodex } from './screens.js';
@@ -101,7 +102,8 @@ function saveModal() {
   }).join('');
   modal(`<div class="caps">SAVE · LOAD</div><h2>세이브 슬롯</h2>
     <p class="muted small">진행은 자동 저장돼요. 슬롯은 따로 보관하고 싶을 때만 쓰면 돼요.</p>
-    <div class="slots">${render()}</div><div class="mrow"><button class="btn primary" data-close>닫기</button></div>`, (m, close) => {
+    <div class="slots">${render()}</div><div class="backup"></div><div class="mrow"><button class="btn primary" data-close>닫기</button></div>`, (m, close) => {
+    mountBackup(m, () => { selected = null; close(); route_(); play('good'); toast('백업 기록을 복원했어요.'); });
     m.addEventListener('click', (e) => {
       const s = e.target.closest('[data-save]');
       const l = e.target.closest('[data-load]');

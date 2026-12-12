@@ -1050,3 +1050,12 @@ button.cgimg { width: 100%; }
   .awards article { padding:12px 10px; font-size:14px; }
   .breakdown button { gap:10px; grid-template-columns:minmax(0,2fr) 1fr auto; }
 }
+
+.backup { margin-top:16px; padding-top:10px; border-top:1px solid var(--border); overflow-wrap:anywhere; }
+.backup .mrow { margin-top:6px; }
+.backup .btn { padding-inline:6px; }
+.backup [role=alert] { color:var(--danger); }
+.backup h3 { margin:12px 0; }
+.backup ul { list-style:none; padding:0; }
+.backup li { font-size:14px; padding:6px 0; border-bottom:1px solid var(--border); }
+.backup li small { display:block; color:var(--purple-soft); }

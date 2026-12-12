@@ -1,6 +1,6 @@
 // Player progress, rewards, checkpoints, audio settings and saves (localStorage).
 // Rules: affection never goes down, first-ever correct answer rewards ONCE.
-import { nextReview } from './review.js?v=0802091320';
+import { nextReview } from './review.js?v=164771b245';
 
 const AUTO_KEY = 'yeze_save_v1';
 const SLOT_KEY = (n) => `yeze_slot_${n}`;
@@ -72,14 +72,16 @@ function decodeSave(d) {
     const rewarded = correct || rec.rewarded === true;
     const attempts = count(rec.attempts);
     const due = count(rec.due);
-    next.answered_quizzes[qid] = { chosen: count(rec.chosen, -1), correct, rewarded,
+    next.answered_quizzes[qid] = { chosen: rec.chosen === -1 ? -1 : count(rec.chosen, -1), correct, rewarded,
       recovered: rec.recovered === true, attempts, hits: Math.min(attempts, count(rec.hits)), level: correct ? Math.min(5, count(rec.level)) : 0,
       due: due <= 8640000000000000 ? due : 0 };
   }
   next.wrong_ids = strArr(d.wrong_ids).filter((id) => !next.answered_quizzes[id]?.correct);
   // Some imported saves only carry the wrong-answer list.
   for (const id of next.wrong_ids) {
-    if (!next.answered_quizzes[id]) next.answered_quizzes[id] = { correct: false, rewarded: false };
+    if (!next.answered_quizzes[id]) next.answered_quizzes[id] = {
+      chosen: -1, correct: false, rewarded: false, recovered: false, attempts: 0, hits: 0, level: 0, due: 0,
+    };
   }
   for (const k of Object.keys(next.boss_best)) next.boss_best[k] = count(d.boss_best?.[k]);
   next.seen_exprs = strArr([...next.seen_exprs, ...strArr(d.seen_exprs)]);
@@ -371,4 +373,62 @@ export function dropWrong(qid) {
   state.wrong_ids = state.wrong_ids.filter((x) => x !== qid);
   saveAuto();
   emit();
+}
+
+// Version 1 contains normalized snapshots. A portable import must not silently
+// drop fields the way the more tolerant legacy Godot migration can.
+function snapshot(d) {
+  return { ...decodeSave(d), saved_at: typeof d.saved_at === 'string' ? d.saved_at : '' };
+}
+
+function sameData(a, b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+  return Object.keys(a).length === Object.keys(b).length &&
+    Object.keys(a).every(k => Object.hasOwn(b, k) && sameData(a[k], b[k]));
+}
+
+export function createBackup() {
+  const auto = snapshot(toDict());
+  const slots = [1, 2, 3].map(n => {
+    const raw = localStorage.getItem(SLOT_KEY(n));
+    return raw === null ? null : snapshot(JSON.parse(raw));
+  });
+  return { format: 'yeze', version: 1, auto, slots };
+}
+
+export function parseBackup(raw) {
+  const file = JSON.parse(raw);
+  if (file?.format !== 'yeze' || file.version !== 1 || !Array.isArray(file.slots) || file.slots.length !== 3)
+    throw new Error('Unsupported Yeze backup');
+  for (const d of [file.auto, ...file.slots.filter(s => s !== null)]) {
+    if (!sameData(snapshot(d), d)) throw new Error('Damaged Yeze backup');
+    const r = routeLookup(d.last_route_id);
+    if (r && !r.chapters.some(c => c.id === d.last_chapter_id)) throw new Error('Unknown chapter');
+  }
+  return file;
+}
+
+export function restoreBackup(file) {
+  const { auto, slots } = parseBackup(JSON.stringify(file));
+  const updates = [[AUTO_KEY, auto], ...slots.map((s,i) => [SLOT_KEY(i + 1), s])]
+    .filter(([, d]) => d !== null)
+    .map(([key,d]) => ({ key, old: localStorage.getItem(key), value: JSON.stringify(d) }));
+  // Shrink first, grow last. Reverse order ensures rollback also fits quota.
+  const growth = u => u.value.length - (u.old?.length || 0);
+  updates.sort((a,b) => growth(a) - growth(b));
+  const written = [];
+  try {
+    for (const u of updates) {
+      localStorage.setItem(u.key, u.value);
+      written.push(u);
+    }
+  } catch (error) {
+    for (const u of written.reverse()) {
+      if (u.old === null) localStorage.removeItem(u.key);
+      else localStorage.setItem(u.key, u.old);
+    }
+    throw error;
+  }
+  fromDict(auto);
 }
