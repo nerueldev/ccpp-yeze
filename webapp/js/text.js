@@ -91,7 +91,9 @@ export function strip(src) {
 }
 
 // ── Pagination: long lines → short VN pages at sentence ends ─
-const visibleLen = (s) => strip(s).length;
+// Measure the placeholder consistently even after a rename. Display formatting
+// still resolves the actual name and Korean particle at render time.
+const visibleLen = (s) => strip(s.replaceAll('{name}', DEFAULT_NAME)).length;
 
 export function paginate(src, maxChars = 72) {
   src = String(src ?? '');

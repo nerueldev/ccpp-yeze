@@ -1,6 +1,6 @@
 // Text helpers: the data's [b]/[color]/[code] markup → HTML, Korean josa,
 // VN pagination, structured notes and C/C++ highlighting.
-import { state } from './state.js?v=e72cab4313';
+import { state } from './state.js?v=d589295ae4';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -91,7 +91,9 @@ export function strip(src) {
 }
 
 // ── Pagination: long lines → short VN pages at sentence ends ─
-const visibleLen = (s) => strip(s).length;
+// Measure the placeholder consistently even after a rename. Display formatting
+// still resolves the actual name and Korean particle at render time.
+const visibleLen = (s) => strip(s.replaceAll('{name}', DEFAULT_NAME)).length;
 
 export function paginate(src, maxChars = 72) {
   src = String(src ?? '');

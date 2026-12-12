@@ -28,16 +28,16 @@ const poses = {
   welling: [147,164, 71,113, 9],
   wink: [147,192, 76,131, 12],
   // On open mouths, articulate the lower lip within the existing outline.
-  excited: [146,192, 67,117, 19, null, 'open'],
-  laugh: [147,192, 77,127, 18, null, 'open'],
-  lovestruck: [147,192, 75,130, 15, null, 'open'],
-  mischief: [147,176, 72,125, 13, null, 'open'],
-  panic: [148,164, 74,108, 24, null, 'open'],
-  shocked: [146,171, 76,110, 12, null, 'open'],
-  sleepy: [147,176, 74,117, 11, null, 'open'],
-  surprised: [147,171, 79,109, 10, null, 'open'],
-  triumph: [147,176, 68,112, 17, null, 'open'],
-  crying: [147,164, 76,126, 11, null, 'open'],
+  excited: [146,192, 67,117],
+  laugh: [147,192, 77,127],
+  lovestruck: [147,192, 75,130],
+  mischief: [147,176, 72,125],
+  panic: [148,164, 74,108],
+  shocked: [146,171, 76,110],
+  sleepy: [147,176, 74,117],
+  surprised: [147,171, 79,109],
+  triumph: [147,176, 68,112],
+  crying: [147,164, 76,126, 15],
   dozing: [146,176, 75,118, 7],
 };
 
@@ -54,6 +54,38 @@ const eyes = {
   frustrated: [[41,106,24,6], [82,87,26,7]],
   tease: [[24,112,23,7], [67,98,28,7]],
 };
+
+// Mouth-local coordinates after undoing the portrait tilt. Each path follows
+// the lower edge only, leaving teeth, highlights and mouth corners untouched.
+const lowerLips = {
+  excited:   ['M-12 -4 Q0 9 13 -4 L14 8 H-14 Z', '#f1d2e3'],
+  laugh:     ['M-10 -3 Q0 8 11 -4 L12 7 H-12 Z', '#f5d6e7'],
+  lovestruck:['M-9 -3 Q1 6 10 -4 L11 6 H-11 Z', '#f6d7e7'],
+  mischief:  ['M-8 -3 Q2 3 9 -5 L10 4 H-10 Z', '#f5d4e6'],
+  panic:     ['M-18 -3 Q-16 3 -8 1 Q0 -1 9 2 Q15 3 16 -3 L16 9 H-19 Z', '#f2d5e6'],
+  shocked:   ['M-9 -2 Q0 4 9 -2 L10 5 H-10 Z', '#f5d6e6'],
+  sleepy:    ['M-5 -2 Q-1 5 8 -2 L9 6 H-6 Z', '#f5d6e6'],
+  surprised: ['M-6 -2 Q0 3 6 -2 L7 4 H-7 Z', '#f5d6e6'],
+  triumph:   ['M-10 -3 Q1 8 11 -3 L12 7 H-12 Z', '#f4d3e4'],
+};
+
+function lowerLip(expression, id) {
+  const [path, tone] = lowerLips[expression];
+  const edge = path.split(' L')[0];
+  return `<path d="${path}" fill="${tone}" filter="url(#${id}-soft)"/>
+    <path d="${edge}" stroke="#b76281" stroke-opacity=".48" stroke-width=".65" fill="none"/>`;
+}
+
+function closedMouth(expression) {
+  if (expression === 'crying') {
+    return `<path d="M-6 .5 Q-4 -1 -2 -.5 Q0 0 2 -1 Q5 -2 6 .5 Q4 2 0 1.7 Q-4 2 -6 .5" fill="#934b64"/>`;
+  }
+  if (expression === 'puzzled') {
+    return `<path d="M-6 0 Q-4 -4 4 -1 Q7 2 2 3 Q-5 4 -6 0" fill="#924c65"/>`;
+  }
+  return `<path d="M-6 -1 Q0 0 6 -1 Q4 4 0 4 Q-4 4 -6 -1" fill="#863c55" stroke="#7e4058" stroke-width=".8"/>
+    <path d="M-3 3 Q0 1 3 3 Q0 5 -3 3" fill="#ef97a9"/>`;
+}
 
 let inkId = 0;
 function lidsFor(expression, fill) {
@@ -104,12 +136,14 @@ export function speak(frame, repeat = 1) {
   // Consecutive lines may reuse the portrait after reduced motion was disabled.
   mouth.closest('.portrait-ink').classList.remove('still-ink');
   const open = mouth.classList.contains('open-mouth');
-  const frames = [{opacity:0, transform:'scaleY(.28)'}];
+  const pose = (amount, opacity) => open
+    ? {opacity:amount, transform:`translateY(${(1-amount)*3}px)`}
+    : {opacity, transform:`scaleY(${.28 + amount*.72})`};
+  const frames = [pose(0, 0)];
   for (let i = 0; i < repeat; i++) {
-    const height = i % 2 ? .68 : 1;
-    frames.push({opacity:open ? .55 : 1, transform:`scaleY(${height})`, offset:(i+.34)/repeat},
-      {opacity:open ? .3 : .95, transform:'scaleY(.58)', offset:(i+.72)/repeat});
-    if (i+1 < repeat) frames.push({opacity:.65, transform:'scaleY(.32)', offset:(i+1)/repeat});
+    frames.push({...pose(i % 2 ? .65 : 1, 1), offset:(i+.34)/repeat},
+      {...pose(.45, .95), offset:(i+.72)/repeat});
+    if (i+1 < repeat) frames.push({...pose(.08, .65), offset:(i+1)/repeat});
   }
   frames.push(frames[0]);
   mouth.animate(frames, {duration:repeat === 1 ? 158 : 193*repeat, easing:'linear'});
@@ -119,7 +153,8 @@ export function drawPortrait(frame, expression) {
   frame.querySelector('.portrait-ink')?.remove();
   const pose = poses[expression];
   if (!pose || !Element.prototype.animate) return;
-  const [w,h,x,y,width,lids,style] = pose;
+  const [w,h,x,y,width,lids] = pose;
+  const open = !!lowerLips[expression];
   const id = 'lid-tone-' + (++inkId);
   const fill = `url(#${id})`;
   frame.insertAdjacentHTML('beforeend', `<svg class="portrait-ink${motion.matches ? ' still-ink' : ''}" style="--blink-time:${4.6+Math.random()*1.45}s" aria-hidden="true"
@@ -136,12 +171,9 @@ export function drawPortrait(frame, expression) {
       <path d="${lids[0]}" fill="${fill}"/>
       <path d="${lids[1]}" fill="none" stroke="#422139" stroke-width="2.9" stroke-linecap="round"/>
     </g>` : eyes[expression] ? `<g class="blink">${lidsFor(expression, fill)}</g>` : ''}
-    <g transform="translate(${x} ${y}) rotate(-14) scale(${width/12} 1)">
-    <g class="voice${style === 'open' ? ' open-mouth' : ''}">
-      ${style === 'open' ? `<path d="M-6 0 Q-1 -5 6 0 Q0 7 -6 0" fill="#ffb3bd" fill-opacity=".68"/>` : expression === 'puzzled' ?
-        `<path d="M-6 0 Q-4 -4 4 -1 Q7 2 2 3 Q-5 4 -6 0" fill="#924c65"/>` : `
-      <path d="M-6 -1 Q0 0 6 -1 Q4 4 0 4 Q-4 4 -6 -1" fill="#863c55" stroke="#7e4058" stroke-width=".8"/>
-      <path d="M-3 3 Q0 1 3 3 Q0 5 -3 3" fill="#ef97a9"/>`}
+    <g transform="translate(${x} ${y}) rotate(-14) scale(${open ? 1 : width/12} 1)">
+    <g class="voice${open ? ' open-mouth' : ''}">
+      ${open ? lowerLip(expression, id) : closedMouth(expression)}
     </g></g>
   </svg>`);
 }

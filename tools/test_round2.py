@@ -128,6 +128,7 @@ def check_presentation(browser, base):
     page.wait_for_selector('[data-pane=expr]')
     page.locator(".ep-face").click()
     seen = set()
+    lips = set()
     for _ in range(32):
         frame = page.locator(".spot-art")
         frame.locator("img").evaluate("img => img.decode()")
@@ -137,9 +138,11 @@ def check_presentation(browser, base):
             const img = e.querySelector('img'), v = e.querySelector('svg').viewBox.baseVal;
             return img.naturalWidth === v.width && img.naturalHeight === v.height;
         }""")
+        if frame.locator(".open-mouth").count():
+            lips.add(frame.locator(".open-mouth path").first.get_attribute("d"))
         seen.add(frame.locator("img").get_attribute("src"))
         page.keyboard.press("ArrowRight")
-    assert len(seen) == 32
+    assert len(seen) == 32 and len(lips) == 9
     page.keyboard.press("Escape")
     page.emulate_media(reduced_motion='no-preference')
     page.locator('[data-ex=soft_smile]').click()

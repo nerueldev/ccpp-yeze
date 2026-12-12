@@ -9,7 +9,43 @@ from playwright.sync_api import sync_playwright
 from test_boss_review import DOCS, QuietHandler
 
 
+def check_rotation(browser, base):
+    for rid, chapter, phrase in [('c_part2', 'c_ch2', 'for문'), ('cpp_part1', 'cpp_m1', 'getline')]:
+        page = browser.new_page(viewport={'width':320, 'height':568}, is_mobile=True, has_touch=True, reduced_motion='reduce')
+        page.set_default_timeout(5000)
+        page.goto(base + 'story/' + rid + '/' + chapter)
+        page.wait_for_selector('.say')
+        def position():
+            return page.evaluate('JSON.parse(localStorage.yeze_save_v1).story_position')
+
+        for _ in range(15):
+            if position()['scene'] == 4:
+                break
+            if page.locator('.quiz:not(.answered)').count():
+                page.locator('.choice').first.click()
+            page.locator('.say').click()
+        assert position()['scene'] == 4 and position()['page'] == 0
+        first = page.locator('.say').text_content()
+        page.locator('.say').click()
+        second = page.locator('.say').text_content()
+        checkpoint = position()
+        assert phrase in second and phrase not in first and checkpoint['page'] == 1
+        for w,h in [(568,320), (320,568)]:
+            page.set_viewport_size({'width':w, 'height':h})
+            page.reload()
+            page.wait_for_selector('.say')
+            assert position() == checkpoint and page.locator('.say').text_content() == second
+            page.click('.q-prev')
+            assert page.locator('.say').text_content() == first
+            page.click('.skip-read')
+            assert position() == checkpoint and page.locator('.say').text_content() == second
+            assert page.locator('.skip-read').is_disabled()
+        page.close()
+    print("Rotation, reload and skip stop at the same unread sentence OK")
+
+
 def run(browser, base):
+    check_rotation(browser, base)
     errors = []
     page = browser.new_page(viewport={"width": 375, "height": 812}, reduced_motion="reduce")
     page.set_default_timeout(4000)
@@ -126,7 +162,12 @@ def run(browser, base):
             page.evaluate("""() => {
               for (let i = 0; i < 20 && !document.querySelector('.reply'); i++) document.querySelector('.say').click();
             }""")
+            if width == 360:
+                page.set_viewport_size({"width": height, "height": width})
             page.click(".reply .choice:nth-child(2)")
+            assert not page.locator(".reply").count()
+            if width == 360:
+                page.set_viewport_size({"width": width, "height": height})
             page.click(".q-log")
             assert page.locator(".bl-item .bl-self").count() == 1
             page.keyboard.press("Escape")
@@ -142,6 +183,11 @@ def run(browser, base):
             assert page.locator(".letters details").count() == len(save()["ending_replies"])
             for key in ["exp", "affection", "story_position", "wrong_ids"]:
                 assert before[key] == save()[key], key
+            page.goto(base + f'story/{rid}/{chapters[-1]["id"]}')
+            page.wait_for_selector(".say")
+            reopened = save()["story_position"]
+            assert not reopened["ending"] and reopened["scene"] == 0 and reopened["page"] == 0
+            assert rid in save()["cleared_routes"]
             for ch in chapters:
                 page.goto(base + f'practice/{rid}/{ch["id"]}/sim')
                 page.wait_for_selector(".simhost > *")

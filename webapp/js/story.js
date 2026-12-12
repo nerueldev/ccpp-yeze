@@ -8,8 +8,9 @@ import { play, playBlip, setBgm } from './sound.js';
 import { burstHearts, vibrate } from './fx.js';
 import { epilogues } from './epilogues.js';
 
-const PAGE_CHARS = 70;
-const PAGE_CHARS_PORTRAIT = 52;
+// Save slots store a scene and page number. Keep sentence boundaries stable
+// across rotation, reload and changing the player's displayed name.
+const PAGE_CHARS = 52;
 const SHAKE = ['panic', 'shocked', 'angry', 'frustrated'];
 const SETTLE = {
   wink: 'soft_smile', excited: 'soft_smile', laugh: 'soft_smile', triumph: 'proud',
@@ -139,14 +140,23 @@ export function openStory(root, opts, nav) {
   still.onclose = resetDelay;
   const skip = $('.skip-read');
   function expand(src, opening = false) {
-    const max = mqPortrait.matches ? PAGE_CHARS_PORTRAIT : PAGE_CHARS;
     const out = [];
     for (const [scene, n] of src.entries()) {
       const base = { ...n, scene, opening, _page: 0 };
       if ((n.type || 'dialogue') !== 'dialogue') { out.push(base); continue; }
-      const pages = paginate(n.text, max);
-      pages.forEach((text, p) => out.push({ ...base, text, _page: p,
-        readKey: [rid, ending ? 'end' : opening ? 'intro' : chapters[chapterIdx].id, scene, pages.length, p].join('/') }));
+      const source = n.text || '';
+      const pages = paginate(source, PAGE_CHARS);
+      const prefix = [rid, ending ? 'end' : opening ? 'intro' : chapters[chapterIdx].id, scene].join('/');
+      // RC2 keyed pages by count and index. Equal counts sometimes hid different
+      // sentence boundaries. Only trust such keys if every old page was read.
+      const wide = paginate(source, 70);
+      const ambiguous = pages.length === wide.length && pages.some((text, i) => text !== wide[i]);
+      const oldComplete = !ending && wide.every((_, i) => read.has(`${prefix}/${wide.length}/${i}`));
+      pages.forEach((text, p) => {
+        const key = `${prefix}/${pages.length}/${p}${ambiguous ? '/fixed' : ''}`;
+        if (oldComplete) read.add(key);
+        out.push({ ...base, text, _page: p, readKey: key });
+      });
     }
     return out;
   }
@@ -160,7 +170,10 @@ export function openStory(root, opts, nav) {
     chapterIdx = Math.min(Math.max(0, i), Math.max(0, chapters.length - 1));
     const ch = chapters[chapterIdx];
     // Read the scene checkpoint before setLast() records this chapter.
-    const resume = restoreIdx && !withOpening && state.last_route_id === rid && state.last_chapter_id === ch?.id;
+    // Reopening the final lesson after the credits is a new reading.
+    // Only an unfinished ending can resume from the chapter link.
+    const resume = restoreIdx && !withOpening && !state.story_position?.finished &&
+      state.last_route_id === rid && state.last_chapter_id === ch?.id;
     const resumeIdx = state.last_node_idx;
     const pos = resume && state.story_position;
     const match = pos && pos.routeId === rid && pos.chapterId === ch.id;
@@ -706,6 +719,7 @@ export function openStory(root, opts, nav) {
   return () => {
     clearTimeout(expressionTimer);
     cancelAnimationFrame(raf);
+    cancelAnimationFrame(rz);
     clearTimeout(petTimer);
     document.removeEventListener('keydown', onKey);
     mqReduce.removeEventListener('change', updateMotion);
