@@ -1,19 +1,18 @@
-import { drawPortrait, speak } from './portrait.js?v=9df9ca7734';
-import { epilogues } from './epilogues.js?v=9df9ca7734';
-import { activityStats } from './activity.js?v=9df9ca7734';
+import { epilogues } from './epilogues.js?v=ffe4ad527a';
+import { activityStats } from './activity.js?v=ffe4ad527a';
 // App shell: screens (title, hub, story, album), modals, toasts, routing.
-import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=9df9ca7734';
-import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=9df9ca7734';
-import { esc, strip, personalize } from './text.js?v=9df9ca7734';
-import { setBgm, play, playBlip } from './sound.js?v=9df9ca7734';
-import { burstHearts, vibrate, screenFlash } from './fx.js?v=9df9ca7734';
-import { openStory } from './story.js?v=9df9ca7734';
-import { openExam } from './exam.js?v=9df9ca7734';
-import { openDaily, dailyTitle } from './daily.js?v=9df9ca7734';
-import { mountBackup } from './backup.js?v=9df9ca7734';
-import { openReport, openReview, pendingCount } from './progress.js?v=9df9ca7734';
-import { openBond, unlocked, unread, rememberedLines } from './bond.js?v=9df9ca7734';
-import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=9df9ca7734';
+import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=ffe4ad527a';
+import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=ffe4ad527a';
+import { esc, strip, personalize } from './text.js?v=ffe4ad527a';
+import { setBgm, play, playBlip } from './sound.js?v=ffe4ad527a';
+import { burstHearts, vibrate, screenFlash } from './fx.js?v=ffe4ad527a';
+import { openStory } from './story.js?v=ffe4ad527a';
+import { openExam } from './exam.js?v=ffe4ad527a';
+import { openDaily, dailyTitle } from './daily.js?v=ffe4ad527a';
+import { mountBackup } from './backup.js?v=ffe4ad527a';
+import { openReport, openReview, pendingCount } from './progress.js?v=ffe4ad527a';
+import { openBond, unlocked, unread, rememberedLines } from './bond.js?v=ffe4ad527a';
+import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=ffe4ad527a';
 
 let app = document.getElementById('app');
 const BASE = ''; // site root (openbook/, legacy/)
@@ -348,7 +347,7 @@ function hubScreen() {
           <button class="tool" data-album><b>추억 앨범</b><small>CG ${state.unlocked_cgs.length} / 4</small></button>
           ${books.map((b) => `<a class="tool" href="${BASE}${esc(b.url)}" target="_blank" rel="noopener"><b>오픈북</b><small>${esc(b.title)}</small></a>`).join('')}
         </div>
-        <p class="foot muted small">Yeze v${esc(document.querySelector('meta[name="yeze-version"]').content)} · 빌드 9df9ca7734<br><a href="${BASE}legacy/">이전(Godot) 버전 열기</a></p>
+        <p class="foot muted small">Yeze v${esc(document.querySelector('meta[name="yeze-version"]').content)} · 빌드 ffe4ad527a<br><a href="${BASE}legacy/">이전(Godot) 버전 열기</a></p>
       </section>
     </div>`;
 
@@ -534,7 +533,6 @@ function albumScreen() {
   let current = firstSeen;
   const showExpr = (ex) => {
     current = ex;
-    drawPortrait(preview.querySelector('.ep-face'), ex);
     const [name, quote] = EXPR_INFO[ex] || [ex, ''];
     preview.querySelector('img').src = face(ex);
     preview.querySelector('.ep-id').textContent = ex.replace('_', ' ').toUpperCase();
@@ -553,13 +551,11 @@ function albumScreen() {
     showExpr(ex);
     const frame = spot.querySelector('.spot-art');
     frame.querySelector('img').src = face(ex);
-    drawPortrait(frame, ex);
     spot.querySelector('small').textContent = `${i+1} / ${availableFaces.length} · ${seen.has(ex) ? '발견' : '미발견'}`;
     spot.querySelector('h3').textContent = name;
     spot.querySelector('p').textContent = line;
     spot.querySelectorAll('[data-step]').forEach(b => b.disabled = availableFaces.length < 2);
     if (!spot.open) spot.showModal();
-    speak(frame, 4);
     playBlip(ex);
   }
   filter.disabled = !seenCount;
@@ -605,7 +601,6 @@ function albumScreen() {
       playBlip(ex);
       burstHearts(preview.querySelector('.ep-face'), 4);
       const f = preview.querySelector('.ep-face');
-      speak(f, 3);
       f.classList.remove('pop');
       void f.offsetWidth;
       f.classList.add('pop');

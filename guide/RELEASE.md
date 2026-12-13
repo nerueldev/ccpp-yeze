@@ -4,6 +4,14 @@
 
 ## 변경 이력
 
+### [v1.0.0-rc.4.1](https://github.com/nerueldev/ccpp-yeze/releases/tag/v1.0.0-rc.4.1)
+
+[웹에서 플레이](https://nerueldev.github.io/ccpp-yeze/) · 빌드 `ffe4ad527a`
+
+- 본편, 표정 도감, 오늘의 일상, 호감도 이야기에서 눈 깜빡임과 입 움직임을 제거했습니다.
+- 표정 원화 32종과 장면별 표정 전환, 대사 효과음은 유지합니다.
+- 기존 RC4 저장 기록을 그대로 사용할 수 있습니다. 모바일 UI와 오답 해설도 유지합니다.
+
 ### [v1.0.0-rc.4](https://github.com/nerueldev/ccpp-yeze/releases/tag/v1.0.0-rc.4)
 
 [웹에서 플레이](https://nerueldev.github.io/ccpp-yeze/) · 빌드 `9df9ca7734` · [예제쨩 표정 비교](MOBILE-REVIEW.md#rc4-표정-재검토)

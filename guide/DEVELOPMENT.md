@@ -39,7 +39,7 @@ Windows에서는 Visual Studio의 C++ 개발자 셸에서 실행하세요. 다�
 
 ### 모바일 입력 검사
 
-빌드 후 `python tools/test_mobile_release.py`로 눈꺼풀 단계와 모음별 입 크기, 한글 조합, 오픈북 세 권 검색, 출력 입력, 보기별 해설, 대사 복귀를 검사합니다. WebKit도 함께 실행하려면 PowerShell에서 다음을 실행합니다.
+빌드 후 `python tools/test_mobile_release.py`로 표정 원화 표시, 한글 조합, 오픈북 세 권 검색, 출력 입력, 보기별 해설, 대사 복귀를 검사합니다. WebKit도 함께 실행하려면 PowerShell에서 다음을 실행합니다.
 
 ```powershell
 python -m playwright install webkit
@@ -54,7 +54,7 @@ python tools/test_mobile_release.py
 | 기능 | 파일 | 주요 책임 |
 |---|---|---|
 | 화면 이동 | [app.js](../webapp/js/app.js) | 주소 해시, 타이틀, 허브, 앨범, 이전 화면 정리 |
-| 대화 | [story.js](../webapp/js/story.js) · [portrait.js](../webapp/js/portrait.js) | 대사 분할, 선택지, 이어 읽기, 표정 연출 |
+| 대화 | [story.js](../webapp/js/story.js) | 대사 분할, 선택지, 이어 읽기, 표정 연출 |
 | 학습 | [screens.js](../webapp/js/screens.js) · [sims.js](../webapp/js/sims.js) | 실습, 추적기, 보스, 도감 |
 | 모의고사 | [exam.js](../webapp/js/exam.js) · [exam-history.js](../webapp/js/exam-history.js) | 출제, 제한 시간, 제출, 결과 |
 | 복습과 진도 | [progress.js](../webapp/js/progress.js) · [review.js](../webapp/js/review.js) · [activity.js](../webapp/js/activity.js) | 복습일, 업적, 기기 날짜 기준 활동 |

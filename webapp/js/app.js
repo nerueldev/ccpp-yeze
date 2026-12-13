@@ -1,4 +1,3 @@
-import { drawPortrait, speak } from './portrait.js';
 import { epilogues } from './epilogues.js';
 import { activityStats } from './activity.js';
 // App shell: screens (title, hub, story, album), modals, toasts, routing.
@@ -534,7 +533,6 @@ function albumScreen() {
   let current = firstSeen;
   const showExpr = (ex) => {
     current = ex;
-    drawPortrait(preview.querySelector('.ep-face'), ex);
     const [name, quote] = EXPR_INFO[ex] || [ex, ''];
     preview.querySelector('img').src = face(ex);
     preview.querySelector('.ep-id').textContent = ex.replace('_', ' ').toUpperCase();
@@ -553,13 +551,11 @@ function albumScreen() {
     showExpr(ex);
     const frame = spot.querySelector('.spot-art');
     frame.querySelector('img').src = face(ex);
-    drawPortrait(frame, ex);
     spot.querySelector('small').textContent = `${i+1} / ${availableFaces.length} · ${seen.has(ex) ? '발견' : '미발견'}`;
     spot.querySelector('h3').textContent = name;
     spot.querySelector('p').textContent = line;
     spot.querySelectorAll('[data-step]').forEach(b => b.disabled = availableFaces.length < 2);
     if (!spot.open) spot.showModal();
-    speak(frame, 4);
     playBlip(ex);
   }
   filter.disabled = !seenCount;
@@ -605,7 +601,6 @@ function albumScreen() {
       playBlip(ex);
       burstHearts(preview.querySelector('.ep-face'), 4);
       const f = preview.querySelector('.ep-face');
-      speak(f, 3);
       f.classList.remove('pop');
       void f.offsetWidth;
       f.classList.add('pop');

@@ -1,12 +1,11 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
-import { drawPortrait, restMouth, speak } from './portrait.js?v=9df9ca7734';
-import { data, route, face, resolveExpr, asset } from './data.js?v=9df9ca7734';
-import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=9df9ca7734';
-import { fmt, strip, paginate, noteBody, codeBlock, esc, choiceNote } from './text.js?v=9df9ca7734';
-import { play, playBlip, setBgm } from './sound.js?v=9df9ca7734';
-import { burstHearts, vibrate } from './fx.js?v=9df9ca7734';
-import { epilogues } from './epilogues.js?v=9df9ca7734';
+import { data, route, face, resolveExpr, asset } from './data.js?v=ffe4ad527a';
+import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=ffe4ad527a';
+import { fmt, strip, paginate, noteBody, codeBlock, esc, choiceNote } from './text.js?v=ffe4ad527a';
+import { play, playBlip, setBgm } from './sound.js?v=ffe4ad527a';
+import { burstHearts, vibrate } from './fx.js?v=ffe4ad527a';
+import { epilogues } from './epilogues.js?v=ffe4ad527a';
 
 // Save slots store a scene and page number. Keep sentence boundaries stable
 // across rotation, reload and changing the player's displayed name.
@@ -253,7 +252,6 @@ export function openStory(root, opts, nav) {
     mood = m;
     markExprSeen(m);
     el.faceImg.src = face(m);
-    drawPortrait(el.faceImg.parentElement, m);
     el.face.querySelector('.outgoing')?.remove();
     el.face.classList.remove('pop', 'shake');
     if (mqReduce.matches) return;
@@ -467,7 +465,6 @@ export function openStory(root, opts, nav) {
     fitFont();
     // Pause only at prose boundaries, never between decimal digits or C operators.
     let time = 0;
-    const speech = [];
     const times = spans.map((s, i) => {
       time += 1000 / (state.text_speed || 48);
       const at = time;
@@ -475,7 +472,6 @@ export function openStory(root, opts, nav) {
       const decimal = s.textContent === '.' && /[0-9]/.test(spans[i-1]?.textContent || '') &&
         /[0-9]/.test(spans[i+1]?.textContent || '');
       const pause = !decimal && /[,.!?…]/.test(s.textContent);
-      speech.push(code || pause ? null : /[가-힣a-z0-9]/i.test(s.textContent) ? s.textContent : '');
       if (!code && pause && !/^[.!?…]$/.test(spans[i + 1]?.textContent || '')) {
         if (s.textContent === '…') time += 240;
         else if (/[.!?]/.test(s.textContent)) time += 135;
@@ -483,7 +479,7 @@ export function openStory(root, opts, nav) {
       }
       return at;
     });
-    typing = { spans, times, speech, start: performance.now(), shown: 0, blips: 0 };
+    typing = { spans, times, start: performance.now(), shown: 0, blips: 0 };
     autoTimer = 0;
     root.classList.add('typing');
     const plain = strip(text);
@@ -496,7 +492,6 @@ export function openStory(root, opts, nav) {
     if (!typing) return;
     typing.spans.forEach((s) => s.classList.add('on'));
     typing = null;
-    restMouth(el.face);
     root.classList.remove('typing');
     autoTimer = performance.now();
     // Let brief reactions settle while the player reads a longer note.
@@ -529,7 +524,6 @@ export function openStory(root, opts, nav) {
     if (typing && hiddenAt !== null) {
       const now = performance.now();
       typing.start += now - Math.max(hiddenAt, typing.start);
-      if (typing.pauseUntil) typing.pauseUntil += now - hiddenAt;
     }
     hiddenAt = null;
     resetDelay();
@@ -541,34 +535,11 @@ export function openStory(root, opts, nav) {
     if (document.hidden) return;
     raf = requestAnimationFrame(function tick(now) {
       if (typing) {
-        let blip = false, syllable = '';
+        let blip = false;
         while (typing.shown < typing.spans.length && typing.times[typing.shown] <= now - typing.start) {
           const s = typing.spans[typing.shown++];
           s.classList.add('on');
           if (s.textContent.trim() && ++typing.blips % 3 === 0) blip = true;
-          const sound = typing.speech[typing.shown - 1];
-          if (sound) syllable = sound;
-          if (sound === null) {
-            syllable = '';
-            typing.pauseUntil = now + 55;
-            restMouth(el.face);
-          }
-        }
-        if (syllable && now >= (typing.pauseUntil || 0) && !document.hidden && el.backlog.hidden && !prefs.open && !still.open && !petTimer && !mqReduce.matches) {
-          // Sample the next two mouth beats, stopping at prose or code boundaries.
-          if (!el.face.querySelector('.voice')?.getAnimations().length) {
-            let letters = syllable;
-            let nextBeat = now - typing.start + 165;
-            for (let j = typing.shown; j < typing.speech.length && letters.length < 3; j++) {
-              const sound = typing.speech[j];
-              if (sound === null) break;
-              if (sound && typing.times[j] >= nextBeat) {
-                letters += sound;
-                nextBeat += 165;
-              }
-            }
-            speak(el.face, 1, letters);
-          }
         }
         if (blip && !document.hidden && el.backlog.hidden && !prefs.open) playBlip(mood);
         if (typing.shown >= typing.spans.length) finishTyping();

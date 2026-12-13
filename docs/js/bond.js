@@ -1,8 +1,7 @@
-import { state, setFlag, markExprSeen } from './state.js?v=9df9ca7734';
-import { drawPortrait, speak } from './portrait.js?v=9df9ca7734';
-import { face } from './data.js?v=9df9ca7734';
-import { personalize } from './text.js?v=9df9ca7734';
-import { play } from './sound.js?v=9df9ca7734';
+import { state, setFlag, markExprSeen } from './state.js?v=ffe4ad527a';
+import { face } from './data.js?v=ffe4ad527a';
+import { personalize } from './text.js?v=ffe4ad527a';
+import { play } from './sound.js?v=ffe4ad527a';
 
 // Unlocks depend only on affection, so older saves get their scenes immediately.
 export const memories = [
@@ -101,9 +100,6 @@ export function openBond(root, refresh) {
       ${line === 2 ? `<div class="bond-options">${options.map(([label], i) =>
           `<button data-choice="${i}">${prior === i ? '<small>지난 선택</small>' : ''}${label}</button>`).join('')}</div>` :
           `<button class="btn primary" data-more>${line === 3 ? '이야기 목록' : '다음 대사 ▸'}</button>`}`;
-    const frame = dialog.querySelector('.bond-face');
-    drawPortrait(frame, expr);
-    speak(frame, 3);
     dialog.querySelector('.bond-line').textContent = personalize(text);
     dialog.querySelector('[data-more], [data-choice]').focus({ preventScroll: true });
     if (line === 3) {

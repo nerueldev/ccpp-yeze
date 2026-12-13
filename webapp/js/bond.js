@@ -1,5 +1,4 @@
 import { state, setFlag, markExprSeen } from './state.js';
-import { drawPortrait, speak } from './portrait.js';
 import { face } from './data.js';
 import { personalize } from './text.js';
 import { play } from './sound.js';
@@ -101,9 +100,6 @@ export function openBond(root, refresh) {
       ${line === 2 ? `<div class="bond-options">${options.map(([label], i) =>
           `<button data-choice="${i}">${prior === i ? '<small>지난 선택</small>' : ''}${label}</button>`).join('')}</div>` :
           `<button class="btn primary" data-more>${line === 3 ? '이야기 목록' : '다음 대사 ▸'}</button>`}`;
-    const frame = dialog.querySelector('.bond-face');
-    drawPortrait(frame, expr);
-    speak(frame, 3);
     dialog.querySelector('.bond-line').textContent = personalize(text);
     dialog.querySelector('[data-more], [data-choice]').focus({ preventScroll: true });
     if (line === 3) {

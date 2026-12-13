@@ -1,5 +1,6 @@
 """Browser integration checks for deadlines, score order and optional VN scenes."""
 import os
+import re
 from functools import partial
 from threading import Thread
 
@@ -112,51 +113,32 @@ def check(browser, url):
 def check_presentation(browser, base):
     page = browser.new_page(viewport={"width":375,"height":812}, reduced_motion="no-preference")
     page.set_default_timeout(6000)
-    page.add_init_script("""window.voices=0;const animate=Element.prototype.animate;Element.prototype.animate=function(...args){if(this.classList.contains('voice')) voices++;return animate.apply(this,args)}""")
     page.goto(base+'story/c_part2/c_ch2/opening')
-    page.wait_for_selector('.portrait-ink')
-    page.wait_for_function('voices>0')
-    assert page.locator('.blink').evaluate('el=>el.getAnimations().length')==1
+    page.wait_for_selector('.say .tc.on', state='attached')
+    expect(page.locator('.face-art img').first).to_be_visible()
+    expect(page.locator('.portrait-ink, .face-art svg')).to_have_count(0)
     page.emulate_media(reduced_motion='reduce')
-    page.wait_for_function("!document.querySelector('.portrait-ink').getAnimations({subtree:true}).length")
-    page.reload()
-    page.wait_for_selector('.portrait-ink')
-    assert page.evaluate("voices===0 && !document.querySelector('.blink').getAnimations().length")
+    expect(page.locator('.say .tc:not(.on)')).to_have_count(0)
     page.goto(base+'album')
     page.locator('[data-tab=cg]').press('ArrowRight')
     page.wait_for_selector('[data-pane=expr]')
     page.locator(".ep-face").click()
     seen = set()
-    lips = set()
     for _ in range(32):
         frame = page.locator(".spot-art")
         frame.locator("img").evaluate("img => img.decode()")
-        assert frame.locator(".voice").count() == 1
-        assert frame.locator(".voice").evaluate("el => !el.getAnimations().length")
-        assert frame.evaluate("""e => {
-            const img = e.querySelector('img'), v = e.querySelector('svg').viewBox.baseVal;
-            return img.naturalWidth === v.width && img.naturalHeight === v.height;
-        }""")
-        if frame.locator(".open-mouth").count():
-            lips.add(frame.locator(".open-mouth path").first.get_attribute("d"))
+        expect(frame.locator('svg, .voice, .blink')).to_have_count(0)
         seen.add(frame.locator("img").get_attribute("src"))
         page.keyboard.press("ArrowRight")
-    assert len(seen) == 32 and len(lips) == 9
+    assert len(seen) == 32
     page.keyboard.press("Escape")
     page.emulate_media(reduced_motion='no-preference')
     page.locator('[data-ex=soft_smile]').click()
     if not page.locator('.spotlight').is_visible():
         page.locator('.ep-face').click()
-    page.wait_for_selector('.spot-art .detailed', state='attached')
     page.click('[data-repeat]')
-    page.wait_for_function("document.querySelector('.spot-art .voice').getAnimations().length")
-    page.emulate_media(reduced_motion='reduce')
-    page.wait_for_function("!document.querySelector('.spot-art svg').getAnimations({subtree:true}).length")
-    page.emulate_media(reduced_motion='no-preference')
-    page.wait_for_timeout(120)
-    assert not page.locator('.spot-art svg').evaluate('e=>e.getAnimations({subtree:true}).length')
-    page.click('[data-repeat]')
-    page.wait_for_function("document.querySelector('.spot-art .voice').getAnimations().length")
+    expect(page.locator('.spot-art img')).to_have_attribute('src', re.compile(r'soft_smile[.]png'))
+    expect(page.locator('.spot-art svg, .portrait-ink')).to_have_count(0)
     page.emulate_media(reduced_motion='reduce')
     page.keyboard.press("Escape")
     page.check("[data-seen-only]")
@@ -218,7 +200,7 @@ def check_presentation(browser, base):
     }""")
     assert result == [35,22] and before == page.evaluate("localStorage.yeze_save_v1")
     print("All 35 fixed examples, 22 input cases, retry, feedback and unchanged saves OK")
-    print("Portrait blink / voice, reduced motion, album keyboard, study cards OK")
+    print("Static portraits, reduced motion, album keyboard, study cards OK")
     page.close()
 
 

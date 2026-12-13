@@ -1103,31 +1103,6 @@ button.cgimg { width: 100%; }
 .awards button { border:1px solid #eacc7b50; margin-top:4px; align-self:end; }
 
 /* Portrait, study desk and collected replies */
-.portrait-ink { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-.portrait-ink :is(.blink,.voice) { opacity:0; }
-@media (prefers-reduced-motion:no-preference) {
-  /* One clock for the mask and both drawings, even across modal dialogs.
-     Three uneven gaps per cycle, with a shorter closing than opening phase. */
-  .portrait-ink:not(.still-ink) .blink,
-  .portrait-ink:not(.still-ink) .blink > g {
-    animation:lid-stages var(--blink-time) steps(1,end) var(--blink-delay) infinite;
-  }
-  .story:has(dialog[open]) .blink { visibility:hidden; }
-  .portrait-ink:not(.still-ink) .blink .half { animation-name:lid-half; }
-  .portrait-ink:not(.still-ink) .blink .closed { animation-name:lid-closed; }
-  @keyframes lid-stages {
-    0%,16.3%,44.3%,85.3%,100% { opacity:0; }
-    15%,43%,84% { opacity:1; }
-  }
-  @keyframes lid-half {
-    0%,15.85%,43.85%,84.85%,100% { opacity:1; }
-    15.32%,43.32%,84.32% { opacity:0; }
-  }
-  @keyframes lid-closed {
-    0%,15.85%,43.85%,84.85%,100% { opacity:0; }
-    15.32%,43.32%,84.32% { opacity:1; }
-  }
-}
 .title-track { display:flex; gap:5px; margin-top:16px; }
 .title-track span { flex:1; height:3px; background:#cab2ff38; border-radius:3px; overflow:hidden; }
 .title-track i { display:block; height:100%; background:linear-gradient(90deg,#ad9afa,#ffa8d0); }
