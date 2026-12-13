@@ -60,6 +60,16 @@
   .exam-nav [data-missing] { grid-row:3; }
 }
 
+/* Question jump buttons: touch-sized, and 5 per row on phones (20 → 5×4, 10 → 5×2). */
+@media (pointer:coarse) {
+  .exam-nav .exam-numbers button { min-height:44px; }
+}
+@media (max-width:480px) {
+  .exam-nav .exam-numbers { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:4px; }
+  .exam-nav .exam-numbers button { min-height:44px; }
+}
+.exam-submit .exam-warn { margin:10px 0 0; padding:8px 10px; border-radius:8px; background:#3a1f2c; color:#ffc2cb; font-weight:700; }
+
 .exam-plan { padding:16px; border-radius:14px; background:linear-gradient(125deg,#29203d,#191827); }
 .exam-plan h3 { margin:0; font-size:18px; }
 .exam-plan p { color:var(--muted); margin:6px 0 14px; font-size:14px; word-break:keep-all; }

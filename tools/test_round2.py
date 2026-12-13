@@ -79,6 +79,10 @@ def check(browser, url):
     p.click('[data-start=c_part1]')
     p.locator('[data-choice="0"]').first.click()
     before=saved()
+    p.once('dialog', lambda d: d.dismiss())
+    p.goto(url+'hub')
+    assert p.locator('.exam-nav').is_visible(), 'Dismissing leave guard should keep exam open'
+    p.once('dialog', lambda d: d.accept())
     p.goto(url+'hub')
     p.wait_for_selector('[data-daily]')
     p.evaluate('window.offset+=601000')

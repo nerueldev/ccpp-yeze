@@ -1,6 +1,6 @@
-import { createBackup, parseBackup, restoreBackup } from './state.js?v=ffe4ad527a';
-import { esc } from './text.js?v=ffe4ad527a';
-import { route } from './data.js?v=ffe4ad527a';
+import { createBackup, parseBackup, restoreBackup } from './state.js?v=1bf2c905de';
+import { esc } from './text.js?v=1bf2c905de';
+import { route } from './data.js?v=1bf2c905de';
 
 export function mountBackup(root, done) {
   const box = root.querySelector('.backup');

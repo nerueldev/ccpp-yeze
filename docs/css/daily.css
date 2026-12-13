@@ -291,7 +291,7 @@
   flex: none;
   font-size: 18px;
   line-height: 1;
-  color: var(--dim, #6f6a87);
+  color: var(--dim, #8c87a6);
 }
 
 .daily-foot {
@@ -625,6 +625,19 @@
   .daily .btn {
     min-height: 42px;
     font-size: 14px;
+  }
+}
+
+/* ── Touch screens: header buttons reach the 44px target ──── */
+@media (pointer: coarse) {
+  .daily-close,
+  .daily-back {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .daily .btn {
+    min-height: 44px;
   }
 }
 

@@ -100,8 +100,11 @@
   function show() {
     if (!dialog.open) dialog.showModal();
     update();
-    field.focus();
-    field.select();
+    const coarse = matchMedia('(pointer: coarse)').matches;
+    if (!coarse || !field.value.trim()) {
+      field.focus();
+      field.select();
+    }
   }
   $('[data-find]').onclick = show;
   $('[data-dismiss]').onclick = () => dialog.close();

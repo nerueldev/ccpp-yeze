@@ -1,11 +1,11 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
-import { data, route, face, resolveExpr, asset } from './data.js?v=ffe4ad527a';
-import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=ffe4ad527a';
-import { fmt, strip, paginate, noteBody, codeBlock, esc, choiceNote } from './text.js?v=ffe4ad527a';
-import { play, playBlip, setBgm } from './sound.js?v=ffe4ad527a';
-import { burstHearts, vibrate } from './fx.js?v=ffe4ad527a';
-import { epilogues } from './epilogues.js?v=ffe4ad527a';
+import { data, route, face, resolveExpr, asset } from './data.js?v=1bf2c905de';
+import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=1bf2c905de';
+import { fmt, strip, paginate, noteBody, codeBlock, esc, choiceNote } from './text.js?v=1bf2c905de';
+import { play, playBlip, setBgm } from './sound.js?v=1bf2c905de';
+import { burstHearts, vibrate } from './fx.js?v=1bf2c905de';
+import { epilogues } from './epilogues.js?v=1bf2c905de';
 
 // Save slots store a scene and page number. Keep sentence boundaries stable
 // across rotation, reload and changing the player's displayed name.
@@ -58,7 +58,7 @@ export function openStory(root, opts, nav) {
       <button class="back" aria-label="허브로">‹</button>
       <div class="tcol">
         <div class="caps route-lbl"></div>
-        <button class="chap"></button>
+        <button class="chap" aria-expanded="false" aria-controls="story-chapmenu" aria-haspopup="true"></button>
       </div>
       <span class="sp"></span>
       <button class="tbtn view-cg" aria-label="엔딩 원화 감상">원화</button>
@@ -85,22 +85,25 @@ export function openStory(root, opts, nav) {
       <div class="nameplate"></div>
       <div class="tbox">
         <div class="say"></div>
-        <div class="qrow">
-          <button class="q q-prev">이전</button>
-          <button class="q q-log">로그</button>
-          <button class="q q-auto">오토</button>
-          <button class="q q-note">노트</button>
-          <span class="sp"></span>
-          <button class="q q-sim">실습</button>
-          <button class="q q-quiz">퀴즈</button>
+        <div class="sr-only" role="status" aria-live="polite" data-announce></div>
+        <div class="qbar">
+          <div class="qrow">
+            <button class="q q-prev">이전</button>
+            <button class="q q-log">로그</button>
+            <button class="q q-auto">오토</button>
+            <button class="q q-note">노트</button>
+            <span class="sp"></span>
+            <button class="q q-sim">실습</button>
+            <button class="q q-quiz">퀴즈</button>
+          </div>
           <button type="button" class="next" aria-label="다음 대사">▼</button>
         </div>
       </div>
     </footer>
-    <div class="chapmenu" hidden></div>
-    <dialog class="still"><button aria-label="대화로 돌아가기"><img alt="엔딩 원화"><span>대화로 돌아가기 ✕</span></button></dialog>
-    <dialog class="reading">
-      <form method="dialog"><div class="bl-top"><strong>읽기 설정</strong><button class="tbtn">닫기 ✕</button></div></form>
+    <div class="chapmenu" id="story-chapmenu" hidden></div>
+    <dialog class="still" aria-labelledby="story-still-title"><h2 class="sr-only" id="story-still-title">엔딩 원화</h2><button aria-label="대화로 돌아가기"><img alt="엔딩 원화"><span>대화로 돌아가기 ✕</span></button></dialog>
+    <dialog class="reading" aria-labelledby="story-reading-title">
+      <form method="dialog"><div class="bl-top"><strong id="story-reading-title">읽기 설정</strong><button class="tbtn">닫기 ✕</button></div></form>
       <fieldset><legend>대사 속도</legend><div data-setting="text_speed">
         <button value="28">천천히</button><button value="48">보통</button><button value="76">빠르게</button><button value="0">즉시</button>
       </div></fieldset>
@@ -109,12 +112,12 @@ export function openStory(root, opts, nav) {
       </div></fieldset>
       <p class="muted small">읽은 대사 넘기기는 새로운 대사나 퀴즈 앞에서 멈춰요. 퀴즈 해설은 직접 넘길 때까지 기다려요.</p>
     </dialog>
-    <div class="backlog" hidden>
+    <dialog class="backlog" aria-labelledby="story-log-title">
       <div class="bl-in">
-        <div class="bl-top"><span class="caps">BACKLOG</span><button class="tbtn bl-close">닫기 ✕</button></div>
+        <div class="bl-top"><span class="caps" id="story-log-title">BACKLOG</span><button class="tbtn bl-close">닫기 ✕</button></div>
         <div class="bl-list"></div>
       </div>
-    </div>`;
+    </dialog>`;
 
   const $ = (s) => root.querySelector(s);
   const el = {
@@ -122,8 +125,9 @@ export function openStory(root, opts, nav) {
     memory: $('.memory'), stage: $('.stage'), note: $('.note'), ntitle: $('.ntitle'), nscroll: $('.nscroll'),
     nBig: $('.n-big'), choices: $('.choices'), face: $('.face'), faceImg: $('.face img'), nameplate: $('.nameplate'),
     tbox: $('.tbox'), say: $('.say'), next: $('.next'), prev: $('.q-prev'), auto: $('.q-auto'), noteBtn: $('.q-note'),
-    menu: $('.chapmenu'), backlog: $('.backlog'), blList: $('.bl-list'),
+    menu: $('.chapmenu'), backlog: $('.backlog'), blList: $('.bl-list'), announce: $('[data-announce]'),
   };
+  const logOpen = () => el.backlog.open;
 
   root.style.backgroundImage = `url("${asset(rdata?.meta?.bg || 'assets/bg/bg_studio_night.jpg')}")`;
   el.routeLbl.textContent = `${rdata?.meta?.code || ''}  ·  ${rdata?.meta?.title || ''}`.toUpperCase();
@@ -493,12 +497,14 @@ export function openStory(root, opts, nav) {
     typing.spans.forEach((s) => s.classList.add('on'));
     typing = null;
     root.classList.remove('typing');
+    // Screen readers hear the whole line once, never per typed character.
+    el.announce.textContent = `${el.nameplate.textContent}: ${el.say.textContent.trim()}`;
     autoTimer = performance.now();
     // Let brief reactions settle while the player reads a longer note.
     const resting = SETTLE[mood];
     if (resting && !quizLocked && !petTimer && !mqReduce.matches) {
       expressionTimer = setTimeout(() => {
-        if (!document.hidden && !prefs.open && !still.open && el.backlog.hidden) setMood(resting, false);
+        if (!document.hidden && !prefs.open && !still.open && !logOpen()) setMood(resting, false);
       }, 1250);
     }
   }
@@ -541,10 +547,10 @@ export function openStory(root, opts, nav) {
           s.classList.add('on');
           if (s.textContent.trim() && ++typing.blips % 3 === 0) blip = true;
         }
-        if (blip && !document.hidden && el.backlog.hidden && !prefs.open) playBlip(mood);
+        if (blip && !document.hidden && !logOpen() && !prefs.open) playBlip(mood);
         if (typing.shown >= typing.spans.length) finishTyping();
       } else if (state.auto_advance && !root.classList.contains('quiz') && autoTimer && now - autoTimer >= state.auto_delay) {
-        if (document.hidden || prefs.open || still.open || !el.menu.hidden || !el.backlog.hidden || petTimer || root.classList.contains('note-big')) {
+        if (document.hidden || prefs.open || still.open || !el.menu.hidden || logOpen() || petTimer || root.classList.contains('note-big')) {
           autoTimer = now;
           raf = requestAnimationFrame(tick);
           return;
@@ -587,8 +593,8 @@ export function openStory(root, opts, nav) {
     render();
   };
   function onTap() {
-    if (!el.backlog.hidden) return;
-    if (!el.menu.hidden) { el.menu.hidden = true; return; }
+    if (logOpen()) return;
+    if (!el.menu.hidden) { closeMenu(); return; }
     if (root.classList.contains('note-big') && mqCompact.matches && !mqPortrait.matches) {
       // the note covers the dialogue on a short landscape phone: shrink it first
       noteBig = false;
@@ -623,10 +629,12 @@ export function openStory(root, opts, nav) {
   $('.q-log').addEventListener('click', () => {
     play('click');
     el.blList.innerHTML = backlog.length ? backlog.join('') : '<p class="muted">아직 대화 기록이 없어요.</p>';
-    el.backlog.hidden = false;
+    if (!el.backlog.open) el.backlog.showModal();
     el.blList.scrollTop = el.blList.scrollHeight;
   });
-  function closeLog() { el.backlog.hidden = true; resetDelay(); loop(); }
+  // Native modal: focus is trapped and Esc closes it; every exit path lands in 'close'.
+  function closeLog() { if (el.backlog.open) el.backlog.close(); }
+  el.backlog.addEventListener('close', () => { resetDelay(); loop(); });
   $('.bl-close').addEventListener('click', closeLog);
   el.backlog.addEventListener('click', (e) => { if (e.target === el.backlog) closeLog(); });
   el.auto.addEventListener('click', () => {
@@ -648,9 +656,14 @@ export function openStory(root, opts, nav) {
   const practice = (tab) => () => { play('click'); nav.go(`#/practice/${rid}/${chapters[chapterIdx]?.id || ''}/${tab}`); };
   $('.q-sim').addEventListener('click', practice('sim'));
   $('.q-quiz').addEventListener('click', practice('quiz'));
+  function closeMenu(refocus = false) {
+    el.menu.hidden = true;
+    el.chap.setAttribute('aria-expanded', 'false');
+    if (refocus) el.chap.focus({ preventScroll: true });
+  }
   el.chap.addEventListener('click', () => {
     play('click');
-    if (!el.menu.hidden) { el.menu.hidden = true; return; }
+    if (!el.menu.hidden) { closeMenu(); return; }
     el.menu.innerHTML = chapters.map((c, i) => {
       const done = state.cleared_chapters.includes(c.id);
       return `<button data-i="${i}" class="${i === chapterIdx && !ending ? 'cur' : ''}">
@@ -658,12 +671,18 @@ export function openStory(root, opts, nav) {
         <span class="cm-t"><b>${esc(c.short || '')}</b><small>${esc(c.subtitle || '')}</small></span></button>`;
     }).join('');
     el.menu.hidden = false;
+    el.chap.setAttribute('aria-expanded', 'true');
+    // Land keyboard / screen-reader focus on the chapter being read.
+    const cur = el.menu.querySelector('button.cur') || el.menu.querySelector('button');
+    cur?.setAttribute('aria-current', 'true');
+    cur?.focus({ preventScroll: true });
+    cur?.scrollIntoView({ block: 'nearest' });
   });
   el.menu.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-i]');
     if (!b) return;
     play('click');
-    el.menu.hidden = true;
+    closeMenu();
     loadChapter(+b.dataset.i, false);
   });
 
@@ -704,10 +723,10 @@ export function openStory(root, opts, nav) {
   function refreshHeart() { el.heart.textContent = `♡ ${state.affection}`; }
 
   function onKey(e) {
-    if (prefs.open || still.open || e.isComposing || e.repeat) return;
-    if (!el.menu.hidden) { if (e.key === 'Escape') el.menu.hidden = true; return; }
+    // Native dialogs (settings, still, backlog) handle Esc themselves.
+    if (prefs.open || still.open || logOpen() || e.isComposing || e.repeat) return;
+    if (!el.menu.hidden) { if (e.key === 'Escape') closeMenu(true); return; }
     if (e.target.closest && e.target.closest('input, textarea, select')) return;
-    if (!el.backlog.hidden) { if (e.key === 'Escape') closeLog(); return; }
     if (e.key === ' ' || e.key === 'Enter') {
       // keyboard-focused buttons / links activate natively
       if (e.target.closest && e.target.closest('button, a, input, textarea, select')) return;

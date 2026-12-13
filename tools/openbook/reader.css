@@ -3,8 +3,8 @@
   html { scroll-behavior:auto; scroll-padding-top:76px }
   body { margin:0; padding:0; background:#f0eff7; color:#201f30; font-family:Pretendard,"Malgun Gothic",sans-serif }
   #reader, #finder, .jump-top { font:15px/1.5 Pretendard,"Malgun Gothic",sans-serif; box-sizing:border-box }
-  #reader { position:sticky; z-index:60; top:0; display:flex; align-items:center; gap:8px; padding:8px max(12px,calc((100vw - 1030px)/2)); background:#211b36; color:white; box-shadow:0 3px 16px #20183522 }
-  #reader b { flex:1; white-space:nowrap; font-size:16px }
+  #reader { position:sticky; z-index:60; top:0; display:flex; align-items:center; gap:8px; padding:calc(8px + env(safe-area-inset-top, 0px)) max(calc(12px + env(safe-area-inset-right, 0px)),calc((100vw - 1030px)/2)) 8px max(calc(12px + env(safe-area-inset-left, 0px)),calc((100vw - 1030px)/2)); background:#211b36; color:white; box-shadow:0 3px 16px #20183522 }
+  #reader b { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:16px }
   #reader b::before { content:"✦"; margin-right:8px; color:#f6a6d3 }
   #reader button, #finder button, #finder select, .jump-top { font:inherit; font-weight:600; min-height:44px; border-radius:10px; border:0; cursor:pointer; padding:8px 13px; color:#392958; background:#efeafa }
   #reader button { color:white; background:#40375b }
@@ -22,7 +22,7 @@
   #finder mark { background:#ffe59b; color:#261634 }
   #finder .options > * { font-size:13px; padding:6px 9px }
   #finder [role=status] { font-size:13px; color:#625878 }
-  .jump-top { position:fixed; display:block; bottom:calc(12px + env(safe-area-inset-bottom)); right:12px; z-index:30; border-radius:50%; background:#30234c; color:white; width:44px; box-shadow:0 3px 9px #24164444 }
+  .jump-top { position:fixed; display:block; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); right:calc(12px + env(safe-area-inset-right, 0px)); z-index:30; border-radius:50%; background:#30234c; color:white; width:44px; box-shadow:0 3px 9px #24164444 }
   .jump-top[hidden] {display:none}
   .found-block { outline:3px solid #8252c8; outline-offset:2px }
   .table-hint {font-size:13px;color:#62469a;margin-top:8px}
@@ -75,7 +75,7 @@
     .wrap pre.code {padding:8px 5px;font-size:14px}
   }
   @media(max-width:520px){
-    #reader {gap:5px;padding:6px 8px}
+    #reader {gap:5px;padding:calc(6px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px)) 6px calc(8px + env(safe-area-inset-left, 0px))}
     #reader button {font-size:14px;padding:7px 9px}
     #reader b {font-size:14px}
     #finder[open] {padding:12px;gap:8px}
@@ -89,7 +89,7 @@
     #finder .options > * {padding:4px}
   }
 }
-@media print { .table-hint {display:none} .book-table {display:contents} }
+@media print { .table-hint {display:none} .book-table {display:contents} body.hide-ans::before { content:"※ 자가점검 정답이 숨겨진 상태로 인쇄됩니다."; display:block; margin:0 0 8pt; font-size:9pt; color:#555 } }
 @media screen and (max-height:500px) {
   #finder[open] {padding:8px;gap:4px}
   #finder header {position:absolute;right:8px;top:8px}

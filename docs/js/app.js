@@ -1,22 +1,25 @@
-import { epilogues } from './epilogues.js?v=ffe4ad527a';
-import { activityStats } from './activity.js?v=ffe4ad527a';
+import { epilogues } from './epilogues.js?v=1bf2c905de';
+import { activityStats } from './activity.js?v=1bf2c905de';
 // App shell: screens (title, hub, story, album), modals, toasts, routing.
-import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=ffe4ad527a';
-import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=ffe4ad527a';
-import { esc, strip, personalize } from './text.js?v=ffe4ad527a';
-import { setBgm, play, playBlip } from './sound.js?v=ffe4ad527a';
-import { burstHearts, vibrate, screenFlash } from './fx.js?v=ffe4ad527a';
-import { openStory } from './story.js?v=ffe4ad527a';
-import { openExam } from './exam.js?v=ffe4ad527a';
-import { openDaily, dailyTitle } from './daily.js?v=ffe4ad527a';
-import { mountBackup } from './backup.js?v=ffe4ad527a';
-import { openReport, openReview, pendingCount } from './progress.js?v=ffe4ad527a';
-import { openBond, unlocked, unread, rememberedLines } from './bond.js?v=ffe4ad527a';
-import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=ffe4ad527a';
+import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=1bf2c905de';
+import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=1bf2c905de';
+import { esc, strip, personalize } from './text.js?v=1bf2c905de';
+import { setBgm, play, playBlip } from './sound.js?v=1bf2c905de';
+import { burstHearts, vibrate, screenFlash } from './fx.js?v=1bf2c905de';
+import { openStory } from './story.js?v=1bf2c905de';
+import { openExam } from './exam.js?v=1bf2c905de';
+import { openDaily, dailyTitle } from './daily.js?v=1bf2c905de';
+import { mountBackup } from './backup.js?v=1bf2c905de';
+import { openReport, openReview, pendingCount } from './progress.js?v=1bf2c905de';
+import { openBond, unlocked, unread, rememberedLines } from './bond.js?v=1bf2c905de';
+import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=1bf2c905de';
 
 let app = document.getElementById('app');
 const BASE = ''; // site root (openbook/, legacy/)
 let cleanup = null;
+let leaveGuard = null; // set by screens with unsaved work (see nav.guard)
+let shownHash = '';    // hash of the screen currently rendered
+let inAppNavs = 0;     // hash navigations since load (an in-app history entry exists)
 
 // ── Toasts ───────────────────────────────────────────────────
 const toastBox = document.createElement('div');
@@ -49,8 +52,10 @@ const nav = {
   hub: () => go('#/hub'),
   go: (h) => go(h),
   // Change the address without rebuilding the screen (tabs, chapter chips).
-  replace: (h) => history.replaceState(null, '', h),
+  replace: (h) => { history.replaceState(null, '', h); shownHash = location.hash; },
   base: BASE,
+  // A screen may veto leaving (back button / hash change); fn returns true to allow.
+  guard: (fn) => { leaveGuard = typeof fn === 'function' ? fn : null; },
   toast,
   onState: (fn) => onChange(fn),
 };
@@ -232,6 +237,13 @@ function titleScreen() {
     else if (k === 'sound') { play('click'); audioModal(); }
     else if (k === 'rename') { play('click'); nameModal(false, () => route_()); }
   });
+  // Fade the bottom edge while more menu is hidden below (short phones).
+  const tc = app.querySelector('.t-content');
+  const syncFade = () => tc.classList.toggle('more', tc.scrollHeight - tc.clientHeight - tc.scrollTop > 4);
+  tc.addEventListener('scroll', syncFade, { passive: true });
+  window.addEventListener('resize', syncFade);
+  requestAnimationFrame(syncFade);
+  return () => window.removeEventListener('resize', syncFade);
 }
 
 // ── Hub ──────────────────────────────────────────────────────
@@ -347,7 +359,7 @@ function hubScreen() {
           <button class="tool" data-album><b>추억 앨범</b><small>CG ${state.unlocked_cgs.length} / 4</small></button>
           ${books.map((b) => `<a class="tool" href="${BASE}${esc(b.url)}" target="_blank" rel="noopener"><b>오픈북</b><small>${esc(b.title)}</small></a>`).join('')}
         </div>
-        <p class="foot muted small">Yeze v${esc(document.querySelector('meta[name="yeze-version"]').content)} · 빌드 ffe4ad527a<br><a href="${BASE}legacy/">이전(Godot) 버전 열기</a></p>
+        <p class="foot muted small">Yeze v${esc(document.querySelector('meta[name="yeze-version"]').content)} · 빌드 1bf2c905de<br><a href="${BASE}legacy/">이전(Godot) 버전 열기</a></p>
       </section>
     </div>`;
 
@@ -369,7 +381,10 @@ function hubScreen() {
   refreshBond();
   const top = app.querySelector('.h-top');
   const sc = app.querySelector('.h-scroll');
-  sc.addEventListener('scroll', () => top.classList.toggle('solid', sc.scrollTop > (app.querySelector('.h-stage').offsetHeight || 0) + 40), { passive: true });
+  // Solid bar as soon as content starts sliding underneath the transparent header.
+  const syncTop = () => top.classList.toggle('solid', sc.scrollTop > 12);
+  sc.addEventListener('scroll', syncTop, { passive: true });
+  syncTop();
   app.addEventListener('click', (e) => {
     const t = e.target.closest('button, a');
     if (!t) return;
@@ -467,11 +482,11 @@ function albumScreen() {
   app.innerHTML = `
     <header class="h-top solid"><button class="tbtn" data-back>‹ 돌아가기</button><span class="sp"></span><span class="caps">MEMORY ALBUM</span></header>
     <div class="al-scroll"><h2>추억 앨범</h2>
-    <div class="al-tabs" role="tablist">
-      <button role="tab" data-tab="cg">추억 CG · 엔딩</button>
-      <button role="tab" data-tab="expr">표정 도감 (${seenCount} / ${EXPRESSIONS.length})</button>
+    <div class="al-tabs" role="tablist" aria-label="앨범 보기">
+      <button role="tab" id="al-tab-cg" aria-controls="al-pane-cg" data-tab="cg">추억 CG · 엔딩</button>
+      <button role="tab" id="al-tab-expr" aria-controls="al-pane-expr" data-tab="expr">표정 도감 (${seenCount} / ${EXPRESSIONS.length})</button>
     </div>
-    <section class="al-pane" data-pane="cg">
+    <section class="al-pane" role="tabpanel" id="al-pane-cg" aria-labelledby="al-tab-cg" data-pane="cg">
       <p class="muted">루트를 끝까지 보거나 보스전에서 70점 이상을 받으면 CG가 열려요.</p>
       <p class="reply-total">모은 답장 ${state.ending_replies?.length || 0} / 8 · 엔딩에서 다른 대답도 골라 봐.</p>
       <div class="al-grid">${data.routes.map((r) => {
@@ -491,7 +506,7 @@ function albumScreen() {
           </span>` : ''}</article>`;
       }).join('')}</div>
     </section>
-    <section class="al-pane" data-pane="expr">
+    <section class="al-pane" role="tabpanel" id="al-pane-expr" aria-labelledby="al-tab-expr" data-pane="expr">
       <div class="expr-preview">
         <button class="ep-face" data-spotlight aria-label="선택한 표정 크게 보기"><img alt=""></button>
         <div class="ep-t"><small class="caps ep-id"></small><b class="ep-name"></b><p class="ep-quote"></p>
@@ -587,7 +602,8 @@ function albumScreen() {
     if (!t) return;
     if (t.hasAttribute('data-spotlight') || t.hasAttribute('data-repeat')) present();
     else if (t.dataset.step) present(Number(t.dataset.step));
-    else if (t.dataset.back !== undefined) { play('click'); history.length > 1 ? history.back() : go('#/'); }
+    // Only step back when we arrived from another in-app screen; a cold deep link goes to the hub.
+    else if (t.dataset.back !== undefined) { play('click'); inAppNavs > 0 ? history.back() : nav.hub(); }
     else if (t.dataset.tab) { play('click'); showTab(t.dataset.tab); }
     else if (t.dataset.replay) { play('next'); go('#/story/' + t.dataset.replay + '/ending'); }
     else if (t.dataset.cg) {
@@ -614,9 +630,26 @@ function go(hash) {
   else location.hash = hash;
 }
 
+// Back/forward or a typed hash: let the current screen veto losing unsaved work.
+function onHashChange() {
+  if (leaveGuard && location.hash !== shownHash) {
+    let allow = true;
+    try { allow = leaveGuard() !== false; } catch { allow = true; }
+    if (!allow) {
+      // Stay put: restore the address without rebuilding the screen.
+      history.pushState(null, '', shownHash || '#/');
+      return;
+    }
+  }
+  inAppNavs++;
+  route_();
+}
+
 // Each screen gets a fresh root node, so old listeners never pile up.
 function route_() {
   closeSheet?.();
+  leaveGuard = null;
+  shownHash = location.hash;
   cleanup?.();
   cleanup = null;
   const fresh = app.cloneNode(false);
@@ -637,7 +670,7 @@ function route_() {
   else if (parts[0] === 'report') asyncScreen(openReport, { routeId: parts[1] });
   else if (parts[0] === 'review') asyncScreen(openReview, { routeId: parts[1] });
   else if (parts[0] === 'codex') asyncScreen(openCodex, { tab: parts[1] }); 
-  else titleScreen();
+  else cleanup = titleScreen();
 }
 
 // Screens that fetch data first; drop the result if the user already left.
@@ -668,7 +701,7 @@ async function boot() {
     return;
   }
   preloadFaces();
-  window.addEventListener('hashchange', route_);
+  window.addEventListener('hashchange', onHashChange);
   route_();
   boot.classList.add('done');
   setTimeout(() => boot.remove(), 500);

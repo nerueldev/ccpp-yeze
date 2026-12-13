@@ -69,7 +69,8 @@ export function rememberedLines() {
 export function openBond(root, refresh) {
   const dialog = document.createElement('dialog');
   dialog.className = 'bond';
-  dialog.setAttribute('aria-label', '예제쨩과의 이야기');
+  // Both views render their heading with this id (list: stage title, scene: memory title).
+  dialog.setAttribute('aria-labelledby', 'bond-title');
   root.appendChild(dialog);
   const available = unlocked();
   const level = available.length;
@@ -79,7 +80,7 @@ export function openBond(root, refresh) {
     active = null;
     dialog.innerHTML = `
       <div class="bond-head"><span class="caps">SIDE STORIES</span><button class="tbtn" data-close>닫기 ✕</button></div>
-      <h2>${available[level - 1].stage} <span>♡ ${state.affection}</span></h2>
+      <h2 id="bond-title"><span class="sr-only">예제쨩과의 이야기 · </span>${available[level - 1].stage} <span>♡ ${state.affection}</span></h2>
       <progress max="100" value="${state.affection}" aria-label="호감도"></progress>
       <p>${next ? `다음 이야기가 열리기까지 호감도 ${next.at - state.affection}이 더 필요해요.` : '다섯 편의 이야기가 모두 열렸어요.'}</p>
       <div class="bond-list">${memories.map((m, i) => `
@@ -95,7 +96,7 @@ export function openBond(root, refresh) {
     const prior = state.bond_choices?.[active.at];
     markExprSeen(expr);
     dialog.innerHTML = `
-      <div class="bond-head"><span>${active.title} · ${line + 1} / 4</span><button class="tbtn" data-list>목록</button></div>
+      <div class="bond-head"><span id="bond-title">${active.title} · ${line + 1} / 4</span><button class="tbtn" data-list>목록</button></div>
       <div class="bond-scene"><span class="bond-face"><img src="${face(expr)}" alt=""></span><div><b>C++ 예제쨩</b><p class="bond-line"></p></div></div>
       ${line === 2 ? `<div class="bond-options">${options.map(([label], i) =>
           `<button data-choice="${i}">${prior === i ? '<small>지난 선택</small>' : ''}${label}</button>`).join('')}</div>` :

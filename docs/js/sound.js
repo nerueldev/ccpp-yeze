@@ -1,7 +1,7 @@
 // Synthesized VN audio engine: UI SFX, expression-tuned voice blips, and
 // 4 gentle Web Audio ambient BGM loops (title, daily, boss, ending) with
 // per-track crossfade gain buses and lookahead voice scheduling (0KB assets).
-import { state, onChange } from './state.js?v=ffe4ad527a';
+import { state, onChange } from './state.js?v=1bf2c905de';
 
 const FADE_IN_SEC = 0.75;
 const CROSSFADE_SEC = 1.1;

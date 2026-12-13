@@ -11,6 +11,8 @@ import { buildSim } from './sims.js';
 const EXPR = new Set(EXPRESSIONS);
 const pickOf = (a) => a[Math.floor(Math.random() * a.length)];
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
+const scrollBehavior = () => (mqReduce.matches ? 'auto' : 'smooth');
 
 function header(title, kicker, backLabel = '‹ 허브') {
   return `<header class="sub-top">
@@ -34,9 +36,11 @@ const juiceBad = () => vibrate([20, 30, 20]);
 /** Yeje's reaction box. `dock` on wide screens, a bar on phones. */
 function yeje(root, sel, initialExpr, initialText) {
   const box = root.querySelector(sel);
-  box.innerHTML = `<div class="yj-face"><img alt=""></div><div class="yj-talk"><b>C++ 예제쨩</b><p></p></div>`;
+  box.innerHTML = `<button type="button" class="yj-face" aria-label="예제쨩에게 응원받기"><img alt=""></button>
+    <div class="yj-talk" role="button" tabindex="0" aria-expanded="false"><b>C++ 예제쨩</b><p></p></div>`;
   const img = box.querySelector('img');
   const p = box.querySelector('p');
+  const talk = box.querySelector('.yj-talk');
   const set = (mood, text, animate = true) => {
     const ex = EXPR.has(mood) ? mood : resolveExpr({ mood, text });
     markExprSeen(ex);
@@ -49,12 +53,26 @@ function yeje(root, sel, initialExpr, initialText) {
     f.classList.add(['panic', 'shocked', 'angry', 'frustrated', 'surprised'].includes(ex) ? 'shake' : 'pop');
   };
   set(initialExpr, initialText, false);
-  box.addEventListener('click', () => {
+  // The face cheers; the text toggles the phone bar's 3-line clamp so feedback is never lost.
+  const toggle = () => {
+    const open = !box.classList.contains('open');
+    box.classList.toggle('open', open);
+    talk.setAttribute('aria-expanded', String(open));
+  };
+  box.addEventListener('click', (e) => {
+    if (e.target.closest('.yj-talk')) { toggle(); return; }
+    if (!e.target.closest('.yj-face')) return;
     const lines = data.meta.pet_lines || [];
     if (!lines.length) return;
     const l = pickOf(lines);
     play('pet');
     set(resolveExpr(l), l.text);
+  });
+  talk.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    e.stopPropagation();
+    toggle();
   });
   return set;
 }
@@ -302,7 +320,7 @@ export async function openBoss(app, { kind }, nav) {
     $('[data-next]').textContent = idx + 1 < total ? '다음 문제 ▶' : '결과 보기 ★';
     ex.hidden = false;
     status();
-    requestAnimationFrame(() => ex.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+    requestAnimationFrame(() => ex.scrollIntoView({ block: 'nearest', behavior: scrollBehavior() }));
   }
 
   function rankFor() {
