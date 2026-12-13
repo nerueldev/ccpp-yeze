@@ -1,18 +1,18 @@
-import { epilogues } from './epilogues.js?v=1bf2c905de';
-import { activityStats } from './activity.js?v=1bf2c905de';
+import { epilogues } from './epilogues.js?v=9acc6ba2e2';
+import { activityStats } from './activity.js?v=9acc6ba2e2';
 // App shell: screens (title, hub, story, album), modals, toasts, routing.
-import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=1bf2c905de';
-import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=1bf2c905de';
-import { esc, strip, personalize } from './text.js?v=1bf2c905de';
-import { setBgm, play, playBlip } from './sound.js?v=1bf2c905de';
-import { burstHearts, vibrate, screenFlash } from './fx.js?v=1bf2c905de';
-import { openStory } from './story.js?v=1bf2c905de';
-import { openExam } from './exam.js?v=1bf2c905de';
-import { openDaily, dailyTitle } from './daily.js?v=1bf2c905de';
-import { mountBackup } from './backup.js?v=1bf2c905de';
-import { openReport, openReview, pendingCount } from './progress.js?v=1bf2c905de';
-import { openBond, unlocked, unread, rememberedLines } from './bond.js?v=1bf2c905de';
-import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=1bf2c905de';
+import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=9acc6ba2e2';
+import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=9acc6ba2e2';
+import { esc, strip, personalize } from './text.js?v=9acc6ba2e2';
+import { setBgm, play, playBlip } from './sound.js?v=9acc6ba2e2';
+import { burstHearts, vibrate, screenFlash } from './fx.js?v=9acc6ba2e2';
+import { openStory } from './story.js?v=9acc6ba2e2';
+import { openExam } from './exam.js?v=9acc6ba2e2';
+import { openDaily, dailyTitle } from './daily.js?v=9acc6ba2e2';
+import { mountBackup } from './backup.js?v=9acc6ba2e2';
+import { openReport, openReview, pendingCount } from './progress.js?v=9acc6ba2e2';
+import { openBond, unlocked, unread, rememberedLines } from './bond.js?v=9acc6ba2e2';
+import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=9acc6ba2e2';
 
 let app = document.getElementById('app');
 const BASE = ''; // site root (openbook/, legacy/)
@@ -158,7 +158,7 @@ function audioModal() {
     <div class="vol-list">
       ${row('bgm_enabled', '배경 음악', '타이틀 · 일상 · 보스 · 엔딩 테마', 'bgm_volume')}
       ${row('sfx_enabled', '효과음', '버튼 · 정답 · 승급 효과음', 'sfx_volume')}
-      ${row('blip_enabled', '대사 타이핑 소리', '예제쨩 표정에 맞춘 목소리 톤', '')}
+      ${row('blip_enabled', '대사 타이핑 소리', '효과음 크기에 맞춰 조절해요', 'blip_volume')}
     </div>
     <div class="mrow"><button type="button" class="btn ghost" data-preview>미리 듣기 ♪</button><button class="btn primary" data-close>닫기</button></div>`, (m) => {
     m.addEventListener('change', (e) => {
@@ -176,11 +176,20 @@ function audioModal() {
       t.closest('.vol-row').querySelector('.vol-val').textContent = `${t.value}%`;
       setAudioPref({ [t.dataset.vol]: +t.value / 100 });
     });
-    // the SFX slider previews its level once the thumb is released
+    // Cancel delayed preview notes on close and before another preview.
+    let timers = [];
+    const silence = () => { timers.forEach(clearTimeout); timers = []; };
+    m.addEventListener('close', silence);
+    m.addEventListener('change', e => {
+      if (e.target.dataset.vol === 'blip_volume') playBlip('soft_smile');
+    });
     m.addEventListener('change', (e) => { if (e.target.dataset.vol === 'sfx_volume') play('click'); });
     m.querySelector('[data-preview]').addEventListener('click', () => {
       play('good');
-      [0, 90, 180, 270].forEach((d) => setTimeout(() => playBlip('excited'), 380 + d));
+      silence();
+      timers = [0, 100, 210, 320].map(d => setTimeout(() => {
+        if (m.isConnected && m.open) playBlip('soft_smile');
+      }, 380 + d));
     });
   });
 }
@@ -359,7 +368,7 @@ function hubScreen() {
           <button class="tool" data-album><b>추억 앨범</b><small>CG ${state.unlocked_cgs.length} / 4</small></button>
           ${books.map((b) => `<a class="tool" href="${BASE}${esc(b.url)}" target="_blank" rel="noopener"><b>오픈북</b><small>${esc(b.title)}</small></a>`).join('')}
         </div>
-        <p class="foot muted small">Yeze v${esc(document.querySelector('meta[name="yeze-version"]').content)} · 빌드 1bf2c905de<br><a href="${BASE}legacy/">이전(Godot) 버전 열기</a></p>
+        <p class="foot muted small">Yeze v${esc(document.querySelector('meta[name="yeze-version"]').content)} · 빌드 9acc6ba2e2<br><a href="${BASE}legacy/">이전(Godot) 버전 열기</a></p>
       </section>
     </div>`;
 

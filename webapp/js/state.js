@@ -29,6 +29,7 @@ const fresh = () => ({
   sfx_enabled: true,
   bgm_enabled: true,
   blip_enabled: true,
+  blip_volume: 0.7,
   sfx_volume: 0.75,
   bgm_volume: 0.35,
   auto_advance: false,
@@ -147,6 +148,7 @@ function decodeSave(d) {
   next.sfx_enabled = d.sfx_enabled !== false;
   next.bgm_enabled = d.bgm_enabled !== false;
   next.blip_enabled = d.blip_enabled !== false;
+  next.blip_volume = clamp01(d.blip_volume, next.blip_volume);
   next.sfx_volume = clamp01(d.sfx_volume, next.sfx_volume);
   next.bgm_volume = clamp01(d.bgm_volume, next.bgm_volume);
   next.auto_advance = d.auto_advance === true;
@@ -301,6 +303,7 @@ export function setFlag(key, val) {
 export function setAudioPref(patch) {
   if ('sfx_enabled' in patch) state.sfx_enabled = !!patch.sfx_enabled;
   if ('bgm_enabled' in patch) state.bgm_enabled = !!patch.bgm_enabled;
+  if ('blip_volume' in patch) state.blip_volume = clamp01(patch.blip_volume, state.blip_volume);
   if ('blip_enabled' in patch) state.blip_enabled = !!patch.blip_enabled;
   if ('sfx_volume' in patch) state.sfx_volume = clamp01(patch.sfx_volume, state.sfx_volume);
   if ('bgm_volume' in patch) state.bgm_volume = clamp01(patch.bgm_volume, state.bgm_volume);
@@ -498,7 +501,11 @@ export function parseBackup(raw) {
   if (file?.format !== 'yeze' || file.version !== 1 || !Array.isArray(file.slots) || file.slots.length !== 3)
     throw new Error('Unsupported Yeze backup');
   for (const d of [file.auto, ...file.slots.filter(s => s !== null)]) {
-    if (!sameData(snapshot(d), d)) throw new Error('Damaged Yeze backup');
+    const normalized = snapshot(d);
+    // RC4 and older backups have no dialogue mix. Keep strict validation for
+    // every supplied field, including the new volume when present.
+    if (!Object.hasOwn(d, 'blip_volume')) delete normalized.blip_volume;
+    if (!sameData(normalized, d)) throw new Error('Damaged Yeze backup');
     const r = routeLookup(d.last_route_id);
     if (r && !r.chapters.some(c => c.id === d.last_chapter_id)) throw new Error('Unknown chapter');
   }

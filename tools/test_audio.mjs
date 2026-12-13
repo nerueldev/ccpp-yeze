@@ -512,6 +512,19 @@ test('document.hidden, mute toggles, and volume sliders stop/start and scale aud
   playBlip('excited');
   assert.equal(ctx.oscillators.length, beforeMutedBlip + 1);
   assert.equal(state.sfx_volume, 0.8);
+  clock.advance(100);
+  setAudioPref({ blip_volume: 0 });
+  playBlip('excited');
+  assert.equal(ctx.oscillators.length, beforeMutedBlip + 1);
+  setAudioPref({ blip_volume: 0.25 });
+  playBlip('excited');
+  const quiet = clickPeak();
+  clock.advance(100);
+  setAudioPref({ blip_volume: 1 });
+  playBlip('excited');
+  assert.ok(Math.abs(clickPeak() / quiet - 4) < 0.001);
+  play('click');
+  assert.equal(clickPeak(), gainHigh);
 });
 
 test('audio-blocked iOS and missing Web Audio support produce no errors or node leaks', async () => {

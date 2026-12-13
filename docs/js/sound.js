@@ -1,7 +1,7 @@
 // Synthesized VN audio engine: UI SFX, expression-tuned voice blips, and
 // 4 gentle Web Audio ambient BGM loops (title, daily, boss, ending) with
 // per-track crossfade gain buses and lookahead voice scheduling (0KB assets).
-import { state, onChange } from './state.js?v=1bf2c905de';
+import { state, onChange } from './state.js?v=9acc6ba2e2';
 
 const FADE_IN_SEC = 0.75;
 const CROSSFADE_SEC = 1.1;
@@ -692,14 +692,14 @@ export function playBlip(expr = 'neutral') {
   const vol = sfxVol();
   if (!state.sfx_enabled || !state.blip_enabled || vol <= 0 || isHidden()) return;
   const nowPerf = nowMs();
-  if (nowPerf >= lastBlipAt && nowPerf - lastBlipAt < 46) return;
+  if (nowPerf >= lastBlipAt && nowPerf - lastBlipAt < 72) return;
   try {
     const c = ensureCtx(true);
     if (!c || c.state !== 'running') return;
     const [base, jitter, wave, dur] = BLIP_PROFILES[
       HIGH_EXPRS.has(expr) ? 'high' : TENSE_EXPRS.has(expr) ? 'tense' : SOFT_EXPRS.has(expr) ? 'soft' : 'mid'
     ];
-    const peak = 0.06 * vol;
+    const peak = 0.06 * vol * clamp01(state.blip_volume, 0.7);
     if (peak <= 0.0001) return;
     lastBlipAt = nowPerf;
     const now = c.currentTime || 0;
@@ -712,8 +712,9 @@ export function playBlip(expr = 'neutral') {
     o.type = wave;
     o.frequency.value = freq;
     setParamAt(o.frequency, freq, t);
-    g.gain.value = peak;
-    setParamAt(g.gain, peak, t);
+    g.gain.value = 0;
+    setParamAt(g.gain, 0, t);
+    linearRampParam(g.gain, peak, t + 0.004);
     expRampParam(g.gain, 0.0001, t + dur);
     linearRampParam(g.gain, 0, stopAt);
     o.connect(g);

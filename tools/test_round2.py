@@ -78,6 +78,15 @@ def check(browser, url):
     p.click('[data-new]')
     p.click('[data-start=c_part1]')
     p.locator('[data-choice="0"]').first.click()
+    unload = "window.dispatchEvent(new Event('beforeunload',{cancelable:true}))"
+    assert not p.evaluate(unload)
+    p.click('[data-submit]')
+    expect(p.locator('[data-missing]')).to_be_visible()
+    p.click('[data-submit]')
+    expect(p.locator('[data-warn]')).to_contain_text('9개')
+    expect(p.locator('.exam-submit')).to_have_attribute('aria-describedby','exam-submit-warn exam-submit-desc')
+    expect(p.locator('[data-cancel]')).to_be_focused()
+    p.click('[data-cancel]')
     before=saved()
     p.once('dialog', lambda d: d.dismiss())
     p.goto(url+'hub')
@@ -87,6 +96,7 @@ def check(browser, url):
     p.wait_for_selector('[data-daily]')
     p.evaluate('window.offset+=601000')
     p.wait_for_timeout(350)
+    assert p.evaluate(unload)
     assert saved()==before
     print('Timed exam, priority, expiry, confirmation race, history and route cleanup OK')
 

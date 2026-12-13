@@ -246,7 +246,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "happy",
      "expr": "excited",
-     "text": "{name}, 드디어 시작이야! 중간고사 범위 첫 단원은 C 프로그램의 [b][color=#f8fafc]뼈대[/color][/b]부터. 모든 실행은 [color=#34d399]main[/color]에서 출발해.",
+     "text": "{name}, 내 노트 가운데에 줄 하나 그어 놨어. 왼쪽은 내가 쓸게. 오른쪽에 C 프로그램의 [b][color=#f8fafc]뼈대[/color][/b]를 같이 그려 보자. 시작은 [color=#34d399]main[/color]이야.",
      "card_title": "1. C 프로그램의 뼈대 [1주차]",
      "card_body": "• [color=#34d399]#include <stdio.h>[/color] : printf/scanf가 들어 있는 헤더를 불러와요.\n• [color=#34d399]int main(void) { ... return 0; }[/color] : 실행은 언제나 [b][color=#f8fafc]main[/color][/b]에서 시작해요.\n• 문장 끝에는 [color=#34d399];[/color] — 빠지면 바로 컴파일 에러!\n• 소스(.c) → [b][color=#f8fafc]컴파일[/color][/b](목적 파일) → [b][color=#f8fafc]링크[/color][/b](라이브러리 결합) → 실행 파일(.exe)\n• 주석: [color=#34d399]// 한 줄[/color], [color=#34d399]/* 여러 줄 */[/color]",
      "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, C!\\n\");   // \\n = 줄바꿈\n    return 0;\n}"
@@ -1119,7 +1119,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "explain",
      "expr": "determined",
-     "text": "윤년, 사분면, 문자 분류처럼 실습에 나온 조건식은 카드에 모아 뒀어. 손코딩 전에 한 번씩 써 보기!",
+     "text": "내가 연도를 하나 고를게. 넌 윤년 조건식을 써 볼래? 헷갈리면 카드를 펼쳐 봐. 사분면이랑 문자 분류도 같이 적어 뒀어.",
      "card_title": "4. 실습 단골 조건식 [실습]",
      "card_body": "| 문제 | 조건식\n| 짝수/홀수 | [color=#34d399]x % 2 == 0[/color]\n| 윤년 | [color=#34d399](y % 4 == 0 && y % 100 != 0) || y % 400 == 0[/color]\n| 1사분면 | [color=#34d399]x > 0 && y > 0[/color]\n| 대문자 | [color=#34d399]c >= 'A' && c <= 'Z'[/color]\n| 숫자 문자 | [color=#34d399]c >= '0' && c <= '9'[/color]\n| 세 수의 최댓값 | [color=#34d399]m = (a > b) ? a : b; m = (m > c) ? m : c;[/color]",
      "code": ""
@@ -1389,7 +1389,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "happy",
      "expr": "laugh",
-     "text": "반복문 들어간다! 사람은 반복을 싫어하지만 컴퓨터는 반복을 제일 잘하거든.",
+     "text": "한 줄을 열 번 쓰라길래 진짜 열 번 쓴 적 있어. …웃지 마, 첫 수업이었다고! 오늘은 반복문으로 한 번만 쓰자.",
      "card_title": "1. while · do-while [5주차]",
      "card_body": "• [color=#34d399]while (조건) { ... }[/color] — 조건이 참인 [b][color=#f8fafc]동안[/color][/b] 반복 (처음부터 거짓이면 0번)\n• [color=#34d399]do { ... } while (조건);[/color] — 몸체를 [b][color=#f8fafc]최소 1번[/color][/b] 실행 (끝의 [color=#34d399];[/color] 필수!)\n• 센티넬: 끝을 알리는 특수값(예: -1)이 들어올 때까지 입력받기\n• 무한 루프 [color=#34d399]while (1)[/color] + 조건 만족 시 [color=#34d399]break[/color] (메뉴 프로그램 단골)",
      "code": ""
@@ -1752,7 +1752,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "happy",
      "expr": "excited",
-     "text": "함수는 '이름 붙은 작업 묶음'이야. 같은 코드를 여러 번 쓰지 않고 이름 한 번 부르면 끝!",
+     "text": "두 수 중에 큰 쪽을 고르는 코드, 벌써 두 번 썼지? 이번엔 그 일에 이름을 붙여 보자. 다음부턴 함수 이름을 불러 주면 돼.",
      "card_title": "1. 함수의 구조 [6주차]",
      "card_body": "• [color=#34d399]반환형 함수이름(매개변수 목록) { 몸체; return 값; }[/color]\n• [b][color=#f8fafc]인수[/color][/b](argument): 호출할 때 넘기는 실제 값 / [b][color=#f8fafc]매개변수[/color][/b](parameter): 그 값을 받는 변수\n• 인수와 매개변수의 [b][color=#f8fafc]개수·순서[/color][/b]가 맞아야 해요.\n• 반환값은 [b][color=#f8fafc]하나만[/color][/b]. 돌려줄 값이 없으면 반환형 [color=#34d399]void[/color], 매개변수가 없으면 [color=#34d399](void)[/color]",
      "code": "int get_max(int x, int y) {\n    if (x > y) return x;\n    return y;\n}"

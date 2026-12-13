@@ -1,9 +1,9 @@
 // Optional Korean daily story dialog: 6 short self-contained scenes,
 // deterministic recommendation from local time & progress, no save writes.
-import { state } from './state.js?v=1bf2c905de';
-import { face } from './data.js?v=1bf2c905de';
-import { personalize } from './text.js?v=1bf2c905de';
-import { play } from './sound.js?v=1bf2c905de';
+import { state } from './state.js?v=9acc6ba2e2';
+import { face } from './data.js?v=9acc6ba2e2';
+import { personalize } from './text.js?v=9acc6ba2e2';
+import { play } from './sound.js?v=9acc6ba2e2';
 
 const BOSS_LABELS = {
   c_mid: 'C 중간 보스전',
@@ -34,7 +34,7 @@ const SCENES = [
         label: '우선 따뜻한 거 한 모금 마시고 숨부터 돌리자.',
         reply: [
           ['laugh', '아하하, 솔직해서 좋다! 아침엔 머릿속보다 머그컵이 먼저 깨어나야지.'],
-          ['tease', '대신 컵 내려놓는 순간부터는 진짜 시작이다? 세미콜론 빼먹으면 내가 바로 콕 짚어 줄 거야.'],
+          ['tease', '컵 내려놓으면 첫 줄은 같이 쓰자. 둘 다 세미콜론 빼먹고 서로 화면만 보면 좀 웃기겠다.'],
         ],
       },
     ],
@@ -88,7 +88,7 @@ const SCENES = [
         label: '종이에 메모리 상자 그림만 하나 그려 볼래?',
         reply: [
           ['smug', '후훗, 눈으로만 쫓으면 졸린데 손으로 상자랑 화살표를 그리면 금방 정신이 들지.'],
-          ['tease', '대신 화살표가 포인터가 아니라 낙서로 새기 시작하면 내가 바로 펜 뺏는다?'],
+          ['tease', '근데 그 화살표 조금만 짧게 그려 줘. 끝에 고양이 한 마리 그릴 자리는 남겨 둬야지.'],
         ],
       },
     ],
@@ -173,7 +173,7 @@ const SCENES = [
         ],
       },
     ],
-    close: ['lovestruck', '오늘도 늦은 시간까지 수고했어, {name}. 돌아가는 길 조심하고, 내일 또 이 자리에서 보자. ♡'],
+    close: ['lovestruck', '{name}, 가방 다 챙겼어? 그럼 같이 나가자. …나도 아까부터 지퍼만 열었다 닫았다 했어. ♡'],
   },
 ];
 

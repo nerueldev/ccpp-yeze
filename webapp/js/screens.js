@@ -37,10 +37,23 @@ const juiceBad = () => vibrate([20, 30, 20]);
 function yeje(root, sel, initialExpr, initialText) {
   const box = root.querySelector(sel);
   box.innerHTML = `<button type="button" class="yj-face" aria-label="예제쨩에게 응원받기"><img alt=""></button>
-    <div class="yj-talk" role="button" tabindex="0" aria-expanded="false"><b>C++ 예제쨩</b><p></p></div>`;
+    <div class="yj-talk"><b>C++ 예제쨩</b><p aria-live="polite"></p></div>`;
   const img = box.querySelector('img');
   const p = box.querySelector('p');
   const talk = box.querySelector('.yj-talk');
+  const phone = box.closest('.pr-main') && matchMedia('(max-aspect-ratio: 100/103)');
+  const syncBar = () => {
+    box.classList.remove('open');
+    if (phone?.matches) {
+      talk.setAttribute('role', 'button');
+      talk.setAttribute('tabindex', '0');
+      talk.setAttribute('aria-expanded', 'false');
+    } else {
+      for (const attr of ['role','tabindex','aria-expanded']) talk.removeAttribute(attr);
+    }
+  };
+  syncBar();
+  phone?.addEventListener('change', syncBar);
   const set = (mood, text, animate = true) => {
     const ex = EXPR.has(mood) ? mood : resolveExpr({ mood, text });
     markExprSeen(ex);
@@ -55,6 +68,7 @@ function yeje(root, sel, initialExpr, initialText) {
   set(initialExpr, initialText, false);
   // The face cheers; the text toggles the phone bar's 3-line clamp so feedback is never lost.
   const toggle = () => {
+    if (!phone?.matches) return;
     const open = !box.classList.contains('open');
     box.classList.toggle('open', open);
     talk.setAttribute('aria-expanded', String(open));
@@ -69,11 +83,12 @@ function yeje(root, sel, initialExpr, initialText) {
     set(resolveExpr(l), l.text);
   });
   talk.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (!phone?.matches || (e.key !== 'Enter' && e.key !== ' ')) return;
     e.preventDefault();
     e.stopPropagation();
     toggle();
   });
+  set.dispose = () => phone?.removeEventListener('change', syncBar);
   return set;
 }
 
@@ -206,7 +221,7 @@ export function openPractice(app, { routeId, chapterId, tab }, nav) {
   drawChips();
   render();
   const offHeart = liveHeart(app, nav);
-  return () => { simCleanup?.(); offHeart(); };
+  return () => { simCleanup?.(); say.dispose(); offHeart(); };
 }
 
 // ── Boss battle ──────────────────────────────────────────────

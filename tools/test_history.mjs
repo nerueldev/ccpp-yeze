@@ -158,6 +158,10 @@ test('v1 backups made before exam_history still parse and restore', () => {
   restoreBackup(old);
   assert.equal(Object.hasOwn(state, 'exam_history'), false);
   assert.equal(state.exp, 30);
+  assert.equal(state.blip_volume, 0.7);
+  const damaged = structuredClone(old);
+  damaged.slots[0].blip_volume = 2;
+  assert.throws(() => parseBackup(JSON.stringify(damaged)), /Damaged/);
   for (const key of [AUTO, SLOT(1), SLOT(3)]) assert.equal('exam_history' in JSON.parse(store.get(key)), false);
   assert.deepEqual(JSON.parse(store.get(SLOT(2))).exam_history, [rec()]);
   const again = createBackup();

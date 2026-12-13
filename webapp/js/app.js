@@ -158,7 +158,7 @@ function audioModal() {
     <div class="vol-list">
       ${row('bgm_enabled', '배경 음악', '타이틀 · 일상 · 보스 · 엔딩 테마', 'bgm_volume')}
       ${row('sfx_enabled', '효과음', '버튼 · 정답 · 승급 효과음', 'sfx_volume')}
-      ${row('blip_enabled', '대사 타이핑 소리', '예제쨩 표정에 맞춘 목소리 톤', '')}
+      ${row('blip_enabled', '대사 타이핑 소리', '효과음 크기에 맞춰 조절해요', 'blip_volume')}
     </div>
     <div class="mrow"><button type="button" class="btn ghost" data-preview>미리 듣기 ♪</button><button class="btn primary" data-close>닫기</button></div>`, (m) => {
     m.addEventListener('change', (e) => {
@@ -176,11 +176,20 @@ function audioModal() {
       t.closest('.vol-row').querySelector('.vol-val').textContent = `${t.value}%`;
       setAudioPref({ [t.dataset.vol]: +t.value / 100 });
     });
-    // the SFX slider previews its level once the thumb is released
+    // Cancel delayed preview notes on close and before another preview.
+    let timers = [];
+    const silence = () => { timers.forEach(clearTimeout); timers = []; };
+    m.addEventListener('close', silence);
+    m.addEventListener('change', e => {
+      if (e.target.dataset.vol === 'blip_volume') playBlip('soft_smile');
+    });
     m.addEventListener('change', (e) => { if (e.target.dataset.vol === 'sfx_volume') play('click'); });
     m.querySelector('[data-preview]').addEventListener('click', () => {
       play('good');
-      [0, 90, 180, 270].forEach((d) => setTimeout(() => playBlip('excited'), 380 + d));
+      silence();
+      timers = [0, 100, 210, 320].map(d => setTimeout(() => {
+        if (m.isConnected && m.open) playBlip('soft_smile');
+      }, 380 + d));
     });
   });
 }

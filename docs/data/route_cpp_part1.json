@@ -359,7 +359,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "happy",
      "expr": "soft_smile",
-     "text": "실습에서 cout을 한 줄씩 실행해 봐. 화면에 글자가 이어지는 동안 난 옆에서 읽어 줄게.",
+     "text": "실습에서 cout을 한 줄씩 실행해 봐. 네가 엔터를 누르면 내가 소리 내서 읽을게. …띄어쓰기도 읽어야 하나?",
      "card_title": "4. C++의 bool과 기타 기본기 [2주차]",
      "card_body": "• [color=#34d399]bool[/color] 타입: [color=#34d399]true[/color](1) / [color=#34d399]false[/color](0). cout으로 찍으면 1, 0\n• [color=#34d399]cout << boolalpha;[/color]를 쓰면 true / false 글자로 출력\n• 변수는 블록 어디서나 선언 가능, [color=#34d399]for (int i = 0; ...)[/color]\n• C++에서도 printf/scanf를 쓸 수는 있지만, 시험 손코딩은 cout/cin으로!",
      "code": ""
@@ -591,7 +591,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "happy",
      "expr": "excited",
-     "text": "이제 진짜 객체지향이야! [b][color=#f8fafc]클래스[/color][/b]는 설계도, [b][color=#f8fafc]객체[/color][/b]는 그 설계도로 찍어 낸 실체야.",
+     "text": "우리 둘이 같은 설계도를 보고 컵을 하나씩 만들었다고 해 봐. [b][color=#f8fafc]클래스[/color][/b]는 그 설계도고, 각자 손에 든 컵이 [b][color=#f8fafc]객체[/color][/b]야.",
      "card_title": "1. 클래스 = 설계도, 객체 = 실체 [3주차]",
      "card_body": "• 클래스는 [b][color=#f8fafc]멤버 변수(상태)[/color][/b] + [b][color=#f8fafc]멤버 함수(행동)[/color][/b] 를 묶은 틀\n• [b][color=#f8fafc]캡슐화[/color][/b]: 데이터를 숨기고 필요한 함수만 공개해서 외부로부터 보호\n• 접근 지정자: [color=#34d399]private[/color](기본값, 클래스 안에서만), [color=#34d399]public[/color](어디서나), [color=#34d399]protected[/color](상속에서)\n• 클래스 선언 끝의 [color=#34d399]};[/color] 세미콜론 필수!\n• 선언부(.h)와 구현부(.cpp)를 나누고, 구현부는 [color=#34d399]Circle::getArea()[/color]처럼 [color=#34d399]::[/color]로 소속 표시",
      "code": "class Circle {\npublic:\n    int radius;\n    double getArea();\n};\ndouble Circle::getArea() {\n    return 3.14 * radius * radius;\n}"
@@ -1665,7 +1665,7 @@
      "speaker": "C++ 예제쨩",
      "mood": "happy",
      "expr": "wink",
-     "text": "실습 탭에서 static 카운터가 객체 생성·소멸에 따라 어떻게 변하는지 추적해 봐. 다음은 프렌드와 연산자 중복이야 ♡",
+     "text": "객체가 하나 생길 때마다 내가 손가락을 하나씩 펼게. 소멸하면 접고! 실습의 static 카운터랑 맞는지 봐 줘. 다음은 프렌드와 연산자 중복이야.",
      "card_title": "4. static 멤버 [최빈출]",
      "card_body": "• [color=#34d399]static int count;[/color] — 클래스의 [b][color=#f8fafc]모든 객체가 공유[/color][/b]하는 멤버 (객체마다 따로 없음)\n• 위 count는 클래스 밖에서 [b][color=#f8fafc]정의[/color][/b]: [color=#34d399]int Person::count = 0;[/color]\n• 접근: [color=#34d399]Person::count[/color] (클래스 이름으로) 또는 [color=#34d399]객체.count[/color]\n• static 멤버 함수에는 [color=#34d399]this[/color]가 없어요. 비정적 멤버에 접근할 때는 객체를 지정해요.\n• 객체 개수 세기, 공유 카운터, 유틸리티 함수([color=#34d399]Math::abs[/color])에 활용",
      "code": "class Person {\npublic:\n    static int count;\n    Person() { count++; }\n    ~Person() { count--; }\n};\nint Person::count = 0;     // 클래스 밖 선언 필수!"
@@ -1893,7 +1893,7 @@
      "type": "dialogue",
      "speaker": "C++ 예제쨩",
      "mood": "explain",
-     "text": "지정 예제(사각형 비교)! Rect가 RectManager의 equals 함수 하나에만 private 멤버를 읽을 권한을 줘.",
+     "text": "두 사각형의 폭과 높이가 같은지 확인해 보자. RectManager에서 Rect의 private 멤버를 볼 수 있는 건 친구로 지정한 equals 함수 하나뿐이야.",
      "card_title": "5. 필수 예제 · 누적한 객체의 참조 반환",
      "card_body": "예상 출력:\nequal",
      "code": "#include <iostream>\nusing namespace std;\nclass Rect;\nclass RectManager {\npublic:\n    bool equals(Rect r, Rect s);\n};\nclass Rect {\n    int width, height;\npublic:\n    Rect(int w, int h) : width(w), height(h) {}\n    friend bool RectManager::equals(Rect r, Rect s);\n};\nbool RectManager::equals(Rect r, Rect s) {\n    return r.width == s.width && r.height == s.height;\n}\nint main() {\n    Rect a(3, 4), b(3, 4);\n    RectManager man;\n    cout << (man.equals(a, b) ? \"equal\" : \"not equal\") << endl;\n}",

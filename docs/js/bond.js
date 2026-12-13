@@ -1,12 +1,12 @@
-import { state, setFlag, markExprSeen } from './state.js?v=1bf2c905de';
-import { face } from './data.js?v=1bf2c905de';
-import { personalize } from './text.js?v=1bf2c905de';
-import { play } from './sound.js?v=1bf2c905de';
+import { state, setFlag, markExprSeen } from './state.js?v=9acc6ba2e2';
+import { face } from './data.js?v=9acc6ba2e2';
+import { personalize } from './text.js?v=9acc6ba2e2';
+import { play } from './sound.js?v=9acc6ba2e2';
 
 // Unlocks depend only on affection, so older saves get their scenes immediately.
 export const memories = [
   { at: 0, stage: '첫 만남', title: '빈자리', lines: [
-    ['shy', '저기, {name}… 여기 누구 앉아? 아, 가방은 내 거야. 내가 놔뒀어.'],
+    ['shy', '저기, {name}… 자리 찾고 있어? 잠깐만, 내 가방 치울게.'],
     ['bashful', '먼저 와서 옆자리를 맡아 놓고는, 네가 오니까 뭐라고 해야 할지 모르겠더라.'],
     ['soft_smile', '그냥 솔직하게 말할게. 나랑 같이 공부할래? 내 노트 절반은 아직 비어 있거든.'],
   ] },

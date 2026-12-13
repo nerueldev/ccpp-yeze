@@ -1,11 +1,11 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
-import { data, route, face, resolveExpr, asset } from './data.js?v=1bf2c905de';
-import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=1bf2c905de';
-import { fmt, strip, paginate, noteBody, codeBlock, esc, choiceNote } from './text.js?v=1bf2c905de';
-import { play, playBlip, setBgm } from './sound.js?v=1bf2c905de';
-import { burstHearts, vibrate } from './fx.js?v=1bf2c905de';
-import { epilogues } from './epilogues.js?v=1bf2c905de';
+import { data, route, face, resolveExpr, asset } from './data.js?v=9acc6ba2e2';
+import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=9acc6ba2e2';
+import { fmt, strip, paginate, noteBody, codeBlock, esc, choiceNote } from './text.js?v=9acc6ba2e2';
+import { play, playBlip, setBgm } from './sound.js?v=9acc6ba2e2';
+import { burstHearts, vibrate } from './fx.js?v=9acc6ba2e2';
+import { epilogues } from './epilogues.js?v=9acc6ba2e2';
 
 // Save slots store a scene and page number. Keep sentence boundaries stable
 // across rotation, reload and changing the player's displayed name.
@@ -110,6 +110,8 @@ export function openStory(root, opts, nav) {
       <fieldset><legend>오토 대기 시간</legend><div data-setting="auto_delay">
         <button value="1500">1.5초</button><button value="2400">2.4초</button><button value="4000">4초</button>
       </div></fieldset>
+      <label class="reading-sound"><input type="checkbox" data-dialogue-sound> 대사 타이핑 소리</label>
+      <p class="muted small" data-sound-hint></p>
       <p class="muted small">읽은 대사 넘기기는 새로운 대사나 퀴즈 앞에서 멈춰요. 퀴즈 해설은 직접 넘길 때까지 기다려요.</p>
     </dialog>
     <dialog class="backlog" aria-labelledby="story-log-title">
@@ -520,9 +522,11 @@ export function openStory(root, opts, nav) {
     }
   }
 
-  let hiddenAt = document.hidden ? performance.now() : null;
+  const paused = () => document.hidden || logOpen() || prefs.open;
+  let hiddenAt = paused() ? performance.now() : null;
   function handleVisibility() {
-    if (document.hidden) {
+    if (!root.isConnected) return;
+    if (paused()) {
       hiddenAt ??= performance.now();
       cancelAnimationFrame(raf);
       return;
@@ -538,14 +542,17 @@ export function openStory(root, opts, nav) {
 
   function loop() {
     cancelAnimationFrame(raf);
-    if (document.hidden) return;
+    if (paused()) return;
     raf = requestAnimationFrame(function tick(now) {
       if (typing) {
         let blip = false;
         while (typing.shown < typing.spans.length && typing.times[typing.shown] <= now - typing.start) {
           const s = typing.spans[typing.shown++];
           s.classList.add('on');
-          if (s.textContent.trim() && ++typing.blips % 3 === 0) blip = true;
+          // Avoid a stream of clicks on formulas, operators and code samples.
+          if (/[가-힣a-z0-9]/i.test(s.textContent) && !s.closest('code, .c-code')) {
+            if (++typing.blips % 3 === 1) blip = true;
+          }
         }
         if (blip && !document.hidden && !logOpen() && !prefs.open) playBlip(mood);
         if (typing.shown >= typing.spans.length) finishTyping();
@@ -571,13 +578,21 @@ export function openStory(root, opts, nav) {
   mqReduce.addEventListener('change', updateMotion);
   document.addEventListener('visibilitychange', handleVisibility);
   el.nscroll.addEventListener('scroll', resetDelay);
-  prefs.addEventListener('close', resetDelay);
+  prefs.addEventListener('close', handleVisibility);
+  const voiceToggle = $('[data-dialogue-sound]');
+  voiceToggle.onchange = () => {
+    setFlag('blip_enabled', voiceToggle.checked);
+    if (voiceToggle.checked) playBlip(mood);
+  };
   function showSettings() {
+    voiceToggle.checked = state.blip_enabled;
+    $('[data-sound-hint]').textContent = !state.sfx_enabled || !state.sfx_volume || !state.blip_volume
+      ? '현재 음량이 꺼져 있어요. 허브의 사운드 설정에서 효과음과 대사 음량을 확인해 주세요.' : '';
     prefs.querySelectorAll('[data-setting] button').forEach(b => {
       b.setAttribute('aria-pressed', String(+b.value === state[b.parentElement.dataset.setting]));
     });
   }
-  $('.prefs').onclick = () => { showSettings(); prefs.showModal(); };
+  $('.prefs').onclick = () => { showSettings(); prefs.showModal(); handleVisibility(); };
   prefs.onclick = e => {
     const b = e.target.closest('[data-setting] button');
     if (!b) return;
@@ -612,7 +627,7 @@ export function openStory(root, opts, nav) {
   }
 
   root.addEventListener('click', (e) => {
-    if (e.target.closest('button, .note, .choices, .backlog, .chapmenu, .vn-top, a')) return;
+    if (e.target.closest('button, .note, .choices, dialog, .chapmenu, .vn-top, a')) return;
     onTap();
   });
   el.face.addEventListener('click', pet);
@@ -630,11 +645,12 @@ export function openStory(root, opts, nav) {
     play('click');
     el.blList.innerHTML = backlog.length ? backlog.join('') : '<p class="muted">아직 대화 기록이 없어요.</p>';
     if (!el.backlog.open) el.backlog.showModal();
+    handleVisibility();
     el.blList.scrollTop = el.blList.scrollHeight;
   });
   // Native modal: focus is trapped and Esc closes it; every exit path lands in 'close'.
   function closeLog() { if (el.backlog.open) el.backlog.close(); }
-  el.backlog.addEventListener('close', () => { resetDelay(); loop(); });
+  el.backlog.addEventListener('close', handleVisibility);
   $('.bl-close').addEventListener('click', closeLog);
   el.backlog.addEventListener('click', (e) => { if (e.target === el.backlog) closeLog(); });
   el.auto.addEventListener('click', () => {

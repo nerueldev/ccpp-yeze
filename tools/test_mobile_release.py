@@ -69,6 +69,19 @@ def run(browser, root):
         expect(p.locator('.found-block')).to_have_count(1)
         expect(p.locator('#finder')).not_to_be_visible()
 
+    for width, height in [(320, 568), (740, 360)]:
+        p.set_viewport_size(dict(width=width, height=height))
+        p.goto(root + '#/')
+        p.click('[data-k=sound]')
+        volume = p.locator('[data-vol=blip_volume]')
+        volume.fill('35')
+        p.reload()
+        p.click('[data-k=sound]')
+        expect(volume).to_have_value('35')
+        expect(p.locator('dialog[open] [data-close]')).to_be_in_viewport(ratio=0.98)
+        p.click('dialog[open] [data-close]')
+    p.set_viewport_size(dict(width=375, height=812))
+
     # A suspended tab must not consume the entire line on its first frame back.
     p.add_init_script("""
         Object.defineProperty(document, 'hidden', {get:()=>!!window.testHidden});
@@ -79,7 +92,8 @@ def run(browser, root):
         localStorage.setItem('yeze_save_v1', JSON.stringify({exp:0,text_speed:28}));
         window.testHidden = true;
     """)
-    p.goto(root + '#/story/c_part2/c_ch2/opening')
+    # A fresh document runs the visibility shim before the story starts.
+    p.goto(root + '?suspended=1#/story/c_part2/c_ch2/opening')
     p.wait_for_selector('.say .tc', state='attached')
     expect(p.locator('.face-art > img').first).to_be_visible()
     expect(p.locator('.face-art svg, .portrait-ink')).to_have_count(0)
@@ -87,7 +101,15 @@ def run(browser, root):
     assert p.locator('.say .tc.on').count() == 0
     p.evaluate('hideTab(false)')
     p.wait_for_function("document.querySelector('.say .tc.on') !== null")
+    p.evaluate("document.querySelector('.prefs').click()")
+    shown = p.locator('.say .tc.on').count()
     assert p.locator('.say .tc:not(.on)').count()
+    p.locator('[data-dialogue-sound]').uncheck()
+    p.wait_for_timeout(250)
+    assert p.locator('.say .tc.on').count() == shown
+    assert not p.evaluate('JSON.parse(localStorage.yeze_save_v1).blip_enabled')
+    p.click('.reading form button')
+    p.wait_for_function("n => document.querySelectorAll('.say .tc.on').length > n", arg=shown)
     expect(p.locator('.face-art svg, .portrait-ink')).to_have_count(0)
     assert not p.evaluate('''performance.getEntriesByType('resource').some(r =>
         r.name.includes('/assets/acting/') || r.name.includes('/js/portrait.js'))''')

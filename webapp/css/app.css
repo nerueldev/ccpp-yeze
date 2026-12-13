@@ -704,7 +704,9 @@ h4.sec { margin: 10px 0 -2px; font-size: 14px; color: var(--purple-soft); }
   .pr-main .yj-face { width: 46px; max-width: none; align-self: center; }
   .pr-main .yj-talk p { font-size: 13.5px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   /* Tapping the text expands the full feedback (scrolls if very long). */
-  .pr-main .yj-talk { flex: 1 1 auto; cursor: pointer; }
+  .pr-main .yj-talk { flex: 1 1 auto; cursor: pointer; position:relative; padding-right:24px; min-height:44px; justify-content:center; }
+  .pr-main .yj-talk::after { content:''; position:absolute; right:5px; top:50%; width:8px; height:8px; border:solid var(--purple-soft); border-width:0 2px 2px 0; transform:translateY(-75%) rotate(45deg); }
+  .pr-main .yeje.open .yj-talk::after { transform:translateY(-25%) rotate(225deg); }
   .pr-main .yeje.open .yj-talk p { display: block; -webkit-line-clamp: unset; max-height: 40vh; max-height: 40dvh; overflow-y: auto; overscroll-behavior: contain; }
   .pr-main .yj-talk b { display: none; }
   .pr-content { padding: 14px 12px 24px; }
@@ -871,6 +873,18 @@ button.next:focus-visible { outline: 2px solid var(--purple-soft); outline-offse
 .vt-t small { font-size: 12px; color: var(--dim); }
 .vol-range { width: 100%; min-height: 28px; accent-color: var(--purple); cursor: pointer; }
 .vol-range:disabled { opacity: .35; cursor: default; }
+@media (max-height: 640px) {
+  .vol-row { padding: 7px 12px; row-gap: 3px; }
+  .vol-list { gap: 6px; margin-top: 8px; }
+  .vol-list + .mrow { margin-top: 10px; }
+}
+@media (max-height: 440px) and (min-width: 540px) {
+  .sheet:has(.vol-list) { width: min(620px, 100%); padding: 12px 16px; }
+  .sheet:has(.vol-list) .caps, .sheet:has(.vol-list) h2 + p { display: none; }
+  .sheet:has(.vol-list) h2 { margin: 0; }
+  .vol-row { grid-template-columns: minmax(210px, 1.6fr) minmax(0, 1fr) auto; }
+  .vol-toggle { grid-column: 1; }
+}
 .vol-val { min-width: 42px; text-align: right; font-family: var(--mono); font-size: 13px; color: var(--purple-soft); }
 
 /* ── Album: tabs, CG actions, expression gallery ──────────── */
@@ -957,6 +971,9 @@ button.cgimg { width: 100%; }
 .story .say { overflow-y: auto; }
 .reading { width: min(390px,94vw); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
 .reading::backdrop { background: rgba(6,5,16,.7); }
+.reading-sound { display:flex; align-items:center; gap:9px; min-height:44px; font-size:15px; cursor:pointer; }
+.reading-sound input { width:20px; height:20px; accent-color:var(--purple); }
+.reading [data-sound-hint]:empty { display:none; }
 .reading fieldset { border: none; padding: 0; margin: 14px 0; min-width: 0; }
 .reading legend { font-size: 14px; margin-bottom: 6px; }
 .reading [data-setting] { display: flex; background: var(--ink); padding: 4px; border-radius: 10px; }

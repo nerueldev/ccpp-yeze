@@ -1,8 +1,8 @@
-import { quizzes, BOSSES, face, route } from './data.js?v=1bf2c905de';
-import { state, recordExam, saveExamResult } from './state.js?v=1bf2c905de';
-import { fmt, esc, codeBlock, noteBody, choiceNote } from './text.js?v=1bf2c905de';
-import { play, setBgm } from './sound.js?v=1bf2c905de';
-import { mountHistory } from './exam-history.js?v=1bf2c905de';
+import { quizzes, BOSSES, face, route } from './data.js?v=9acc6ba2e2';
+import { state, recordExam, saveExamResult } from './state.js?v=9acc6ba2e2';
+import { fmt, esc, codeBlock, noteBody, choiceNote } from './text.js?v=9acc6ba2e2';
+import { play, setBgm } from './sound.js?v=9acc6ba2e2';
+import { mountHistory } from './exam-history.js?v=9acc6ba2e2';
 
 function shuffle(list) {
   const items = list.slice();
@@ -55,9 +55,9 @@ export async function openExam(app, opts, nav) {
   <div class="exam-nav" hidden></div>
   <div class="sub-scroll"><main class="learn-body"></main></div>
   <dialog class="exam-submit" aria-labelledby="exam-submit-title" aria-describedby="exam-submit-desc"><h3 id="exam-submit-title">답안지를 제출할까요?</h3>
-    <p class="exam-warn" data-warn role="alert" hidden></p>
+    <p class="exam-warn" id="exam-submit-warn" data-warn hidden></p>
     <p id="exam-submit-desc">제출하면 답을 바꿀 수 없어요. 결과는 학습 기록과 오답노트에 저장돼요.</p>
-    <div class="mrow"><button class="btn" data-cancel>더 검토하기</button>
+    <div class="mrow"><button class="btn" data-cancel autofocus>더 검토하기</button>
     <button class="btn primary" data-confirm>제출하고 채점</button></div></dialog>`;
   const $ = selector => app.querySelector(selector);
   const main = $('main'), bar = $('.exam-nav'), dialog = $('dialog');
@@ -76,7 +76,16 @@ export async function openExam(app, opts, nav) {
   nav.guard?.(leaveGuard);
   // Route changes or a detached view must never leave a timer running.
   // (The router drops the leave guard itself whenever the screen changes.)
-  function teardown() { stopTimer(); if (dialog.open) dialog.close(); }
+  function guardUnload(event) {
+    if (!dirty()) return;
+    event.preventDefault();
+    event.returnValue = true;
+  }
+  function teardown() {
+    window.removeEventListener('beforeunload', guardUnload);
+    stopTimer();
+    if (dialog.open) dialog.close();
+  }
 
   function tick() {
     if (!app.isConnected) { teardown(); return; }
@@ -232,6 +241,7 @@ export async function openExam(app, opts, nav) {
     const now = Date.now();
     stopTimer();
     phase = 'graded';
+    window.removeEventListener('beforeunload', guardUnload);
     if (dialog.open) dialog.close();
     bar.hidden = true;
     const attempted = paper.filter(q => answers.has(q.id));
@@ -286,7 +296,9 @@ export async function openExam(app, opts, nav) {
       begin(drawPaper(scope.pool, cfg.size, cfg.priority));
     } else if ('choice' in d && phase === 'taking') {
       const row = b.closest('article');
+      if (!answers.size) window.addEventListener('beforeunload', guardUnload);
       answers.set(row.dataset.qid, +d.choice);
+      $('[data-missing]').hidden = true;
       row.querySelectorAll('[data-choice]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       progress();
       play('click');
@@ -300,6 +312,7 @@ export async function openExam(app, opts, nav) {
       const warn = $('[data-warn]');
       warn.textContent = missing.length ? `미응답 ${missing.length}개가 있어요. 그래도 제출할까요?` : '';
       warn.hidden = !missing.length;
+      dialog.setAttribute('aria-describedby', missing.length ? 'exam-submit-warn exam-submit-desc' : 'exam-submit-desc');
       dialog.showModal();
     } else if ('cancel' in d) dialog.close();
     else if ('confirm' in d) finish(false);

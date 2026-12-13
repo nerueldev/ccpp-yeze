@@ -692,14 +692,14 @@ export function playBlip(expr = 'neutral') {
   const vol = sfxVol();
   if (!state.sfx_enabled || !state.blip_enabled || vol <= 0 || isHidden()) return;
   const nowPerf = nowMs();
-  if (nowPerf >= lastBlipAt && nowPerf - lastBlipAt < 46) return;
+  if (nowPerf >= lastBlipAt && nowPerf - lastBlipAt < 72) return;
   try {
     const c = ensureCtx(true);
     if (!c || c.state !== 'running') return;
     const [base, jitter, wave, dur] = BLIP_PROFILES[
       HIGH_EXPRS.has(expr) ? 'high' : TENSE_EXPRS.has(expr) ? 'tense' : SOFT_EXPRS.has(expr) ? 'soft' : 'mid'
     ];
-    const peak = 0.06 * vol;
+    const peak = 0.06 * vol * clamp01(state.blip_volume, 0.7);
     if (peak <= 0.0001) return;
     lastBlipAt = nowPerf;
     const now = c.currentTime || 0;
@@ -712,8 +712,9 @@ export function playBlip(expr = 'neutral') {
     o.type = wave;
     o.frequency.value = freq;
     setParamAt(o.frequency, freq, t);
-    g.gain.value = peak;
-    setParamAt(g.gain, peak, t);
+    g.gain.value = 0;
+    setParamAt(g.gain, 0, t);
+    linearRampParam(g.gain, peak, t + 0.004);
     expRampParam(g.gain, 0.0001, t + dur);
     linearRampParam(g.gain, 0, stopAt);
     o.connect(g);
