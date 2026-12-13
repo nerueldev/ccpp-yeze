@@ -138,7 +138,7 @@ export async function openReport(app, opts, nav) {
     else if (b.hasAttribute('data-round')) nav.go('#/review' + (scope ? '/' + scope.id : ''));
     else if (b.dataset.practice) nav.go('#/practice/' + b.dataset.practice);
   };
-  app.querySelector('[data-hub]').onclick = nav.hub;
+  app.querySelector('[data-hub]').onclick = () => { play('click'); nav.hub(); };
 }
 
 export async function openReview(app, opts, nav) {
@@ -228,7 +228,7 @@ export async function openReview(app, opts, nav) {
     scroller.scrollTop = 0;
   }
 
-  app.querySelector('[data-hub]').onclick = nav.hub;
+  app.querySelector('[data-hub]').onclick = () => { play('click'); nav.hub(); };
   main.onclick = e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -251,7 +251,7 @@ export async function openReview(app, opts, nav) {
     }
   };
   const key = e => {
-    if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.repeat || e.isComposing || e.keyCode === 229 || e.altKey || e.ctrlKey || e.metaKey || answered) return;
     if (/^[1-9]$/.test(e.key)) main.querySelector(`[data-answer="${+e.key - 1}"]`)?.click();
   };
   document.addEventListener('keydown', key);

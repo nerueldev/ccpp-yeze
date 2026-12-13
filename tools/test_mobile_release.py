@@ -30,10 +30,10 @@ def check_touch_targets(p, root):
         p.wait_for_timeout(180)
         targets = p.evaluate('''() => {
             const row = document.querySelector('.qrow');
-            const size = s => {const r=document.querySelector(s).getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]};
-            return [row.scrollWidth-row.clientWidth, size('.vn-top .back'),size('.q-log'),size('.q-sim')];
+            const size = s => {const r=document.querySelector(s).getBoundingClientRect(); return [r.width, r.height]};
+            return [row.scrollWidth-row.clientWidth, size('.vn-top .back'),size('.q-log'),size('.q-sim'),size('button.next')];
         }''')
-        assert targets[0] <= 1 and targets[1][0] >= 40 and targets[2][0] >= 32, (w, targets)
+        assert targets[0] <= 1 and targets[1][0] >= 40 and targets[2][0] >= 32 and targets[4][0] >= 44 and targets[4][1] >= 44, (w, targets)
         p.tap('.q-quiz')
         story = p.locator('.pr-head [data-story]')
         expect(story).to_be_in_viewport(ratio=0.999)
@@ -89,6 +89,28 @@ def run(browser, root):
     p.click('.slots [data-load="1"]')
     p.click('.slot-confirm [data-apply]')
     expect(p.locator('.study-next button').first).to_be_focused()
+    # Corrupt slot must require explicit overwrite confirmation and stay intact on cancel.
+    p.evaluate("localStorage.setItem('yeze_slot_2', '{broken')")
+    p.click('.h-top [data-save]')
+    p.locator('.slots [data-save="2"]').click()
+    expect(p.locator('.slot-confirm')).to_be_visible()
+    p.click('.slot-confirm [data-cancel]')
+    assert p.evaluate("localStorage.getItem('yeze_slot_2')") == '{broken'
+    # Drag starting inside modal card and releasing on overlay must not dismiss the modal.
+    p.evaluate("""() => {
+        const m = document.querySelector('dialog.modal');
+        const sheet = m.querySelector('.sheet');
+        sheet.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        m.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    }""")
+    expect(p.locator('dialog.modal')).to_be_visible()
+    p.click('.modal [data-close]')
+    # Prototype-property deep links must not crash boot or stall the loading screen.
+    for bad_hash in ['#/practice/constructor', '#/boss/toString']:
+        p.goto(root + bad_hash)
+        expect(p.locator('#boot')).to_have_count(0)
+        expect(p.locator('.scr.title')).to_be_visible()
+    p.goto(root + '#/hub')
     p.click('.study-jump [data-jump]')
     expect(p.locator('.route-tabs')).to_be_in_viewport(ratio=0.98)
     p.route('**/data/codex.json*', lambda route: route.abort(), times=1)

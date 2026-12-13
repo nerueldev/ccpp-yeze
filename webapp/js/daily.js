@@ -552,8 +552,15 @@ export function openDaily(root) {
     renderScene();
   }
 
+  let backdropDown = false;
+  dialog.addEventListener('pointerdown', (e) => {
+    backdropDown = e.target === dialog;
+  });
+
   dialog.addEventListener('click', (e) => {
-    if (e.target === dialog) {
+    const onBackdrop = e.target === dialog && backdropDown;
+    backdropDown = false;
+    if (onBackdrop) {
       play('click');
       closeDialog();
       return;

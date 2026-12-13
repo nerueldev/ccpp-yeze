@@ -677,7 +677,13 @@ export function openStory(root, opts, nav) {
   function closeLog() { if (el.backlog.open) el.backlog.close(); }
   el.backlog.addEventListener('close', handleVisibility);
   $('.bl-close').addEventListener('click', closeLog);
-  el.backlog.addEventListener('click', (e) => { if (e.target === el.backlog) closeLog(); });
+  let logBackdropDown = false;
+  el.backlog.addEventListener('pointerdown', (e) => { logBackdropDown = e.target === el.backlog; });
+  el.backlog.addEventListener('click', (e) => {
+    const onBackdrop = e.target === el.backlog && logBackdropDown;
+    logBackdropDown = false;
+    if (onBackdrop) closeLog();
+  });
   el.auto.addEventListener('click', () => {
     play('click');
     setFlag('auto_advance', !state.auto_advance);
@@ -765,7 +771,7 @@ export function openStory(root, opts, nav) {
 
   function onKey(e) {
     // Native dialogs (settings, still, backlog) handle Esc themselves.
-    if (prefs.open || still.open || logOpen() || e.isComposing || e.repeat) return;
+    if (prefs.open || still.open || logOpen() || e.isComposing || e.keyCode === 229 || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
     if (!el.menu.hidden) { if (e.key === 'Escape') closeMenu(true); return; }
     if (e.target.closest && e.target.closest('input, textarea, select')) return;
     if (e.key === ' ' || e.key === 'Enter') {

@@ -525,6 +525,16 @@ test('document.hidden, mute toggles, and volume sliders stop/start and scale aud
   assert.ok(Math.abs(clickPeak() / quiet - 4) < 0.001);
   play('click');
   assert.equal(clickPeak(), gainHigh);
+
+  // Disabling blips stops in-flight blip oscillators immediately without cutting active SFX
+  setAudioPref({ blip_enabled: true, blip_volume: 0.7, sfx_enabled: true, sfx_volume: 0.8 });
+  clock.advance(100);
+  play('unlock');
+  const sfxInputs = ctx.destination.inputs.size;
+  playBlip('excited');
+  assert.equal(ctx.destination.inputs.size, sfxInputs + 1);
+  setAudioPref({ blip_enabled: false });
+  assert.equal(ctx.destination.inputs.size, sfxInputs);
 });
 
 test('audio-blocked iOS and missing Web Audio support produce no errors or node leaks', async () => {

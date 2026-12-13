@@ -16,6 +16,7 @@ import os
 import re
 import shutil
 import sys
+import time
 from pathlib import Path
 
 from fontTools import subset
@@ -144,7 +145,14 @@ def main():
         s = re.sub(r"""(from\s+['"]\./[\w-]+\.js)(['"])""", r"\1?v=" + build + r"\2", s)
         s = re.sub(r"""(import\(\s*['"]\./[\w-]+\.js)(['"])""", r"\1?v=" + build + r"\2", s)
         s = s.replace("__BUILD__", build).replace("__BASE__", base)
-        p.write_text(s, encoding="utf-8")
+        for attempt in range(4):
+            try:
+                p.write_text(s, encoding="utf-8")
+                break
+            except OSError:
+                if attempt == 3:
+                    raise
+                time.sleep(0.15)
 
     size = sum(p.stat().st_size for name in MANAGED for p in ([OUT / name] if (OUT / name).is_file() else (OUT / name).rglob("*")) if p.is_file())
     print(f"built {OUT} ({size / 1048576:.1f} MB, build {build})")

@@ -1,9 +1,9 @@
 // Optional Korean daily story dialog: 6 short self-contained scenes,
 // deterministic recommendation from local time & progress, no save writes.
-import { state } from './state.js?v=2dbd571c13';
-import { face } from './data.js?v=2dbd571c13';
-import { personalize } from './text.js?v=2dbd571c13';
-import { play } from './sound.js?v=2dbd571c13';
+import { state } from './state.js?v=dd56d69651';
+import { face } from './data.js?v=dd56d69651';
+import { personalize } from './text.js?v=dd56d69651';
+import { play } from './sound.js?v=dd56d69651';
 
 const BOSS_LABELS = {
   c_mid: 'C 중간 보스전',
@@ -552,8 +552,15 @@ export function openDaily(root) {
     renderScene();
   }
 
+  let backdropDown = false;
+  dialog.addEventListener('pointerdown', (e) => {
+    backdropDown = e.target === dialog;
+  });
+
   dialog.addEventListener('click', (e) => {
-    if (e.target === dialog) {
+    const onBackdrop = e.target === dialog && backdropDown;
+    backdropDown = false;
+    if (onBackdrop) {
       play('click');
       closeDialog();
       return;

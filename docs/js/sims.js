@@ -1,7 +1,7 @@
 // Live simulators for the practice screen (ported from SimulatorPanel.gd).
 // Each builder fills `root` and calls react(mood, text) for Yeje's line.
-import { fmt, esc, personalize, codeLine } from './text.js?v=2dbd571c13';
-import { play } from './sound.js?v=2dbd571c13';
+import { fmt, esc, personalize, codeLine } from './text.js?v=dd56d69651';
+import { play } from './sound.js?v=dd56d69651';
 
 const C = {
   mint: '#6ee7c5', gold: '#f5cf7a', danger: '#ff7d8f', purple: '#9d85f2', sky: '#8ab4ff',
@@ -494,7 +494,9 @@ function cpp_vector(root, react, cleanup) {
     vals.push(n); play('good');
     draw(`v.push_back(${n});`, `${n}을 벡터 맨 뒤에 추가했어!`, true);
   };
-  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); push(); } });
+  inp.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); inp.blur(); push(); }
+  });
   btn(ctrl, 'push_back', push, 'purple');
   btn(ctrl, 'sort 오름차순', () => { stop(); cursor = -1; vals.sort((a, b) => a - b); play('next'); draw('sort(v.begin(), v.end());', '기본 sort는 작은 원소를 앞에 놓는 오름차순이야!', true); }, 'green');
   btn(ctrl, 'sort 내림차순', () => { stop(); cursor = -1; vals.sort((a, b) => b - a); play('next'); draw('sort(v.begin(), v.end(), greater<int>());', 'greater<int>()를 넣으면 큰 원소가 앞에 오는 내림차순!', true); }, 'sky');

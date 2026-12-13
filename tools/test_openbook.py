@@ -59,6 +59,22 @@ def main():
                 assert page.locator('#reader').bounding_box()['height'] <= 60
             page.click('[data-find]')
             assert page.locator('.results button').count() == 10
+            # Verify landscape phones (<=420px tall) keep the close button clear of the first result.
+            for lw, lh in [(568, 320), (740, 360)]:
+                page.set_viewport_size({'width': lw, 'height': lh})
+                close_box = page.locator('[data-dismiss]').bounding_box()
+                first_box = page.locator('.results button').first.bounding_box()
+                overlap_x = min(close_box['x'] + close_box['width'], first_box['x'] + first_box['width']) - max(close_box['x'], first_box['x'])
+                overlap_y = min(close_box['y'] + close_box['height'], first_box['y'] + first_box['height']) - max(close_box['y'], first_box['y'])
+                assert overlap_x <= 0 or overlap_y <= 0, (book, lw, lh, close_box, first_box)
+            page.set_viewport_size({'width': 320, 'height': 640})
+            # Clicking inside the finder dialog padding must not dismiss it as a backdrop click.
+            fbox = page.locator('#finder').bounding_box()
+            page.mouse.click(fbox['x'] + 4, fbox['y'] + 4)
+            assert page.locator('#finder').is_visible()
+            # Wide tables that become keyboard-focusable must expose an accessible region name.
+            assert page.evaluate("""() => [...document.querySelectorAll('.book-table[tabindex="0"]')]
+                .every(t => t.getAttribute('role') === 'region' && Boolean(t.getAttribute('aria-label')))""")
             page.fill('#q', 'no_such_entry_0123')
             assert not page.locator('.results button').count()
             page.click('#clr')

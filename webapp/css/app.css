@@ -977,7 +977,7 @@ button.cgimg { width: 100%; }
 .reading fieldset { border: none; padding: 0; margin: 14px 0; min-width: 0; }
 .reading legend { font-size: 14px; margin-bottom: 6px; }
 .reading [data-setting] { display: flex; background: var(--ink); padding: 4px; border-radius: 10px; }
-.reading [data-setting] button { flex: 1; text-align: center; font-size: 14px; padding: 10px 0; border-radius: 7px; color: var(--muted); }
+.reading [data-setting] button { flex: 1; text-align: center; font-size: 14px; min-height: 44px; padding: 10px 0; border-radius: 7px; color: var(--muted); }
 @media (max-height: 400px) {
   .reading { padding: 10px 16px; max-height: 96dvh; }
   .reading fieldset, .reading p { margin: 5px 0; }
@@ -1452,7 +1452,7 @@ button.cgimg { width: 100%; }
   .story .say { line-height:1.45; padding-top:3px; }
   .story .qbar { margin-top:0; }
   .story .qrow .q { padding-inline:4px; }
-  .story .qbar button.next { min-width:36px; }
+  .story .qbar button.next { min-width:44px; }
   .story .note-more { font-size:0; }
   .story .note-more::after { content:'↓'; font-size:14px; }
 }
@@ -1516,7 +1516,7 @@ button.cgimg { width: 100%; }
   .story { grid-template-columns:minmax(0,max(45%,min(50%,332px))) minmax(0,1fr); }
   .story .qbar { margin-inline:-12px -10px; }
   .story .qrow .q { font-size:12px; }
-  .story .qbar button.next { min-width:40px; }
+  .story .qbar button.next { min-width:44px; }
 }
 @media (max-width:480px) {
   .practice .pr-head .tabs { gap:4px; flex-wrap:wrap; }

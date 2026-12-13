@@ -41,6 +41,13 @@
       const wide = target.scrollWidth > target.clientWidth + 1;
       target.previousElementSibling.hidden = !wide;
       target.tabIndex = wide ? 0 : -1;
+      if (wide) {
+        target.setAttribute('role', 'region');
+        target.setAttribute('aria-label', '표, 좌우 스크롤');
+      } else {
+        target.removeAttribute('role');
+        target.removeAttribute('aria-label');
+      }
     }
   });
   document.querySelectorAll('table').forEach(t => {
@@ -108,6 +115,17 @@
   }
   $('[data-find]').onclick = show;
   $('[data-dismiss]').onclick = () => dialog.close();
+  const outsideDialog = e => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  let backdropDown = false;
+  dialog.addEventListener('pointerdown', e => { backdropDown = e.target === dialog && outsideDialog(e); });
+  dialog.addEventListener('click', e => {
+    const onBackdrop = e.target === dialog && backdropDown && outsideDialog(e);
+    backdropDown = false;
+    if (onBackdrop) dialog.close();
+  });
   $('#prt').onclick = () => window.print();
   $('#clr').onclick = () => { field.value=''; if(scope) scope.value='all'; update(); field.focus(); };
   if (scope) scope.onchange = update;

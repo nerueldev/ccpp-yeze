@@ -72,7 +72,13 @@ export async function openExam(app, opts, nav) {
   // Unsubmitted answers exist only while taking a paper with at least one answer.
   const dirty = () => phase === 'taking' && !!answers?.size;
   // Browser/Android back or any hash change asks before discarding the paper.
-  const leaveGuard = () => !app.isConnected || !dirty() || confirm('제출하지 않은 답안이 사라져요. 시험을 나갈까요?');
+  const leaveGuard = () => {
+    if (!app.isConnected || !dirty()) return true;
+    if (deadline && Date.now() >= deadline) { finish(true); return false; }
+    const ok = confirm('제출하지 않은 답안이 사라져요. 시험을 나갈까요?');
+    if (ok && phase === 'taking' && deadline && Date.now() >= deadline) { finish(true); return false; }
+    return ok;
+  };
   nav.guard?.(leaveGuard);
   // Route changes or a detached view must never leave a timer running.
   // (The router drops the leave guard itself whenever the screen changes.)
@@ -250,13 +256,20 @@ export async function openExam(app, opts, nav) {
     updateHeart();
     missed = attempted.filter(q => answers.get(q.id) !== +q.answer_index);
     const correct = attempted.length - missed.length;
+    let historySaved = true;
     if (!retryMode && attempted.length) {
       const end = deadline ? Math.min(now, deadline) : now;
-      saveExamResult({ routeId: scope.route, at: now, correct, total: paper.length,
-        answered: attempted.length, seconds: Math.max(0, Math.round((end - startedAt) / 1000)) });
+      try {
+        saveExamResult({ routeId: scope.route, at: now, correct, total: paper.length,
+          answered: attempted.length, seconds: Math.max(0, Math.round((end - startedAt) / 1000)) });
+      } catch {
+        historySaved = false;
+      }
     }
     play(missed.length || skipped.length ? 'good' : 'unlock');
-    const note = timedOut || skipped.length ? `<p>${timedOut ? '시간 종료' : '미응답 포함 제출'} · 응답 ${attempted.length}개 · 미응답 ${skipped.length}개${attempted.length ? '' : ' · 성적 미저장'}</p>` : '';
+    const historyNote = !historySaved ? ' · 기기 시각 오류로 성적표 미저장' : '';
+    const note = timedOut || skipped.length || !historySaved
+      ? `<p>${timedOut ? '시간 종료' : skipped.length ? '미응답 포함 제출' : '제출 완료'} · 응답 ${attempted.length}개 · 미응답 ${skipped.length}개${attempted.length ? historyNote : ' · 성적 미저장'}</p>` : '';
     main.innerHTML = `<section class="coach"><img src="${face(missed.length || skipped.length ? 'soft_smile' : 'triumph')}" alt=""><div>
       <b>${esc(scope.short)} · 정답 <span data-score>${correct} / ${paper.length}</span></b>
       ${note}
@@ -283,6 +296,7 @@ export async function openExam(app, opts, nav) {
     }
     if ('exit' in d) {
       if (phase !== 'taking' || !answers.size || confirm('제출하지 않은 답안이 사라져요. 허브로 돌아갈까요?')) {
+        if (phase === 'taking' && deadline && Date.now() >= deadline) { finish(true); return; }
         stopTimer();
         nav.guard?.(null); // already confirmed: don't ask twice on the hash change
         nav.hub();

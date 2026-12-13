@@ -5,6 +5,7 @@ import { decodeActivity, noteAttempt } from './activity.js';
 
 const AUTO_KEY = 'yeze_save_v1';
 const SLOT_KEY = (n) => `yeze_slot_${n}`;
+const ABSENT = Symbol('absent');
 const listeners = new Set();
 
 const fresh = () => ({
@@ -39,10 +40,26 @@ const fresh = () => ({
 export const state = fresh();
 let routeLookup = () => null; // set by data.js: route id -> route data
 let saveWarned = false;
+let conflictWarned = false;
+let lastAutoRaw = null; // null = untracked (unit-test fromDict), ABSENT = observed missing, string = last read/written JSON
+let staleSession = false;
+let storageBound = false;
 
 export function setRouteLookup(fn) { routeLookup = fn; }
 export function onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 const emit = (ev = {}) => listeners.forEach((fn) => fn(ev));
+
+function bindStorageSync() {
+  if (storageBound || typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
+  storageBound = true;
+  window.addEventListener('storage', (e) => {
+    if (e.key !== AUTO_KEY || e.newValue === lastAutoRaw) return;
+    // Another tab modified progress; keep this tab marked stale until reload/restore.
+    staleSession = true;
+    conflictWarned = false;
+  });
+}
+bindStorageSync();
 
 const strArr = (v) => (Array.isArray(v) ? [...new Set(v.filter((s) => typeof s === 'string' && s))] : []);
 const isDict = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -164,6 +181,9 @@ function decodeSave(d) {
 }
 
 export function fromDict(d) {
+  lastAutoRaw = null;
+  staleSession = false;
+  conflictWarned = false;
   applySave(decodeSave(d));
 }
 
@@ -185,11 +205,52 @@ export function toDict(source = state) {
   return d;
 }
 
-export function saveAuto() {
+function writeAuto(dict, keepStale = false) {
+  const raw = JSON.stringify(dict);
+  localStorage.setItem(AUTO_KEY, raw);
+  saveWarned = false;
+  if (!keepStale) {
+    lastAutoRaw = raw;
+    staleSession = false;
+    conflictWarned = false;
+  }
+  return true;
+}
+
+function hasAutoConflict() {
+  if (staleSession) return true;
+  if (lastAutoRaw === null) return false;
   try {
-    localStorage.setItem(AUTO_KEY, JSON.stringify(toDict()));
-    saveWarned = false;
-    return true;
+    const current = localStorage.getItem(AUTO_KEY);
+    if (lastAutoRaw === ABSENT) return current !== null;
+    return current !== lastAutoRaw;
+  } catch (e) {
+    return false;
+  }
+}
+
+export function saveAuto(prefPatch = null) {
+  try {
+    if (hasAutoConflict()) {
+      staleSession = true;
+      // If another tab updated progress and this tab only changed a preference,
+      // merge the preference onto the latest stored save while keeping this tab
+      // marked stale so later saves never overwrite newer progress.
+      if (prefPatch) {
+        const currentRaw = localStorage.getItem(AUTO_KEY);
+        if (currentRaw !== null) {
+          const latest = decodeSave(JSON.parse(currentRaw));
+          Object.assign(latest, prefPatch);
+          return writeAuto(toDict(latest), true);
+        }
+      }
+      if (!conflictWarned) {
+        conflictWarned = true;
+        emit({ saveConflict: true });
+      }
+      return false;
+    }
+    return writeAuto(toDict());
   } catch (e) {
     if (!saveWarned) {
       saveWarned = true;
@@ -202,7 +263,16 @@ export function saveAuto() {
 export function loadAuto() {
   try {
     const raw = localStorage.getItem(AUTO_KEY);
-    if (raw) { fromDict(JSON.parse(raw)); return true; }
+    if (raw !== null) {
+      applySave(decodeSave(JSON.parse(raw)));
+      lastAutoRaw = raw;
+      staleSession = false;
+      conflictWarned = false;
+      return true;
+    }
+    lastAutoRaw = ABSENT;
+    staleSession = false;
+    conflictWarned = false;
   } catch (e) { /* ignore */ }
   return false;
 }
@@ -217,76 +287,149 @@ export function loadSlot(n) {
     if (!raw) return false;
     // Keep the current session intact if the browser refuses the auto-save.
     const next = decodeSave(JSON.parse(raw));
-    localStorage.setItem(AUTO_KEY, JSON.stringify(toDict(next)));
-    saveWarned = false;
+    writeAuto(toDict(next));
     applySave(next);
     return true;
   } catch (e) { return false; }
 }
 
-export function slotSummary(n) {
+export function slotState(n) {
+  let raw;
   try {
-    const d = JSON.parse(localStorage.getItem(SLOT_KEY(n)) || 'null');
+    raw = localStorage.getItem(SLOT_KEY(n));
+  } catch (e) {
+    return { status: 'unavailable', summary: null };
+  }
+  if (raw === null) return { status: 'empty', summary: null };
+  try {
+    const d = JSON.parse(raw);
     const saved = decodeSave(d);
-    return { affection: saved.affection, exp: saved.exp, cleared: saved.cleared_chapters.length,
-      routeId: saved.story_position?.routeId ?? saved.last_route_id,
-      chapterId: saved.story_position?.chapterId ?? saved.last_chapter_id,
-      ending: saved.story_position?.ending ?? false,
-      saved_at: typeof d.saved_at === 'string' ? d.saved_at : '', name: saved.player_name };
-  } catch (e) { return null; }
+    return {
+      status: 'ok',
+      summary: {
+        affection: saved.affection, exp: saved.exp, cleared: saved.cleared_chapters.length,
+        routeId: saved.story_position?.routeId ?? saved.last_route_id,
+        chapterId: saved.story_position?.chapterId ?? saved.last_chapter_id,
+        ending: saved.story_position?.ending ?? false,
+        saved_at: typeof d.saved_at === 'string' ? d.saved_at : '', name: saved.player_name,
+      },
+    };
+  } catch (e) {
+    return { status: 'corrupt', summary: null };
+  }
+}
+
+export function slotSummary(n) {
+  return slotState(n).summary;
 }
 
 /**
  * The Godot build kept its save in the browser's IndexedDB (same site).
  * Imports auto-save if absent, AND also imports any unmigrated manual slots.
+ * Bounded by timeoutMs so a blocked IndexedDB can never stall boot.
  */
-export async function importGodotSave(hasWebAuto = false) {
-  if (!('indexedDB' in window)) return false;
+export async function importGodotSave(hasWebAuto = false, timeoutMs = 2500) {
+  if (typeof window === 'undefined' || !('indexedDB' in window)) return false;
+  let expired = false;
+  let timer = 0;
+  let openedDb = null;
+  let onTimeout = null;
+  const deadline = timeoutMs > 0 ? Date.now() + timeoutMs : 0;
+  const armTimeout = (cb) => {
+    onTimeout = cb;
+    if (!deadline || timer) return;
+    const remain = Math.max(1, deadline - Date.now());
+    timer = setTimeout(() => {
+      expired = true;
+      try { openedDb?.close(); } catch (e) { /* ignore */ }
+      onTimeout?.();
+    }, remain);
+  };
   try {
     const db = await new Promise((res, rej) => {
+      armTimeout(() => rej(new Error('timeout')));
       const r = indexedDB.open('/userfs');
-      r.onsuccess = () => res(r.result);
-      r.onerror = () => rej(r.error);
-      r.onupgradeneeded = () => { r.transaction.abort(); rej(new Error('none')); };
+      r.onsuccess = () => {
+        openedDb = r.result;
+        if (expired) {
+          try { r.result.close(); } catch (e) { /* ignore */ }
+          return;
+        }
+        res(r.result);
+      };
+      r.onerror = () => rej(r.error || new Error('open error'));
+      r.onblocked = () => rej(new Error('blocked'));
+      r.onupgradeneeded = () => {
+        try { r.transaction.abort(); } catch (e) { /* ignore */ }
+        rej(new Error('none'));
+      };
     });
+    if (expired) { try { db.close(); } catch (e) { /* ignore */ } return false; }
     if (!db.objectStoreNames.contains('FILE_DATA')) { db.close(); return false; }
     const found = {};
     await new Promise((res) => {
-      const tx = db.transaction('FILE_DATA', 'readonly');
-      const cur = tx.objectStore('FILE_DATA').openCursor();
-      cur.onsuccess = () => {
-        const c = cur.result;
-        if (!c) return res();
-        const key = String(c.key);
-        const m = /\/(yeze_save_v1|yeze_slot_\d)\.json$/.exec(key);
-        if (m && c.value?.contents) found[m[1]] = c.value.contents;
-        c.continue();
-      };
-      cur.onerror = () => res();
+      let settled = false;
+      let tx = null;
+      const done = () => { if (!settled) { settled = true; res(); } };
+      armTimeout(() => {
+        try { tx?.abort?.(); } catch (e) { /* ignore */ }
+        done();
+      });
+      if (expired) return done();
+      try {
+        tx = db.transaction('FILE_DATA', 'readonly');
+        tx.onabort = done;
+        tx.onerror = done;
+        const cur = tx.objectStore('FILE_DATA').openCursor();
+        cur.onsuccess = () => {
+          if (expired) return done();
+          const c = cur.result;
+          if (!c) return done();
+          const key = String(c.key);
+          const m = /\/(yeze_save_v1|yeze_slot_\d)\.json$/.exec(key);
+          if (m && c.value?.contents) found[m[1]] = c.value.contents;
+          c.continue();
+        };
+        cur.onerror = done;
+      } catch (e) {
+        done();
+      }
     });
     db.close();
+    if (expired) return false;
     const dec = (bytes) => JSON.parse(new TextDecoder().decode(
       ArrayBuffer.isView(bytes) ? bytes : new Uint8Array(bytes)));
-    let migratedAny = false;
+    let migratedSlots = false;
     for (const [k, v] of Object.entries(found)) {
       if (k.startsWith('yeze_slot_') && !localStorage.getItem(k)) {
         try {
           const slot = dec(v);
           decodeSave(slot);
           localStorage.setItem(k, JSON.stringify(slot));
-          migratedAny = true;
+          migratedSlots = true;
         } catch (e) { /* skip unusable slots */ }
       }
     }
-    if (!hasWebAuto && found.yeze_save_v1) {
-      fromDict(dec(found.yeze_save_v1));
-      saveAuto();
-      return true;
+    let migratedAuto = false;
+    // Re-check storage right before writing so a save created in another tab during scan is never overwritten.
+    if (!hasWebAuto && found.yeze_save_v1 && localStorage.getItem(AUTO_KEY) === null) {
+      try {
+        const next = decodeSave(dec(found.yeze_save_v1));
+        writeAuto(toDict(next));
+        applySave(next);
+        migratedAuto = true;
+      } catch (e) { /* keep live state untouched on decode or storage failure */ }
     }
-    return migratedAny;
-  } catch (e) { /* no Godot save */ }
+    return migratedAuto || migratedSlots;
+  } catch (e) { /* no Godot save or timed out */ }
+  finally {
+    onTimeout = null;
+    if (timer) clearTimeout(timer);
+  }
   return false;
 }
+
+const PREF_FLAGS = new Set(['text_speed', 'auto_delay', 'auto_advance', 'blip_enabled']);
 
 export function setName(n) {
   state.player_name = String(n || '').trim().slice(0, 10);
@@ -296,18 +439,19 @@ export function setName(n) {
 
 export function setFlag(key, val) {
   state[key] = val;
-  saveAuto();
+  saveAuto(PREF_FLAGS.has(key) ? { [key]: val } : null);
   emit({ flag: key });
 }
 
 export function setAudioPref(patch) {
-  if ('sfx_enabled' in patch) state.sfx_enabled = !!patch.sfx_enabled;
-  if ('bgm_enabled' in patch) state.bgm_enabled = !!patch.bgm_enabled;
-  if ('blip_volume' in patch) state.blip_volume = clamp01(patch.blip_volume, state.blip_volume);
-  if ('blip_enabled' in patch) state.blip_enabled = !!patch.blip_enabled;
-  if ('sfx_volume' in patch) state.sfx_volume = clamp01(patch.sfx_volume, state.sfx_volume);
-  if ('bgm_volume' in patch) state.bgm_volume = clamp01(patch.bgm_volume, state.bgm_volume);
-  saveAuto();
+  const clean = {};
+  if ('sfx_enabled' in patch) clean.sfx_enabled = state.sfx_enabled = !!patch.sfx_enabled;
+  if ('bgm_enabled' in patch) clean.bgm_enabled = state.bgm_enabled = !!patch.bgm_enabled;
+  if ('blip_volume' in patch) clean.blip_volume = state.blip_volume = clamp01(patch.blip_volume, state.blip_volume);
+  if ('blip_enabled' in patch) clean.blip_enabled = state.blip_enabled = !!patch.blip_enabled;
+  if ('sfx_volume' in patch) clean.sfx_volume = state.sfx_volume = clamp01(patch.sfx_volume, state.sfx_volume);
+  if ('bgm_volume' in patch) clean.bgm_volume = state.bgm_volume = clamp01(patch.bgm_volume, state.bgm_volume);
+  saveAuto(clean);
   emit({ audio: true });
 }
 
@@ -533,5 +677,10 @@ export function restoreBackup(file) {
     }
     throw error;
   }
-  fromDict(auto);
+  const autoWrite = updates.find((u) => u.key === AUTO_KEY);
+  applySave(decodeSave(auto));
+  lastAutoRaw = autoWrite ? autoWrite.value : null;
+  staleSession = false;
+  saveWarned = false;
+  conflictWarned = false;
 }

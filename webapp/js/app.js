@@ -2,7 +2,7 @@ import { epilogues } from './epilogues.js';
 import { activityStats } from './activity.js';
 // App shell: screens (title, hub, story, album), modals, toasts, routing.
 import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js';
-import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js';
+import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotState, routeProgress, rankTitle, setAudioPref } from './state.js';
 import { esc, strip, personalize } from './text.js';
 import { setBgm, play, playBlip } from './sound.js';
 import { burstHearts, vibrate, screenFlash } from './fx.js';
@@ -19,7 +19,7 @@ const BASE = '__BASE__'; // site root (openbook/, legacy/)
 let cleanup = null;
 let leaveGuard = null; // set by screens with unsaved work (see nav.guard)
 let shownHash = '';    // hash of the screen currently rendered
-let inAppNavs = 0;     // hash navigations since load (an in-app history entry exists)
+let pendingFromApp = false;
 
 // ── Toasts ───────────────────────────────────────────────────
 const toastBox = document.createElement('div');
@@ -47,13 +47,14 @@ onChange((ev) => {
   }
   if (ev.rankUp) { play('rankup'); screenFlash('rankup'); toast('★ 승급! ' + ev.rankUp, 'rank'); }
   if (ev.saveError) toast('저장 공간에 쓸 수 없어요 (개인정보 보호 모드 확인)', 'warn');
+  if (ev.saveConflict) toast('다른 탭에서 학습 기록이 바뀌었어요. 새로고침해서 최신 기록을 불러와 주세요.', 'warn');
 });
 
 const nav = {
   hub: () => go('#/hub'),
   go: (h) => go(h),
   // Change the address without rebuilding the screen (tabs, chapter chips).
-  replace: (h) => { history.replaceState(null, '', h); shownHash = location.hash; },
+  replace: (h) => { history.replaceState(history.state, '', h); shownHash = location.hash; },
   base: BASE,
   // A screen may veto leaving (back button / hash change); fn returns true to allow.
   guard: (fn) => { leaveGuard = typeof fn === 'function' ? fn : null; },
@@ -81,8 +82,14 @@ function modal(html, onMount) {
     if (opener?.isConnected) opener.focus({preventScroll:true});
   };
   closeSheet = close;
+  let backdropDown = false;
+  m.addEventListener('pointerdown', e => { backdropDown = e.target === m; });
   m.addEventListener('cancel', e => { e.preventDefault(); close(); });
-  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) close(); });
+  m.addEventListener('click', e => {
+    const onBackdrop = e.target === m && backdropDown;
+    backdropDown = false;
+    if (onBackdrop || e.target.closest('[data-close]')) close();
+  });
   onMount?.(m, close);
   m.showModal();
   requestAnimationFrame(() => m.classList.add('in'));
@@ -116,13 +123,21 @@ function nameModal(first, then) {
 
 function saveModal() {
   const render = () => [1, 2, 3].map((n) => {
-    const s = slotSummary(n);
+    const st = slotState(n);
+    const s = st.summary;
+    const empty = st.status === 'empty';
+    const corrupt = st.status === 'corrupt';
+    const unavailable = st.status === 'unavailable';
     const location = s && [route(s.routeId)?.meta.code, s.ending ? '엔딩' : chapter(s.routeId, s.chapterId)?.short].filter(Boolean).join(' · ');
-    return `<div class="slot${s ? '' : ' empty'}">
-      <div class="slot-t"><b>슬롯 ${n}${s ? ' · ' + esc(s.name || '코더') : ''}</b>
+    const detail = s ? `${esc(s.saved_at)}<br>♡ ${s.affection}  ·  단원 ${s.cleared}`
+      : corrupt ? '읽을 수 없는 기록이 들어 있어요'
+      : unavailable ? '저장소를 확인할 수 없어요'
+      : '비어 있음';
+    return `<div class="slot${empty ? ' empty' : ''}">
+      <div class="slot-t"><b>슬롯 ${n}${s ? ' · ' + esc(s.name || '코더') : corrupt ? ' · 손상된 기록' : ''}</b>
       ${location ? `<span>${esc(location)}</span>` : ''}
-      <small>${s ? `${esc(s.saved_at)}<br>♡ ${s.affection}  ·  단원 ${s.cleared}` : '비어 있음'}</small></div>
-      <button class="btn small" data-save="${n}" aria-label="슬롯 ${n}에 저장">저장</button>
+      <small>${detail}</small></div>
+      <button class="btn small" data-save="${n}" aria-label="슬롯 ${n}에 저장" ${unavailable ? 'disabled' : ''}>저장</button>
       <button class="btn small ghost" aria-label="슬롯 ${n} 불러오기" data-load="${n}" ${s ? '' : 'disabled'}>불러오기</button></div>`;
   }).join('');
   modal(`<div class="caps">SAVE · LOAD</div><h2>세이브 슬롯</h2>
@@ -160,18 +175,30 @@ function saveModal() {
 
     m.querySelector('.slots').addEventListener('click', e => {
       const button = e.target.closest('[data-save], [data-load]');
-      if (!button) return;
+      if (!button || button.disabled) return;
       const loading = button.hasAttribute('data-load');
       const n = Number(button.dataset.load || button.dataset.save);
-      const record = slotSummary(n);
-      if (!record) { apply(n, loading); return; }
+      const st = slotState(n);
+      if (st.status === 'unavailable') {
+        toast('저장소를 확인할 수 없어요. 브라우저 설정을 확인해 주세요.', 'warn');
+        return;
+      }
+      if (st.status === 'empty') { apply(n, loading); return; }
+      const record = st.summary;
+      if (loading && !record) {
+        toast('슬롯을 읽을 수 없어요. 현재 진행은 유지했어요.', 'warn');
+        return;
+      }
       const check = document.createElement('dialog');
       check.className = 'slot-confirm';
       check.setAttribute('aria-labelledby', 'slot-action');
       check.setAttribute('aria-describedby', 'slot-detail slot-warning');
+      const detailHtml = record
+        ? `${esc(record.name || '코더')} · 단원 ${record.cleared}개 완료<br>${esc(record.saved_at)}`
+        : '읽을 수 없는 데이터가 저장되어 있어요.';
       check.innerHTML = `<div class="caps">SLOT 0${n}</div>
         <h3 id="slot-action">${loading ? '이 기록부터 이어갈까요?' : '이 기록을 덮어쓸까요?'}</h3>
-        <div id="slot-detail">${esc(record.name || '코더')} · 단원 ${record.cleared}개 완료<br>${esc(record.saved_at)}</div>
+        <div id="slot-detail">${detailHtml}</div>
         <p id="slot-warning">${loading ? '현재 자동 저장이 이 기록으로 바뀌어요. 지금 진행을 남기려면 먼저 다른 슬롯에 저장하세요.' : '이 슬롯에 있던 기록은 사라지고 지금 진행 상황이 저장돼요.'}</p>
         <div class="mrow"><button class="btn ghost" autofocus data-cancel>취소</button>
         <button class="btn primary" data-apply>${loading ? '불러오기' : '덮어쓰기'}</button></div>`;
@@ -402,7 +429,7 @@ function hubScreen() {
         </nav>
         <div class="study-links">
           <button data-report>학습 기록 · 업적 <span>오늘 ${today}/${goal}문제</span><i aria-hidden="true" style="--done:${Math.min(100, today*100/goal)}%"></i></button>
-          <button data-review>맞춤 복습 <span>복습 대기 없음</span></button>
+          <button data-review>맞춤 복습 <span>확인 중…</span></button>
         </div>
         <button class="exam-link" data-exam><b>실전 모의고사</b><span>10·20문항 · 성적 기록 ›</span></button>
         <button class="exam-link daily-link" data-daily><b>오늘의 일상</b><span>${esc(dailyTitle())} ›</span></button>
@@ -428,7 +455,9 @@ function hubScreen() {
   const counter = app.querySelector('[data-review] span');
   const updateCount = () => pendingCount().then(n => {
     if (counter.isConnected) counter.textContent = n ? `${n}문제 대기 중` : '복습 대기 없음';
-  }).catch(() => { /* Keep the study room usable when the optional boss data is offline. */ });
+  }).catch(() => {
+    if (counter.isConnected) counter.textContent = '확인 실패 · 잠시 후 재시도';
+  });
   updateCount();
   const timer = setInterval(updateCount, 60000);
   const bond = app.querySelector('[data-bond]');
@@ -670,8 +699,8 @@ function albumScreen() {
     if (!t) return;
     if (t.hasAttribute('data-spotlight') || t.hasAttribute('data-repeat')) present();
     else if (t.dataset.step) present(Number(t.dataset.step));
-    // Only step back when we arrived from another in-app screen; a cold deep link goes to the hub.
-    else if (t.dataset.back !== undefined) { play('click'); inAppNavs > 0 ? history.back() : nav.hub(); }
+    // Only step back when this history entry has an in-app predecessor; a cold deep link goes to the hub.
+    else if (t.dataset.back !== undefined) { play('click'); history.state?.yezeFromApp ? history.back() : nav.hub(); }
     else if (t.dataset.tab) { play('click'); showTab(t.dataset.tab); }
     else if (t.dataset.replay) { play('next'); go('#/story/' + t.dataset.replay + '/ending'); }
     else if (t.dataset.cg) {
@@ -695,7 +724,10 @@ function albumScreen() {
 // ── Router ───────────────────────────────────────────────────
 function go(hash) {
   if (location.hash === hash) route_();
-  else location.hash = hash;
+  else {
+    pendingFromApp = true;
+    location.hash = hash;
+  }
 }
 
 // Back/forward or a typed hash: let the current screen veto losing unsaved work.
@@ -704,12 +736,16 @@ function onHashChange() {
     let allow = true;
     try { allow = leaveGuard() !== false; } catch { allow = true; }
     if (!allow) {
+      pendingFromApp = false;
       // Stay put: restore the address without rebuilding the screen.
-      history.pushState(null, '', shownHash || '#/');
+      history.pushState(history.state, '', shownHash || '#/');
       return;
     }
   }
-  inAppNavs++;
+  if (pendingFromApp) {
+    pendingFromApp = false;
+    history.replaceState({ ...(history.state || {}), yezeFromApp: true }, '', location.hash);
+  }
   route_();
 }
 
@@ -732,7 +768,7 @@ function route_() {
     cleanup = openStory(app, { routeId: parts[1], chapterId: parts[2], opening: parts[3] === 'opening', endingOnly: parts[3] === 'ending' }, nav);
   } else if (parts[0] === 'practice' && route(parts[1])) {
     cleanup = openPractice(app, { routeId: parts[1], chapterId: parts[2], tab: parts[3] }, nav);
-  } else if (parts[0] === 'boss' && BOSSES[parts[1]]) asyncScreen(openBoss, { kind: parts[1] });
+  } else if (parts[0] === 'boss' && Object.hasOwn(BOSSES, parts[1])) asyncScreen(openBoss, { kind: parts[1] });
   else if (parts[0] === 'wrong') asyncScreen(openWrong, {});
   else if (parts[0] === 'exam') asyncScreen(openExam, {});
   else if (parts[0] === 'report') asyncScreen(openReport, { routeId: parts[1] });
@@ -765,10 +801,12 @@ function asyncScreen(open, opts) {
 }
 
 async function boot() {
-  // Drop the old Godot build's offline worker, but only ours: never sibling apps on the same origin.
+  // Drop only this deployment's historical Yeze service worker; never sibling or nested apps.
   const appDir = location.origin + location.pathname.replace(/[^/]*$/, '');
+  const expectedScript = appDir + 'index.service.worker.js';
   navigator.serviceWorker?.getRegistrations?.().then((rs) => rs.forEach((r) => {
-    if (r.scope === appDir || r.scope.startsWith(appDir) || r.scope.includes('/ccpp-yeze/')) r.unregister();
+    const script = r.active?.scriptURL || r.waiting?.scriptURL || r.installing?.scriptURL || '';
+    if (r.scope === appDir && script === expectedScript) r.unregister().catch(() => {});
   })).catch(() => {});
   const boot = document.getElementById('boot');
   try {

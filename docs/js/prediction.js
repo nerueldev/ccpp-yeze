@@ -1,6 +1,6 @@
 // Practice stays in the current detail pane. No code execution or save writes.
-import { play } from './sound.js?v=2dbd571c13';
-import { face } from './data.js?v=2dbd571c13';
+import { play } from './sound.js?v=dd56d69651';
+import { face } from './data.js?v=dd56d69651';
 
 function tidy(value) {
   return value.trim().replace(/\s+/g, ' ');
@@ -70,6 +70,9 @@ export function mountPrediction(host, sample) {
     submit.disabled = true;
     reveal.textContent = '다시 풀기';
   };
+  field.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && (event.isComposing || event.keyCode === 229)) event.preventDefault();
+  });
   host.querySelector('form').onsubmit = event => {
     event.preventDefault();
     if (submit.disabled) return;

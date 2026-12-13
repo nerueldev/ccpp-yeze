@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import {
   state, fromDict, onChange, addReward, recordQuiz, markChapterCleared, setRouteLookup,
-  setLast, setCheckpoint, loadAuto, saveAuto, saveSlot, loadSlot, slotSummary, importGodotSave,
-  createBackup, restoreBackup, parseBackup,
+  setLast, setCheckpoint, loadAuto, saveAuto, saveSlot, loadSlot, slotSummary, slotState, importGodotSave,
+  createBackup, restoreBackup, parseBackup, setAudioPref, setName,
 } from '../webapp/js/state.js';
+import { fmt } from '../webapp/js/text.js';
 
 const store = new Map();
 const auto = 'yeze_save_v1';
@@ -199,4 +200,126 @@ test('backup rejects partial progress and invalid review fields', () => {
   assert.throws(() => parseBackup(JSON.stringify(file)));
   file.auto = { exp: 22 };
   assert.throws(() => parseBackup(JSON.stringify(file)));
+});
+
+test('two-tab conflict preserves newer storage across repeated pref changes and first-save races', () => {
+  // 1) Two tabs opened before first save: Tab A observes absent, Tab B writes first.
+  assert.equal(loadAuto(), false);
+  store.set(auto, JSON.stringify({ exp: 95, affection: 30, player_name: '탭B' }));
+  assert.equal(saveAuto(), false);
+  assert.equal(JSON.parse(store.get(auto)).exp, 95);
+
+  // 2) Stale Tab A changes volume TWICE after Tab B saves 180 XP: neither change clobbers 180 XP.
+  fromDict({ exp: 30, bgm_volume: 0.4, player_name: '탭A' });
+  assert.ok(saveAuto());
+  assert.ok(loadAuto());
+  const tabB = JSON.stringify({ ...JSON.parse(store.get(auto)), exp: 180, cleared_chapters: ['c_m1', 'c_m2'] });
+  store.set(auto, tabB);
+  setAudioPref({ bgm_volume: 0.15 });
+  setAudioPref({ bgm_volume: 0.25 });
+  const merged = JSON.parse(store.get(auto));
+  assert.equal(merged.exp, 180);
+  assert.deepEqual(merged.cleared_chapters, ['c_m1', 'c_m2']);
+  assert.equal(merged.bgm_volume, 0.25);
+
+  // 3) Stale Tab A progress write is rejected without overwriting Tab B's 180 XP.
+  let conflicts = 0;
+  const off = onChange(ev => { if (ev.saveConflict) conflicts++; });
+  try {
+    state.exp = 45;
+    assert.equal(saveAuto(), false);
+    assert.equal(conflicts, 1);
+    assert.equal(JSON.parse(store.get(auto)).exp, 180);
+  } finally {
+    off();
+  }
+});
+
+test('slotState distinguishes empty, valid, corrupt and unavailable slots', () => {
+  assert.equal(slotState(1).status, 'empty');
+  store.set(slot, '{broken');
+  assert.equal(slotState(1).status, 'corrupt');
+  assert.equal(slotSummary(1), null);
+  saveSlot(1);
+  assert.equal(slotState(1).status, 'ok');
+  const read = localStorage.getItem;
+  try {
+    localStorage.getItem = () => { throw new Error('blocked'); };
+    assert.equal(slotState(1).status, 'unavailable');
+  } finally {
+    localStorage.getItem = read;
+  }
+});
+
+test('Godot migration bounds open/cursor hangs, concurrent web saves, and write failure', async () => {
+  globalThis.window = globalThis;
+  // 1) Blocked / hung IndexedDB open times out cleanly.
+  globalThis.indexedDB = { open() { return {}; } };
+  assert.equal(await importGodotSave(false, 25), false);
+  // 2) Open succeeds, cursor hangs forever: bounded by the same timeout.
+  let closed = false;
+  const hangDb = {
+    objectStoreNames: { contains: () => true },
+    transaction: () => ({ abort() {}, objectStore: () => ({ openCursor: () => ({}) }) }),
+    close() { closed = true; },
+  };
+  globalThis.indexedDB = { open() { const req = { result: hangDb }; queueMicrotask(() => req.onsuccess()); return req; } };
+  assert.equal(await importGodotSave(false, 30), false);
+  assert.ok(closed);
+  // 3) Refused auto-save write leaves live state unchanged and returns false.
+  const bytes = new TextEncoder().encode('{"exp":77}');
+  const db = {
+    objectStoreNames: { contains: () => true },
+    transaction: () => ({ objectStore: () => ({ openCursor() {
+      const cur = {};
+      let done = false;
+      function step() {
+        cur.result = !done ? (done = true, { key: '/userfs/yeze_save_v1.json', value: { contents: bytes }, continue: step }) : null;
+        cur.onsuccess();
+      }
+      queueMicrotask(step);
+      return cur;
+    } }) }),
+    close() {},
+  };
+  globalThis.indexedDB = { open() { const req = { result: db }; queueMicrotask(() => req.onsuccess()); return req; } };
+  const write = localStorage.setItem;
+  try {
+    localStorage.setItem = () => { throw new Error('quota'); };
+    assert.equal(await importGodotSave(false, 100), false);
+    assert.equal(state.exp, 0);
+  } finally {
+    localStorage.setItem = write;
+  }
+  // 4) If another tab creates yeze_save_v1 while scanning, migration does not overwrite it.
+  const raceDb = {
+    objectStoreNames: { contains: () => true },
+    transaction: () => ({ objectStore: () => ({ openCursor() {
+      const cur = {};
+      let done = false;
+      function step() {
+        if (!done) {
+          done = true;
+          store.set(auto, JSON.stringify({ exp: 320 }));
+          cur.result = { key: '/userfs/yeze_save_v1.json', value: { contents: bytes }, continue: step };
+        } else {
+          cur.result = null;
+        }
+        cur.onsuccess();
+      }
+      queueMicrotask(step);
+      return cur;
+    } }) }),
+    close() {},
+  };
+  globalThis.indexedDB = { open() { const req = { result: raceDb }; queueMicrotask(() => req.onsuccess()); return req; } };
+  assert.equal(await importGodotSave(false, 100), false);
+  assert.equal(JSON.parse(store.get(auto)).exp, 320);
+});
+
+test('player names containing bracket tags render literally in fmt()', () => {
+  setName('[b]철수[/b]');
+  const html = fmt('안녕 {name}!');
+  assert.equal(html, '안녕 [b]철수[/b]!');
+  assert.ok(!html.includes('<b>'));
 });

@@ -1,11 +1,11 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
-import { data, route, face, resolveExpr, asset } from './data.js?v=2dbd571c13';
-import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=2dbd571c13';
-import { fmt, strip, paginate, noteBody, codeBlock, esc, choiceNote } from './text.js?v=2dbd571c13';
-import { play, playBlip, setBgm } from './sound.js?v=2dbd571c13';
-import { burstHearts, vibrate } from './fx.js?v=2dbd571c13';
-import { epilogues } from './epilogues.js?v=2dbd571c13';
+import { data, route, face, resolveExpr, asset } from './data.js?v=dd56d69651';
+import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=dd56d69651';
+import { fmt, strip, paginate, noteBody, codeBlock, esc, choiceNote } from './text.js?v=dd56d69651';
+import { play, playBlip, setBgm } from './sound.js?v=dd56d69651';
+import { burstHearts, vibrate } from './fx.js?v=dd56d69651';
+import { epilogues } from './epilogues.js?v=dd56d69651';
 
 // Save slots store a scene and page number. Keep sentence boundaries stable
 // across rotation, reload and changing the player's displayed name.
@@ -677,7 +677,13 @@ export function openStory(root, opts, nav) {
   function closeLog() { if (el.backlog.open) el.backlog.close(); }
   el.backlog.addEventListener('close', handleVisibility);
   $('.bl-close').addEventListener('click', closeLog);
-  el.backlog.addEventListener('click', (e) => { if (e.target === el.backlog) closeLog(); });
+  let logBackdropDown = false;
+  el.backlog.addEventListener('pointerdown', (e) => { logBackdropDown = e.target === el.backlog; });
+  el.backlog.addEventListener('click', (e) => {
+    const onBackdrop = e.target === el.backlog && logBackdropDown;
+    logBackdropDown = false;
+    if (onBackdrop) closeLog();
+  });
   el.auto.addEventListener('click', () => {
     play('click');
     setFlag('auto_advance', !state.auto_advance);
@@ -765,7 +771,7 @@ export function openStory(root, opts, nav) {
 
   function onKey(e) {
     // Native dialogs (settings, still, backlog) handle Esc themselves.
-    if (prefs.open || still.open || logOpen() || e.isComposing || e.repeat) return;
+    if (prefs.open || still.open || logOpen() || e.isComposing || e.keyCode === 229 || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
     if (!el.menu.hidden) { if (e.key === 'Escape') closeMenu(true); return; }
     if (e.target.closest && e.target.closest('input, textarea, select')) return;
     if (e.key === ' ' || e.key === 'Enter') {

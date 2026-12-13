@@ -67,6 +67,8 @@ export function rememberedLines() {
 }
 
 export function openBond(root, refresh) {
+  root.querySelector('dialog.bond')?.remove();
+  const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const dialog = document.createElement('dialog');
   dialog.className = 'bond';
   // Both views render their heading with this id (list: stage title, scene: memory title).
@@ -109,7 +111,16 @@ export function openBond(root, refresh) {
       refresh();
     }
   }
+  const outsideDialog = (e) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  let backdropDown = false;
+  dialog.addEventListener('pointerdown', (e) => { backdropDown = e.target === dialog && outsideDialog(e); });
   dialog.onclick = e => {
+    const onBackdrop = e.target === dialog && backdropDown && outsideDialog(e);
+    backdropDown = false;
+    if (onBackdrop) { play('click'); dialog.close(); return; }
     const b = e.target.closest('button');
     if (!b) return;
     play('next');
@@ -132,7 +143,10 @@ export function openBond(root, refresh) {
       dialog.querySelector('[data-memory="' + i + '"]')?.focus();
     }
   };
-  dialog.onclose = () => dialog.remove();
+  dialog.onclose = () => {
+    dialog.remove();
+    if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+  };
   list();
   dialog.showModal();
 }

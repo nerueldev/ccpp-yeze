@@ -90,7 +90,7 @@
   }
 }
 @media print { .table-hint {display:none} .book-table {display:contents} body.hide-ans::before { content:"※ 자가점검 정답이 숨겨진 상태로 인쇄됩니다."; display:block; margin:0 0 8pt; font-size:9pt; color:#555 } }
-@media screen and (max-height:500px) {
+@media screen and (max-height:500px) and (min-height:421px) {
   #finder[open] {padding:8px;gap:4px}
   #finder header {position:absolute;right:8px;top:8px}
   #finder header b {display:none}

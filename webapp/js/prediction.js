@@ -70,6 +70,9 @@ export function mountPrediction(host, sample) {
     submit.disabled = true;
     reveal.textContent = '다시 풀기';
   };
+  field.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && (event.isComposing || event.keyCode === 229)) event.preventDefault();
+  });
   host.querySelector('form').onsubmit = event => {
     event.preventDefault();
     if (submit.disabled) return;

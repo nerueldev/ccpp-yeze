@@ -1,10 +1,10 @@
-import { activityStats, decodeActivity, goals, titles } from './activity.js?v=2dbd571c13';
-import { data, route, quizzes, face, BOSSES } from './data.js?v=2dbd571c13';
-import { state, setFlag, recordQuiz, markExprSeen } from './state.js?v=2dbd571c13';
-import { reviewQueue } from './review.js?v=2dbd571c13';
-import { esc, fmt, codeBlock, noteBody, personalize, choiceNote } from './text.js?v=2dbd571c13';
-import { setBgm, play } from './sound.js?v=2dbd571c13';
-import { burstHearts } from './fx.js?v=2dbd571c13';
+import { activityStats, decodeActivity, goals, titles } from './activity.js?v=dd56d69651';
+import { data, route, quizzes, face, BOSSES } from './data.js?v=dd56d69651';
+import { state, setFlag, recordQuiz, markExprSeen } from './state.js?v=dd56d69651';
+import { reviewQueue } from './review.js?v=dd56d69651';
+import { esc, fmt, codeBlock, noteBody, personalize, choiceNote } from './text.js?v=dd56d69651';
+import { setBgm, play } from './sound.js?v=dd56d69651';
+import { burstHearts } from './fx.js?v=dd56d69651';
 
 const dateLabel = time => new Date(time).toLocaleString('ko-KR', {
   month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
@@ -138,7 +138,7 @@ export async function openReport(app, opts, nav) {
     else if (b.hasAttribute('data-round')) nav.go('#/review' + (scope ? '/' + scope.id : ''));
     else if (b.dataset.practice) nav.go('#/practice/' + b.dataset.practice);
   };
-  app.querySelector('[data-hub]').onclick = nav.hub;
+  app.querySelector('[data-hub]').onclick = () => { play('click'); nav.hub(); };
 }
 
 export async function openReview(app, opts, nav) {
@@ -228,7 +228,7 @@ export async function openReview(app, opts, nav) {
     scroller.scrollTop = 0;
   }
 
-  app.querySelector('[data-hub]').onclick = nav.hub;
+  app.querySelector('[data-hub]').onclick = () => { play('click'); nav.hub(); };
   main.onclick = e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -251,7 +251,7 @@ export async function openReview(app, opts, nav) {
     }
   };
   const key = e => {
-    if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.repeat || e.isComposing || e.keyCode === 229 || e.altKey || e.ctrlKey || e.metaKey || answered) return;
     if (/^[1-9]$/.test(e.key)) main.querySelector(`[data-answer="${+e.key - 1}"]`)?.click();
   };
   document.addEventListener('keydown', key);

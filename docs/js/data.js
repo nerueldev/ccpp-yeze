@@ -1,8 +1,8 @@
 // Game data: the same JSON files the Godot build uses.
-import { setRouteLookup } from './state.js?v=2dbd571c13';
+import { setRouteLookup } from './state.js?v=dd56d69651';
 
-const V = '?v=2dbd571c13';
-export const data = { meta: null, routes: [], byId: {} };
+const V = '?v=dd56d69651';
+export const data = { meta: null, routes: [], byId: Object.create(null) };
 
 export const EXPRESSIONS = ['neutral', 'soft_smile', 'smug', 'tease', 'laugh', 'excited', 'wink', 'lovestruck', 'shy',
   'bashful', 'thinking', 'focus', 'determined', 'proud', 'surprised', 'shocked', 'confused', 'puzzled', 'pout', 'sulk',
@@ -32,7 +32,7 @@ export async function loadData() {
       }
     }
   }
-  setRouteLookup((id) => data.byId[id]);
+  setRouteLookup((id) => (typeof id === 'string' && Object.hasOwn(data.byId, id) ? data.byId[id] : null));
 }
 
 export const BOSSES = {
@@ -83,7 +83,7 @@ export async function quizzes() {
   return idx;
 }
 
-export const route = (id) => data.byId[id];
+export const route = (id) => (typeof id === 'string' && Object.hasOwn(data.byId, id) ? data.byId[id] : null);
 export function chapter(rid, cid) {
   const chs = route(rid)?.chapters || [];
   return chs.find((c) => c.id === cid) || chs[0] || null;

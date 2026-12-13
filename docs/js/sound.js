@@ -1,7 +1,7 @@
 // Synthesized VN audio engine: UI SFX, expression-tuned voice blips, and
 // 4 gentle Web Audio ambient BGM loops (title, daily, boss, ending) with
 // per-track crossfade gain buses and lookahead voice scheduling (0KB assets).
-import { state, onChange } from './state.js?v=2dbd571c13';
+import { state, onChange } from './state.js?v=dd56d69651';
 
 const FADE_IN_SEC = 0.75;
 const CROSSFADE_SEC = 1.1;
@@ -190,9 +190,10 @@ function onUserGesture() {
 
 bindEnvListeners();
 
-function trackOneShot(o, g, stopAt) {
+function trackOneShot(o, g, stopAt, kind = 'sfx') {
   let cleaned = false;
   const item = {
+    kind,
     endTime: stopAt,
     cleanup(forceStop = false) {
       if (cleaned) return;
@@ -215,6 +216,12 @@ function trackOneShot(o, g, stopAt) {
 function sweepSfx(now) {
   for (const item of [...activeSfx]) {
     if (now >= item.endTime + 0.05) item.cleanup(false);
+  }
+}
+
+function stopBlipsImmediate() {
+  for (const item of [...activeSfx]) {
+    if (item.kind === 'blip') item.cleanup(true);
   }
 }
 
@@ -543,6 +550,8 @@ function syncBgmOnce() {
   }
   if (isHidden() || !state.sfx_enabled || sfxVol() <= 0) {
     stopAllSfxImmediate();
+  } else if (!state.blip_enabled || clamp01(state.blip_volume, 0.7) <= 0) {
+    stopBlipsImmediate();
   }
   if (isHidden() || !state.bgm_enabled || bgmVol() <= 0) {
     stopAllBgmImmediate();
@@ -636,6 +645,8 @@ onChange((ev = {}) => {
     ev.flag === 'bgm_volume' ||
     ev.flag === 'sfx_enabled' ||
     ev.flag === 'sfx_volume' ||
+    ev.flag === 'blip_enabled' ||
+    ev.flag === 'blip_volume' ||
     !Object.keys(ev).length
   ) {
     syncBgm();
@@ -679,7 +690,7 @@ export function play(key) {
       linearRampParam(g.gain, 0, stopAt);
       o.connect(g);
       g.connect(c.destination);
-      trackOneShot(o, g, stopAt);
+      trackOneShot(o, g, stopAt, 'sfx');
       o.start(t);
       o.stop(stopAt);
       t += dur;
@@ -719,7 +730,7 @@ export function playBlip(expr = 'neutral') {
     linearRampParam(g.gain, 0, stopAt);
     o.connect(g);
     g.connect(c.destination);
-    trackOneShot(o, g, stopAt);
+    trackOneShot(o, g, stopAt, 'blip');
     o.start(t);
     o.stop(stopAt);
   } catch (e) { /* ignore */ }

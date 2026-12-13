@@ -249,6 +249,7 @@ const LINES_WRONG = ['으앗, 아깝다…! 괜찮아, 오답노트에 저장해
 export async function openBoss(app, { kind }, nav) {
   const boss = BOSSES[kind] || BOSSES.cpp_boss;
   const exam = (await loadBoss())[kind] || [];
+  if (!app.isConnected) return;
   const target = Math.ceil(exam.length * 0.7);
   let qs, total, missed, reviewing, order;
   let idx = 0, score = 0, combo = 0, maxCombo = 0, wrongRun = 0, answered = false, recorded = false;
@@ -429,23 +430,29 @@ export async function openBoss(app, { kind }, nav) {
     else if (t.dataset.wrong !== undefined) { play('click'); nav.go('#/wrong'); }
   });
   const onKey = (e) => {
-    if (idx >= total || e.isComposing) return;
+    if (idx >= total || e.isComposing || e.keyCode === 229 || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.repeat) {
       if (e.key === 'Enter' || e.key === ' ') e.preventDefault();
       return;
     }
     if (/^[1-6]$/.test(e.key) && !answered) app.querySelector(`.bchoices [data-i="${+e.key - 1}"]`)?.click();
-    else if ((e.key === 'Enter' || e.key === ' ') && answered && !$('.explain').hidden) { e.preventDefault(); $('[data-next]').click(); }
+    else if ((e.key === 'Enter' || e.key === ' ') && answered && !$('.explain').hidden) {
+      const interactive = e.target.closest?.('button:not(:disabled), a[href], input, textarea, select');
+      if (interactive && interactive !== $('[data-next]') && !interactive.closest('[hidden]')) return;
+      e.preventDefault();
+      $('[data-next]').click();
+    }
   };
   document.addEventListener('keydown', onKey);
   start();
   const offHeart = liveHeart(app, nav);
-  return () => { document.removeEventListener('keydown', onKey); offHeart(); };
+  return () => { document.removeEventListener('keydown', onKey); say.dispose(); offHeart(); };
 }
 
 // ── Wrong-answer note ────────────────────────────────────────
 export async function openWrong(app, _opts, nav) {
   const idx = await quizzes();
+  if (!app.isConnected) return;
   let solvedVisit = 0;
   let filter = '';
   const matches = (id, key) => !key || (key === 'boss' ? idx[id]?.boss : idx[id]?.routeId === key);
@@ -567,6 +574,7 @@ const truthy = (v) => v === true || v === 'True' || v === 'true';
 
 export async function openCodex(app, { tab }, nav) {
   const cx = await loadCodex();
+  if (!app.isConnected) return;
   let cur = ['cpp', 'c', 'book'].includes(tab) ? tab : 'cpp';
   let query = '';
   let examOnly = false;

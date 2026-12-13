@@ -494,7 +494,9 @@ function cpp_vector(root, react, cleanup) {
     vals.push(n); play('good');
     draw(`v.push_back(${n});`, `${n}을 벡터 맨 뒤에 추가했어!`, true);
   };
-  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); push(); } });
+  inp.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); inp.blur(); push(); }
+  });
   btn(ctrl, 'push_back', push, 'purple');
   btn(ctrl, 'sort 오름차순', () => { stop(); cursor = -1; vals.sort((a, b) => a - b); play('next'); draw('sort(v.begin(), v.end());', '기본 sort는 작은 원소를 앞에 놓는 오름차순이야!', true); }, 'green');
   btn(ctrl, 'sort 내림차순', () => { stop(); cursor = -1; vals.sort((a, b) => b - a); play('next'); draw('sort(v.begin(), v.end(), greater<int>());', 'greater<int>()를 넣으면 큰 원소가 앞에 오는 내림차순!', true); }, 'sky');

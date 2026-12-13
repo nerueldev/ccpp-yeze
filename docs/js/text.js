@@ -1,6 +1,6 @@
 // Text helpers: the data's [b]/[color]/[code] markup → HTML, Korean josa,
 // VN pagination, structured notes and C/C++ highlighting.
-import { state } from './state.js?v=2dbd571c13';
+import { state } from './state.js?v=dd56d69651';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -29,11 +29,12 @@ export function displayName() {
   return n || DEFAULT_NAME;
 }
 
-export function personalize(text) {
+export function personalize(text, escapeBrackets = false) {
   text = String(text ?? '');
   if (!text.includes('{name}')) return text;
-  const nm = displayName();
-  const fc = hasFinalConsonant(nm);
+  const rawName = displayName();
+  const fc = hasFinalConsonant(rawName);
+  const nm = escapeBrackets ? rawName.replace(/[\[\]]/g, (c) => (c === '[' ? '[lb]' : '[rb]')) : rawName;
   const parts = text.split('{name}');
   let out = parts[0];
   for (let i = 1; i < parts.length; i++) {
@@ -63,7 +64,7 @@ const TAG_RE = /\[(\/?)(b|code|color)(?:=(#[0-9a-fA-F]{3,8}))?\]|\[(lb|rb)\]/g;
 
 /** Data markup → safe HTML. Unknown "[" stay literal (a[i], s[j]). */
 export function fmt(src) {
-  const s = personalize(src);
+  const s = personalize(src, true);
   let out = '';
   let last = 0;
   const stack = [];
