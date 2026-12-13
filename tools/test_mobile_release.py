@@ -26,7 +26,16 @@ def run(browser, root):
     p.set_default_timeout(6000)
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
-    p.goto(root + '#/codex')
+    p.goto(root + '#/hub')
+    p.click('.study-jump [data-jump]')
+    expect(p.locator('.route-tabs')).to_be_in_viewport(ratio=0.98)
+    p.click('.study-jump [data-book]')
+    expect(p.locator('.cx-detail a.book')).to_have_count(3)
+    p.click('[data-back]')
+    p.click('.study-jump [data-sim]')
+    expect(p.locator('.pr-main')).to_be_visible()
+    p.click('[data-back]')
+    p.click('.study-jump [data-codex]')
     field = p.locator('.cx-search input')
     field.wait_for()
     # Render every explanation as text, including code with angle brackets.
@@ -48,6 +57,14 @@ def run(browser, root):
             }
         }
     }""", quizzes)
+    field.fill('no_match__000')
+    p.click('[data-clear]')
+    expect(field).to_have_value('')
+    expect(field).to_be_focused()
+    p.click('.cx-item >> nth=12')
+    item = p.locator('.cx-item.on').get_attribute('data-id')
+    p.click('.cx-back')
+    expect(p.locator(f'.cx-item[data-id="{item}"]')).to_be_focused()
     field.fill('템플릿')
     composition(field)
     field.press('Enter')
@@ -101,6 +118,7 @@ def run(browser, root):
     assert p.locator('.say .tc.on').count() == 0
     p.evaluate('hideTab(false)')
     p.wait_for_function("document.querySelector('.say .tc.on') !== null")
+    expect(p.locator('.next')).to_have_attribute('aria-label', '대사 전체 보기')
     p.evaluate("document.querySelector('.prefs').click()")
     shown = p.locator('.say .tc.on').count()
     assert p.locator('.say .tc:not(.on)').count()
@@ -111,6 +129,9 @@ def run(browser, root):
     p.click('.reading form button')
     p.wait_for_function("n => document.querySelectorAll('.say .tc.on').length > n", arg=shown)
     expect(p.locator('.face-art svg, .portrait-ink')).to_have_count(0)
+    p.click('.next')
+    expect(p.locator('.next')).to_have_attribute('aria-label', '다음 대사')
+    expect(p.locator('.say .tc:not(.on)')).to_have_count(0)
     assert not p.evaluate('''performance.getEntriesByType('resource').some(r =>
         r.name.includes('/assets/acting/') || r.name.includes('/js/portrait.js'))''')
     assert not errors, errors

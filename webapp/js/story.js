@@ -70,7 +70,7 @@ export function openStory(root, opts, nav) {
     <main class="stage">
       <article class="note">
         <div class="nbar">
-          <span class="caps">NOTE</span><span class="sp"></span>
+          <span class="caps">NOTE</span><span class="note-more" hidden>아래로 ↓</span><span class="sp"></span>
           <button class="tbtn n-choices">보기로 이동 ↓</button>
           <button class="tbtn n-big">크게 보기</button>
           <button class="tbtn dim n-close">접기 ›</button>
@@ -381,11 +381,12 @@ export function openStory(root, opts, nav) {
 
   function updateNext() {
     let t = '▼';
-    if (quizLocked) t = '';
+    if (typing) t = '»';
+    else if (quizLocked) t = '';
     else if (idx >= nodes.length - 1) t = ending ? (replay ? '앨범으로 ▶' : '허브로 ▶') : chapterIdx < chapters.length - 1 ? '다음 단원 ▶' : '엔딩 ♡';
     el.next.textContent = t;
-    el.next.disabled = quizLocked;
-    el.next.setAttribute('aria-label', t.length > 1 ? t : '다음 대사');
+    el.next.disabled = quizLocked && !typing;
+    el.next.setAttribute('aria-label', typing ? '대사 전체 보기' : t.length > 1 ? t : '다음 대사');
     el.next.classList.toggle('word', t.length > 1);
   }
 
@@ -393,8 +394,11 @@ export function openStory(root, opts, nav) {
     const show = noteHas && !noteHidden && !ending;
     root.classList.toggle('note-on', show);
     root.classList.toggle('note-big', show && noteBig && !root.classList.contains('quiz'));
+    syncOverflow();
     el.noteBtn.disabled = !noteHas;
-    el.noteBtn.textContent = noteHas && noteHidden ? '노트 ●' : '노트';
+    el.noteBtn.setAttribute('aria-expanded', String(show));
+    el.noteBtn.setAttribute('aria-label', show ? '노트 접기' : '노트 펼치기');
+    el.noteBtn.classList.toggle('on', show);
     el.nBig.textContent = noteBig ? '작게 보기' : '크게 보기';
     if (show) {
       el.note.classList.remove('in');
@@ -499,6 +503,7 @@ export function openStory(root, opts, nav) {
     typing.spans.forEach((s) => s.classList.add('on'));
     typing = null;
     root.classList.remove('typing');
+    updateNext();
     // Screen readers hear the whole line once, never per typed character.
     el.announce.textContent = `${el.nameplate.textContent}: ${el.say.textContent.trim()}`;
     autoTimer = performance.now();
@@ -577,7 +582,14 @@ export function openStory(root, opts, nav) {
   }
   mqReduce.addEventListener('change', updateMotion);
   document.addEventListener('visibilitychange', handleVisibility);
-  el.nscroll.addEventListener('scroll', resetDelay);
+  const noteMore = $('.note-more');
+  function syncOverflow() {
+    const body = el.nscroll;
+    noteMore.hidden = body.scrollHeight - body.scrollTop <= body.clientHeight + 3;
+  }
+  const noteResize = new ResizeObserver(syncOverflow);
+  noteResize.observe(el.nscroll);
+  el.nscroll.addEventListener('scroll', () => { resetDelay(); syncOverflow(); });
   prefs.addEventListener('close', handleVisibility);
   const voiceToggle = $('[data-dialogue-sound]');
   voiceToggle.onchange = () => {
@@ -768,6 +780,7 @@ export function openStory(root, opts, nav) {
   else loadChapter(chapterIdx, !!opts.opening, !opts.opening);
 
   return () => {
+    noteResize.disconnect();
     clearTimeout(expressionTimer);
     cancelAnimationFrame(raf);
     cancelAnimationFrame(rz);

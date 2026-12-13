@@ -348,20 +348,26 @@ function hubScreen() {
           ${missed ? `<button data-sim="${current.meta.id}/${next.id}/review">단원 오답 <b>${missed}</b></button>` :
             `<button data-wrong>오답노트 <b>${state.wrong_ids.length}</b></button>`}
         </div>
+        <nav class="study-jump" aria-label="학습 바로가기">
+          <button data-jump><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></svg>단원 선택</button>
+          <button data-sim="${current.meta.id}/${next.id}/sim" aria-label="단원 실습 · ${esc(next.short)}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>단원 실습</button>
+          <button data-codex><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 18V5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0 0 4h12M10 3v8l2-2 2 2V3"/></svg>코드 도감</button>
+          <button data-book><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>오픈북</button>
+        </nav>
         <div class="study-links">
           <button data-report>학습 기록 · 업적 <span>오늘 ${today}/${goal}문제</span><i aria-hidden="true" style="--done:${Math.min(100, today*100/goal)}%"></i></button>
           <button data-review>맞춤 복습 <span>복습 대기 없음</span></button>
         </div>
         <button class="exam-link" data-exam><b>실전 모의고사</b><span>10·20문항 · 성적 기록 ›</span></button>
         <button class="exam-link daily-link" data-daily><b>오늘의 일상</b><span>${esc(dailyTitle())} ›</span></button>
-        <div class="caps sec">ROUTE SELECT</div>
+        <div class="caps sec">단원 선택</div>
         <nav class="route-tabs" aria-label="시험 범위 빠른 선택">${data.routes.map((r, i) =>
           `<button data-sel="${r.id}" style="--accent:${esc(r.accent)}" aria-pressed="${selected === r.id}">${i < 2 ? 'C' : 'C++'} ${i % 2 ? '기말' : '중간'}</button>`).join('')}</nav>
         <div class="routes">${data.routes.map(routeCard).join('')}</div>
-        <div class="caps sec">EXAM BOSS</div>
+        <div class="caps sec">보스 도전</div>
         <div class="bosses">${Object.entries(BOSSES).map(([kind, b]) => `<button class="boss" data-boss="${kind}">
           <b>${esc(b.name)}</b><small>최고 정답 ${state.boss_best[kind] || 0}개</small></button>`).join('')}</div>
-        <div class="caps sec">STUDY TOOLS</div>
+        <div class="caps sec">학습 자료와 앨범</div>
         <div class="tools">
           <button class="tool" data-wrong><b>오답노트</b><small>${state.wrong_ids.length}문제</small></button>
           <button class="tool" data-codex><b>코드 도감</b><small>예제 · 카드</small></button>
@@ -423,7 +429,14 @@ function hubScreen() {
     else if (t.hasAttribute('data-review')) { play('click'); go('#/review'); }
     else if (t.hasAttribute('data-exam')) { play('click'); go('#/exam'); }
     else if (t.hasAttribute('data-daily')) { play('click'); openDaily(app); }
-    else if (t.dataset.codex !== undefined) { play('click'); go('#/codex'); }
+    else if (t.hasAttribute('data-jump')) {
+      play('click');
+      const tabs = app.querySelector('.route-tabs');
+      (tabs.querySelector('[aria-pressed=true]') || tabs.firstElementChild).focus({preventScroll:true});
+      tabs.scrollIntoView({block:'start'});
+    }
+    else if (t.hasAttribute('data-book')) { play('click'); go('#/codex/book'); }
+    else if (t.hasAttribute('data-codex')) { play('click'); go('#/codex'); }
     else if (t.dataset.album !== undefined) { play('click'); go('#/album'); }
     else if (t === bubble) {
       const lines = [...rememberedLines(), ...(data.meta.pet_lines || [])];

@@ -150,7 +150,7 @@ def run(browser, base):
     page.close()
 
     routes = json.loads((DOCS / "data/routes.json").read_text(encoding="utf8"))["routes"]
-    for width, height in [(360, 740), (740, 360), (1280, 800)]:
+    for width, height in [(360, 740), (667, 320), (740, 360), (1280, 800)]:
         page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
         page.set_default_timeout(4000)
         page.on("pageerror", lambda e: errors.append(str(e)))
@@ -163,14 +163,20 @@ def run(browser, base):
             page.wait_for_selector(".say")
             result = page.evaluate("""() => {
               const $ = s => document.querySelector(s);
+              const checkLine = () => {
+                const line = $('.say');
+                if (line.scrollHeight > line.clientHeight + 2)
+                  throw Error('Dialogue clipped at ' + location.hash + ' ' + line.textContent.slice(0, 24));
+              };
               let count = 0, ending = false;
               for (let n = 0; n < 300; n++) {
                 if (!$('.say').textContent) throw Error('Empty dialogue');
+                checkLine();
                 if ($('.quiz:not(.answered)')) {
                   if ($('.choice').getBoundingClientRect().top < $('.stage').getBoundingClientRect().top - 1 && !$('.stage').scrollTop)
                     throw Error('Inaccessible first answer ' + location.hash);
                   if ($('.reply')) $('.choice').click();
-                  else { $('.choice').click(); count++; }
+                  else { $('.choice').click(); checkLine(); count++; }
                 }
                 ending ||= !!$('.cg-on');
                 const done = !!$('.cg-on') && $('.next').textContent.includes('허브');

@@ -1,12 +1,12 @@
 // Study screens: practice (simulators + chapter quizzes), boss battle,
 // wrong-answer note and code codex. Same rules as the Godot build.
-import { mountPrediction } from './prediction.js?v=9acc6ba2e2';
-import { data, route, face, resolveExpr, BOSSES, loadBoss, loadCodex, quizzes, EXPRESSIONS } from './data.js?v=9acc6ba2e2';
-import { state, recordQuiz, recordBossScore, dropWrong, markExprSeen } from './state.js?v=9acc6ba2e2';
-import { fmt, strip, esc, personalize, codeBlock, codeLine, noteBody, choiceNote } from './text.js?v=9acc6ba2e2';
-import { play, setBgm } from './sound.js?v=9acc6ba2e2';
-import { burstHearts, vibrate } from './fx.js?v=9acc6ba2e2';
-import { buildSim } from './sims.js?v=9acc6ba2e2';
+import { mountPrediction } from './prediction.js?v=f64a2453fc';
+import { data, route, face, resolveExpr, BOSSES, loadBoss, loadCodex, quizzes, EXPRESSIONS } from './data.js?v=f64a2453fc';
+import { state, recordQuiz, recordBossScore, dropWrong, markExprSeen } from './state.js?v=f64a2453fc';
+import { fmt, strip, esc, personalize, codeBlock, codeLine, noteBody, choiceNote } from './text.js?v=f64a2453fc';
+import { play, setBgm } from './sound.js?v=f64a2453fc';
+import { burstHearts, vibrate } from './fx.js?v=f64a2453fc';
+import { buildSim } from './sims.js?v=f64a2453fc';
 
 const EXPR = new Set(EXPRESSIONS);
 const pickOf = (a) => a[Math.floor(Math.random() * a.length)];
@@ -564,10 +564,10 @@ export async function openCodex(app, { tab }, nav) {
         <button data-t="book">오픈북</button>
       </div>
       <div class="cx-search">
-        <input type="search" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="검색: 제목 · 키워드 · 코드 (예: virtual, 템플릿, fopen)" enterkeyhint="search" autocomplete="off">
+        <input type="search" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="제목, 키워드, 코드 검색" placeholder="제목 · 키워드 · 코드" enterkeyhint="search" autocomplete="off">
         <button class="sbtn" data-exam>★ 시험 지정만</button>
       </div>
-      <div class="cx-count muted small"></div>
+      <div class="cx-count muted small" role="status"></div>
     </div>
     <div class="cx-main">
       <div class="cx-list"></div>
@@ -588,17 +588,21 @@ export async function openCodex(app, { tab }, nav) {
   };
 
   function refresh() {
-    app.querySelectorAll('[data-t]').forEach((b) => b.classList.toggle('on', b.dataset.t === cur));
+    app.querySelectorAll('[data-t]').forEach((b) => {
+      b.classList.toggle('on', b.dataset.t === cur);
+      b.setAttribute('aria-pressed', String(b.dataset.t === cur));
+    });
+    app.querySelector('[data-exam]').setAttribute('aria-pressed', String(examOnly));
     const book = cur === 'book';
     app.querySelector('.cx-search').hidden = book;
     app.querySelector('[data-exam]').hidden = cur !== 'cpp';
     app.querySelector('[data-exam]').classList.toggle('on', examOnly);
     app.classList.toggle('book', book);
     if (book) {
-      app.querySelector('.cx-count').textContent = '오픈북 원본 HTML을 새 탭으로 열어요. (시험장 오픈북 대비!)';
+      app.querySelector('.cx-count').textContent = '자료를 선택하면 새 탭에서 열려요.';
       list.innerHTML = '';
       app.classList.add('show-detail');
-      detail.innerHTML = `<div class="cx-d"><h2>오픈북 HTML 원본</h2><p class="muted">시험장에서 펼쳐볼 오픈북 원본이에요. 누르면 새 탭으로 열려요.</p>
+      detail.innerHTML = `<div class="cx-d"><h2>시험 대비 오픈북</h2><p class="muted">자료 안에서 목차와 검색으로 필요한 코드를 찾아보세요.</p>
         ${(data.meta.openbooks || []).map((b) => `<a class="btn primary book" href="${esc(nav.base + b.url)}" target="_blank" rel="noopener">${esc(b.title)} ↗</a>`).join('')}</div>`;
       return;
     }
@@ -607,7 +611,7 @@ export async function openCodex(app, { tab }, nav) {
     app.querySelector('.cx-count').textContent = `${cur === 'cpp' ? 'C++ 통코드' : 'C 핵심 카드'} ${items.length} / ${src.length}개 표시`;
     list.innerHTML = items.length ? items.map((it) => `<button class="cx-item${it.id === selected ? ' on' : ''}" data-id="${esc(it.id)}">
       <b>${truthy(it.is_exam_required) && cur === 'cpp' ? '<span class="gold">★</span> ' : ''}${esc(it.title)}</b><small>${it.input_cases?.length ? '<strong class="mint">입력 연습</strong> · ' : it.predict_output ? '<strong>출력 연습</strong> · ' : ''}${esc(it.week || '')} · ${esc(it.category || '')}</small></button>`).join('')
-      : '<p class="muted cx-empty">검색 결과가 없어요.<br>다른 키워드로 찾아볼까?</p>';
+      : '<p class="muted cx-empty">검색 결과가 없어요.<br><button class="sbtn" data-clear>검색과 필터 초기화</button></p>';
     const sel = items.find((it) => it.id === selected);
     if (sel) showDetail(sel, false);
     else {
@@ -678,10 +682,22 @@ export async function openCodex(app, { tab }, nav) {
     const t = e.target.closest('button');
     if (!t) return;
     if (t.dataset.back !== undefined) { play('click'); nav.hub(); }
+    else if (t.hasAttribute('data-clear')) {
+      input.value = query = '';
+      examOnly = false;
+      refresh();
+      input.focus();
+    }
     else if (t.dataset.t) { play('click'); cur = t.dataset.t; selected = null; nav.replace(`#/codex/${cur}`); refresh(); }
     else if (t.dataset.exam !== undefined) { play('click'); examOnly = !examOnly; refresh(); }
     else if (t.dataset.id) { play('click'); selected = t.dataset.id; list.querySelectorAll('.cx-item').forEach((b) => b.classList.toggle('on', b.dataset.id === selected)); showDetail(source().find((x) => x.id === selected)); }
-    else if (t.dataset.list !== undefined) { play('click'); selected = null; refresh(); }
+    else if (t.dataset.list !== undefined) {
+      play('click');
+      const previous = selected;
+      selected = null;
+      refresh();
+      Array.from(list.children).find(b => b.dataset.id === previous)?.focus();
+    }
     else if (t.dataset.n !== undefined) pickNote(+t.dataset.n);
   });
   input.addEventListener('input', () => { query = input.value.trim().toLowerCase(); refresh(); });
