@@ -4,6 +4,17 @@
 
 ## 변경 이력
 
+### [v1.0.0-rc.6.1](https://github.com/nerueldev/ccpp-yeze/releases/tag/v1.0.0-rc.6.1)
+
+[웹에서 플레이](https://nerueldev.github.io/ccpp-yeze/) · 빌드 `2dbd571c13`
+
+- 작은 가로 화면에서 대사 조작 버튼을 균등하게 배치하고 허브 복귀 버튼을 44×44픽셀로 키웠습니다.
+- 320픽셀 세로 화면에서도 실습의 **스토리로** 버튼이 화면 안에 들어옵니다.
+- 단원 목록 아래에 현재 스크롤 위치를 표시합니다. 목록을 좌우로 밀면 표시도 함께 움직입니다.
+- 모의고사 **제출하기** 버튼의 높이를 36픽셀에서 44픽셀로 키웠습니다.
+
+RC6의 진행 기록과 저장 파일을 그대로 사용할 수 있습니다.
+
 ### [v1.0.0-rc.6](https://github.com/nerueldev/ccpp-yeze/releases/tag/v1.0.0-rc.6)
 
 [웹에서 플레이](https://nerueldev.github.io/ccpp-yeze/) · 빌드 `221c839adb`

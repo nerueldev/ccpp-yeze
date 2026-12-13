@@ -21,11 +21,49 @@ def composition(field):
     }""")
 
 
+def check_touch_targets(p, root):
+    for w,h in [(320,568),(568,320),(667,375),(375,667),(915,412)]:
+        p.set_viewport_size(dict(width=w,height=h))
+        p.goto(root + '#/story/c_part2/c_ch2/opening')
+        p.wait_for_selector('.say')
+        p.evaluate('document.fonts.ready')
+        p.wait_for_timeout(180)
+        targets = p.evaluate('''() => {
+            const row = document.querySelector('.qrow');
+            const size = s => {const r=document.querySelector(s).getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]};
+            return [row.scrollWidth-row.clientWidth, size('.vn-top .back'),size('.q-log'),size('.q-sim')];
+        }''')
+        assert targets[0] <= 1 and targets[1][0] >= 40 and targets[2][0] >= 32, (w, targets)
+        p.tap('.q-quiz')
+        story = p.locator('.pr-head [data-story]')
+        expect(story).to_be_in_viewport(ratio=0.999)
+        assert story.bounding_box()['height'] >= 44
+        chips = p.locator('.pr-head .chips')
+        thumb = p.locator('.chapter-track i')
+        expect(thumb).to_be_visible()
+        start = thumb.bounding_box()['x']
+        last = chips.locator('button').last
+        last.evaluate("e=>e.scrollIntoView({inline:'end',block:'nearest',behavior:'instant'})")
+        expect(last).to_be_in_viewport(ratio=0.99)
+        p.wait_for_function("x => document.querySelector('.chapter-track i').getBoundingClientRect().x > x", arg=start)
+        last.tap()
+        expect(chips.locator('button').last).to_have_class('on')
+        story.tap()
+        p.wait_for_selector('.say')
+        p.goto(root + '#/exam')
+        p.tap('[data-start=c_part1]')
+        submit = p.locator('[data-submit]')
+        expect(submit).to_be_in_viewport(ratio=0.999)
+        assert submit.bounding_box()['height'] >= 44
+    p.set_viewport_size(dict(width=375,height=812))
+
+
 def run(browser, root):
     p = browser.new_page(viewport={'width':375, 'height':812}, is_mobile=True, has_touch=True)
     p.set_default_timeout(6000)
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
+    check_touch_targets(p, root)
     p.goto(root + '#/hub')
     p.click('.h-top [data-save]')
     slot = p.locator('.slots [data-save="1"]')

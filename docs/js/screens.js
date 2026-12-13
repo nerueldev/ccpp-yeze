@@ -1,12 +1,12 @@
 // Study screens: practice (simulators + chapter quizzes), boss battle,
 // wrong-answer note and code codex. Same rules as the Godot build.
-import { mountPrediction } from './prediction.js?v=221c839adb';
-import { data, route, face, resolveExpr, BOSSES, loadBoss, loadCodex, quizzes, EXPRESSIONS } from './data.js?v=221c839adb';
-import { state, recordQuiz, recordBossScore, dropWrong, markExprSeen } from './state.js?v=221c839adb';
-import { fmt, strip, esc, personalize, codeBlock, codeLine, noteBody, choiceNote } from './text.js?v=221c839adb';
-import { play, setBgm } from './sound.js?v=221c839adb';
-import { burstHearts, vibrate } from './fx.js?v=221c839adb';
-import { buildSim } from './sims.js?v=221c839adb';
+import { mountPrediction } from './prediction.js?v=2dbd571c13';
+import { data, route, face, resolveExpr, BOSSES, loadBoss, loadCodex, quizzes, EXPRESSIONS } from './data.js?v=2dbd571c13';
+import { state, recordQuiz, recordBossScore, dropWrong, markExprSeen } from './state.js?v=2dbd571c13';
+import { fmt, strip, esc, personalize, codeBlock, codeLine, noteBody, choiceNote } from './text.js?v=2dbd571c13';
+import { play, setBgm } from './sound.js?v=2dbd571c13';
+import { burstHearts, vibrate } from './fx.js?v=2dbd571c13';
+import { buildSim } from './sims.js?v=2dbd571c13';
 
 const EXPR = new Set(EXPRESSIONS);
 const pickOf = (a) => a[Math.floor(Math.random() * a.length)];
@@ -104,7 +104,10 @@ export function openPractice(app, { routeId, chapterId, tab }, nav) {
   app.className = 'scr sub practice';
   app.innerHTML = `${header('실습 · 퀴즈', `${r.meta.code} · ${r.meta.title}`)}
     <div class="pr-head">
-      <div class="chips"></div>
+      <div class="chapter-rail">
+        <div class="chips" role="group" aria-label="단원 선택"></div>
+        <div class="chapter-track" aria-hidden="true" hidden><i></i></div>
+      </div>
       <div class="tabs">
         <button data-tab="sim">라이브 시뮬레이터</button>
         <button data-tab="quiz">단원 연습 퀴즈</button>
@@ -121,12 +124,26 @@ export function openPractice(app, { routeId, chapterId, tab }, nav) {
   const content = app.querySelector('.pr-content');
   const scroller = app.querySelector('.pr-scroll');
 
+  const track = app.querySelector('.chapter-track');
+  function syncChips() {
+    const {clientWidth, scrollWidth, scrollLeft} = chips;
+    track.hidden = scrollWidth <= clientWidth;
+    if (track.hidden) return;
+    const thumb = track.firstElementChild;
+    thumb.style.width = (100 * clientWidth / scrollWidth) + '%';
+    thumb.style.marginLeft = (100 * Math.max(0, Math.min(scrollLeft, scrollWidth - clientWidth)) / scrollWidth) + '%';
+  }
+  const railObserver = new ResizeObserver(syncChips);
+  railObserver.observe(chips);
+  chips.addEventListener('scroll', syncChips, {passive:true});
+
   function drawChips() {
     chips.innerHTML = chapters.map((c, i) => {
       const done = state.cleared_chapters.includes(c.id);
       return `<button data-ci="${i}" class="${i === ci ? 'on' : ''}">${done ? '<span class="ok">✓</span> ' : ''}${esc(c.short || c.id)}</button>`;
     }).join('');
     chips.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    syncChips();
   }
 
   function render() {
@@ -221,7 +238,7 @@ export function openPractice(app, { routeId, chapterId, tab }, nav) {
   drawChips();
   render();
   const offHeart = liveHeart(app, nav);
-  return () => { simCleanup?.(); say.dispose(); offHeart(); };
+  return () => { railObserver.disconnect(); simCleanup?.(); say.dispose(); offHeart(); };
 }
 
 // ── Boss battle ──────────────────────────────────────────────
