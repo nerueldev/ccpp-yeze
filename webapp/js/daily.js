@@ -65,7 +65,7 @@ const SCENES = [
         ],
       },
     ],
-    close: ['determined', '오답노트는 실수 목록이 아니라 시험 전에 미리 찾아 둔 함정 지도야. 천천히 하나씩 지워 가자, {name}.'],
+    close: ['determined', '여기 봐, {name}. 처음엔 물음표가 세 개였는데 이젠 네 글씨로 풀이가 꽉 찼네. 난 이 페이지가 제일 좋아.'],
   },
   {
     id: 'afternoon_slump',

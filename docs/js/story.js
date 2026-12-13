@@ -1,11 +1,11 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
-import { data, route, face, resolveExpr, asset } from './data.js?v=f64a2453fc';
-import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=f64a2453fc';
-import { fmt, strip, paginate, noteBody, codeBlock, esc, choiceNote } from './text.js?v=f64a2453fc';
-import { play, playBlip, setBgm } from './sound.js?v=f64a2453fc';
-import { burstHearts, vibrate } from './fx.js?v=f64a2453fc';
-import { epilogues } from './epilogues.js?v=f64a2453fc';
+import { data, route, face, resolveExpr, asset } from './data.js?v=221c839adb';
+import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=221c839adb';
+import { fmt, strip, paginate, noteBody, codeBlock, esc, choiceNote } from './text.js?v=221c839adb';
+import { play, playBlip, setBgm } from './sound.js?v=221c839adb';
+import { burstHearts, vibrate } from './fx.js?v=221c839adb';
+import { epilogues } from './epilogues.js?v=221c839adb';
 
 // Save slots store a scene and page number. Keep sentence boundaries stable
 // across rotation, reload and changing the player's displayed name.
@@ -132,7 +132,10 @@ export function openStory(root, opts, nav) {
   const logOpen = () => el.backlog.open;
 
   root.style.backgroundImage = `url("${asset(rdata?.meta?.bg || 'assets/bg/bg_studio_night.jpg')}")`;
-  el.routeLbl.textContent = `${rdata?.meta?.code || ''}  ·  ${rdata?.meta?.title || ''}`.toUpperCase();
+  const routeTitle = `${rdata?.meta?.code || ''}  ·  ${rdata?.meta?.title || ''}`.toUpperCase();
+
+  el.routeLbl.textContent = routeTitle;
+  el.routeLbl.setAttribute('role', 'status');
 
   // ── Flow ───────────────────────────────────────────────────
   const prefs = $('.reading');
@@ -167,7 +170,14 @@ export function openStory(root, opts, nav) {
     return out;
   }
 
+  let turnTimer;
+  function clearTurn() {
+    clearTimeout(turnTimer);
+    el.routeLbl.classList.remove('chapter-turn');
+    el.routeLbl.textContent = routeTitle;
+  }
   function loadChapter(i, withOpening, restoreIdx = false) {
+    clearTurn();
     ending = false;
     replay = false;
     reply = null;
@@ -207,6 +217,7 @@ export function openStory(root, opts, nav) {
   }
 
   function loadEnding(freshCg = false, pos = null) {
+    clearTurn();
     if (!canUnlockRoute(rid)) {
       nav.toast('앞 단원을 먼저 모두 완료하면 엔딩과 추억 CG가 열려요 ♡');
       const first = firstUnclearedChapter(rid);
@@ -431,8 +442,10 @@ export function openStory(root, opts, nav) {
     if (ch) markChapterCleared(ch.id, rid);
     if (chapterIdx < chapters.length - 1) {
       play('chapter');
-      nav.toast(`${ch.short} 클리어! 다음 단원으로 ♡`);
       loadChapter(chapterIdx + 1, false);
+      el.routeLbl.textContent = `✓ ${chapterIdx}단원 완료 · 다음 이야기`;
+      el.routeLbl.classList.add('chapter-turn');
+      turnTimer = setTimeout(clearTurn, 2800);
     } else {
       play(canUnlockRoute(rid) ? 'unlock' : 'good');
       loadEnding(!hadCg && state.unlocked_cgs.includes(rid));
@@ -780,6 +793,7 @@ export function openStory(root, opts, nav) {
   else loadChapter(chapterIdx, !!opts.opening, !opts.opening);
 
   return () => {
+    clearTimeout(turnTimer);
     noteResize.disconnect();
     clearTimeout(expressionTimer);
     cancelAnimationFrame(raf);

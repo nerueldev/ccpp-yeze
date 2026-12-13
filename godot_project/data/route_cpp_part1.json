@@ -203,7 +203,7 @@
     {
      "id": "cpm1_4",
      "type": "multiple_choice",
-     "question": "[color=#34d399]using namespace std;[/color]가 없을 때 올바른 문장은?",
+     "question": "[color=#34d399]using namespace std;[/color]도 using std::cout;도 없이 <iostream>만 포함했을 때 올바른 문장은?",
      "code": "",
      "choices": [
       "cout << \"Hi\";",
@@ -278,7 +278,7 @@
      "expr": "thinking",
      "expr_correct": "excited",
      "expr_wrong": "teary",
-     "prompt": "확인! [color=#34d399]using namespace std;[/color]가 없을 때 올바른 문장은?",
+     "prompt": "확인! [color=#34d399]using namespace std;[/color]도 using std::cout;도 없이 <iostream>만 포함했을 때 올바른 문장은?",
      "quiz_id": "cpm1_4",
      "code": "",
      "choices": [
@@ -1185,7 +1185,7 @@
      ],
      "answer_index": 1,
      "answer_text": "두 객체가 같은 메모리를 공유하다가 소멸 시 이중 delete가 일어난다",
-     "explanation": "디폴트 복사 생성자는 포인터 [b][color=#f8fafc]값(주소)[/color][/b] 만 복사하는 얕은 복사예요. 두 객체가 같은 메모리를 가리키다 각각 delete하면 오류!",
+     "explanation": "디폴트 복사 생성자는 포인터 [b][color=#f8fafc]값(주소)[/color][/b] 만 복사하는 얕은 복사예요. 두 객체가 같은 메모리를 가리키다 각각 delete하면 같은 메모리를 두 번 해제해서 정의되지 않은 동작이야!",
      "npc_correct": "주소만 복사해서 같은 곳을 가리켜.",
      "npc_wrong": "포인터 멤버가 복사될 때 뭐가 복사될까?",
      "choice_feedback": {
@@ -1504,7 +1504,7 @@
     {
      "id": "cpm5_4",
      "type": "multiple_choice",
-     "question": "디폴트 매개변수 선언으로 [b][color=#f8fafc]옳은[/color][/b] 것은?",
+     "question": "디폴트 매개변수 선언으로 [b][color=#f8fafc]옳은[/color][/b] 것은? (각 보기는 해당 함수의 최초 선언이라고 가정해.)",
      "code": "",
      "choices": [
       "void f(int a = 1, int b);",
@@ -1541,8 +1541,8 @@
      "npc_wrong": "static 함수는 특정 객체에 묶일까?",
      "choice_feedback": {
       "클래스 이름으로 호출할 수 있다": "static 멤버 함수는 클래스명::함수()로 호출할 수 있어.",
-      "static 멤버 변수에 접근할 수 있다": "static 함수는 객체 없이 호출돼서 가능한 설명이야.",
-      "객체 없이도 호출할 수 있다": "static 멤버 변수는 객체 없이도 접근할 수 있어."
+      "static 멤버 변수에 접근할 수 있다": "static 멤버 함수는 this 없이도 static 멤버 변수에 접근할 수 있어서 맞는 설명이야.",
+      "객체 없이도 호출할 수 있다": "static 멤버 함수는 객체 없이도 호출할 수 있어서 맞는 설명이야."
      }
     }
    ],
@@ -1746,7 +1746,7 @@
      "npc_correct": "맞았어! equals를 선언한 클래스를 찾아봐.",
      "npc_wrong": "equals를 선언한 클래스를 찾아봐.",
      "choice_feedback": {
-      "Rect": "Rect는 friend를 받는 쪽 클래스고, equals가 속한 클래스는 RectManager야.",
+      "Rect": "Rect는 friend 권한을 주는 클래스고, equals가 속한 클래스는 RectManager야.",
       "Power": "Power는 이 코드에 나오지 않는 클래스 이름이라 컴파일할 수 없어.",
       "friend": "friend는 이미 앞에 있는 키워드라 ::equals 앞에 클래스 이름이 와야 해."
      }
@@ -1769,14 +1769,14 @@
      "npc_wrong": "점 앞에 놓일 객체를 먼저 골라 봐.",
      "choice_feedback": {
       "b.operator+(a)": "b.operator+(a)는 오른쪽 객체가 호출 대상이라 순서가 반대야.",
-      "operator+(a, b)": "operator+(a, b)는 멤버가 아니라 전역 함수 방식이야.",
+      "operator+(a, b)": "operator+(a, b)는 멤버가 아니라 비멤버 함수 방식이야.",
       "a.operator+()": "인수가 없는 a.operator+()는 단항 연산자 형태야."
      }
     },
     {
      "id": "chap9_q3",
      "type": "fill_blank",
-     "question": "같은 a에 연속으로 더하려면 어떤 반환형을 넣어야 하나요?",
+     "question": "(a += b) += c처럼 같은 a에 연속으로 더하려면 어떤 반환형을 넣어야 하나요?",
      "code": "____ operator+=(const Power& rhs);",
      "choices": [
       "Power",
@@ -1831,7 +1831,7 @@
      "npc_wrong": "복사 시점에 a의 kick을 읽어 봐.",
      "choice_feedback": {
       "2": "a++는 증가 전 복사본을 반환하니 2가 될 수 없어.",
-      "4": "4는 a가 증가한 뒤의 값이라 b에 들어가는 값이 아니야.",
+      "4": "b는 증가 전 kick 값인 3을 받아. 증가 후의 값은 b에 들어가지 않아.",
       "5": "5는 a의 punch 값이라 kick과 헷갈린 거야."
      }
     },

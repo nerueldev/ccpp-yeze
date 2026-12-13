@@ -255,7 +255,7 @@
    "choice_feedback": {
     "3 3": "두 호출 모두 3이 나오려면 static이 매번 1로 재초기화돼야 하는데, 초기화는 최초 1회뿐이야.",
     "1 3": "c가 1로 시작해도 return c += 2는 증가된 값을 반환하니까 1 3이 아니라 3 5야.",
-    "2 4": "첫 호출이 3을 반환하는데 2가 되려면 c += 2가 아니라 c += 1이어야 해."
+    "2 4": "첫 호출에서 1에 2를 더하면 이미 3이야. 그다음 호출은 3에서 시작해."
    }
   },
   {
@@ -383,7 +383,7 @@
   {
    "id": "b08",
    "tag": "Ch.5 문자열",
-   "question": "char s[] = \"Man is immortal, because\"; 에 strtok(s, \" \")만 구분자로 썼을 때 3번째 토큰은?",
+   "question": "char s[] = \"Man is immortal, because\"; 에서 strtok(s, \" \")를 호출하고 이어서 strtok(NULL, \" \")를 두 번 호출했어. 마지막에 얻는 토큰은?",
    "code": "",
    "choices": [
     "\"immortal\"",
@@ -415,7 +415,7 @@
    ],
    "answer_index": 2,
    "answer_text": "char s[10]; s=\"Bye\";",
-   "explanation": "배열 이름 s에 문자열을 직접 대입(s = \"Bye\")하는 것은 컴파일 오류! strcpy를 써야 해요.",
+   "explanation": "배열 s에는 s = \"Bye\"처럼 대입할 수 없어요. 복사할 때는 끝의 널 문자까지 들어갈 공간을 확인하고 strcpy 같은 함수를 써요.",
    "npc_correct": "배열 이름이 대입 대상이 못 된다는 걸 알았구나.",
    "npc_wrong": "배열 이름에 직접 대입이 되는지 살펴봐.",
    "choice_feedback": {
@@ -483,7 +483,7 @@
   {
    "id": "b13",
    "tag": "Ch.9 동적할당",
-   "question": "int *p = calloc(3, sizeof(int)); 성공 직후 p[0]과 p[2]의 값은?",
+   "question": "C에서 int *p = calloc(3, sizeof(int)); 성공 직후 p[0]과 p[2]의 값은?",
    "code": "",
    "choices": [
     "쓰레기값, 쓰레기값",
@@ -493,7 +493,7 @@
    ],
    "answer_index": 1,
    "answer_text": "0, 0",
-   "explanation": "calloc은 할당한 모든 비트를 0으로 초기화해 주므로 p[0], p[2] 모두 0이에요! (malloc은 쓰레기값)",
+   "explanation": "calloc은 할당한 모든 비트를 0으로 초기화해 주므로 p[0], p[2] 모두 0이에요! (malloc은 할당한 공간을 초기화하지 않아요)",
    "npc_correct": "calloc은 할당한 영역의 모든 비트를 0으로 채워.",
    "npc_wrong": "malloc과 calloc의 초기화 차이를 떠올려 봐.",
    "choice_feedback": {
@@ -521,7 +521,7 @@
    "choice_feedback": {
     "free(head); head = head->link;": "free 뒤에 head->link를 읽으면 해제된 메모리 접근이야.",
     "head = head->link; free(head);": "head를 먼저 옮기면 방금 지나간 노드 대신 다음 노드를 해제해.",
-    "free(head->link);": "head->link만 해제하면 head 자신이 누수되고 순회도 안 돼."
+    "free(head->link);": "head가 전진하지 않아. 다음 노드가 있으면 해제한 포인터를 다시 쓰게 되고, 없으면 free(NULL)만 반복해."
    }
   },
   {
@@ -610,7 +610,7 @@
   {
    "id": "cppmid_04",
    "type": "multiple_choice",
-   "question": "다음 중 컴파일 오류가 나는 것은?",
+   "question": "함수 안에서 다음 중 컴파일 오류가 나는 문장은? (cout은 선언되어 있고 a.show() 앞에는 Point a(1, 2);가 있어.)",
    "code": "class Point {\n    int x, y;\npublic:\n    Point(int a, int b) { x = a; y = b; }\n    void show() { cout << x << y; }\n};",
    "choices": [
     "Point a(1, 2);",
@@ -627,7 +627,7 @@
    "choice_feedback": {
     "Point a(1, 2);": "인자 두 개 생성자가 있어서 이 선언은 문제없이 컴파일돼.",
     "a.show();": "정상 생성된 a의 show() 호출이라 오류가 아니야.",
-    "Point c = Point(3, 4);": "C++17에서는 Point(3, 4)로 c를 직접 초기화할 수 있어."
+    "Point c = Point(3, 4);": "Point(3, 4)로 만든 객체로 c를 초기화하는 정상적인 문장이야."
    }
   },
   {
@@ -733,7 +733,7 @@
   {
    "id": "cppmid_10",
    "type": "multiple_choice",
-   "question": "복사 생성자가 호출되지 [b][color=#f8fafc]않는[/color][/b] 경우는?",
+   "question": "T는 클래스이고 a는 T형 객체야. 일반적인 복사 생성자 T(const T&)가 있을 때, 복사가 [b][color=#f8fafc]일어나지 않는[/color][/b] 경우는?",
    "code": "",
    "choices": [
     "T b(a);",
@@ -809,7 +809,7 @@
    "choice_feedback": {
     "operator+(a, b)": "operator+(a, b)는 멤버가 아니라 전역 함수로 중복했을 때의 호출 모양이야.",
     "b.operator+(a)": "멤버 함수는 왼쪽 피연산자 a의 멤버로 호출되니까 b.operator+(a)는 순서가 거꾸로야.",
-    "+(a, b)": "+(a, b)는 C++에 없는 문법이고 연산자 함수 이름은 operator+야."
+    "+(a, b)": "+(a, b)는 쉼표 연산자 뒤에 단항 +를 적용하는 식이지 이항 덧셈 호출이 아니야. 연산자 함수 이름은 operator+야."
    }
   }
  ],
@@ -831,7 +831,7 @@
    "npc_correct": "friend 덕분에 멤버가 아닌 함수도 안을 볼 수 있어.",
    "npc_wrong": "이 함수가 Box의 멤버인지 먼저 따져 봐.",
    "choice_feedback": {
-    "static": "static은 멤버를 클래스 소속으로 만들 뿐 private 접근을 못 줘.",
+    "static": "static을 쓰면 Box::read를 선언하는 거라서, 아래에 정의한 별개의 비멤버 read에는 private 접근 권한이 생기지 않아.",
     "virtual": "virtual은 다형성용이고 외부 함수의 접근권한과 무관해.",
     "explicit": "explicit은 생성자의 암시적 변환을 막는 키워드야."
    }
@@ -878,7 +878,7 @@
   {
    "id": "cpp_boss_2_1",
    "tag": "10주차 CHAP10",
-   "question": "main에서 컴파일 오류를 일으키는 한 줄은?",
+   "question": "using namespace std;가 있다고 가정할 때, main에서 컴파일 오류를 일으키는 한 줄은?",
    "code": "struct A { int x = 1; };\nstruct B : private A {\n    int get() { return x; }\n};\nint main() {\n    B b;              // ①\n    int n = b.get();  // ②\n    cout << n;        // ③\n    cout << b.x;      // ④\n}",
    "choices": [
     "①",
@@ -949,7 +949,7 @@
    "npc_wrong": "부모의 선언과 한 글자씩 비교해 봐.",
    "choice_feedback": {
     "int size() override": "반환형은 맞지만 const가 없어서 순수 가상 함수를 구현 못 해.",
-    "void size() const override": "반환형이 void라서 int size() const와 시그니처가 달라.",
+    "void size() const override": "이름·매개변수·const는 같지만 반환형 void가 기본 함수의 int와 호환되지 않아서 컴파일 오류야.",
     "int size(int n) const override": "매개변수 int n이 있어서 다른 함수고 override도 오류야."
    }
   },
@@ -973,7 +973,7 @@
   {
    "id": "cpp_boss_4_1",
    "tag": "12주차 CHAP12",
-   "question": "아래 호출이 컴파일되지 않는 이유는?",
+   "question": "first(2, 3.5)에서 템플릿 인수 추론이 실패하는 이유는?",
    "code": "template<class T>\nT first(T a, T b) { return a; }\nint main() { cout << first(2, 3.5); }",
    "choices": [
     "반환형이 T라서",
@@ -1043,7 +1043,7 @@
    "npc_correct": "스트림을 그대로 돌려줘야 체인이 이어진다는 걸 알았네.",
    "npc_wrong": "연속 출력이 어떻게 이어지는지 생각해 봐.",
    "choice_feedback": {
-    "cout": "cout을 반환하면 파일 스트림 출력도 화면으로 가버려.",
+    "cout": "cout을 반환하면 file << p << '!'에서 마지막 문자가 file 대신 cout으로 가 버려.",
     "p": "Point를 ostream&로 반환하면 타입이 맞지 않아 오류야.",
     "&os": "&os는 포인터라서 ostream& 반환 타입과 맞지 않아."
    }

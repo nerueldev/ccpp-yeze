@@ -713,7 +713,7 @@ kick=3,punch=5</pre>
 <div class="ans"><span class="a">정답: <code>a.operator+(b)</code></span><br>해설: 멤버 방식에서는 왼쪽 객체가 호출 대상이 되고 오른쪽 객체가 인수로 들어가요.</div>
 </div>
 <div class="quiz" id="q-chap9-3">
-<div class="qh"><span class="qt">빈칸</span>Q1-3. 같은 a에 연속으로 더하려면 어떤 반환형을 넣어야 하나요?</div>
+<div class="qh"><span class="qt">빈칸</span>Q1-3. (a += b) += c처럼 같은 a에 연속으로 더하려면 어떤 반환형을 넣어야 하나요?</div>
 <pre class="code" data-nl="0"><code><span class="l">____ <span class="k">operator</span>+=(<span class="k">const</span> Power&amp; rhs);</span></code></pre>
 <ul class="choices"><li>① <span class="mono">Power</span></li><li>② <span class="mono">int</span></li><li>③ <span class="mono">Power&amp;</span></li><li>④ <span class="mono">void</span></li></ul>
 <div class="ans"><span class="a">정답: <code>Power&amp;</code></span><br>해설: 변경한 객체를 계속 가리키도록 참조를 반환해요.</div>
@@ -1166,7 +1166,7 @@ Derived::g() called</pre>
 <div class="qh"><span class="qt">단답형</span>Q3-1. Derived가 두 함수를 모두 다시 정의했어. 아래 두 호출은 차례로 어느 클래스의 함수를 쓸까?</div>
 <pre class="code" data-nl="0"><code><span class="l">Derived d;</span><span class="l">Base* base = &amp;d;</span><span class="l">base-&gt;f(); <span class="c">// Base::f는 비가상</span></span><span class="l">base-&gt;g(); <span class="c">// Base::g는 가상</span></span></code></pre>
 <ul class="choices"><li>① <span class="mono">Base::f, Derived::g</span></li><li>② <span class="mono">Derived::f, Base::g</span></li><li>③ <span class="mono">Base::f, Base::g</span></li><li>④ <span class="mono">Derived::f, Derived::g</span></li></ul>
-<div class="ans"><span class="a">정답: <code>Base::f, Derived::g</code></span><br>해설: 비가상 f는 포인터의 선언 타입 Base를 따릅니다. 가상 g는 실제 객체 Derived의 구현을 실행합니다.</div>
+<div class="ans"><span class="a">정답: <code>Base::f, Derived::g</code></span><br>해설: 비가상 f는 식 *base의 정적 타입인 Base를 따릅니다. 가상 g는 실제 객체 Derived의 구현을 실행합니다.</div>
 </div>
 <div class="quiz" id="q-chap11-2">
 <div class="qh"><span class="qt">빈칸</span>Q3-2. Converter의 convert를 순수 가상 함수로 선언하려면 빈칸에 무엇을 넣습니까?</div>
@@ -1175,13 +1175,13 @@ Derived::g() called</pre>
 <div class="ans"><span class="a">정답: <code>= 0</code></span><br>해설: 가상 함수 선언 끝에 `= 0`을 붙이면 순수 가상 함수가 됩니다.</div>
 </div>
 <div class="quiz" id="q-chap11-3">
-<div class="qh"><span class="qt">OX</span>Q3-3. 추상 클래스 Calculator 타입의 포인터로 GoodCalc 객체를 가리킬 수 있습니다.</div>
+<div class="qh"><span class="qt">OX</span>Q3-3. GoodCalc가 Calculator를 public 상속한 구체 클래스일 때, 추상 클래스 Calculator 타입의 포인터로 GoodCalc 객체를 가리킬 수 있습니다.</div>
 <pre class="code" data-nl="0"><code><span class="l">Calculator* p = <span class="k">new</span> GoodCalc();</span></code></pre>
 <ul class="choices"><li>① <span class="mono">O</span></li><li>② <span class="mono">X</span></li></ul>
 <div class="ans"><span class="a">정답: <code>O</code></span><br>해설: 추상 클래스의 객체는 직접 생성할 수 없지만 해당 타입의 포인터로 파생 객체를 가리킬 수 있습니다.</div>
 </div>
 <div class="quiz" id="q-chap11-4">
-<div class="qh"><span class="qt">단답형</span>Q3-4. 원화 금액을 환율로 나누는 run()에 20000을 입력했어. 환산 결과는?</div>
+<div class="qh"><span class="qt">단답형</span>Q3-4. 원화 금액을 환율로 나누는 run()에 실수 연산을 사용해. 여기에 20000을 입력했어. 환산 결과는?</div>
 <pre class="code" data-nl="0"><code><span class="l">WonToDollar w2d(<span class="s">&quot;원&quot;</span>, <span class="s">&quot;달러&quot;</span>, <span class="n">1400</span>);</span><span class="l">w2d.run();  // 입력: 20000</span></code></pre>
 <ul class="choices"><li>① <span class="mono">약 14.2857달러</span></li><li>② <span class="mono">28,000,000달러</span></li><li>③ <span class="mono">1,400달러</span></li><li>④ <span class="mono">약 0.07달러</span></li></ul>
 <div class="ans"><span class="a">정답: <code>약 14.2857달러</code></span><br>해설: 원화 금액 20000을 달러당 원화 금액 1400으로 나누면 약 14.2857달러입니다.</div>
@@ -1496,7 +1496,7 @@ Vector after sorting in descending order
 <div class="ans"><span class="a">정답: <code>일반 print(char[], int)</code></span><br>해설: 두 후보의 인자 변환 순위가 같으므로 일반 함수를 선택합니다.</div>
 </div>
 <div class="quiz" id="q-chap12-3">
-<div class="qh"><span class="qt">빈칸</span>Q4-3. MyStack에서 tos를 최상단 인덱스로 쓰면 비어 있는 초기값은 얼마입니까?</div>
+<div class="qh"><span class="qt">빈칸</span>Q4-3. MyStack에서 tos를 최상단 원소의 인덱스로 쓰고 push가 data[++tos]에 저장한다면 비어 있는 초기값은 얼마입니까?</div>
 <pre class="code" data-nl="0"><code><span class="l">MyStack&lt;T&gt;::MyStack() : tos(____) {}</span></code></pre>
 <ul class="choices"><li>① <span class="mono">-1</span></li><li>② <span class="mono">0</span></li><li>③ <span class="mono">1</span></li><li>④ <span class="mono">99</span></li></ul>
 <div class="ans"><span class="a">정답: <code>-1</code></span><br>해설: 빈 상태의 tos를 -1로 두면 push가 첫 원소를 tos + 1인 인덱스 0에 넣습니다.</div>
@@ -1508,7 +1508,7 @@ Vector after sorting in descending order
 <div class="ans"><span class="a">정답: <code>X</code></span><br>해설: 유효한 인덱스는 0, 1, 2입니다. `v.at(3)`은 out_of_range 예외를 던집니다.</div>
 </div>
 <div class="quiz" id="q-chap12-5">
-<div class="qh"><span class="qt">OX</span>Q4-5. 다음 호출은 배열의 앞 세 문자만 비교하므로 true를 반환합니다.</div>
+<div class="qh"><span class="qt">OX</span>Q4-5. equals(a, b, n)이 두 배열의 앞 n개 원소를 비교한다면 다음 호출의 결과는 true입니다.</div>
 <pre class="code" data-nl="0"><code><span class="l"><span class="t">char</span> c[] = {<span class="s">&#x27;j&#x27;</span>, <span class="s">&#x27;a&#x27;</span>, <span class="s">&#x27;v&#x27;</span>, <span class="s">&#x27;a&#x27;</span>};</span><span class="l"><span class="t">char</span> d[] = {<span class="s">&#x27;j&#x27;</span>, <span class="s">&#x27;a&#x27;</span>, <span class="s">&#x27;v&#x27;</span>, <span class="s">&#x27;A&#x27;</span>};</span><span class="l">equals(c, d, <span class="n">3</span>);</span></code></pre>
 <ul class="choices"><li>① <span class="mono">O</span></li><li>② <span class="mono">X</span></li></ul>
 <div class="ans"><span class="a">정답: <code>O</code></span><br>해설: n이 3이므로 인덱스 0, 1, 2만 비교합니다. 세 위치 모두 값이 같습니다.</div>
@@ -1831,12 +1831,12 @@ Hello C++</pre>
 <div class="qh"><span class="qt">빈칸</span>Q5-4. get()으로 파일 끝까지 한 글자씩 읽는 코드의 빈칸은?</div>
 <pre class="code" data-nl="0"><code><span class="l"><span class="t">int</span> c;</span><span class="l"><span class="k">while</span> ((c = fin.get()) != ______) {</span><span class="l">    <span class="d">cout</span> &lt;&lt; (<span class="t">char</span>)c;</span><span class="l">}</span></code></pre>
 <ul class="choices"><li>① <span class="mono">EOF</span></li><li>② <span class="mono">NULL</span></li><li>③ <span class="mono">&#x27;\0&#x27;</span></li><li>④ <span class="mono">-0</span></li></ul>
-<div class="ans"><span class="a">정답: <code>EOF</code></span><br>해설: 파일 끝에서 get()은 EOF(음수 매크로 상수, 보통 -1)를 리턴한다. char로 받으면 0xFF와 구분이 안 되므로 int로 선언한다.</div>
+<div class="ans"><span class="a">정답: <code>EOF</code></span><br>해설: 파일 끝에서 get()은 EOF(음수 매크로 상수, 보통 -1)를 리턴한다. char에 저장하면 EOF 정보가 손실될 수 있어서 int로 선언해야 해.</div>
 </div>
 <div class="quiz" id="q-chap13-5">
 <div class="qh"><span class="qt">단답형</span>Q5-5. 텍스트 파일을 한 라인씩 읽어 string 변수 line에 저장하는 올바른 코드는? (ifstream fin)</div>
 <ul class="choices"><li>① <span class="mono">getline(fin, line)</span></li><li>② <span class="mono">fin.getline(line)</span></li><li>③ <span class="mono">fin &gt;&gt; line</span></li><li>④ <span class="mono">fin.get(line)</span></li></ul>
-<div class="ans"><span class="a">정답: <code>getline(fin, line)</code></span><br>해설: string에 라인 단위로 읽을 때는 전역 함수 getline(istream&amp;, string&amp;)를 쓴다(cin과 ifstream 모두 가능). fin &gt;&gt; line은 공백 단위로 끊긴다.</div>
+<div class="ans"><span class="a">정답: <code>getline(fin, line)</code></span><br>해설: string에 라인 단위로 읽을 때는 std::getline(istream&amp;, string&amp;) 비멤버 함수를 쓴다(cin과 ifstream 모두 가능). fin &gt;&gt; line은 공백 단위로 끊긴다.</div>
 </div>
 <div class="quiz" id="q-chap13-6">
 <div class="qh"><span class="qt">OX</span>Q5-6. 파일을 열 때 ios::binary를 지정하지 않으면 디폴트로 텍스트 I/O 모드로 동작한다.</div>
@@ -2168,10 +2168,10 @@ E
 <div class="qh"><span class="qt">단답형</span>Q6-6. C 컴파일러로 컴파일된 함수 f를 C++ 코드에서 링크 오류 없이 호출하려면 함수 선언 앞에 무엇을 붙이는가?</div>
 <pre class="code" data-nl="0"><code><span class="l">______ <span class="t">int</span> f(<span class="t">int</span> x, <span class="t">int</span> y);</span></code></pre>
 <ul class="choices"><li>① <span class="mono">extern &quot;C&quot;</span></li><li>② <span class="mono">static</span></li><li>③ <span class="mono">friend</span></li><li>④ <span class="mono">inline</span></li></ul>
-<div class="ans"><span class="a">정답: <code>extern &quot;C&quot;</code></span><br>해설: C++은 이름 규칙(name mangling)으로 매개변수 타입 정보까지 이름에 붙이고, C는 플랫폼/ABI 규칙(예: MSVC x86의 _f 등)에 따라 단순한 심볼 이름을 만든다. extern &quot;C&quot;는 C 링크 규칙을 적용해 링크가 성공하게 한다.</div>
+<div class="ans"><span class="a">정답: <code>extern &quot;C&quot;</code></span><br>해설: C++은 이름 규칙(name mangling)으로 매개변수 타입 정보까지 이름에 붙이고, C는 플랫폼/ABI 규칙(예: MSVC x86의 _f 등)에 따라 단순한 심볼 이름을 만든다. extern &quot;C&quot;는 C 언어 연결을 지정해요. 호환되는 방식으로 컴파일한 C 함수의 정의도 함께 링크해야 해요.</div>
 </div>
 <div class="quiz" id="q-chap14-7">
-<div class="qh"><span class="qt">OX</span>Q6-7. thread 객체의 join()은 해당 스레드의 작업이 끝날 때까지 호출한 쪽(main)을 기다리게 한다.</div>
+<div class="qh"><span class="qt">OX</span>Q6-7. thread 객체의 join()은 해당 스레드의 작업이 끝날 때까지 호출한 스레드를 기다리게 한다.</div>
 <ul class="choices"><li>① <span class="mono">O</span></li><li>② <span class="mono">X</span></li></ul>
 <div class="ans"><span class="a">정답: <code>O</code></span><br>해설: join()은 스레드 종료를 기다린다. join()이나 detach() 없이 joinable 상태의 thread 객체가 소멸되면 std::terminate()로 프로그램이 비정상 종료된다.</div>
 </div>

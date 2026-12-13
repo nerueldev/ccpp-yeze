@@ -1,18 +1,18 @@
-import { epilogues } from './epilogues.js?v=f64a2453fc';
-import { activityStats } from './activity.js?v=f64a2453fc';
+import { epilogues } from './epilogues.js?v=221c839adb';
+import { activityStats } from './activity.js?v=221c839adb';
 // App shell: screens (title, hub, story, album), modals, toasts, routing.
-import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=f64a2453fc';
-import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=f64a2453fc';
-import { esc, strip, personalize } from './text.js?v=f64a2453fc';
-import { setBgm, play, playBlip } from './sound.js?v=f64a2453fc';
-import { burstHearts, vibrate, screenFlash } from './fx.js?v=f64a2453fc';
-import { openStory } from './story.js?v=f64a2453fc';
-import { openExam } from './exam.js?v=f64a2453fc';
-import { openDaily, dailyTitle } from './daily.js?v=f64a2453fc';
-import { mountBackup } from './backup.js?v=f64a2453fc';
-import { openReport, openReview, pendingCount } from './progress.js?v=f64a2453fc';
-import { openBond, unlocked, unread, rememberedLines } from './bond.js?v=f64a2453fc';
-import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=f64a2453fc';
+import { data, BOSSES, loadData, route, chapter, face, asset, preloadFaces, resolveExpr, EXPRESSIONS } from './data.js?v=221c839adb';
+import { state, onChange, loadAuto, importGodotSave, setName, saveSlot, loadSlot, slotSummary, routeProgress, rankTitle, setAudioPref } from './state.js?v=221c839adb';
+import { esc, strip, personalize } from './text.js?v=221c839adb';
+import { setBgm, play, playBlip } from './sound.js?v=221c839adb';
+import { burstHearts, vibrate, screenFlash } from './fx.js?v=221c839adb';
+import { openStory } from './story.js?v=221c839adb';
+import { openExam } from './exam.js?v=221c839adb';
+import { openDaily, dailyTitle } from './daily.js?v=221c839adb';
+import { mountBackup } from './backup.js?v=221c839adb';
+import { openReport, openReview, pendingCount } from './progress.js?v=221c839adb';
+import { openBond, unlocked, unread, rememberedLines } from './bond.js?v=221c839adb';
+import { openPractice, openBoss, openWrong, openCodex } from './screens.js?v=221c839adb';
 
 let app = document.getElementById('app');
 const BASE = ''; // site root (openbook/, legacy/)
@@ -24,6 +24,7 @@ let inAppNavs = 0;     // hash navigations since load (an in-app history entry e
 // ── Toasts ───────────────────────────────────────────────────
 const toastBox = document.createElement('div');
 toastBox.className = 'toasts';
+toastBox.setAttribute('aria-live', 'polite');
 document.body.appendChild(toastBox);
 export function toast(msg, cls = '') {
   if (cls === 'rank' || cls === 'warn') toastBox.querySelector('.' + cls)?.remove();
@@ -117,30 +118,73 @@ function saveModal() {
   const render = () => [1, 2, 3].map((n) => {
     const s = slotSummary(n);
     const location = s && [route(s.routeId)?.meta.code, s.ending ? '엔딩' : chapter(s.routeId, s.chapterId)?.short].filter(Boolean).join(' · ');
-    return `<div class="slot">
+    return `<div class="slot${s ? '' : ' empty'}">
       <div class="slot-t"><b>슬롯 ${n}${s ? ' · ' + esc(s.name || '코더') : ''}</b>
       ${location ? `<span>${esc(location)}</span>` : ''}
       <small>${s ? `${esc(s.saved_at)}<br>♡ ${s.affection}  ·  단원 ${s.cleared}` : '비어 있음'}</small></div>
-      <button class="btn small" data-save="${n}">저장</button>
-      <button class="btn small ghost" data-load="${n}" ${s ? '' : 'disabled'}>불러오기</button></div>`;
+      <button class="btn small" data-save="${n}" aria-label="슬롯 ${n}에 저장">저장</button>
+      <button class="btn small ghost" aria-label="슬롯 ${n} 불러오기" data-load="${n}" ${s ? '' : 'disabled'}>불러오기</button></div>`;
   }).join('');
   modal(`<div class="caps">SAVE · LOAD</div><h2>세이브 슬롯</h2>
     <p class="muted small">진행은 자동 저장돼요. 슬롯은 따로 보관하고 싶을 때만 쓰면 돼요.</p>
     <div class="slots">${render()}</div><div class="backup"></div><div class="mrow"><button class="btn primary" data-close>닫기</button></div>`, (m, close) => {
-    mountBackup(m, () => { selected = null; close(); route_(); play('good'); toast('백업 기록을 복원했어요.'); });
-    m.addEventListener('click', (e) => {
-      const s = e.target.closest('[data-save]');
-      const l = e.target.closest('[data-load]');
-      if (s) {
-        if (slotSummary(+s.dataset.save) && !confirm(`슬롯 ${s.dataset.save}의 기존 기록을 지금 진행 상황으로 덮어쓸까요?`)) return;
-        if (saveSlot(+s.dataset.save)) { play('good'); toast(`슬롯 ${s.dataset.save}에 저장했어`); m.querySelector('.slots').innerHTML = render(); }
-        else { play('bad'); toast('저장에 실패했어요 (브라우저 저장소 확인)', 'warn'); }
-      }
-      if (l) {
-        if (!confirm('불러온 기록으로 자동 저장도 바뀌어요. 계속할까요?')) return;
-        if (loadSlot(+l.dataset.load)) { selected = null; play('good'); toast(`슬롯 ${l.dataset.load}을 불러왔어`); close(); route_(); }
+    function restored(message) {
+      selected = null;
+      close();
+      route_();
+      app.querySelector('.study-next button')?.focus({ preventScroll:true });
+      play('good');
+      toast(message);
+    }
+    mountBackup(m, () => restored('백업 기록을 복원했어요.'));
+
+    function apply(n, loading) {
+      if (loading) {
+        if (loadSlot(n)) restored(`슬롯 ${n}을 불러왔어요.`);
         else toast('슬롯을 읽을 수 없어요. 현재 진행은 유지했어요.', 'warn');
+        return;
       }
+      if (!saveSlot(n)) {
+        play('bad');
+        toast('저장하지 못했어요. 브라우저의 저장 공간과 개인정보 보호 설정을 확인해 주세요.', 'warn');
+        return;
+      }
+      play('good');
+      const slots = m.querySelector('.slots');
+      slots.innerHTML = render();
+      const button = slots.querySelector(`[data-save="${n}"]`);
+      button.closest('.slot').classList.add('saved');
+      button.focus({preventScroll:true});
+      toast(`슬롯 ${n}에 저장했어요.`);
+    }
+
+    m.querySelector('.slots').addEventListener('click', e => {
+      const button = e.target.closest('[data-save], [data-load]');
+      if (!button) return;
+      const loading = button.hasAttribute('data-load');
+      const n = Number(button.dataset.load || button.dataset.save);
+      const record = slotSummary(n);
+      if (!record) { apply(n, loading); return; }
+      const check = document.createElement('dialog');
+      check.className = 'slot-confirm';
+      check.setAttribute('aria-labelledby', 'slot-action');
+      check.setAttribute('aria-describedby', 'slot-detail slot-warning');
+      check.innerHTML = `<div class="caps">SLOT 0${n}</div>
+        <h3 id="slot-action">${loading ? '이 기록부터 이어갈까요?' : '이 기록을 덮어쓸까요?'}</h3>
+        <div id="slot-detail">${esc(record.name || '코더')} · 단원 ${record.cleared}개 완료<br>${esc(record.saved_at)}</div>
+        <p id="slot-warning">${loading ? '현재 자동 저장이 이 기록으로 바뀌어요. 지금 진행을 남기려면 먼저 다른 슬롯에 저장하세요.' : '이 슬롯에 있던 기록은 사라지고 지금 진행 상황이 저장돼요.'}</p>
+        <div class="mrow"><button class="btn ghost" autofocus data-cancel>취소</button>
+        <button class="btn primary" data-apply>${loading ? '불러오기' : '덮어쓰기'}</button></div>`;
+      m.appendChild(check);
+      check.onclose = () => {
+        check.remove();
+        if (!m.isConnected) return;
+        button.focus({preventScroll:true});
+        if (check.returnValue === 'apply') apply(n, loading);
+      };
+      check.querySelector('[data-cancel]').onclick = () => check.close();
+      check.querySelector('[data-apply]').onclick = () => check.close('apply');
+      check.showModal();
     });
   });
 }
@@ -148,9 +192,9 @@ function saveModal() {
 function audioModal() {
   const pct = (v) => Math.round((v ?? 0) * 100);
   const row = (key, label, hint, volKey) => `<div class="vol-row">
-      <label class="vol-toggle"><input type="checkbox" data-pref="${key}" ${state[key] ? 'checked' : ''}><span class="vt-sw" aria-hidden="true"></span>
+      <label class="vol-toggle"><input type="checkbox" role="switch" data-pref="${key}" ${state[key] ? 'checked' : ''}><span class="vt-sw" aria-hidden="true"></span>
         <span class="vt-t"><b>${label}</b><small>${hint}</small></span></label>
-      ${volKey ? `<input class="vol-range" type="range" min="0" max="100" step="5" value="${pct(state[volKey])}" data-vol="${volKey}" aria-label="${label} 볼륨" ${state[key] ? '' : 'disabled'}>
+      ${volKey ? `<input class="vol-range" type="range" min="0" max="100" step="5" value="${pct(state[volKey])}" data-vol="${volKey}" aria-label="${label} 볼륨" aria-valuetext="${pct(state[volKey])}%" ${state[key] ? '' : 'disabled'}>
       <output class="vol-val">${pct(state[volKey])}%</output>` : ''}
     </div>`;
   modal(`<div class="caps">SOUND</div><h2>사운드 설정</h2>
@@ -173,6 +217,7 @@ function audioModal() {
     m.addEventListener('input', (e) => {
       const t = e.target;
       if (!t.dataset.vol) return;
+      t.setAttribute('aria-valuetext', t.value + '%');
       t.closest('.vol-row').querySelector('.vol-val').textContent = `${t.value}%`;
       setAudioPref({ [t.dataset.vol]: +t.value / 100 });
     });
@@ -182,8 +227,9 @@ function audioModal() {
     m.addEventListener('close', silence);
     m.addEventListener('change', e => {
       if (e.target.dataset.vol === 'blip_volume') playBlip('soft_smile');
+      if (e.target.dataset.vol === 'sfx_volume') play('click');
     });
-    m.addEventListener('change', (e) => { if (e.target.dataset.vol === 'sfx_volume') play('click'); });
+
     m.querySelector('[data-preview]').addEventListener('click', () => {
       play('good');
       silence();
@@ -374,7 +420,7 @@ function hubScreen() {
           <button class="tool" data-album><b>추억 앨범</b><small>CG ${state.unlocked_cgs.length} / 4</small></button>
           ${books.map((b) => `<a class="tool" href="${BASE}${esc(b.url)}" target="_blank" rel="noopener"><b>오픈북</b><small>${esc(b.title)}</small></a>`).join('')}
         </div>
-        <p class="foot muted small">Yeze v${esc(document.querySelector('meta[name="yeze-version"]').content)} · 빌드 f64a2453fc<br><a href="${BASE}legacy/">이전(Godot) 버전 열기</a></p>
+        <p class="foot muted small">Yeze v${esc(document.querySelector('meta[name="yeze-version"]').content)} · 빌드 221c839adb<br><a href="${BASE}legacy/">이전(Godot) 버전 열기</a></p>
       </section>
     </div>`;
 
@@ -698,10 +744,24 @@ function route_() {
 // Screens that fetch data first; drop the result if the user already left.
 function asyncScreen(open, opts) {
   const host = app;
+  host.className = 'scr waiting';
+  host.innerHTML = '<div role="status">학습 자료를 불러오고 있어요…</div>';
   open(host, opts, nav).then((fn) => {
     if (app === host) cleanup = fn || null;
     else fn?.();
-  }).catch((e) => { console.error(e); toast('앗, 불러오지 못했어. 다시 시도해 줘'); });
+  }).catch((e) => {
+    if (app !== host) return;
+    console.error(e);
+    host.className = 'scr waiting';
+    host.innerHTML = `<section><div class="caps">STUDY ROOM</div>
+      <h2 role="alert">학습 자료를 열지 못했어요</h2>
+      <p>연결 상태를 확인한 뒤 다시 시도해 주세요.</p>
+      <div class="mrow"><button class="btn" data-home>허브로</button><button class="btn primary" data-retry>다시 시도</button></div></section>`;
+    host.querySelector('[data-home]').onclick = nav.hub;
+    const retry = host.querySelector('[data-retry]');
+    retry.onclick = route_;
+    retry.focus();
+  });
 }
 
 async function boot() {
@@ -719,6 +779,13 @@ async function boot() {
     await document.fonts?.ready;
   } catch (e) {
     boot.querySelector('.boot-line').textContent = '앗, 데이터를 불러오지 못했어. 새로고침해 볼래?';
+    boot.querySelector('.boot-bar').hidden = true;
+    const retry = document.createElement('button');
+    retry.className = 'btn primary';
+    retry.textContent = '새로고침';
+    retry.onclick = () => location.reload();
+    boot.appendChild(retry);
+    retry.focus();
     console.error(e);
     return;
   }

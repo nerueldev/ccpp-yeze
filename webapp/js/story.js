@@ -132,7 +132,10 @@ export function openStory(root, opts, nav) {
   const logOpen = () => el.backlog.open;
 
   root.style.backgroundImage = `url("${asset(rdata?.meta?.bg || 'assets/bg/bg_studio_night.jpg')}")`;
-  el.routeLbl.textContent = `${rdata?.meta?.code || ''}  ·  ${rdata?.meta?.title || ''}`.toUpperCase();
+  const routeTitle = `${rdata?.meta?.code || ''}  ·  ${rdata?.meta?.title || ''}`.toUpperCase();
+
+  el.routeLbl.textContent = routeTitle;
+  el.routeLbl.setAttribute('role', 'status');
 
   // ── Flow ───────────────────────────────────────────────────
   const prefs = $('.reading');
@@ -167,7 +170,14 @@ export function openStory(root, opts, nav) {
     return out;
   }
 
+  let turnTimer;
+  function clearTurn() {
+    clearTimeout(turnTimer);
+    el.routeLbl.classList.remove('chapter-turn');
+    el.routeLbl.textContent = routeTitle;
+  }
   function loadChapter(i, withOpening, restoreIdx = false) {
+    clearTurn();
     ending = false;
     replay = false;
     reply = null;
@@ -207,6 +217,7 @@ export function openStory(root, opts, nav) {
   }
 
   function loadEnding(freshCg = false, pos = null) {
+    clearTurn();
     if (!canUnlockRoute(rid)) {
       nav.toast('앞 단원을 먼저 모두 완료하면 엔딩과 추억 CG가 열려요 ♡');
       const first = firstUnclearedChapter(rid);
@@ -431,8 +442,10 @@ export function openStory(root, opts, nav) {
     if (ch) markChapterCleared(ch.id, rid);
     if (chapterIdx < chapters.length - 1) {
       play('chapter');
-      nav.toast(`${ch.short} 클리어! 다음 단원으로 ♡`);
       loadChapter(chapterIdx + 1, false);
+      el.routeLbl.textContent = `✓ ${chapterIdx}단원 완료 · 다음 이야기`;
+      el.routeLbl.classList.add('chapter-turn');
+      turnTimer = setTimeout(clearTurn, 2800);
     } else {
       play(canUnlockRoute(rid) ? 'unlock' : 'good');
       loadEnding(!hadCg && state.unlocked_cgs.includes(rid));
@@ -780,6 +793,7 @@ export function openStory(root, opts, nav) {
   else loadChapter(chapterIdx, !!opts.opening, !opts.opening);
 
   return () => {
+    clearTimeout(turnTimer);
     noteResize.disconnect();
     clearTimeout(expressionTimer);
     cancelAnimationFrame(raf);

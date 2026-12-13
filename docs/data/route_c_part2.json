@@ -142,7 +142,7 @@
     {
      "id": "q2_3",
      "type": "multiple_choice",
-     "question": "선택정렬로 {3, 2, 9, 7, 1}을 오름차순 정렬할 때, 1회전(i=0) 완료 후 배열 상태는?",
+     "question": "매번 최솟값을 미정렬 구간 맨 앞과 바꾸는 선택정렬로 {3, 2, 9, 7, 1}을 오름차순 정렬할 때, 1회전(i=0) 완료 후 배열 상태는?",
      "code": "",
      "choices": [
       "{1, 2, 9, 7, 3}",
@@ -522,7 +522,7 @@
      "npc_wrong": "함수 안의 x, y가 a, b와 같은 변수인지 따져 봐.",
      "choice_feedback": {
       "a=200, b=100": "x, y는 복사본이라 main의 a, b는 바뀌지 않아.",
-      "a=100, b=100": "a만 바뀌는 게 아니라 둘 다 원래 값 그대로야.",
+      "a=100, b=100": "이 보기는 b가 100으로 바뀐다는 뜻인데, 실제 b는 200 그대로야.",
       "컴파일 오류": "문법이 올바르니 컴파일은 정상적으로 돼."
      }
     },
@@ -561,7 +561,7 @@
      ],
      "answer_index": 1,
      "answer_text": "77",
-     "explanation": "p와 a는 똑같은 배열 메모리를 가리키고 있고, p[1]은 *(p+1) 즉 a[1]과 완전히 같은 칸이에요!",
+     "explanation": "a는 배열이고 p는 a의 첫 원소를 가리키는 포인터라서, p[1]은 *(p+1) 즉 a[1]과 완전히 같은 칸이에요!",
      "npc_correct": "p[1]이 a[1]과 같은 칸이라는 걸 알아봤구나.",
      "npc_wrong": "p[1]이 어느 칸을 가리키는지 생각해 봐.",
      "choice_feedback": {
@@ -762,7 +762,7 @@
     {
      "id": "q5_3",
      "type": "multiple_choice",
-     "question": "char *p = \"Hello\"; 로 선언했을 때 실행 중 문제(UB)가 발생하는 코드는?",
+     "question": "C에서 char *p = \"Hello\"; 로 선언했을 때 실행 중 문제(UB)가 발생하는 코드는?",
      "code": "",
      "choices": [
       "printf(\"%s\", p);",
@@ -961,7 +961,7 @@
      ],
      "answer_index": 0,
      "answer_text": "0, 6, 6",
-     "explanation": "enum은 첫 생략값이 0, 지정 후 생략값은 바로 앞 값+1이며 같은 값 중복도 허용돼요! A=0, B=5, C=6, D=5, F=6!",
+     "explanation": "enum은 첫 열거자의 값을 생략하면 0, 지정 후 생략값은 바로 앞 값+1이며 같은 값 중복도 허용돼요! A=0, B=5, C=6, D=5, F=6!",
      "npc_correct": "생략된 enum 값이 앞 값에 1을 더한다는 규칙을 잘 적용했네.",
      "npc_wrong": "D=5 다음에 오는 F는 몇이 되는지 이어서 세어 봐.",
      "choice_feedback": {
@@ -983,12 +983,12 @@
      ],
      "answer_index": 1,
      "answer_text": "Kim Lim",
-     "explanation": "배열 단독은 대입이 안 되지만, 구조체 대입(b = a)은 내부 char 배열 멤버까지 통째로 독립 복사돼요! 그래서 a는 Kim, b는 Lim!",
+     "explanation": "배열 단독은 대입이 안 되지만, S b = a;처럼 구조체를 복사하면 내부 char 배열 멤버까지 통째로 독립 복사돼요! 그래서 a는 Kim, b는 Lim!",
      "npc_correct": "구조체 대입이 배열 멤버까지 복사한다는 걸 짚었네.",
      "npc_wrong": "b = a 때 name이 어떻게 되는지 다시 봐.",
      "choice_feedback": {
       "Lim Lim": "b.name을 바꿔도 a.name까지 바뀌진 않아, 복사는 독립이야.",
-      "컴파일 오류(배열 대입 불가)": "구조체 대입은 배열 멤버도 복사하니 컴파일 오류가 아니야.",
+      "컴파일 오류(배열 대입 불가)": "구조체를 복사하면 배열 멤버의 내용도 복사되니까 컴파일 오류가 아니야.",
       "Kim Kim": "b.name[0]을 'L'로 바꿨으니 b는 Kim이 아니야."
      }
     }
@@ -1079,7 +1079,7 @@
       "컴파일 오류(중복값 불가)"
      ],
      "answer_index": 0,
-     "explanation": "enum은 첫 생략값이 0, 지정 후 생략값은 바로 앞 값+1이며 같은 값 중복도 허용돼요! A=0, B=5, C=6, D=5, F=6!",
+     "explanation": "enum은 첫 열거자의 값을 생략하면 0, 지정 후 생략값은 바로 앞 값+1이며 같은 값 중복도 허용돼요! A=0, B=5, C=6, D=5, F=6!",
      "react_correct": "생략된 enum 값이 앞 값에 1을 더한다는 규칙을 잘 적용했네.",
      "react_wrong": "D=5 다음에 오는 F는 몇이 되는지 이어서 세어 봐.",
      "expr": "mischief",
@@ -1159,7 +1159,7 @@
      ],
      "answer_index": 1,
      "answer_text": "int",
-     "explanation": "정상 바이트(0~255)와 음수 상수 EOF(-1)를 구분하려면 반드시 int형 변수에 받아야 해요!",
+     "explanation": "fgetc의 반환형은 int예요. 정상 문자는 unsigned char 값을 int로 바꿔서 돌려주고, EOF는 음수 값이에요(보통 -1). 그래서 둘을 구분하려면 int 변수에 받아야 해요!",
      "npc_correct": "int라서 정상 바이트와 EOF를 구별할 수 있어.",
      "npc_wrong": "바이트 값 255와 EOF를 둘 다 표현할 수 있을까?",
      "choice_feedback": {
@@ -1277,7 +1277,7 @@
       "unsigned char"
      ],
      "answer_index": 1,
-     "explanation": "정상 바이트(0~255)와 음수 상수 EOF(-1)를 구분하려면 반드시 int형 변수에 받아야 해요!",
+     "explanation": "fgetc의 반환형은 int예요. 정상 문자는 unsigned char 값을 int로 바꿔서 돌려주고, EOF는 음수 값이에요(보통 -1). 그래서 둘을 구분하려면 int 변수에 받아야 해요!",
      "react_correct": "int라서 정상 바이트와 EOF를 구별할 수 있어.",
      "react_wrong": "바이트 값 255와 EOF를 둘 다 표현할 수 있을까?",
      "expr": "mischief",
@@ -1379,7 +1379,7 @@
      ],
      "answer_index": 2,
      "answer_text": "\"r+b\"",
-     "explanation": "\"w+b\"는 기존 파일을 0바이트로 지워버리고, \"a+b\"는 끝에만 추가돼요! 제자리 수정은 반드시 \"r+b\"!",
+     "explanation": "\"w+b\"는 기존 파일을 0바이트로 지워버리고, \"a+b\"는 끝에만 추가돼요! 제자리 수정은 \"r+b\"가 맞아요(같은 뜻인 \"rb+\"도 가능)!",
      "npc_correct": "기존 내용을 지키는 모드를 잘 골랐네.",
      "npc_wrong": "각 모드가 열 때 파일을 어떻게 하는지 비교해 봐.",
      "choice_feedback": {
@@ -1538,13 +1538,13 @@
      ],
      "answer_index": 1,
      "answer_text": "int *q = realloc(p, sz); if(q) p = q;",
-     "explanation": "실패하면 NULL이 돌아와도 기존 블록은 살아 있어. 결과를 q에 받아 성공할 때만 p를 바꿔. 반환값을 버리면 성공했을 때 새 주소를 잃을 수 있어.",
+     "explanation": "실패하면 NULL이 돌아와도 기존 블록은 살아 있어. 결과를 q에 받아 성공할 때만 p를 바꿔. 성공하면 이동 여부와 상관없이 반환된 포인터를 써야 하는데, 반환값을 버리면 그걸 잃어.",
      "npc_correct": "성공한 뒤에만 p를 바꾸면 원본을 잃지 않아.",
      "npc_wrong": "실패할 때와 주소가 바뀔 때를 따로 따라가 보자.",
      "choice_feedback": {
       "p = realloc(p, sz);": "realloc 실패 시 NULL이 p를 덮어써서 기존 블록을 잃어.",
       "free(p); p = realloc(p, sz);": "free 뒤에 같은 p를 realloc하면 해제된 포인터라 UB야.",
-      "realloc(p, sz);": "반환값을 버리면 블록이 이동했을 때 새 주소를 잃어."
+      "realloc(p, sz);": "반환값을 버리면 성공했을 때 새 주소를 잃어. 성공 후에는 기존 p를 계속 쓰면 안 돼."
      }
     },
     {
@@ -1637,7 +1637,7 @@
       "realloc(p, sz);"
      ],
      "answer_index": 1,
-     "explanation": "실패하면 NULL이 돌아와도 기존 블록은 살아 있어. 결과를 q에 받아 성공할 때만 p를 바꿔. 반환값을 버리면 성공했을 때 새 주소를 잃을 수 있어.",
+     "explanation": "실패하면 NULL이 돌아와도 기존 블록은 살아 있어. 결과를 q에 받아 성공할 때만 p를 바꿔. 성공하면 이동 여부와 상관없이 반환된 포인터를 써야 하는데, 반환값을 버리면 그걸 잃어.",
      "react_correct": "성공한 뒤에만 p를 바꾸면 원본을 잃지 않아.",
      "react_wrong": "실패할 때와 주소가 바뀔 때를 따로 따라가 보자.",
      "expr": "thinking",

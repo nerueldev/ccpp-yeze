@@ -196,13 +196,13 @@
      ],
      "answer_index": 2,
      "answer_text": "scanf(\"%lf\", &d);",
-     "explanation": "double 입력은 반드시 [color=#34d399]%lf[/color], 그리고 일반 변수에는 주소 연산자 [color=#34d399]&[/color]가 필요해요. printf로 출력할 때는 [color=#34d399]%f[/color]도 괜찮아요.",
+     "explanation": "보기 중 double 입력에 맞는 건 [color=#34d399]%lf[/color], 그리고 일반 변수에는 주소 연산자 [color=#34d399]&[/color]가 필요해요. printf로 출력할 때는 [color=#34d399]%f[/color]도 괜찮아요.",
      "npc_correct": "%lf랑 &를 둘 다 챙겼네, 잘했어.",
      "npc_wrong": "double은 입력할 때 어떤 서식이었더라?",
      "choice_feedback": {
       "scanf(\"%f\", &d);": "scanf의 %f는 float*를 요구해. double*를 넘기면 동작이 정의되지 않아.",
       "scanf(\"%lf\", d);": "scanf에는 값을 저장할 주소가 필요해. d 자체는 포인터가 아니야.",
-      "scanf(\"%d\", &d);": "%d는 정수 형식이라 double에 실수를 읽을 수 없어."
+      "scanf(\"%d\", &d);": "%d는 int*를 요구하는 형식이라 double*를 넘기면 정의되지 않은 동작이야."
      }
     },
     {
@@ -298,7 +298,7 @@
       "scanf(\"%d\", &d);"
      ],
      "answer_index": 2,
-     "explanation": "double 입력은 반드시 [color=#34d399]%lf[/color], 그리고 일반 변수에는 주소 연산자 [color=#34d399]&[/color]가 필요해요. printf로 출력할 때는 [color=#34d399]%f[/color]도 괜찮아요.",
+     "explanation": "보기 중 double 입력에 맞는 건 [color=#34d399]%lf[/color], 그리고 일반 변수에는 주소 연산자 [color=#34d399]&[/color]가 필요해요. printf로 출력할 때는 [color=#34d399]%f[/color]도 괜찮아요.",
      "react_correct": "%lf랑 &를 둘 다 챙겼네, 잘했어.",
      "react_wrong": "double은 입력할 때 어떤 서식이었더라?"
     },
@@ -1680,7 +1680,7 @@
      ],
      "answer_index": 1,
      "answer_text": "1 ~ 6",
-     "explanation": "[color=#34d399]rand() % 6[/color]은 0~5이고, 여기에 1을 더하면 1~6이에요. 주사위 시뮬레이션의 정석!",
+     "explanation": "[color=#34d399]rand() % 6[/color]은 0~5이고, 여기에 1을 더하면 1~6이에요. 결과 범위는 1~6이지만 각 눈의 확률이 완전히 같다고 보장되지는 않아요.",
      "npc_correct": "0~5에 1을 더하는 흐름을 놓치지 않았네.",
      "npc_wrong": "rand() % 6의 범위부터 적어 볼래?",
      "choice_feedback": {
@@ -1856,7 +1856,7 @@
       "1 ~ 7"
      ],
      "answer_index": 1,
-     "explanation": "[color=#34d399]rand() % 6[/color]은 0~5이고, 여기에 1을 더하면 1~6이에요. 주사위 시뮬레이션의 정석!",
+     "explanation": "[color=#34d399]rand() % 6[/color]은 0~5이고, 여기에 1을 더하면 1~6이에요. 결과 범위는 1~6이지만 각 눈의 확률이 완전히 같다고 보장되지는 않아요.",
      "react_correct": "0~5에 1을 더하는 흐름을 놓치지 않았네.",
      "react_wrong": "rand() % 6의 범위부터 적어 볼래?"
     },
