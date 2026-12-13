@@ -467,17 +467,23 @@ export function openStory(root, opts, nav) {
     fitFont();
     // Pause only at prose boundaries, never between decimal digits or C operators.
     let time = 0;
+    const speech = [];
     const times = spans.map((s, i) => {
       time += 1000 / (state.text_speed || 48);
       const at = time;
-      if (!s.closest('code, .c-code') && !/^[.!?…]$/.test(spans[i + 1]?.textContent || '')) {
+      const code = s.closest('code, .c-code');
+      const decimal = s.textContent === '.' && /[0-9]/.test(spans[i-1]?.textContent || '') &&
+        /[0-9]/.test(spans[i+1]?.textContent || '');
+      const pause = !decimal && /[,.!?…]/.test(s.textContent);
+      speech.push(code || pause ? null : /[가-힣a-z0-9]/i.test(s.textContent) ? s.textContent : '');
+      if (!code && pause && !/^[.!?…]$/.test(spans[i + 1]?.textContent || '')) {
         if (s.textContent === '…') time += 240;
         else if (/[.!?]/.test(s.textContent)) time += 135;
         else if (s.textContent === ',') time += 70;
       }
       return at;
     });
-    typing = { spans, times, start: performance.now(), shown: 0, blips: 0 };
+    typing = { spans, times, speech, start: performance.now(), shown: 0, blips: 0 };
     autoTimer = 0;
     root.classList.add('typing');
     const plain = strip(text);
@@ -540,15 +546,29 @@ export function openStory(root, opts, nav) {
           const s = typing.spans[typing.shown++];
           s.classList.add('on');
           if (s.textContent.trim() && ++typing.blips % 3 === 0) blip = true;
-          if (!s.closest('code, .c-code') && /[가-힣a-z0-9]/i.test(s.textContent)) syllable = s.textContent;
-          if (/[,.!?…]/.test(s.textContent)) {
+          const sound = typing.speech[typing.shown - 1];
+          if (sound) syllable = sound;
+          if (sound === null) {
             syllable = '';
-            typing.pauseUntil = now + 110;
+            typing.pauseUntil = now + 55;
             restMouth(el.face);
           }
         }
         if (syllable && now >= (typing.pauseUntil || 0) && !document.hidden && el.backlog.hidden && !prefs.open && !still.open && !petTimer && !mqReduce.matches) {
-          speak(el.face, 1, syllable);
+          // Sample the next two mouth beats, stopping at prose or code boundaries.
+          if (!el.face.querySelector('.voice')?.getAnimations().length) {
+            let letters = syllable;
+            let nextBeat = now - typing.start + 165;
+            for (let j = typing.shown; j < typing.speech.length && letters.length < 3; j++) {
+              const sound = typing.speech[j];
+              if (sound === null) break;
+              if (sound && typing.times[j] >= nextBeat) {
+                letters += sound;
+                nextBeat += 165;
+              }
+            }
+            speak(el.face, 1, letters);
+          }
         }
         if (blip && !document.hidden && el.backlog.hidden && !prefs.open) playBlip(mood);
         if (typing.shown >= typing.spans.length) finishTyping();

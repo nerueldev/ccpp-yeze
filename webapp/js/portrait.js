@@ -88,15 +88,13 @@ function lowerLip(expression, id) {
     <path d="${edge}" stroke="#b76281" stroke-opacity=".48" stroke-width=".65" fill="none"/>`;
 }
 
-function closedMouth(expression) {
-  if (expression === 'crying') {
-    return `<path d="M-6 .5 Q-4 -1 -2 -.5 Q0 0 2 -1 Q5 -2 6 .5 Q4 2 0 1.7 Q-4 2 -6 .5" fill="#934b64"/>`;
-  }
-  if (['puzzled','confused','thinking','blank','pout','sulk','frustrated','angry','teary','welling','neutral'].includes(expression)) {
-    return `<path d="M-6 0 Q-4 -3 0 -2 Q5 -2 6 0 Q4 2 0 2 Q-4 2 -6 0" fill="#924c65"/>`;
-  }
-  return `<path d="M-6 -1 Q0 0 6 -1 Q4 4 0 4 Q-4 4 -6 -1" fill="#863c55" stroke="#7e4058" stroke-width=".8"/>
-    <path d="M-3 3 Q0 1 3 3 Q0 5 -3 3" fill="#ef97a9"/>`;
+function closedMouth(expression, id) {
+  const tense = ['puzzled','confused','thinking','blank','pout','sulk','frustrated','angry','teary','welling','neutral','shocked','determined','focus','dozing'].includes(expression);
+  // Keep the painted corners visible. Only articulate the centre of the lip.
+  const line = expression === 'crying' ? 'M-5 .3 Q-3 -1 -2 -.5 Q0 0 2 -1 Q4 -1.6 5 .2 Q2 1.4 0 1 Q-3 1.5 -5 .3'
+    : tense ? 'M-5 .3 Q-3 -1.6 .3 -1.4 Q4 -1.1 5 .3 Q3 1.4 0 1.5 Q-3 1.6 -5 .3'
+    : 'M-5.7 -.5 Q-1 .3 5.7 -.8 Q3.3 2.6 -.5 2.6 Q-4 2.4 -5.7 -.5';
+  return `<path d="${line}" fill="url(#${id}-lip)" stroke="#944f68" stroke-width=".38" stroke-linejoin="round"/>`;
 }
 
 // Keep one clock across pose changes on the same character.
@@ -127,10 +125,26 @@ const detailed = {
 };
 
 function blinkFrames(expression, fill, id) {
-  return detailed[expression].map(([mask, lash], i) => `<g class="${i ? 'closed' : 'half'}">
-    <path d="${mask}" fill="${fill}" stroke="#efc1cf" stroke-width="2.3" filter="url(#${id}-soft)"/>
-    <path d="${lash}" fill="#452239" stroke="#452239" stroke-width=".45" stroke-linejoin="round"/>
-  </g>`).join('');
+  // Keep the two eyes in separate gradient spaces. A shared bounding box
+  // puts both outer corners in shadow and leaves a bright band at the nose.
+  return detailed[expression].map(([mask, lash], i) => {
+    const lashes = lash.trim().split(/(?=M)/);
+    const parts = mask.trim().split(/(?=M)/).map((shape, side) => {
+      const outline = lashes[side];
+      const [x,y,r,t] = eyes[expression]?.[side] ?? (expression === 'soft_smile'
+        ? [20,110,102,88] : [34,94,108,70]);
+      const corner = side ? [r,t] : [x,y];
+      return `<path d="${shape}" fill="${fill}" stroke="#edc1d2" stroke-width="2.2" filter="url(#${id}-soft)"/>
+        <g filter="url(#${id}-ink)">
+          <path d="${outline}" transform="translate(0 -2.6)" opacity=".18" fill="#8a4961"/>
+          <path d="${outline}" transform="translate(0 .9)" opacity=".42" fill="#ab607c"/>
+          <path d="${outline}" fill="#492b47" stroke="#41233e" stroke-width=".32" stroke-linejoin="round"/>
+          <path transform="translate(${corner.join(' ')}) scale(${side ? 1 : -1} 1) rotate(${side ? -25 : 8})"
+            d="M-5 1 Q-1 .5 1 -1 Q0 1 -3 1.4 M-3 1 Q-.5 1 2 0 Q0 2 -3 1.8" fill="#40213e"/>
+        </g>`;
+    });
+    return `<g class="${i ? 'closed' : 'half'}">${parts.join('')}</g>`;
+  }).join('');
 }
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -165,7 +179,7 @@ export function restMouth(frame) {
   }
 }
 
-export function speak(frame, repeat = 1, letter = '') {
+export function speak(frame, repeat = 1, letters = '') {
   if (motion.matches || document.hidden) return;
   const mouth = frame.querySelector('.voice');
   if (!mouth || mouth.getAnimations().length) return;
@@ -173,17 +187,23 @@ export function speak(frame, repeat = 1, letter = '') {
   mouth.closest('.portrait-ink').classList.remove('still-ink');
   const open = mouth.classList.contains('open-mouth');
   const pose = (amount, opacity) => open
-    ? {opacity:amount, transform:`translateY(${(1-amount)*3}px)`}
-    : {opacity, transform:`scaleY(${.28 + amount*.72})`};
-  const peak = letter ? aperture(letter) : 1;
+    ? {opacity:amount*.76, transform:`translateY(${(1-amount)*2.4}px)`}
+    : {opacity, transform:`scale(${.87 + amount*.13}, ${.25 + amount*.75})`};
+  // Animate a short phrase as one envelope. Keep the lip partly open between
+  // beats so the source mouth doesn't flash through at every syllable.
+  const beats = letters ? Array.from(letters, aperture) : [1,.58,.82,.66].slice(0, repeat);
   const frames = [pose(0, 0)];
-  for (let i = 0; i < repeat; i++) {
-    frames.push({...pose(i % 2 ? .65 : peak, 1), offset:(i+.34)/repeat},
-      {...pose(peak*.53, .93), offset:(i+.72)/repeat});
-    if (i+1 < repeat) frames.push({...pose(.08, .65), offset:(i+1)/repeat});
+  let duration = 0;
+  for (const [i, peak] of beats.entries()) {
+    const length = 128 + peak*54 + (i%2 ? 12 : 0);
+    frames.push({...pose(peak, .95), at:duration+length*.34});
+    duration += length;
+    if (i+1 < beats.length) frames.push({...pose(.23, .69), at:duration-18});
   }
-  frames.push(frames[0]);
-  mouth.animate(frames, {duration:repeat === 1 ? 135 + peak*38 : 193*repeat, easing:'linear'});
+  frames.push({...pose(0, 0), at:duration});
+  mouth.animate(frames.map(({at = 0, ...frame}) => ({
+    ...frame, offset:at/duration, easing:'ease-in-out'
+  })), {duration});
 }
 
 export function drawPortrait(frame, expression) {
@@ -196,18 +216,24 @@ export function drawPortrait(frame, expression) {
   const fill = `url(#${id})`;
   frame.insertAdjacentHTML('beforeend', `<svg class="portrait-ink${motion.matches ? ' still-ink' : ''}" style="${blinkStyle(frame)}" aria-hidden="true"
     viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice">
-    <defs><radialGradient id="${id}" cy="54%" r="52%">
-      <stop offset="0" stop-color="#ffdae1"/>
-      <stop offset=".65" stop-color="#eabdcf"/>
-      <stop offset="1" stop-color="#daa7bd"/>
-    </radialGradient>
+    <defs><linearGradient id="${id}" x2=".2" y2="1">
+      <stop offset="0" stop-color="#d99eb6"/>
+      <stop offset=".48" stop-color="#efc2d4"/>
+      <stop offset="1" stop-color="#f5d2e1"/>
+    </linearGradient>
+    <linearGradient id="${id}-lip" x2="0" y2="1">
+      <stop stop-color="#78384f"/><stop offset=".52" stop-color="#ad5770"/><stop offset="1" stop-color="#ef9cac"/>
+    </linearGradient>
+    <filter id="${id}-ink" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation=".36"/>
+    </filter>
     <filter id="${id}-soft" x="-10%" y="-30%" width="120%" height="160%">
       <feGaussianBlur stdDeviation="1.05"/>
     </filter></defs>
     ${detailed[expression] ? `<g class="blink detailed">${blinkFrames(expression, fill, id)}</g>` : ''}
     <g transform="translate(${x} ${y}) rotate(-14) scale(${open ? 1 : width/12} 1)">
     <g class="voice${open ? ' open-mouth' : ''}">
-      ${open ? lowerLip(expression, id) : closedMouth(expression)}
+      ${open ? lowerLip(expression, id) : closedMouth(expression, id)}
     </g></g>
   </svg>`);
 }

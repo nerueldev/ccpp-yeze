@@ -65,6 +65,17 @@ def check_portrait(p):
         if (closing.effect.getTiming().duration > 80) throw Error('closing too slow');
         closing.finish();
         if (+getComputedStyle(mouth).opacity !== 0) throw Error('mouth left open');
+        speak(frame, 1, '아이아');
+        const phrase = mouth.getAnimations()[0];
+        phrase.pause();
+        const frames = phrase.effect.getKeyframes();
+        if (frames.length !== 7) throw Error('missing speech beats');
+        for (const key of frames.slice(1, -1)) {
+            phrase.currentTime = phrase.effect.getTiming().duration*key.computedOffset;
+            if (+getComputedStyle(mouth).opacity < .6) throw Error('mouth flashes between beats');
+        }
+        phrase.finish();
+        if (+getComputedStyle(mouth).opacity !== 0) throw Error('phrase did not settle');
         frame.remove();
     }""")
 
