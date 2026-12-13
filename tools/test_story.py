@@ -2,11 +2,10 @@
 import json
 import os
 from functools import partial
-from http.server import ThreadingHTTPServer
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
-from test_boss_review import DOCS, QuietHandler
+from test_boss_review import BrowserServer, DOCS, QuietHandler
 
 
 def check_quiz_layout(browser, base):
@@ -236,7 +235,7 @@ def run(browser, base):
 
 
 if __name__ == "__main__":
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(DOCS))) as server, sync_playwright() as pw:
+    with BrowserServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(DOCS))) as server, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("YEZE_BROWSER"))
         Thread(target=server.serve_forever, daemon=True).start()
         try:

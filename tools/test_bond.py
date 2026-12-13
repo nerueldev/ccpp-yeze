@@ -1,11 +1,10 @@
 """Check title navigation and affection memories in disposable Chromium profiles."""
 import os
 from functools import partial
-from http.server import ThreadingHTTPServer
 from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
-from test_boss_review import DOCS, QuietHandler
+from test_boss_review import BrowserServer, DOCS, QuietHandler
 
 
 THRESHOLDS = (0, 35, 55, 75, 100)
@@ -124,7 +123,7 @@ def run(browser, base):
 
 
 if __name__ == "__main__":
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(DOCS))) as server, sync_playwright() as pw:
+    with BrowserServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(DOCS))) as server, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("YEZE_BROWSER"))
         Thread(target=server.serve_forever, daemon=True).start()
         try:

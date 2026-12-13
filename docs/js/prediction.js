@@ -1,6 +1,6 @@
 // Practice stays in the current detail pane. No code execution or save writes.
-import { play } from './sound.js?v=4d07bf342b';
-import { face } from './data.js?v=4d07bf342b';
+import { play } from './sound.js?v=9500a49d3d';
+import { face } from './data.js?v=9500a49d3d';
 
 function tidy(value) {
   return value.trim().replace(/\s+/g, ' ');

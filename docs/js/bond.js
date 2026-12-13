@@ -1,8 +1,8 @@
-import { state, setFlag, markExprSeen } from './state.js?v=4d07bf342b';
-import { drawPortrait, speak } from './portrait.js?v=4d07bf342b';
-import { face } from './data.js?v=4d07bf342b';
-import { personalize } from './text.js?v=4d07bf342b';
-import { play } from './sound.js?v=4d07bf342b';
+import { state, setFlag, markExprSeen } from './state.js?v=9500a49d3d';
+import { drawPortrait, speak } from './portrait.js?v=9500a49d3d';
+import { face } from './data.js?v=9500a49d3d';
+import { personalize } from './text.js?v=9500a49d3d';
+import { play } from './sound.js?v=9500a49d3d';
 
 // Unlocks depend only on affection, so older saves get their scenes immediately.
 export const memories = [

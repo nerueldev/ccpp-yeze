@@ -1,8 +1,8 @@
-import { quizzes, BOSSES, face, route } from './data.js?v=4d07bf342b';
-import { state, recordExam, saveExamResult } from './state.js?v=4d07bf342b';
-import { fmt, esc, codeBlock, noteBody, choiceNote } from './text.js?v=4d07bf342b';
-import { play, setBgm } from './sound.js?v=4d07bf342b';
-import { mountHistory } from './exam-history.js?v=4d07bf342b';
+import { quizzes, BOSSES, face, route } from './data.js?v=9500a49d3d';
+import { state, recordExam, saveExamResult } from './state.js?v=9500a49d3d';
+import { fmt, esc, codeBlock, noteBody, choiceNote } from './text.js?v=9500a49d3d';
+import { play, setBgm } from './sound.js?v=9500a49d3d';
+import { mountHistory } from './exam-history.js?v=9500a49d3d';
 
 function shuffle(list) {
   const items = list.slice();

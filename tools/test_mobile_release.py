@@ -1,11 +1,10 @@
 """Mobile smoke tests. YEZE_WEBKIT=1 adds Playwright WebKit to Chromium."""
 from functools import partial
-from http.server import ThreadingHTTPServer
 import os
 from threading import Thread
 
 from playwright.sync_api import sync_playwright, expect
-from test_boss_review import DOCS, QuietHandler
+from test_boss_review import BrowserServer, DOCS, QuietHandler
 from check_quiz_outputs import questions
 
 
@@ -22,6 +21,54 @@ def composition(field):
     }""")
 
 
+def check_portrait(p):
+    # Sample authored poses on the animation timeline, independent of frame rate.
+    p.evaluate("""async () => {
+        const {drawPortrait, speak, restMouth} = await import('./js/portrait.js');
+        const frame = document.createElement('div');
+        document.body.append(frame);
+        const find = selector => frame.querySelector(selector);
+        for (const pose of ['neutral','thinking','soft_smile','puzzled','blank','confused',
+                'determined','pout','surprised','mischief','bashful','frustrated','tease']) {
+            drawPortrait(frame, pose);
+            const layers = ['.blink','.half','.closed'].map(find);
+            for (const [phase, expected] of [[.14,'010'],[.151,'110'],[.155,'101'],
+                                             [.16,'110'],[.17,'010']]) {
+                for (const layer of layers) {
+                    const a = layer.getAnimations()[0];
+                    a.pause();
+                    const {duration, delay} = a.effect.getTiming();
+                    a.currentTime = duration*phase + delay;
+                }
+                const actual = layers.map(layer => getComputedStyle(layer).opacity).join('');
+                if (actual !== expected) throw Error(pose + ' ' + phase + ' ' + actual);
+            }
+        }
+        for (const pose of ['wink','crying','teary']) {
+            drawPortrait(frame, pose);
+            if (find('.blink')) throw Error(pose + ' eye overlay');
+        }
+        drawPortrait(frame, 'neutral');
+        const mouth = find('.voice');
+        function peak(letter) {
+            speak(frame, 1, letter);
+            const a = mouth.getAnimations()[0];
+            a.pause();
+            a.currentTime = .34*a.effect.getTiming().duration;
+            return new DOMMatrix(getComputedStyle(mouth).transform).d;
+        }
+        const narrow = peak('이');
+        mouth.getAnimations()[0].cancel();
+        if (!(peak('아') > narrow)) throw Error('vowel aperture');
+        restMouth(frame);
+        const closing = mouth.getAnimations()[0];
+        if (closing.effect.getTiming().duration > 80) throw Error('closing too slow');
+        closing.finish();
+        if (+getComputedStyle(mouth).opacity !== 0) throw Error('mouth left open');
+        frame.remove();
+    }""")
+
+
 def run(browser, root):
     p = browser.new_page(viewport={'width':375, 'height':812}, is_mobile=True, has_touch=True)
     p.set_default_timeout(6000)
@@ -30,6 +77,7 @@ def run(browser, root):
     p.goto(root + '#/codex')
     field = p.locator('.cx-search input')
     field.wait_for()
+    check_portrait(p)
     # Render every explanation as text, including code with angle brackets.
     quizzes = [q for q in questions() if q.get("choice_feedback")]
     assert quizzes
@@ -82,6 +130,12 @@ def run(browser, root):
     """)
     p.goto(root + '#/story/c_part2/c_ch2/opening')
     p.wait_for_selector('.say .tc', state='attached')
+    expect(p.locator('.face-art > .portrait-ink')).to_have_count(1)
+    assert p.locator('.face-art').evaluate('''e => {
+        const img = e.querySelector('img').getBoundingClientRect();
+        const ink = e.querySelector('svg').getBoundingClientRect();
+        return ['x','y','width','height'].every(k => Math.abs(img[k]-ink[k]) < .1);
+    }''')
     p.wait_for_timeout(1300)
     assert p.locator('.say .tc.on').count() == 0
     p.evaluate('hideTab(false)')
@@ -89,11 +143,11 @@ def run(browser, root):
     assert p.locator('.say .tc:not(.on)').count()
     assert not errors, errors
     p.close()
-    print(browser.browser_type.name, 'IME, open books, prediction and typing resume OK')
+    print(browser.browser_type.name, 'portrait, IME, open books, prediction and typing resume OK')
 
 
 if __name__ == '__main__':
-    with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(DOCS))) as server, sync_playwright() as pw:
+    with BrowserServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(DOCS))) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever, daemon=True).start()
         try:
             root = f'http://127.0.0.1:{server.server_port}/'

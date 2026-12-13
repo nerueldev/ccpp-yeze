@@ -1,12 +1,12 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
-import { drawPortrait, speak } from './portrait.js?v=4d07bf342b';
-import { data, route, face, resolveExpr, asset } from './data.js?v=4d07bf342b';
-import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=4d07bf342b';
-import { fmt, strip, paginate, noteBody, codeBlock, esc, choiceNote } from './text.js?v=4d07bf342b';
-import { play, playBlip, setBgm } from './sound.js?v=4d07bf342b';
-import { burstHearts, vibrate } from './fx.js?v=4d07bf342b';
-import { epilogues } from './epilogues.js?v=4d07bf342b';
+import { drawPortrait, restMouth, speak } from './portrait.js?v=9500a49d3d';
+import { data, route, face, resolveExpr, asset } from './data.js?v=9500a49d3d';
+import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=9500a49d3d';
+import { fmt, strip, paginate, noteBody, codeBlock, esc, choiceNote } from './text.js?v=9500a49d3d';
+import { play, playBlip, setBgm } from './sound.js?v=9500a49d3d';
+import { burstHearts, vibrate } from './fx.js?v=9500a49d3d';
+import { epilogues } from './epilogues.js?v=9500a49d3d';
 
 // Save slots store a scene and page number. Keep sentence boundaries stable
 // across rotation, reload and changing the player's displayed name.
@@ -82,7 +82,7 @@ export function openStory(root, opts, nav) {
       <div class="choices"></div>
     </main>
     <footer class="dlg">
-      <button class="face" aria-label="예제쨩에게 응원받기"><img alt=""></button>
+      <button class="face" aria-label="예제쨩에게 응원받기"><span class="face-art"><img alt=""></span></button>
       <div class="nameplate"></div>
       <div class="tbox">
         <div class="say"></div>
@@ -253,7 +253,7 @@ export function openStory(root, opts, nav) {
     mood = m;
     markExprSeen(m);
     el.faceImg.src = face(m);
-    drawPortrait(el.face, m);
+    drawPortrait(el.faceImg.parentElement, m);
     el.face.querySelector('.outgoing')?.remove();
     el.face.classList.remove('pop', 'shake');
     if (mqReduce.matches) return;
@@ -263,7 +263,7 @@ export function openStory(root, opts, nav) {
       previous.alt = '';
       previous.src = face(outgoing);
       previous.onanimationend = () => previous.remove();
-      el.face.appendChild(previous);
+      el.faceImg.parentElement.appendChild(previous);
     }
     if (!animate) return;
     void el.face.offsetWidth;
@@ -490,7 +490,7 @@ export function openStory(root, opts, nav) {
     if (!typing) return;
     typing.spans.forEach((s) => s.classList.add('on'));
     typing = null;
-    el.face.querySelector('.voice')?.getAnimations().forEach(animation => animation.cancel());
+    restMouth(el.face);
     root.classList.remove('typing');
     autoTimer = performance.now();
     // Let brief reactions settle while the player reads a longer note.
@@ -535,20 +535,20 @@ export function openStory(root, opts, nav) {
     if (document.hidden) return;
     raf = requestAnimationFrame(function tick(now) {
       if (typing) {
-        let blip = false, syllable = false;
+        let blip = false, syllable = '';
         while (typing.shown < typing.spans.length && typing.times[typing.shown] <= now - typing.start) {
           const s = typing.spans[typing.shown++];
           s.classList.add('on');
           if (s.textContent.trim() && ++typing.blips % 3 === 0) blip = true;
-          if (!s.closest('code, .c-code') && /[가-힣a-z0-9]/i.test(s.textContent)) syllable = true;
+          if (!s.closest('code, .c-code') && /[가-힣a-z0-9]/i.test(s.textContent)) syllable = s.textContent;
           if (/[,.!?…]/.test(s.textContent)) {
-            syllable = false;
+            syllable = '';
             typing.pauseUntil = now + 110;
-            el.face.querySelector('.voice')?.getAnimations().forEach(a => a.cancel());
+            restMouth(el.face);
           }
         }
         if (syllable && now >= (typing.pauseUntil || 0) && !document.hidden && el.backlog.hidden && !prefs.open && !still.open && !petTimer && !mqReduce.matches) {
-          speak(el.face);
+          speak(el.face, 1, syllable);
         }
         if (blip && !document.hidden && el.backlog.hidden && !prefs.open) playBlip(mood);
         if (typing.shown >= typing.spans.length) finishTyping();

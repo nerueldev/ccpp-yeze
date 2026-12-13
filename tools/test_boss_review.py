@@ -11,7 +11,21 @@ from playwright.sync_api import sync_playwright
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 
 
+class BrowserServer(ThreadingHTTPServer):
+    # The default backlog of five can drop connections during parallel imports.
+    request_queue_size = 64
+
+
 class QuietHandler(SimpleHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'
+
+    def handle(self):
+        try:
+            super().handle()
+        except (ConnectionAbortedError, ConnectionResetError, BrokenPipeError):
+            # Reload and navigation can cancel pending image requests.
+            self.close_connection = True
+
     def log_message(self, *args):
         pass
 
@@ -72,7 +86,7 @@ def check(page, url, kind, questions):
 
 
 if __name__ == "__main__":
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(DOCS))) as server, sync_playwright() as pw:
+    with BrowserServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(DOCS))) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = pw.chromium.launch(executable_path=os.getenv('YEZE_BROWSER'))
         exams = json.loads((DOCS / "data/boss_battles.json").read_text(encoding="utf-8"))

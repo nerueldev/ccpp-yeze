@@ -3,11 +3,10 @@ import json
 import os
 import re
 from functools import partial
-from http.server import ThreadingHTTPServer
 from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
-from test_boss_review import DOCS, QuietHandler
+from test_boss_review import BrowserServer, DOCS, QuietHandler
 
 
 ROUTES = {"c_part1": "c_mid", "c_part2": "c_boss", "cpp_part1": "cpp_mid", "cpp_part2": "cpp_boss"}
@@ -220,7 +219,7 @@ def run(browser, base):
 
 
 if __name__ == "__main__":
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(DOCS))) as server, sync_playwright() as pw:
+    with BrowserServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(DOCS))) as server, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("YEZE_BROWSER"))
         Thread(target=server.serve_forever, daemon=True).start()
         try:

@@ -39,7 +39,7 @@ Windows에서는 Visual Studio의 C++ 개발자 셸에서 실행하세요. 다�
 
 ### 모바일 입력 검사
 
-빌드 후 `python tools/test_mobile_release.py`로 한글 조합, 오픈북 세 권 검색, 출력 입력, 보기별 해설, 대사 복귀를 검사합니다. WebKit도 함께 실행하려면 PowerShell에서 다음을 실행합니다.
+빌드 후 `python tools/test_mobile_release.py`로 눈꺼풀 단계와 모음별 입 크기, 한글 조합, 오픈북 세 권 검색, 출력 입력, 보기별 해설, 대사 복귀를 검사합니다. WebKit도 함께 실행하려면 PowerShell에서 다음을 실행합니다.
 
 ```powershell
 python -m playwright install webkit

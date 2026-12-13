@@ -188,6 +188,12 @@ function titleScreen() {
   const progressed = state.has_started || state.cleared_chapters.length > 0;
   const last = chapter(state.last_route_id, state.last_chapter_id);
   const items = [];
+  const menuIcons = {
+    start: 'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z',
+    album: 'M3 4h18v16H3z M3 16l5-5 5 5 3-3 5 5 M15 8a1 1 0 1 0 2 0 1 1 0 1 0-2 0',
+    sound: 'M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12',
+    rename: 'M4 20l1-5L16 4q1-1 2 0l2 2q1 1 0 2L9 19z M14 6l4 4 M13 20h8'
+  };
   const canResume = progressed && last && !state.story_position?.finished;
   if (canResume) items.push(['continue', '이어하기', state.story_position?.ending ? '엔딩' : last.short, true]);
   items.push(['start', progressed ? '루트 선택' : '시작하기', 'C · C++ 중간/기말 4루트', !canResume]);
@@ -206,7 +212,7 @@ function titleScreen() {
         <path d="M224 0Q225 14 237 15Q225 17 224 30Q222 17 211 15Q222 14 224 0Z" fill="#fff3ff"/>
       </svg></h1>
       <p class="tagline">컴파일은 실패해도,<br>우리의 사랑은 예외 처리되지 않아.</p>
-      <nav class="menu">${items.map(([k, l, h, p]) => `<button data-k="${k}" class="${p ? 'primary' : ''}"><span class="ml">${esc(l)}</span><span class="mh">${esc(h)}</span><span aria-hidden="true">›</span></button>`).join('')}</nav>
+      <nav class="menu">${items.map(([k, l, h, p]) => `<button data-k="${k}" class="${p ? 'primary' : ''}"><span class="ml">${p ? '' : `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${menuIcons[k]}"/></svg>`}${esc(l)}</span><span class="mh">${esc(h)}</span><span aria-hidden="true">›</span></button>`).join('')}</nav>
       <div class="title-track" aria-label="전체 학습 진도">${data.routes.map(r => {
         const chs = route(r.id).chapters;
         const done = chs.filter(ch => state.cleared_chapters.includes(ch.id)).length;
@@ -286,6 +292,8 @@ function hubScreen() {
   const next = last || current.chapters[0];
   const label = state.story_position?.ending && last ? '엔딩' : next.short;
   const missed = next.quizzes.filter(q => state.wrong_ids.includes(q.id)).length;
+  const today = activityStats(state.activity).count;
+  const goal = state.activity?.goal ?? 5;
   const greeting = allClear ? '우리 벌써 네 루트를 다 끝냈어! 앨범에 가 볼까? 그때 다른 대답을 했다면 어땠을지도 궁금해 ♡'
     : finished ? `{name}, 다음 이야기는 「${current.meta.title}」이야. 첫 장면부터 같이 볼까?`
     : missed ? `{name}, 지난번에 헷갈렸던 ${missed}문제 기억나? 정답을 가려 뒀어. 같이 다시 풀어 보자 ♡`
@@ -321,7 +329,7 @@ function hubScreen() {
             `<button data-wrong>오답노트 <b>${state.wrong_ids.length}</b></button>`}
         </div>
         <div class="study-links">
-          <button data-report>학습 기록 · 업적 <span>오늘 ${activityStats(state.activity).count}/${state.activity?.goal ?? 5}문제</span></button>
+          <button data-report>학습 기록 · 업적 <span>오늘 ${today}/${goal}문제</span><i aria-hidden="true" style="--done:${Math.min(100, today*100/goal)}%"></i></button>
           <button data-review>맞춤 복습 <span>복습 대기 없음</span></button>
         </div>
         <button class="exam-link" data-exam><b>실전 모의고사</b><span>10·20문항 · 성적 기록 ›</span></button>
