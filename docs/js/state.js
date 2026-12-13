@@ -1,7 +1,7 @@
 // Player progress, rewards, checkpoints, audio settings and saves (localStorage).
 // Rules: affection never goes down, first-ever correct answer rewards ONCE.
-import { nextReview } from './review.js?v=57e31bf59b';
-import { decodeActivity, noteAttempt } from './activity.js?v=57e31bf59b';
+import { nextReview } from './review.js?v=652a12d789';
+import { decodeActivity, noteAttempt } from './activity.js?v=652a12d789';
 
 const AUTO_KEY = 'yeze_save_v1';
 const SLOT_KEY = (n) => `yeze_slot_${n}`;

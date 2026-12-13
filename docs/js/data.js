@@ -1,7 +1,7 @@
 // Game data: the same JSON files the Godot build uses.
-import { setRouteLookup } from './state.js?v=57e31bf59b';
+import { setRouteLookup } from './state.js?v=652a12d789';
 
-const V = '?v=57e31bf59b';
+const V = '?v=652a12d789';
 export const data = { meta: null, routes: [], byId: Object.create(null) };
 
 export const EXPRESSIONS = ['neutral', 'soft_smile', 'smug', 'tease', 'laugh', 'excited', 'wink', 'lovestruck', 'shy',
