@@ -764,8 +764,9 @@ export function openStory(root, opts, nav) {
   }
 
   function refreshAuto() {
-    el.auto.textContent = state.auto_advance ? '오토 ●' : '오토';
+    el.auto.textContent = '오토';
     el.auto.classList.toggle('on', state.auto_advance);
+    el.auto.setAttribute('aria-pressed', String(state.auto_advance));
   }
   function refreshHeart() { el.heart.textContent = `♡ ${state.affection}`; }
 

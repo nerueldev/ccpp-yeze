@@ -29,11 +29,15 @@ def check_touch_targets(p, root):
         p.evaluate('document.fonts.ready')
         p.wait_for_timeout(180)
         targets = p.evaluate('''() => {
+            const tb = document.querySelector('.tbox').getBoundingClientRect();
+            const qb = document.querySelector('.qbar').getBoundingClientRect();
             const row = document.querySelector('.qrow');
             const size = s => {const r=document.querySelector(s).getBoundingClientRect(); return [r.width, r.height]};
-            return [row.scrollWidth-row.clientWidth, size('.vn-top .back'),size('.q-log'),size('.q-sim'),size('button.next')];
+            const inside = qb.left >= tb.left - 0.5 && qb.right <= tb.right + 0.5 && qb.bottom <= tb.bottom + 0.5;
+            const clipped = [...row.querySelectorAll('.q')].some(b => b.scrollWidth > b.clientWidth + 1);
+            return [row.scrollWidth-row.clientWidth, size('.vn-top .back'),size('.q-log'),size('.q-sim'),size('button.next'), inside, clipped];
         }''')
-        assert targets[0] <= 1 and targets[1][0] >= 40 and targets[2][0] >= 32 and targets[4][0] >= 44 and targets[4][1] >= 44, (w, targets)
+        assert targets[0] <= 1 and targets[1][0] >= 40 and targets[2][0] >= 32 and targets[4][0] >= 44 and targets[4][1] >= 44 and targets[5] and not targets[6], (w, targets)
         p.tap('.q-quiz')
         story = p.locator('.pr-head [data-story]')
         expect(story).to_be_in_viewport(ratio=0.999)
@@ -110,6 +114,12 @@ def run(browser, root):
         p.goto(root + bad_hash)
         expect(p.locator('#boot')).to_have_count(0)
         expect(p.locator('.scr.title')).to_be_visible()
+    p.evaluate("localStorage.setItem('yeze_save_v1', JSON.stringify({cleared_routes:['c_part1'],unlocked_cgs:['c_part1'],cleared_chapters:['c_m1','c_m2','c_m3','c_m4','c_m5','c_m6']}))")
+    p.reload()
+    p.goto(root + '#/story/c_part1/c_m6/ending')
+    p.wait_for_selector('.story.cg-on .say')
+    for sel in ['.q-note', '.q-sim', '.q-quiz']:
+        expect(p.locator(sel)).to_be_hidden()
     p.goto(root + '#/hub')
     p.click('.study-jump [data-jump]')
     expect(p.locator('.route-tabs')).to_be_in_viewport(ratio=0.98)

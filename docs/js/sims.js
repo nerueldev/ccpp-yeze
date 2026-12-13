@@ -1,7 +1,7 @@
 // Live simulators for the practice screen (ported from SimulatorPanel.gd).
 // Each builder fills `root` and calls react(mood, text) for Yeje's line.
-import { fmt, esc, personalize, codeLine } from './text.js?v=dd56d69651';
-import { play } from './sound.js?v=dd56d69651';
+import { fmt, esc, personalize, codeLine } from './text.js?v=57e31bf59b';
+import { play } from './sound.js?v=57e31bf59b';
 
 const C = {
   mint: '#6ee7c5', gold: '#f5cf7a', danger: '#ff7d8f', purple: '#9d85f2', sky: '#8ab4ff',
