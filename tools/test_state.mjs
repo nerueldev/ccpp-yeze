@@ -49,6 +49,31 @@ test('scene, read history and speed survive manual and auto saves', () => {
   assert.equal(state.auto_delay, 2400);
 });
 
+test('a failed slot load never replaces progress or notifies the UI', () => {
+  fromDict({ exp: 90, player_name: '슬롯' });
+  assert.ok(saveSlot(1));
+  fromDict({ exp: 140, player_name: '현재' });
+  assert.ok(saveAuto());
+  const before = JSON.stringify(state);
+  const saved = store.get(auto);
+  const old = localStorage.setItem;
+  let changes = 0;
+  const off = onChange(() => changes++);
+  try {
+    localStorage.setItem = () => { throw new Error('quota'); };
+    assert.equal(loadSlot(1), false);
+    assert.equal(changes, 0);
+    assert.equal(JSON.stringify(state), before);
+    assert.equal(store.get(auto), saved);
+  } finally {
+    localStorage.setItem = old;
+    off();
+  }
+  assert.ok(loadSlot(1));
+  assert.equal(state.player_name, '슬롯');
+  assert.equal(JSON.parse(store.get(auto)).exp, 90);
+});
+
 test('damaged slots cannot reset current progress or overwrite auto-save', () => {
   recordQuiz('q', 0, true);
   const saved = store.get(auto);

@@ -1,10 +1,10 @@
-import { activityStats, decodeActivity, goals, titles } from './activity.js?v=63929ef5e7';
-import { data, route, quizzes, face, BOSSES } from './data.js?v=63929ef5e7';
-import { state, setFlag, recordQuiz, markExprSeen } from './state.js?v=63929ef5e7';
-import { reviewQueue } from './review.js?v=63929ef5e7';
-import { esc, fmt, codeBlock, noteBody, personalize } from './text.js?v=63929ef5e7';
-import { setBgm, play } from './sound.js?v=63929ef5e7';
-import { burstHearts } from './fx.js?v=63929ef5e7';
+import { activityStats, decodeActivity, goals, titles } from './activity.js?v=4d07bf342b';
+import { data, route, quizzes, face, BOSSES } from './data.js?v=4d07bf342b';
+import { state, setFlag, recordQuiz, markExprSeen } from './state.js?v=4d07bf342b';
+import { reviewQueue } from './review.js?v=4d07bf342b';
+import { esc, fmt, codeBlock, noteBody, personalize, choiceNote } from './text.js?v=4d07bf342b';
+import { setBgm, play } from './sound.js?v=4d07bf342b';
+import { burstHearts } from './fx.js?v=4d07bf342b';
 
 const dateLabel = time => new Date(time).toLocaleString('ko-KR', {
   month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
@@ -205,7 +205,7 @@ export async function openReview(app, opts, nav) {
     feedback.hidden = false;
     feedback.innerHTML = `<b>${ok ? '✓ 정답 · 다음 복습 ' + dateLabel(rec(q).due) :
       '다시 보기 · 정답은 ' + (+q.answer_index + 1) + '번'}</b>
-      ${q.explanation ? noteBody(q.explanation) : ''}
+      ${choiceNote(q, chosen)}${q.explanation ? noteBody(q.explanation) : ''}
       <button class="btn primary" data-next>${cursor + 1 === batch.length ? '결과 보기' : '다음 문제 ›'}</button>`;
     feedback.querySelector('button[data-next]').focus({preventScroll:true});
     feedback.scrollIntoView({block:'nearest'});

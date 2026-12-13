@@ -1280,6 +1280,12 @@ button.cgimg { width: 100%; }
   .hub .study-next { margin-top:10px; }
 }
 
+.choice-note {
+  margin:10px 0; padding:10px 12px; border-left:3px solid var(--pink); border-radius:4px 10px 10px 4px;
+  color:#f6ebff; background:#35243f; line-height:1.6; font-size:15px; overflow-wrap:anywhere;
+}
+.choice-note b { color:#ffbad8; margin-right:5px; font-size:13px; }
+
 /* The quiz code and answers share one vertical scroll area on phones. */
 .n-choices { display:none; }
 @media (max-aspect-ratio:100/103), (orientation:landscape) and (max-height:560px) {

@@ -1,8 +1,8 @@
-import { quizzes, BOSSES, face, route } from './data.js?v=63929ef5e7';
-import { state, recordExam, saveExamResult } from './state.js?v=63929ef5e7';
-import { fmt, esc, codeBlock, noteBody } from './text.js?v=63929ef5e7';
-import { play, setBgm } from './sound.js?v=63929ef5e7';
-import { mountHistory } from './exam-history.js?v=63929ef5e7';
+import { quizzes, BOSSES, face, route } from './data.js?v=4d07bf342b';
+import { state, recordExam, saveExamResult } from './state.js?v=4d07bf342b';
+import { fmt, esc, codeBlock, noteBody, choiceNote } from './text.js?v=4d07bf342b';
+import { play, setBgm } from './sound.js?v=4d07bf342b';
+import { mountHistory } from './exam-history.js?v=4d07bf342b';
 
 function shuffle(list) {
   const items = list.slice();
@@ -145,7 +145,7 @@ export async function openExam(app, opts, nav) {
         return `<button class="qchoice ${mark}" data-choice="${k}" aria-pressed="${selected === k}" ${graded ? 'disabled' : ''}>
           <span class="qn">${k + 1}</span><span>${fmt(String(c))}</span></button>`;
       }).join('')}</div>
-      ${graded ? `<div class="qfb ${!has ? '' : ok ? 'good' : 'bad'}"><b>${has ? `내 답 ${selected + 1}번` : '풀지 못한 문제'} · 정답 ${+q.answer_index + 1}번</b>${noteBody(q.explanation || '')}</div>` : ''}
+      ${graded ? `<div class="qfb ${!has ? '' : ok ? 'good' : 'bad'}"><b>${has ? `내 답 ${selected + 1}번` : '풀지 못한 문제'} · 정답 ${+q.answer_index + 1}번</b>${choiceNote(q, selected)}${noteBody(q.explanation || '')}</div>` : ''}
     </article>`;
   }
 

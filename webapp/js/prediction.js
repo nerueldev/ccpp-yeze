@@ -20,7 +20,7 @@ export function mountPrediction(host, sample) {
     </div>
     <div class="predict-case" hidden><small>표준 입력</small><code></code><span></span></div>
     <form><label></label>
-      <div class="predict-entry"><input type="text" autocomplete="off" autocapitalize="off"
+      <div class="predict-entry"><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off"
         spellcheck="false" aria-label="예상 출력" placeholder="이 줄에 무엇이 출력될까?">
       <button class="btn primary small">확인</button></div>
     </form>

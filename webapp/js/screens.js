@@ -3,7 +3,7 @@
 import { mountPrediction } from './prediction.js';
 import { data, route, face, resolveExpr, BOSSES, loadBoss, loadCodex, quizzes, EXPRESSIONS } from './data.js';
 import { state, recordQuiz, recordBossScore, dropWrong, markExprSeen } from './state.js';
-import { fmt, strip, esc, personalize, codeBlock, codeLine, noteBody } from './text.js';
+import { fmt, strip, esc, personalize, codeBlock, codeLine, noteBody, choiceNote } from './text.js';
 import { play, setBgm } from './sound.js';
 import { burstHearts, vibrate } from './fx.js';
 import { buildSim } from './sims.js';
@@ -144,17 +144,17 @@ export function openPractice(app, { routeId, chapterId, tab }, nav) {
         b.classList.toggle('correct', k === ans);
         b.classList.toggle('wrong', k === chosen && k !== ans);
       });
-      const feedback = (good) => {
+      const feedback = (good, selected) => {
         fb.hidden = false;
         fb.className = 'qfb ' + (good ? 'good' : 'bad');
-        fb.innerHTML = `<b>${good ? '✓ 정답!' : '오답 (오답노트에 저장됨)'}</b> ${fmt(q.explanation || '')}`;
+        fb.innerHTML = `<b>${good ? '✓ 정답!' : '오답 (오답노트에 저장됨)'}</b> ${choiceNote(q, selected)}${fmt(q.explanation || '')}`;
       };
-      if (has && !wrongOnly) { mark(rec.chosen); feedback(ok); }
+      if (has && !wrongOnly) { mark(rec.chosen); feedback(ok, rec.chosen); }
       btns.forEach((b, k) => b.addEventListener('click', () => {
         const good = k === ans;
         recordQuiz(q.id, k, good);
         mark(k);
-        feedback(good);
+        feedback(good, k);
         card.classList.toggle('solved', good);
         if (wrongOnly && good) btns.forEach(x => { x.disabled = true; });
         if (good) { play('good'); juiceGood(b); say(pickOf(['excited', 'proud', 'laugh', 'wink']), q.npc_correct || '정답이야!! ♡'); }
@@ -297,7 +297,8 @@ export async function openBoss(app, { kind }, nav) {
       $('.ex-t').textContent = `✗ 오답… 정답은 ${strip(String(at))} (오답노트에 저장됨)`;
       ex.className = 'explain bad';
     }
-    $('.ex-b').innerHTML = q.explanation ? noteBody(q.explanation) : '<p class="muted">해설이 없는 문제예요.</p>';
+    $('.ex-b').innerHTML = choiceNote(q, order[chosen]) +
+      (q.explanation ? noteBody(q.explanation) : '<p class="muted">해설이 없는 문제예요.</p>');
     $('[data-next]').textContent = idx + 1 < total ? '다음 문제 ▶' : '결과 보기 ★';
     ex.hidden = false;
     status();
@@ -469,7 +470,7 @@ export async function openWrong(app, _opts, nav) {
           juiceBad();
           fb.hidden = false;
           fb.className = 'qfb bad';
-          fb.innerHTML = `<b>✗ 아직이야! 다른 보기를 골라 봐</b><p>예제쨩: "${esc(personalize(strip(q.npc_wrong || '괜찮아, 틀려도 호감도는 안 깎여! 코드를 한 줄씩 다시 따라가 보자 ♡')))}"</p>`;
+          fb.innerHTML = `<b>✗ 아직이야! 다른 보기를 골라 봐</b>${choiceNote(q, k)}<p>예제쨩: "${esc(personalize(strip(q.npc_wrong || '괜찮아, 틀려도 호감도는 안 깎여! 코드를 한 줄씩 다시 따라가 보자 ♡')))}"</p>`;
         }
       }));
       list.appendChild(card);
@@ -530,7 +531,7 @@ export async function openCodex(app, { tab }, nav) {
         <button data-t="book">오픈북</button>
       </div>
       <div class="cx-search">
-        <input type="search" placeholder="검색: 제목 · 키워드 · 코드 (예: virtual, 템플릿, fopen)" enterkeyhint="search" autocomplete="off">
+        <input type="search" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="검색: 제목 · 키워드 · 코드 (예: virtual, 템플릿, fopen)" enterkeyhint="search" autocomplete="off">
         <button class="sbtn" data-exam>★ 시험 지정만</button>
       </div>
       <div class="cx-count muted small"></div>
@@ -651,7 +652,7 @@ export async function openCodex(app, { tab }, nav) {
     else if (t.dataset.n !== undefined) pickNote(+t.dataset.n);
   });
   input.addEventListener('input', () => { query = input.value.trim().toLowerCase(); refresh(); });
-  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') input.blur(); });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) input.blur(); });
   refresh();
   return liveHeart(app, nav);
 }

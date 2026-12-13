@@ -19,7 +19,7 @@ def controls(title, cpp):
     return f'''<div id="reader"><b>{title}</b><button data-find>목차 · 검색</button><button id="prt">인쇄</button></div>
 <dialog id="finder" aria-label="목차와 검색">
 <header><b>목차와 검색</b><button data-dismiss>닫기 ✕</button></header>
-<input id="q" type="search" aria-label="자료 검색" placeholder="{hint}" autocomplete="off">
+<input id="q" type="search" aria-label="자료 검색" placeholder="{hint}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
 <div class="options">{options}<button id="clr">초기화</button></div>
 <div id="cnt" role="status"></div><div class="results"></div>
 </dialog><button class="jump-top" aria-label="맨 위로" hidden>↑</button>'''

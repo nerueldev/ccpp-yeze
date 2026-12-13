@@ -1,6 +1,6 @@
 import { quizzes, BOSSES, face, route } from './data.js';
 import { state, recordExam, saveExamResult } from './state.js';
-import { fmt, esc, codeBlock, noteBody } from './text.js';
+import { fmt, esc, codeBlock, noteBody, choiceNote } from './text.js';
 import { play, setBgm } from './sound.js';
 import { mountHistory } from './exam-history.js';
 
@@ -145,7 +145,7 @@ export async function openExam(app, opts, nav) {
         return `<button class="qchoice ${mark}" data-choice="${k}" aria-pressed="${selected === k}" ${graded ? 'disabled' : ''}>
           <span class="qn">${k + 1}</span><span>${fmt(String(c))}</span></button>`;
       }).join('')}</div>
-      ${graded ? `<div class="qfb ${!has ? '' : ok ? 'good' : 'bad'}"><b>${has ? `내 답 ${selected + 1}번` : '풀지 못한 문제'} · 정답 ${+q.answer_index + 1}번</b>${noteBody(q.explanation || '')}</div>` : ''}
+      ${graded ? `<div class="qfb ${!has ? '' : ok ? 'good' : 'bad'}"><b>${has ? `내 답 ${selected + 1}번` : '풀지 못한 문제'} · 정답 ${+q.answer_index + 1}번</b>${choiceNote(q, selected)}${noteBody(q.explanation || '')}</div>` : ''}
     </article>`;
   }
 

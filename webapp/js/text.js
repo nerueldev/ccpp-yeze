@@ -4,6 +4,14 @@ import { state } from './state.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// Use the original index even when display order is shuffled in a boss battle.
+export function choiceNote(q, index) {
+  if (!Number.isInteger(index) || index === q.answer_index) return '';
+  const key = q.choices[index];
+  if (!q.choice_feedback || !Object.hasOwn(q.choice_feedback, key)) return '';
+  return `<div class="choice-note"><b>내가 고른 보기</b> ${esc(key)}<br>${esc(q.choice_feedback[key])}</div>`;
+}
+
 // ── Names and josa ───────────────────────────────────────────
 export const DEFAULT_NAME = '코더';
 // [with final consonant, without]. Longest first.

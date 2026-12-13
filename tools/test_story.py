@@ -41,6 +41,7 @@ def check_quiz_layout(browser, base):
     assert page.locator(".stage").evaluate("e=>e.scrollTop===0")
     assert "널문자" in page.locator(".nscroll").text_content()
     assert not page.locator(".n-choices").is_visible()
+    assert "0xFF" in page.locator(".choice-note").inner_text()
     page.close()
     print("Mobile quiz code, answer jump and feedback OK")
 

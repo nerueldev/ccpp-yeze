@@ -25,7 +25,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 | 웹판만 갱신 | `python tools/build_webapp.py` | `docs/`의 관리 대상 재생성 |
 | 빌드 결과 대조 | `python tools/check_content.py --built` | 원본과 빌드 JSON 대조, 이미지 경로 확인 |
 | 빠른 회귀 검사 | `python tools/verify.py --quick` | 원본 검사, JS 구문과 Node 테스트, 빌드 및 결과 대조 |
-| 브라우저까지 검사 | `python tools/verify.py` | 위 절차와 Chromium 검사 8종 |
+| 브라우저까지 검사 | `python tools/verify.py` | 위 절차와 Chromium 검사 9종 |
 | 예제까지 검사 | `python tools/verify.py --examples` | 위 절차와 C17·C++17 퀴즈 81개 및 도감 예제 51개 컴파일·실행 |
 | 예제 구문만 검사 | `python tools/check_examples.py` | C++17 구문 검사. 링크와 실행은 생략 |
 
@@ -36,6 +36,18 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 Windows에서는 Visual Studio의 C++ 개발자 셸에서 실행하세요. 다른 환경에서는 `cc`와 `c++` 또는 환경 변수 `CC`와 `CXX`에 지정한 컴파일러를 사용합니다. 두 변수에는 옵션을 제외한 실행 파일 경로를 넣습니다. Windows MSVC에서 검증했습니다.
 
 `--examples`는 `check_quiz_outputs.py`와 `check_examples.py --run`을 차례로 호출합니다. 두 검사 모두 저장소의 소스 조각을 컴파일하고 실행합니다. 검토한 소스에만 사용하세요. 임시 작업 폴더는 보안 샌드박스가 아닙니다. [입력과 출력 비교 기준](CONTENT.md#실행-예제)을 참고하세요.
+
+### 모바일 입력 검사
+
+빌드 후 `python tools/test_mobile_release.py`로 한글 조합, 오픈북 세 권 검색, 출력 입력, 보기별 해설, 대사 복귀를 검사합니다. WebKit도 함께 실행하려면 PowerShell에서 다음을 실행합니다.
+
+```powershell
+python -m playwright install webkit
+$env:YEZE_WEBKIT = '1'
+python tools/test_mobile_release.py
+```
+
+이 설정은 현재 셸에서 전체 검사 중 모바일 항목에도 적용됩니다. 실제 키보드와 화면 잠금은 [실기기 검토표](MOBILE-REVIEW.md)에서 따로 확인합니다.
 
 ## 코드에서 찾는 위치
 

@@ -25,8 +25,10 @@ def check(page, url, kind, questions):
     def save():
         return page.evaluate("JSON.parse(localStorage.yeze_save_v1)")
 
-    def answer(index):
+    def answer(index, expected=None):
         page.keyboard.press(str(index + 1))
+        if expected:
+            assert expected in page.locator(".ex-b .choice-note").inner_text()
         page.keyboard.press("Enter")
 
     original = []
@@ -43,7 +45,10 @@ def check(page, url, kind, questions):
         # Compare to the rendered choice in the original exam, including markup.
         pos = labels.index(original[i][correct])
         assert pos != correct
-        answer(pos if i else (pos + 1) % len(labels))
+        picked = pos if i else (pos + 1) % len(labels)
+        key = q["choices"][original[i].index(labels[picked])]
+        answer(picked, q.get("choice_feedback", {}).get(key))
+
         if i:
             assert save()["answered_quizzes"][q["id"]]["chosen"] == correct
     assert save()["wrong_ids"] == [questions[0]["id"]]

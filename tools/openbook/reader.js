@@ -110,7 +110,7 @@
   if (scope) scope.onchange = update;
   field.oninput = update;
   field.onkeydown = e => {
-    if (e.isComposing) return;
+    if (e.isComposing || e.keyCode === 229) return;
     if (e.key === 'Enter' && field.value.trim()) { e.preventDefault(); list.firstElementChild?.click(); }
     if (e.key === 'ArrowDown') { e.preventDefault(); list.firstElementChild?.focus(); }
   };

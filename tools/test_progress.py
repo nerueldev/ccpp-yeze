@@ -50,6 +50,11 @@ def check(browser, base):
         page.click(f'[data-answer="{k}"]')
         assert page.locator("[data-answer]:enabled").count() == 0
         assert page.locator(".qfb.good" if good else ".qfb.bad").is_visible()
+        reason = q.get("choice_feedback", {}).get(q["choices"][k])
+        if reason:
+            assert reason in page.locator(".choice-note").inner_text()
+        else:
+            assert not page.locator(".choice-note").count()
         page.click("[data-next]")
 
     for i, q in enumerate(qs):

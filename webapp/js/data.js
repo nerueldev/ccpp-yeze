@@ -23,6 +23,15 @@ export async function loadData() {
   data.routes = data.meta.routes || [];
   const full = await Promise.all(data.routes.map((r) => getJSON('data/' + asset(r.file).split('/').pop())));
   data.routes.forEach((r, i) => { data.byId[r.id] = { ...full[i], meta: r }; });
+  // Shared quiz IDs have one authored set of explanations, even in story mode.
+  for (const route of full) {
+    for (const chapter of route.chapters) {
+      const byId = new Map(chapter.quizzes.map(q => [q.id, q.choice_feedback]));
+      for (const node of chapter.vn_nodes) {
+        if (byId.has(node.quiz_id)) node.choice_feedback = byId.get(node.quiz_id);
+      }
+    }
+  }
   setRouteLookup((id) => data.byId[id]);
 }
 

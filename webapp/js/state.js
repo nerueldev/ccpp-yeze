@@ -162,7 +162,10 @@ function decodeSave(d) {
 }
 
 export function fromDict(d) {
-  const next = decodeSave(d);
+  applySave(decodeSave(d));
+}
+
+function applySave(next) {
   // Loading a save without history must not keep the previous save's records.
   if (!Object.hasOwn(next, 'exam_history')) delete state.exam_history;
   if (!Object.hasOwn(next, 'activity')) delete state.activity;
@@ -172,8 +175,8 @@ export function fromDict(d) {
   emit();
 }
 
-export function toDict() {
-  const d = JSON.parse(JSON.stringify(state));
+export function toDict(source = state) {
+  const d = JSON.parse(JSON.stringify(source));
   const now = new Date();
   const p = (n) => String(n).padStart(2, '0');
   d.saved_at = `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())} ${p(now.getHours())}:${p(now.getMinutes())}`;
@@ -210,8 +213,11 @@ export function loadSlot(n) {
   try {
     const raw = localStorage.getItem(SLOT_KEY(n));
     if (!raw) return false;
-    fromDict(JSON.parse(raw));
-    saveAuto();
+    // Keep the current session intact if the browser refuses the auto-save.
+    const next = decodeSave(JSON.parse(raw));
+    localStorage.setItem(AUTO_KEY, JSON.stringify(toDict(next)));
+    saveWarned = false;
+    applySave(next);
     return true;
   } catch (e) { return false; }
 }

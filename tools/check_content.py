@@ -9,6 +9,7 @@ import json
 import re
 import sys
 from collections import Counter
+from check_quiz_outputs import C, CPP
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,6 +74,13 @@ def validate(built):
             field = ("react_" if story else "npc_") + result
             require(q.get(field, "").strip(), f"{context}: missing {field}")
         if not story:
+            if key not in C and key not in CPP or "choice_feedback" in q:
+                feedback = q.get("choice_feedback")
+                require(isinstance(feedback, dict) and set(feedback) == set(options) - {options[index]},
+                        f"{context}: wrong choice feedback keys")
+                require(all(isinstance(x, str) and x.strip() for x in feedback.values()),
+                        f"{context}: missing feedback text")
+                counts["choice notes"] += len(feedback)
             require(q["answer_text"] == options[index], f"{context}: answer mismatch")
         if key in questions:
             chapter, original = questions[key]

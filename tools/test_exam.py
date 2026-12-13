@@ -82,6 +82,15 @@ def check(browser, base, rid, width, height, mistakes):
         page.click("[data-submit]")
         confirm.click()
         count = len(batch)
+        for qid in batch:
+            q = index[qid]
+            selected = q["choices"][(q["answer_index"] + 1) % len(q["choices"])]
+            reason = q.get("choice_feedback", {}).get(selected) if qid in wrong else None
+            note = page.locator(f'article[data-qid="{qid}"] .choice-note')
+            if reason:
+                expect(note).to_contain_text(reason)
+            else:
+                expect(note).to_have_count(0)
         expect(score).to_contain_text(re.compile(rf"\b{count - len(wrong)}\s*/\s*{count}\b"))
         results = page.locator("article")
         expect(results).to_have_count(count)

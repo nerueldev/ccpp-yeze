@@ -462,7 +462,7 @@
 <div id="reader"><b>C 핵심 요약</b><button data-find>목차 · 검색</button><button id="prt">인쇄</button></div>
 <dialog id="finder" aria-label="목차와 검색">
 <header><b>목차와 검색</b><button data-dismiss>닫기 ✕</button></header>
-<input id="q" type="search" aria-label="자료 검색" placeholder="포인터, scanf, 구조체" autocomplete="off">
+<input id="q" type="search" aria-label="자료 검색" placeholder="포인터, scanf, 구조체" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
 <div class="options"><button id="clr">초기화</button></div>
 <div id="cnt" role="status"></div><div class="results"></div>
 </dialog><button class="jump-top" aria-label="맨 위로" hidden>↑</button>
@@ -1991,7 +1991,7 @@ while ((c = getchar()) != '\n' &amp;&amp; c != EOF) {
   if (scope) scope.onchange = update;
   field.oninput = update;
   field.onkeydown = e => {
-    if (e.isComposing) return;
+    if (e.isComposing || e.keyCode === 229) return;
     if (e.key === 'Enter' && field.value.trim()) { e.preventDefault(); list.firstElementChild?.click(); }
     if (e.key === 'ArrowDown') { e.preventDefault(); list.firstElementChild?.focus(); }
   };

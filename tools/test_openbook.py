@@ -45,6 +45,14 @@ def main():
         for book in books:
             cpp = book.stem == 'cpp_openbook'
             page.goto(book.as_uri())
+            page.set_viewport_size({'width': 794, 'height': 1123})  # A4 at 96 dpi
+            page.emulate_media(media='print')
+            page.evaluate('document.fonts.ready')
+            overflow = page.evaluate("""() => [...document.querySelectorAll('pre,table,td,th')]
+                .filter(el => el.clientWidth && el.scrollWidth > el.clientWidth + 2)
+                .map(el => el.innerText.slice(0, 60))""")
+            assert not overflow, (book, overflow[:3])
+            page.emulate_media(media='null')
             for w, h in [(1280, 800), (667, 375), (375, 812), (320, 640)]:
                 page.set_viewport_size({'width': w, 'height': h})
                 assert page.evaluate('document.documentElement.scrollWidth') == w, (book, w)

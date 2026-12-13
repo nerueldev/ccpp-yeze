@@ -1,12 +1,12 @@
 // Story (visual novel) screen: dialogue with typing, Yeje's face, study
 // notes that scroll natively, inline choice quizzes, backlog and auto mode.
-import { drawPortrait, speak } from './portrait.js?v=63929ef5e7';
-import { data, route, face, resolveExpr, asset } from './data.js?v=63929ef5e7';
-import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=63929ef5e7';
-import { fmt, strip, paginate, noteBody, codeBlock, esc } from './text.js?v=63929ef5e7';
-import { play, playBlip, setBgm } from './sound.js?v=63929ef5e7';
-import { burstHearts, vibrate } from './fx.js?v=63929ef5e7';
-import { epilogues } from './epilogues.js?v=63929ef5e7';
+import { drawPortrait, speak } from './portrait.js?v=4d07bf342b';
+import { data, route, face, resolveExpr, asset } from './data.js?v=4d07bf342b';
+import { state, recordQuiz, markChapterCleared, markRouteCleared, setFlag, setLast, setCheckpoint, canUnlockRoute, firstUnclearedChapter, markExprSeen } from './state.js?v=4d07bf342b';
+import { fmt, strip, paginate, noteBody, codeBlock, esc, choiceNote } from './text.js?v=4d07bf342b';
+import { play, playBlip, setBgm } from './sound.js?v=4d07bf342b';
+import { burstHearts, vibrate } from './fx.js?v=4d07bf342b';
+import { epilogues } from './epilogues.js?v=4d07bf342b';
 
 // Save slots store a scene and page number. Keep sentence boundaries stable
 // across rotation, reload and changing the player's displayed name.
@@ -364,7 +364,7 @@ export function openStory(root, opts, nav) {
     const code = String(node.code || '').trim();
     const exp = String(node.explanation || '');
     setNote(ok ? '정답!  해설 한 줄 정리' : '아깝다!  오답노트에 저장했어',
-      (exp.trim() ? noteBody(exp) : '') + (code ? codeBlock(code) : '') +
+      choiceNote(node, chosen) + (exp.trim() ? noteBody(exp) : '') + (code ? codeBlock(code) : '') +
       (ok ? '' : '<p class="nfoot">틀려도 호감도는 깎이지 않아요.</p>'));
     noteHas = true;
     noteHidden = false;
@@ -513,8 +513,26 @@ export function openStory(root, opts, nav) {
     }
   }
 
+  let hiddenAt = document.hidden ? performance.now() : null;
+  function handleVisibility() {
+    if (document.hidden) {
+      hiddenAt ??= performance.now();
+      cancelAnimationFrame(raf);
+      return;
+    }
+    if (typing && hiddenAt !== null) {
+      const now = performance.now();
+      typing.start += now - Math.max(hiddenAt, typing.start);
+      if (typing.pauseUntil) typing.pauseUntil += now - hiddenAt;
+    }
+    hiddenAt = null;
+    resetDelay();
+    loop();
+  }
+
   function loop() {
     cancelAnimationFrame(raf);
+    if (document.hidden) return;
     raf = requestAnimationFrame(function tick(now) {
       if (typing) {
         let blip = false, syllable = false;
@@ -554,7 +572,7 @@ export function openStory(root, opts, nav) {
     if (mqReduce.matches) finishTyping();
   }
   mqReduce.addEventListener('change', updateMotion);
-  document.addEventListener('visibilitychange', resetDelay);
+  document.addEventListener('visibilitychange', handleVisibility);
   el.nscroll.addEventListener('scroll', resetDelay);
   prefs.addEventListener('close', resetDelay);
   function showSettings() {
@@ -730,7 +748,7 @@ export function openStory(root, opts, nav) {
     clearTimeout(petTimer);
     document.removeEventListener('keydown', onKey);
     mqReduce.removeEventListener('change', updateMotion);
-    document.removeEventListener('visibilitychange', resetDelay);
+    document.removeEventListener('visibilitychange', handleVisibility);
     window.removeEventListener('resize', onResize);
     offState();
   };

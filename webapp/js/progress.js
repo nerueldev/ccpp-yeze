@@ -2,7 +2,7 @@ import { activityStats, decodeActivity, goals, titles } from './activity.js';
 import { data, route, quizzes, face, BOSSES } from './data.js';
 import { state, setFlag, recordQuiz, markExprSeen } from './state.js';
 import { reviewQueue } from './review.js';
-import { esc, fmt, codeBlock, noteBody, personalize } from './text.js';
+import { esc, fmt, codeBlock, noteBody, personalize, choiceNote } from './text.js';
 import { setBgm, play } from './sound.js';
 import { burstHearts } from './fx.js';
 
@@ -205,7 +205,7 @@ export async function openReview(app, opts, nav) {
     feedback.hidden = false;
     feedback.innerHTML = `<b>${ok ? '✓ 정답 · 다음 복습 ' + dateLabel(rec(q).due) :
       '다시 보기 · 정답은 ' + (+q.answer_index + 1) + '번'}</b>
-      ${q.explanation ? noteBody(q.explanation) : ''}
+      ${choiceNote(q, chosen)}${q.explanation ? noteBody(q.explanation) : ''}
       <button class="btn primary" data-next>${cursor + 1 === batch.length ? '결과 보기' : '다음 문제 ›'}</button>`;
     feedback.querySelector('button[data-next]').focus({preventScroll:true});
     feedback.scrollIntoView({block:'nearest'});
