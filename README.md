@@ -48,3 +48,14 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 | 다음 작업과 완료 조건 | [로드맵](ROADMAP.md) |
 
 웹판은 HTML·CSS·JavaScript ES 모듈로 구성합니다. Python 빌더가 정적 파일과 한글 글꼴을 만들고 GitHub Pages가 `main`의 `docs/`를 제공합니다. 반응형 화면은 Chromium에서 검사했으며, 실제 iOS와 Android 기기 확인은 남아 있습니다.
+
+## 구현 포인트
+
+- **정답을 컴파일러로 검증**: 출력 예측 퀴즈 81개와 도감 예제 51개를 실제 C17·C++17 컴파일러로 빌드·실행해, 게임에 적힌 정답과 실제 출력이 같은지 검사합니다(`python tools/verify.py --examples`).
+- **콘텐츠 빌드 파이프라인**: 대사·문제·예제·표정 원본을 Python 빌더가 검사한 뒤 웹판 정적 파일과 한글 글꼴 하위 집합으로 만들고, 빌드 결과를 원본과 다시 대조합니다.
+- **브라우저 자동 검사**: Playwright로 Chromium 검사 9종과 모바일 입력 검사(한글 조합, 오픈북 검색, 출력 입력)를 돌립니다.
+- **Godot에서 웹으로**: Godot 4 프로토타입을 빌드 없는 HTML·CSS·JavaScript ES 모듈 웹앱으로 옮겼습니다. 이전 Godot 버전도 [웹에서 볼 수 있습니다](https://nerueldev.github.io/ccpp-yeze/legacy/).
+
+## 라이선스
+
+이 저장소는 포트폴리오 열람용으로 공개합니다. 별도의 오픈소스 라이선스를 부여하지 않으므로 그림·대사·코드의 모든 권리는 제작자에게 있습니다. 복제·수정·재배포 등 이용은 먼저 제작자에게 문의해 주세요([GitHub @nerueldev](https://github.com/nerueldev)).
